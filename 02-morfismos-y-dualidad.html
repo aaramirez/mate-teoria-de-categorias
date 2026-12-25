@@ -1,0 +1,1267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morfismos y dualidad · Teoría de categorías · Teoría de categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Categorías, funtores y transformaciones naturales, límites y colímites, el lema de Yoneda, adjunciones, categorías cartesianas cerradas, mónadas, álgebras iniciales y la topología algebraica vista con flechas, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="morfismos-y-dualidad">
+<header class="topbar"><a class="brand" href="index.html">Teoría de <b>categorías</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 13</span><h1>Morfismos especiales, objetos universales y dualidad</h1><p class="lede">En conjuntos se dice «inyectiva» mirando elementos. En una categoría no hay elementos que mirar, solo flechas y composición, y aun así se puede decir cuándo una flecha no pierde información, cuándo dos objetos son el mismo y cuándo un objeto es especial frente a todos los demás. Este capítulo define monomorfismos, epimorfismos, isomorfismos, secciones y retracciones, demuestra qué son en conjuntos, grupos, espacios y tipos, presenta los objetos iniciales y terminales y los elementos generalizados, y termina con el principio de dualidad, que entrega un teorema nuevo por cada uno demostrado.</p><p class="descargas"><a href="02-morfismos-y-dualidad.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="01-categorias.html">cap. 1</a> quedó el lenguaje: objetos, flechas, una composición asociativa e identidades. Con tan poco material parece que no se puede decir casi nada de una flecha concreta, porque no hay elementos ni fórmulas. Sí se puede: se dice <b>cómo se comporta al componerla con las demás</b>. Esa es la manera de hablar de todo el curso. Aquí se aplica a las primeras propiedades, se reconoce cada una en los cuatro mundos (<span class="math">\mathbf{Set}</span>, <span class="math">\mathbf{Grp}</span>, <span class="math">\mathbf{Top}</span> y <span class="math">\mathbf{Tip}</span>) y se ve que casi todo viene de a pares.</p></div></section>
+<section><h2>Isomorfismos: la noción correcta de «el mismo»</h2><div class="analogia"><b>Imagínalo así</b><p>Dos planos de una red de metro pueden tener las estaciones dibujadas en lugares distintos y con letras distintas, y ser el mismo plano: hay una manera de traducir estaciones de uno al otro, y otra de volver, sin que se pierda ni se invente ninguna conexión. Lo que importa no es que las estaciones se llamen igual, sino que se pueda ir y volver respetando la estructura.</p></div><div class="enunciado enunciado-definicion" id="cat02-iso"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(isomorfismo)</span></p><p>Una flecha <span class="math">f:A\to B</span> es un <b>isomorfismo</b> (<i>isomorphism</i>) si existe <span class="math">g:B\to A</span> con</p><div class="math-display" id="eq:cat02-iso">g\circ f=\operatorname{id}_A,\quad f\circ g=\operatorname{id}_B .\tag{2.1}</div><p>La flecha <span class="math">g</span> es una <b>inversa</b> (<i>inverse</i>) de <span class="math">f</span>. Si hay un isomorfismo <span class="math">A\to B</span>, los objetos son <b>isomorfos</b> (<i>isomorphic</i>) y se escribe <span class="math">A\cong B</span>.</p></div><div class="prose"><p>Las dos igualdades hacen falta: una sola dice bastante menos, como se ve en la sección sobre secciones y retracciones.</p></div><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg data-pulido="1" viewBox="0 0 380 230" role="img" aria-label="Dos objetos A y B. Una flecha f va de A a B y una flecha g vuelve de B a A. Debajo, las dos ecuaciones: g compuesta con f es la identidad de A, y f compuesta con g es la identidad de B." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat02-1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker></defs>
+<circle cx="70" cy="100" r="26" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="70.0" y="105.0" class="t t-b" text-anchor="middle">A</text>
+<circle cx="310" cy="100" r="26" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="310.0" y="105.0" class="t t-b" text-anchor="middle">B</text>
+<path d="M96.0 88.0 Q190.0 48.0 284.0 88.0" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat02-1-accent)"/>
+<path d="M284.0 112.0 Q190.0 152.0 96.0 112.0" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat02-1-accent)"/>
+<text x="190.0" y="52.0" class="t t-b" text-anchor="middle">f</text>
+<text x="190.0" y="160.0" class="t t-b" text-anchor="middle">g = f⁻¹</text>
+<rect x="8" y="180" width="176" height="38" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="96.0" y="203.0" class="t" text-anchor="middle">g ∘ f = id<tspan dy=".25em" font-size="75%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<rect x="196" y="180" width="176" height="38" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="284.0" y="203.0" class="t" text-anchor="middle">f ∘ g = id<tspan dy=".25em" font-size="75%">B</tspan><tspan dy="-.1875em">​</tspan></text>
+</svg></div><figcaption><b>Ida y vuelta.</b> Dos objetos con una flecha <span class="math">f</span> de <span class="math">A</span> a <span class="math">B</span> y otra <span class="math">g</span> de vuelta. Los dos recorridos cerrados son la identidad: salir de <span class="math">A</span>, ir a <span class="math">B</span> y volver es no moverse, y lo mismo desde <span class="math">B</span>.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat02-inversa-unica"><p class="enunciado-t"><b>Proposición 2.2</b> <span class="nombre">(unicidad de identidades e inversas)</span></p><p>(a) Cada objeto tiene una sola identidad. (b) Si <span class="math">f</span> tiene una inversa, es única y se escribe <span class="math">f^{-1}</span>. (c) Las identidades son isomorfismos, <span class="math">(f^{-1})^{-1}=f</span>, y si <span class="math">f:A\to B</span> y <span class="math">k:B\to C</span> son isomorfismos, <span class="math">k\circ f</span> lo es, con <span class="math">(k\circ f)^{-1}=f^{-1}\circ k^{-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-inversa-unica">Proposición 2.2</a></summary><p>(a) Es la proposición del <a href="01-categorias.html">cap. 1</a>: si <span class="math">e</span> y <span class="math">e'</span> son identidades de <span class="math">A</span>, entonces <span class="math">e=e\circ e'=e'</span>: la primera igualdad usa que <span class="math">e'</span> es identidad y la segunda que <span class="math">e</span> lo es. (b) Sean <span class="math">g</span> y <span class="math">g'</span> inversas de <span class="math">f</span>. Por asociatividad,</p><div class="math-display">g=g\circ\operatorname{id}_B=g\circ(f\circ g')=(g\circ f)\circ g'=\operatorname{id}_A\circ g'=g'.</div><p>(c) <span class="math">\operatorname{id}_A</span> es su propia inversa; las ecuaciones <a class="ref" href="#eq:cat02-iso">(2.1)</a> son simétricas en <span class="math">f</span> y <span class="math">g</span>, así que <span class="math">g=f^{-1}</span> tiene inversa <span class="math">f</span>. Para la composición, <span class="math">(f^{-1}\circ k^{-1})\circ(k\circ f)=f^{-1}\circ(k^{-1}\circ k)\circ f=f^{-1}\circ f=\operatorname{id}_A</span>, y del otro lado igual, <span class="math">(k\circ f)\circ(f^{-1}\circ k^{-1})=\operatorname{id}_C</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por (c), «ser isomorfos» es reflexivo, simétrico y transitivo: una relación de equivalencia. En los cuatro mundos se ve así.</p><p><b>Conjuntos.</b> Los isomorfismos son las biyecciones. Si <span class="math">f</span> tiene inversa, <span class="math">f(a)=f(a')</span> implica <span class="math">a=g(f(a))=g(f(a'))=a'</span>, y todo <span class="math">b</span> es <span class="math">f(g(b))</span>. Si <span class="math">f</span> es biyectiva, la función que manda cada <span class="math">b</span> a su única preimagen cumple <a class="ref" href="#eq:cat02-iso">(2.1)</a>.</p><p><b>Grupos.</b> Son los homomorfismos biyectivos: la inversa de uno de ellos respeta el producto, porque <span class="math">f\big(f^{-1}(x)f^{-1}(y)\big)=xy</span> y aplicando <span class="math">f^{-1}</span> sale <span class="math">f^{-1}(xy)=f^{-1}(x)f^{-1}(y)</span> (los <a href="https://aaramirez.github.io/mate-algebra/03-homomorfismos.html" target="_blank" rel="noopener">homomorfismos</a> son de Álgebra abstracta).</p><p><b>Espacios.</b> Son los <b>homeomorfismos</b> (<i>homeomorphisms</i>): continuas, biyectivas y con inversa continua. La última condición no sale gratis. La función <span class="math">[0,1)\to S^1</span>, <span class="math">t\mapsto e^{2\pi it}</span>, es continua y biyectiva, pero <span class="math">S^1</span> es compacto y <span class="math">[0,1)</span> no, así que no son homeomorfos (<a href="https://aaramirez.github.io/mate-topologia/08-compacidad.html" target="_blank" rel="noopener">compacidad</a>).</p><p><b>Tipos.</b> Son dos funciones del lenguaje inversas entre sí. Por ejemplo, el tipo de los pares <code>(a, b)</code> es isomorfo a <code>(b, a)</code>, con <code>swap</code> de ida y de vuelta, y <code>Either () ()</code> es isomorfo a <code>Bool</code> (<a href="https://aaramirez.github.io/lenguajes-de-programacion/11-tipos-algebraicos-y-subtipos.html" target="_blank" rel="noopener">tipos algebraicos</a>). Que exista la inversa como función matemática no basta: hay que poder escribirla.</p></div><div class="enunciado enunciado-observacion" id="cat02-gal-div"><p class="enunciado-t"><b>Observación 2.3</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\operatorname{Div}(12)</span></b> (entró en el cap. 1): los divisores <span class="math">1,2,3,4,6,12</span>, con una flecha <span class="math">a\to b</span> cuando <span class="math">a</span> divide a <span class="math">b</span>. Son 18 flechas contando las identidades. Sus únicos isomorfismos son las 6 identidades: un isomorfismo <span class="math">a\to b</span> pide una flecha de vuelta, o sea <span class="math">a\mid b</span> y <span class="math">b\mid a</span>, y entonces <span class="math">a=b</span>.</p></div><div class="prose"><p>Un isomorfismo es la noción correcta de «el mismo» porque todo lo que se diga con flechas se traslada por él: si <span class="math">u:A\cong A'</span>, las flechas que entran o salen de <span class="math">A'</span> se corresponden con las de <span class="math">A</span> componiendo con <span class="math">u</span> o <span class="math">u^{-1}</span>, y la composición se conserva. Por eso los objetos se describen «salvo isomorfismo» (<i>up to isomorphism</i>).</p></div></section>
+<section><h2>Monomorfismos y epimorfismos: inyectivo y sobreyectivo sin elementos</h2><div class="prose"><p>«Inyectiva» dice que no hay dos elementos con la misma imagen. Sin elementos, la idea se traslada a flechas: en lugar de dos puntos, se toman dos flechas que llegan a <span class="math">A</span>, y se pregunta si <span class="math">f</span> puede confundirlas.</p></div><div class="enunciado enunciado-definicion" id="cat02-mono-epi"><p class="enunciado-t"><b>Definición 2.4</b> <span class="nombre">(monomorfismo y epimorfismo)</span></p><p>Una flecha <span class="math">f:A\to B</span> es un <b>monomorfismo</b> (<i>monomorphism</i>, o <b>mono</b>) si para todo objeto <span class="math">T</span> y todo par <span class="math">g,h:T\to A</span>,</p><div class="math-display" id="eq:cat02-mono">f\circ g=f\circ h\ \Longrightarrow\ g=h .\tag{2.2}</div><p>Es un <b>epimorfismo</b> (<i>epimorphism</i>, o <b>epi</b>) si para todo objeto <span class="math">W</span> y todo par <span class="math">g,h:B\to W</span>,</p><div class="math-display" id="eq:cat02-epi">g\circ f=h\circ f\ \Longrightarrow\ g=h .\tag{2.3}</div><p>En palabras: un mono se cancela por la izquierda y un epi se cancela por la derecha.</p></div><figure class="fig fig-comparacion" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 380 500" role="img" aria-label="Dos paneles, uno sobre otro. En el del monomorfismo, dos flechas paralelas g y h van de T a A y después f va de A a B: si f compuesta con g es igual a f compuesta con h, entonces g es igual a h. En el del epimorfismo, f va de A a B y después dos flechas paralelas g y h van de B a W: si g compuesta con f es igual a h compuesta con f, entonces g es igual a h." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat02-2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker><marker id="cat02-2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<rect x="5" y="5" width="370" height="240" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="28.0" class="t t-b t-s" text-anchor="middle" style="font-size:13px">f monomorfismo:</text>
+<text x="190.0" y="46.0" class="t t-s" text-anchor="middle" style="font-size:13px">se cancela a la izquierda</text>
+<circle cx="55" cy="130" r="20" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="55.0" y="135.0" class="t t-b" text-anchor="middle">T</text>
+<circle cx="190" cy="130" r="20" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="190.0" y="135.0" class="t t-b" text-anchor="middle">A</text>
+<circle cx="325" cy="130" r="20" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="325.0" y="135.0" class="t t-b" text-anchor="middle">B</text>
+<path d="M73.0 118.0 Q122.5 88.0 172.0 118.0" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat02-2-accent)"/>
+<path d="M73.0 142.0 Q122.5 172.0 172.0 142.0" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat02-2-accent)"/>
+<text x="122.5" y="88.0" class="t t-b" text-anchor="middle">g</text>
+<text x="122.5" y="180.0" class="t t-b" text-anchor="middle">h</text>
+<path d="M212.0 130.0 Q257.0 130.0 302.0 130.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat02-2-ink)"/>
+<text x="257.5" y="120.0" class="t t-b" text-anchor="middle">f</text>
+<text x="190.0" y="222.0" class="t" text-anchor="middle">f ∘ g = f ∘ h  ⇒  g = h</text>
+<rect x="5" y="255" width="370" height="240" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="278.0" class="t t-b t-s" text-anchor="middle" style="font-size:13px">f epimorfismo:</text>
+<text x="190.0" y="296.0" class="t t-s" text-anchor="middle" style="font-size:13px">se cancela a la derecha</text>
+<circle cx="55" cy="380" r="20" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="55.0" y="385.0" class="t t-b" text-anchor="middle">A</text>
+<circle cx="190" cy="380" r="20" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="190.0" y="385.0" class="t t-b" text-anchor="middle">B</text>
+<circle cx="325" cy="380" r="20" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="325.0" y="385.0" class="t t-b" text-anchor="middle">W</text>
+<path d="M208.0 368.0 Q257.5 338.0 307.0 368.0" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat02-2-accent)"/>
+<path d="M208.0 392.0 Q257.5 422.0 307.0 392.0" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat02-2-accent)"/>
+<text x="257.5" y="338.0" class="t t-b" text-anchor="middle">g</text>
+<text x="257.5" y="430.0" class="t t-b" text-anchor="middle">h</text>
+<path d="M77.0 380.0 Q122.0 380.0 167.0 380.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat02-2-ink)"/>
+<text x="122.5" y="370.0" class="t t-b" text-anchor="middle">f</text>
+<text x="190.0" y="472.0" class="t" text-anchor="middle">g ∘ f = h ∘ f  ⇒  g = h</text>
+</svg></div><figcaption><b>Las dos cancelaciones.</b> Arriba, el caso mono: dos flechas paralelas <span class="math">g</span> y <span class="math">h</span> entran a <span class="math">A</span> y después va <span class="math">f</span>; si los dos recorridos compuestos coinciden, <span class="math">g=h</span>. Abajo, el caso epi: primero va <span class="math">f</span> y luego dos flechas paralelas salen de <span class="math">B</span>.</figcaption></figure><div class="prose"><p>Para <b>refutar</b> basta un par: dos flechas distintas con la misma composición. Para <b>demostrar</b> hay que razonar sobre todos los pares posibles. Prueba las dos cosas antes de seguir.</p></div><div class="enunciado enunciado-observacion" id="cat02-gal-pequenos"><p class="enunciado-t"><b>Observación 2.5</b> <span class="nombre">(La galería)</span></p><p>El laboratorio adelanta dos piezas de la galería: los grupos pequeños <span class="math">\mathbb Z/2</span>, <span class="math">\mathbb Z/3</span>, <span class="math">\mathbb Z/4</span> (enteros módulo 2, 3 y 4) y <span class="math">S_3</span> (las permutaciones de tres cosas), que entran en el <a href="03-funtores.html">cap. 3</a>, y los conjuntos <span class="math">A=\{1,2,3\}</span> y <span class="math">B=\{x,y\}</span>, que entran en el <a href="05-productos-y-coproductos.html">cap. 5</a>.</p></div><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Mono o epi? Elige una flecha en Set, Grp, Ring o Top y prueba pares de flechas paralelas hasta que el laboratorio confirme o refute</h3></div><p class="hint">Elige la categoría, la flecha <span class="math">f</span> y la pregunta. Para «mono», <span class="math">g</span> y <span class="math">h</span> llegan al dominio de <span class="math">f</span> desde un objeto de prueba (<span class="math">1</span>, <span class="math">\mathbb Z</span>, <span class="math">\mathbb Z[x]</span> o el punto, según el mundo); para «epi», salen del codominio hacia un objeto <span class="math">W</span> que eliges. Pulsa «Probar este par»: si <span class="math">g\neq h</span> dan la misma composición, <span class="math">f</span> queda refutada. Tras tres pares distintos (o todos, si hay menos) puedes pedir «Revisar todos los pares», que confirma o avisa de que aún hay un par que la refuta. La primera flecha de <span class="math">\mathbf{Set}</span> es de <span class="math">A=\{1,2,3\}</span> a <span class="math">B=\{x,y\}</span>.</p><style>
+[id="02-lab-1"] .cat2a-tabla{width:100%;border-collapse:collapse;font-size:.86rem;table-layout:fixed}
+[id="02-lab-1"] .cat2a-tabla th,[id="02-lab-1"] .cat2a-tabla td{border:1px solid var(--line);padding:3px 4px;text-align:center;overflow-wrap:anywhere}
+[id="02-lab-1"] .cat2a-tabla td.dif{color:var(--warm);font-weight:700}
+[id="02-lab-1"] .cat2a-f{font-size:.92rem;margin:0}
+[id="02-lab-1"] .cat2a-lista{margin:0;padding-left:1.2rem;font-size:.86rem}
+</style>
+<div class="opciones">
+  <label>Categoría<select id="cat2a-cat"><option value="set" selected>Set (conjuntos)</option><option value="grp">Grp (grupos)</option><option value="ring">Ring (anillos con 1)</option><option value="top">Top (espacios)</option></select></label>
+  <label>Flecha f<select id="cat2a-fl"></select></label>
+  <label>Pregunta<select id="cat2a-q"><option value="mono" selected>¿f es monomorfismo?</option><option value="epi">¿f es epimorfismo?</option></select></label>
+  <label>Objeto de prueba<select id="cat2a-w"></select></label>
+</div>
+<p class="cat2a-f" id="cat2a-desc"></p>
+<div class="opciones">
+  <label>Flecha g<select id="cat2a-g"></select></label>
+  <label>Flecha h<select id="cat2a-h"></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="cat2a-probar">Probar este par</button>
+  <button type="button" id="cat2a-todos" disabled>Revisar todos los pares</button>
+  <button type="button" id="cat2a-uno" hidden>Muéstrame uno</button>
+  <button type="button" id="cat2a-borrar">Borrar intentos</button>
+</div>
+<svg id="cat2a-svg" role="img" aria-label="Diagrama de la prueba: la flecha f y dos flechas paralelas g y h, antes de f si se pregunta por monomorfismo o después de f si se pregunta por epimorfismo."></svg>
+<div id="cat2a-tab"></div>
+<div class="readout texto" id="cat2a-out" aria-live="polite"></div>
+<ol class="cat2a-lista" id="cat2a-lista"></ol></div><div class="prose"><p>Ahora las propiedades generales, que valen en cualquier categoría.</p></div><div class="enunciado enunciado-proposicion" id="cat02-composicion"><p class="enunciado-t"><b>Proposición 2.6</b> <span class="nombre">(iso, mono, epi y composición)</span></p><p>(a) Todo isomorfismo es mono y epi. (b) Si <span class="math">f</span> y <span class="math">k</span> son monos, <span class="math">k\circ f</span> es mono; si <span class="math">k\circ f</span> es mono, <span class="math">f</span> es mono. (c) Si <span class="math">f</span> y <span class="math">k</span> son epis, <span class="math">k\circ f</span> es epi; si <span class="math">k\circ f</span> es epi, <span class="math">k</span> es epi.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-composicion">Proposición 2.6</a></summary><p>(a) Si <span class="math">f\circ g=f\circ h</span>, componiendo a la izquierda con <span class="math">f^{-1}</span> queda <span class="math">g=h</span>; si <span class="math">g\circ f=h\circ f</span>, componiendo a la derecha con <span class="math">f^{-1}</span>, también. (b) Si <span class="math">(k\circ f)\circ g=(k\circ f)\circ h</span>, por asociatividad <span class="math">k\circ(f\circ g)=k\circ(f\circ h)</span>; como <span class="math">k</span> es mono, <span class="math">f\circ g=f\circ h</span>, y como <span class="math">f</span> es mono, <span class="math">g=h</span>. Para la segunda parte: si <span class="math">f\circ g=f\circ h</span>, entonces <span class="math">(k\circ f)\circ g=(k\circ f)\circ h</span> y <span class="math">g=h</span>. (c) Si <span class="math">g\circ(k\circ f)=h\circ(k\circ f)</span>, entonces <span class="math">(g\circ k)\circ f=(h\circ k)\circ f</span>, de donde <span class="math">g\circ k=h\circ k</span> (<span class="math">f</span> epi) y <span class="math">g=h</span> (<span class="math">k</span> epi). Si <span class="math">g\circ k=h\circ k</span>, se compone con <span class="math">f</span> a la derecha y se usa que <span class="math">k\circ f</span> es epi. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La recíproca de (a) es falsa en general: <b>mono y epi no implica iso</b>. <span class="math">\operatorname{Div}(12)</span> lo muestra de una vez: entre dos divisores hay a lo más una flecha, así que dos flechas paralelas siempre son iguales y <b>toda</b> flecha es mono y epi, aunque solo las identidades sean isos. Lo mismo pasa en todo orden visto como categoría (<a href="https://aaramirez.github.io/mate-logica-y-conjuntos/08-ordenes.html" target="_blank" rel="noopener">órdenes</a>).</p></div><div class="enunciado enunciado-teorema" id="cat02-set"><p class="enunciado-t"><b>Teorema 2.7</b> <span class="nombre">(en Set, mono es inyectiva y epi es sobreyectiva)</span></p><p>Una función <span class="math">f:A\to B</span> es mono si y solo si es inyectiva, y es epi si y solo si es sobreyectiva.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-set">Teorema 2.7</a></summary><p><b>Mono.</b> Si <span class="math">f</span> es inyectiva y <span class="math">f\circ g=f\circ h</span>, para cada <span class="math">t\in T</span> se tiene <span class="math">f(g(t))=f(h(t))</span>, luego <span class="math">g(t)=h(t)</span>. Si <span class="math">f</span> es mono y <span class="math">f(a)=f(a')</span>, sean <span class="math">g,h:\{\ast\}\to A</span> las funciones con valor <span class="math">a</span> y <span class="math">a'</span>: <span class="math">f\circ g=f\circ h</span>, así que <span class="math">g=h</span> y <span class="math">a=a'</span>.</p><p><b>Epi.</b> Si <span class="math">f</span> es sobreyectiva y <span class="math">g\circ f=h\circ f</span>, cada <span class="math">b\in B</span> es <span class="math">f(a)</span> y <span class="math">g(b)=g(f(a))=h(f(a))=h(b)</span>. Si <span class="math">f</span> no es sobreyectiva, hay <span class="math">b_0</span> fuera de la imagen. Sean <span class="math">g,h:B\to\{0,1\}</span> con <span class="math">g</span> constante <span class="math">0</span> y <span class="math">h</span> igual a <span class="math">1</span> en <span class="math">b_0</span> y <span class="math">0</span> en el resto. Son distintas y <span class="math">g\circ f=h\circ f=0</span>: <span class="math">f</span> no es epi. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbf{Grp}</span> la parte mono usa el mismo truco con <span class="math">\mathbb Z</span> en lugar del punto; la parte epi pide una idea nueva.</p></div><div class="enunciado enunciado-teorema" id="cat02-grp"><p class="enunciado-t"><b>Teorema 2.8</b> <span class="nombre">(en Grp, mono es inyectivo y epi es sobreyectivo)</span></p><p>Un homomorfismo <span class="math">f:G\to K</span> es mono si y solo si es inyectivo, y es epi si y solo si es sobreyectivo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-grp">Teorema 2.8</a></summary><p>En las dos partes, la implicación desde inyectivo o sobreyectivo se prueba como en <span class="math">\mathbf{Set}</span>, porque dos homomorfismos son iguales si lo son como funciones.</p><p><b>Mono implica inyectivo.</b> Para cada <span class="math">a\in G</span> hay un homomorfismo <span class="math">\hat a:\mathbb Z\to G</span>, <span class="math">n\mapsto a^n</span>, y es el único con <span class="math">1\mapsto a</span>. Si <span class="math">f(a)=f(a')</span>, los homomorfismos <span class="math">f\circ\hat a</span> y <span class="math">f\circ\hat a'</span> coinciden en <span class="math">1</span>, luego son iguales. Como <span class="math">f</span> es mono, <span class="math">\hat a=\hat a'</span> y <span class="math">a=a'</span>.</p><p><b>Epi implica sobreyectivo.</b> Sea <span class="math">H=f(G)</span> y supón <span class="math">H\neq K</span>. Sea <span class="math">X</span> el conjunto de las <a href="https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html" target="_blank" rel="noopener">clases laterales</a> (<i>cosets</i>) <span class="math">Hx</span> más un símbolo extra <span class="math">\ast</span>, y <span class="math">\operatorname{Sym}(X)</span> el grupo de sus permutaciones. Define <span class="math">\varphi_1:K\to\operatorname{Sym}(X)</span> por <span class="math">\varphi_1(k)(Hx)=Hxk^{-1}</span> y <span class="math">\varphi_1(k)(\ast)=\ast</span>. Es un homomorfismo: <span class="math">\varphi_1(k_1)\big(\varphi_1(k_2)(Hx)\big)=Hxk_2^{-1}k_1^{-1}=\varphi_1(k_1k_2)(Hx)</span>. Sea <span class="math">\sigma</span> la transposición (<i>transposition</i>, intercambio de dos elementos) que intercambia la clase <span class="math">H</span> con <span class="math">\ast</span>, y <span class="math">\varphi_2(k)=\sigma\circ\varphi_1(k)\circ\sigma^{-1}</span>, que también es un homomorfismo.</p><p>Si <span class="math">h\in H</span>, <span class="math">\varphi_1(h)</span> deja fijas la clase <span class="math">H</span> (porque <span class="math">Hh^{-1}=H</span>) y <span class="math">\ast</span>, así que conmuta con <span class="math">\sigma</span>: <span class="math">\varphi_2(h)=\varphi_1(h)</span>. Por lo tanto <span class="math">\varphi_1\circ f=\varphi_2\circ f</span>. Si en cambio <span class="math">k\notin H</span>, <span class="math">\varphi_1(k)(H)=Hk^{-1}\neq H</span>, mientras que</p><div class="math-display">\varphi_2(k)(H)=\sigma\big(\varphi_1(k)(\ast)\big)=\sigma(\ast)=H .</div><p>Luego <span class="math">\varphi_1\neq\varphi_2</span>, y <span class="math">f</span> no es epi. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 380 500" role="img" aria-label="Esquema de la demostración. El conjunto X está formado por las clases laterales H, Hx, Hy y un punto extra estrella. El grupo K lo permuta de dos maneras: fi uno actúa sobre las clases y deja fija la estrella; fi dos es la misma acción conjugada por el intercambio de H con la estrella. Si h está en H, las dos coinciden. Si k no está en H, fi uno mueve la clase H y fi dos la deja fija, así que las dos son distintas." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat02-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<text x="190.0" y="22.0" class="t t-b t-s" text-anchor="middle" style="font-size:13px">X = clases laterales y un punto ∗</text>
+<circle cx="75" cy="60" r="22" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="75.0" y="65.0" class="t t-b" text-anchor="middle">H</text>
+<circle cx="75" cy="116" r="22" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+<text x="75.0" y="121.0" class="t t-b" text-anchor="middle">Hx</text>
+<circle cx="75" cy="172" r="22" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+<text x="75.0" y="177.0" class="t t-b" text-anchor="middle">Hy</text>
+<circle cx="75" cy="228" r="22" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<text x="75.0" y="233.0" class="t t-b" text-anchor="middle">∗</text>
+<path d="M51.0 63.0 Q11.0 144.0 51.0 225.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" stroke-dasharray="6 5"/>
+<path d="M53.0 67.0 Q52.0 64.0 51.0 61.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat02-3-warm)"/>
+<path d="M53.0 221.0 Q52.0 224.0 51.0 227.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat02-3-warm)"/>
+<text x="14.0" y="148.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">σ</text>
+<rect x="125" y="60" width="248" height="66" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="249.0" y="88.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">φ₁(k): Hx ↦ Hxk⁻¹</text>
+<text x="249.0" y="105.5" class="t t-s" text-anchor="middle" style="font-size:13px">y deja fija ∗</text>
+<rect x="125" y="160" width="248" height="66" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="249.0" y="188.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">φ₂(k) = σ φ₁(k) σ⁻¹</text>
+<text x="249.0" y="205.5" class="t t-s" text-anchor="middle" style="font-size:13px">la misma, con H ↔ ∗</text>
+<rect x="10" y="260" width="360" height="86" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="190.0" y="290.0" class="t t-s" text-anchor="middle" style="font-size:13px">Si h ∈ H:</text>
+<text x="190.0" y="307.0" class="t t-s" text-anchor="middle" style="font-size:13px">φ₁(h) fija H y ∗, así que conmuta con σ,</text>
+<text x="190.0" y="324.0" class="t t-s" text-anchor="middle" style="font-size:13px">y por eso φ₁ ∘ f = φ₂ ∘ f</text>
+<rect x="10" y="362" width="360" height="86" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="190.0" y="392.0" class="t t-s" text-anchor="middle" style="font-size:13px">Si k ∉ H:</text>
+<text x="190.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">φ₁(k) mueve H a Hk⁻¹ ≠ H,</text>
+<text x="190.0" y="426.0" class="t t-s" text-anchor="middle" style="font-size:13px">φ₂(k) deja fija H: φ₁ ≠ φ₂</text>
+<text x="190.0" y="480.0" class="t t-b" text-anchor="middle">Conclusión: si H ≠ K, f no es epi.</text>
+</svg></div><figcaption><b>La demostración de que epi implica sobreyectivo en grupos.</b> Las clases laterales de la imagen <span class="math">H</span> y un punto extra <span class="math">\ast</span> forman un conjunto <span class="math">X</span>. El grupo <span class="math">K</span> lo permuta de dos maneras: la natural, que fija <span class="math">\ast</span>, y la misma después de intercambiar <span class="math">H</span> con <span class="math">\ast</span>. Coinciden en <span class="math">H</span> y difieren fuera de <span class="math">H</span>.</figcaption></figure><div class="prose"><p>En los otros mundos el criterio cambia según qué objetos de prueba haya.</p></div><div class="enunciado enunciado-proposicion" id="cat02-top"><p class="enunciado-t"><b>Proposición 2.9</b> <span class="nombre">(en Top, mono es inyectiva y epi es sobreyectiva)</span></p><p>Una continua <span class="math">f:A\to B</span> es mono si y solo si es inyectiva, y epi si y solo si es sobreyectiva.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-top">Proposición 2.9</a></summary><p>Los sentidos «inyectiva <span class="math">\Rightarrow</span> mono» y «sobreyectiva <span class="math">\Rightarrow</span> epi» son los de <span class="math">\mathbf{Set}</span>. Si <span class="math">f</span> es mono y <span class="math">f(a)=f(a')</span>, las dos funciones del espacio de un punto a <span class="math">A</span> (continuas) dan la misma composición: <span class="math">a=a'</span>. Si <span class="math">f</span> no es sobreyectiva, se usan las <span class="math">g,h:B\to\{0,1\}</span> del <a class="ref" href="#cat02-set">Teorema 2.7</a>, con <span class="math">\{0,1\}</span> con la <b>topología indiscreta</b> (<i>indiscrete topology</i>: solo el vacío y el total son abiertos), donde toda función es continua. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, en <span class="math">\mathbf{Top}</span> una biyección continua es mono y epi y no tiene por qué ser iso, como muestra <span class="math">[0,1)\to S^1</span>. En <span class="math">\mathbf{Tip}</span> las flechas son funciones, de modo que inyectiva implica mono y sobreyectiva implica epi. La vuelta mono <span class="math">\Rightarrow</span> inyectiva usa las constantes <code>() -&gt; A</code> y vale cuando cada valor se puede escribir; la vuelta epi <span class="math">\Rightarrow</span> sobreyectiva necesita programar la prueba de pertenencia a la imagen, lo que se puede con tipos finitos como <code>Bool</code>.</p><p>En anillos con <span class="math">1</span>, mono también equivale a inyectivo: el objeto de prueba es <span class="math">\mathbb Z[x]</span>, porque un homomorfismo <span class="math">\mathbb Z[x]\to R</span> es lo mismo que elegir el elemento al que va <span class="math">x</span> (<a href="https://aaramirez.github.io/mate-algebra/06-anillos-e-ideales.html" target="_blank" rel="noopener">polinomios</a>), y se repite la prueba de grupos. La parte epi falla, y es la sección siguiente.</p></div><figure class="fig fig-comparacion" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 380 512" role="img" aria-label="Una ficha por mundo. Conjuntos: mono es inyectiva, epi es sobreyectiva, iso es biyectiva, los monos se prueban con un punto. Grupos: mono es inyectivo, epi es sobreyectivo, iso es homomorfismo biyectivo, se prueban con Z. Espacios: mono es inyectiva, epi es sobreyectiva, iso es homeomorfismo, se prueban con un punto. Tipos: inyectiva implica mono, sobreyectiva implica epi, iso es un par de funciones inversas, se prueban con la unidad. Anillos: mono es inyectivo, epi puede no ser sobreyectivo, iso es homomorfismo biyectivo, se prueban con Z corchete x." style="max-width:520px;margin:0 auto">
+<defs></defs>
+<rect x="6" y="6" width="66" height="84" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="39.0" y="52.0" class="t t-b" text-anchor="middle">Set</text>
+<rect x="78" y="6" width="296" height="84" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="226.0" y="25.0" class="t" text-anchor="middle">mono: inyectiva</text>
+<text x="226.0" y="43.0" class="t" text-anchor="middle">epi: sobreyectiva</text>
+<text x="226.0" y="61.0" class="t" text-anchor="middle">iso: biyectiva</text>
+<text x="226.0" y="79.0" class="t" text-anchor="middle">probar monos con 1 = {∗}</text>
+<rect x="6" y="98" width="66" height="84" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="39.0" y="144.0" class="t t-b" text-anchor="middle">Grp</text>
+<rect x="78" y="98" width="296" height="84" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="226.0" y="117.0" class="t" text-anchor="middle">mono: inyectivo</text>
+<text x="226.0" y="135.0" class="t" text-anchor="middle">epi: sobreyectivo</text>
+<text x="226.0" y="153.0" class="t" text-anchor="middle">iso: homomorfismo biyectivo</text>
+<text x="226.0" y="171.0" class="t" text-anchor="middle">probar monos con ℤ</text>
+<rect x="6" y="190" width="66" height="84" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="39.0" y="236.0" class="t t-b" text-anchor="middle">Top</text>
+<rect x="78" y="190" width="296" height="84" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="226.0" y="209.0" class="t" text-anchor="middle">mono: inyectiva</text>
+<text x="226.0" y="227.0" class="t" text-anchor="middle">epi: sobreyectiva</text>
+<text x="226.0" y="245.0" class="t" text-anchor="middle">iso: homeomorfismo</text>
+<text x="226.0" y="263.0" class="t" text-anchor="middle">probar monos con el punto</text>
+<rect x="6" y="282" width="66" height="84" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="39.0" y="328.0" class="t t-b" text-anchor="middle">Tip</text>
+<rect x="78" y="282" width="296" height="84" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="226.0" y="301.0" class="t" text-anchor="middle">inyectiva ⇒ mono</text>
+<text x="226.0" y="319.0" class="t" text-anchor="middle">sobreyectiva ⇒ epi</text>
+<text x="226.0" y="337.0" class="t" text-anchor="middle">iso: dos funciones inversas</text>
+<text x="226.0" y="355.0" class="t" text-anchor="middle">probar monos con ()</text>
+<rect x="6" y="374" width="66" height="84" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="39.0" y="420.0" class="t t-b" text-anchor="middle">Ring</text>
+<rect x="78" y="374" width="296" height="84" rx="8" style="fill:var(--warm-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="226.0" y="393.0" class="t" text-anchor="middle">mono: inyectivo</text>
+<text x="226.0" y="411.0" class="t" text-anchor="middle">epi: puede no ser sobreyectivo</text>
+<text x="226.0" y="429.0" class="t" text-anchor="middle">iso: homomorfismo biyectivo</text>
+<text x="226.0" y="447.0" class="t" text-anchor="middle">probar monos con ℤ[x]</text>
+<text x="190.0" y="482.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">Set, Grp, Top: mono y epi son las de siempre.</text>
+<text x="190.0" y="500.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">Ring rompe la simetría.</text>
+</svg></div><figcaption><b>Los cuatro mundos (y anillos).</b> Una ficha por mundo con lo que son mono, epi e isomorfismo en conjuntos, grupos, espacios, tipos y anillos, y el objeto de prueba que detecta los monos en cada uno.</figcaption></figure><figure class="fig fig-flujo" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 380 640" role="img" aria-label="Diagrama de flujo para estudiar una flecha f. Primero: ¿tiene inversa de los dos lados? Si la tiene, es isomorfismo, y por lo tanto mono y epi. Si no, preguntar si hay g distinta de h con f compuesta g igual a f compuesta h; si las hay, no es mono, y si no, se busca una razón general. Después, preguntar si hay g distinta de h con g compuesta f igual a h compuesta f; si las hay, no es epi, y si no, se busca una razón general." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat02-5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat02-5-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker><marker id="cat02-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<rect x="60" y="8" width="220" height="38" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="170.0" y="31.0" class="t t-b" text-anchor="middle">flecha f : A → B</text>
+<path d="M140.0 46.0 Q140.0 57.0 140.0 68.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat02-5-ink)"/>
+<rect x="20" y="70" width="240" height="52" rx="8" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="140.0" y="91.5" class="t t-s" text-anchor="middle" style="font-size:13px">¿hay g : B → A con</text>
+<text x="140.0" y="108.5" class="t t-s" text-anchor="middle" style="font-size:13px">g ∘ f = id y f ∘ g = id?</text>
+<path d="M260.0 96.0 Q274.0 96.0 288.0 96.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat02-5-good)"/>
+<text x="272.0" y="87.0" class="t t-s" text-anchor="middle" style="font-size:13px">sí</text>
+<rect x="290" y="70" width="84" height="52" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="332.0" y="91.5" class="t t-s" text-anchor="middle" style="font-size:13px">iso: mono</text>
+<text x="332.0" y="108.5" class="t t-s" text-anchor="middle" style="font-size:13px">y epi</text>
+<path d="M140.0 122.0 Q140.0 135.0 140.0 148.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat02-5-ink)"/>
+<text x="150.0" y="140.0" class="t t-s" text-anchor="start" style="font-size:13px">no</text>
+<rect x="50" y="150" width="280" height="70" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="172.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">¿mono?</text>
+<text x="190.0" y="189.0" class="t t-s" text-anchor="middle" style="font-size:13px">busca g ≠ h: T → A</text>
+<text x="190.0" y="206.0" class="t t-s" text-anchor="middle" style="font-size:13px">con f ∘ g = f ∘ h</text>
+<path d="M110.0 220.0 Q100.0 244.0 90.0 268.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat02-5-warm)"/>
+<text x="92.0" y="244.0" class="t t-s" text-anchor="end" style="font-size:13px">hay par</text>
+<path d="M270.0 220.0 Q280.0 244.0 290.0 268.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat02-5-good)"/>
+<text x="272.0" y="250.0" class="t t-s" text-anchor="end" style="font-size:13px">no aparece</text>
+<rect x="6" y="270" width="160" height="52" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="86.0" y="291.5" class="t t-s" text-anchor="middle" style="font-size:13px">no es mono</text>
+<text x="86.0" y="308.5" class="t t-s" text-anchor="middle" style="font-size:13px">(con ese par basta)</text>
+<rect x="178" y="270" width="196" height="52" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="276.0" y="291.5" class="t t-s" text-anchor="middle" style="font-size:13px">aún sin probar: busca</text>
+<text x="276.0" y="308.5" class="t t-s" text-anchor="middle" style="font-size:13px">una razón general</text>
+<rect x="50" y="366" width="280" height="70" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="388.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">¿epi?</text>
+<text x="190.0" y="405.0" class="t t-s" text-anchor="middle" style="font-size:13px">busca g ≠ h: B → W</text>
+<text x="190.0" y="422.0" class="t t-s" text-anchor="middle" style="font-size:13px">con g ∘ f = h ∘ f</text>
+<path d="M110.0 436.0 Q100.0 460.0 90.0 484.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat02-5-warm)"/>
+<text x="92.0" y="460.0" class="t t-s" text-anchor="end" style="font-size:13px">hay par</text>
+<path d="M270.0 436.0 Q280.0 460.0 290.0 484.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat02-5-good)"/>
+<text x="272.0" y="466.0" class="t t-s" text-anchor="end" style="font-size:13px">no aparece</text>
+<rect x="6" y="486" width="160" height="52" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="86.0" y="507.5" class="t t-s" text-anchor="middle" style="font-size:13px">no es epi</text>
+<text x="86.0" y="524.5" class="t t-s" text-anchor="middle" style="font-size:13px">(con ese par basta)</text>
+<rect x="178" y="486" width="196" height="52" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="276.0" y="507.5" class="t t-s" text-anchor="middle" style="font-size:13px">aún sin probar: busca</text>
+<text x="276.0" y="524.5" class="t t-s" text-anchor="middle" style="font-size:13px">una razón general</text>
+<rect x="6" y="560" width="368" height="74" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="190.0" y="584.0" class="t t-s" text-anchor="middle" style="font-size:13px">Para probarlo: inyectiva o sobreyectiva;</text>
+<text x="190.0" y="601.0" class="t t-s" text-anchor="middle" style="font-size:13px">tener una retracción (entonces mono) o una</text>
+<text x="190.0" y="618.0" class="t t-s" text-anchor="middle" style="font-size:13px">sección (entonces epi); propiedades del mundo</text>
+</svg></div><figcaption><b>Cómo estudiar una flecha.</b> Un diagrama de flujo: primero se pregunta si tiene inversa de los dos lados (si la tiene, es iso, mono y epi); si no, se buscan pares paralelos que la confundan por cada lado, y si no los hay se busca una razón general.</figcaption></figure></section>
+<section><h2>Un epimorfismo que no es sobreyectivo: Z → Q en la categoría de anillos</h2><div class="prose"><p>En <span class="math">\mathbf{Ring}</span>, los anillos son con <span class="math">1</span> y los homomorfismos conservan suma, producto y <span class="math">1</span>. Hay una inclusión <span class="math">i:\mathbb Z\to\mathbb Q</span> que claramente no es sobreyectiva: <span class="math">\tfrac12</span> no es un entero. Antes de leer la demostración, intenta construir dos homomorfismos que la separen.</p></div><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La inclusión Z → Q: dos homomorfismos de anillos que coinciden en Z y la página demuestra que coinciden en Q</h3></div><p class="hint">Elige el anillo de llegada <span class="math">R</span> y una fracción <span class="math">p/q</span>. <span class="math">g</span> es la inclusión evidente y tú propones el valor de <span class="math">h(1/q)</span> con los deslizadores, intentando que sea distinto de <span class="math">g(1/q)</span>. La lectura comprueba si tu <span class="math">h</span> puede ser un homomorfismo, y «Paso siguiente» recorre la cadena de igualdades con tus números. En <span class="math">M_2(\mathbb Q)</span> los números no conmutan, para que se vea que la conmutatividad no se usa.</p><style>
+[id="02-lab-2"] .cat2b-pasos{margin:0;padding-left:1.3rem;font-size:.92rem}
+[id="02-lab-2"] .cat2b-pasos li{margin:2px 0;overflow-wrap:anywhere}
+[id="02-lab-2"] .cat2b-pasos li.roto{color:var(--warm);font-weight:700}
+[id="02-lab-2"] .cat2b-pasos li.pend{color:var(--muted)}
+</style>
+<div class="opciones">
+  <label>Anillo de llegada R<select id="cat2b-r"><option value="q" selected>ℚ</option><option value="m">M₂(ℚ), matrices 2×2 (no conmutativo)</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Numerador p <output id="cat2b-p-o"></output><input id="cat2b-p" type="range" min="-9" max="9" step="1" value="3"></label>
+  <label class="ctl">Denominador q <output id="cat2b-q-o"></output><input id="cat2b-q" type="range" min="2" max="9" step="1" value="2"></label>
+</div>
+<p class="hint">g es la inclusión evidente (g(x) = x en ℚ, x·I en las matrices). Tú propones el valor de h(1/q), intentando que sea distinto de g(1/q). En los enteros h no tiene elección: h(n) = g(n).</p>
+<div class="ctls" id="cat2b-uq">
+  <label class="ctl">Tu h(1/q): numerador <output id="cat2b-n-o"></output><input id="cat2b-n" type="range" min="-9" max="9" step="1" value="1"></label>
+  <label class="ctl">Tu h(1/q): denominador <output id="cat2b-d-o"></output><input id="cat2b-d" type="range" min="1" max="9" step="1" value="1"></label>
+</div>
+<div id="cat2b-um" hidden>
+  <p class="hint">Tu h(1/q) es (1/q) veces la matriz con estas entradas:</p>
+  <div class="ctls">
+    <label class="ctl">Fila 1, columna 1 <output id="cat2b-a-o"></output><input id="cat2b-a" type="range" min="-3" max="3" step="1" value="1"></label>
+    <label class="ctl">Fila 1, columna 2 <output id="cat2b-b-o"></output><input id="cat2b-b" type="range" min="-3" max="3" step="1" value="1"></label>
+    <label class="ctl">Fila 2, columna 1 <output id="cat2b-c-o"></output><input id="cat2b-c" type="range" min="-3" max="3" step="1" value="0"></label>
+    <label class="ctl">Fila 2, columna 2 <output id="cat2b-e-o"></output><input id="cat2b-e" type="range" min="-3" max="3" step="1" value="1"></label>
+  </div>
+</div>
+<svg id="cat2b-svg" role="img" aria-label="Diagrama: la inclusión i de Z en Q seguida de dos homomorfismos g y h de Q en el anillo R, que coinciden sobre Z."></svg>
+<div class="readout texto" id="cat2b-out" aria-live="polite"></div>
+<div class="btns"><button type="button" id="cat2b-sig">Paso siguiente</button><button type="button" id="cat2b-ini">Volver al primer paso</button></div>
+<ol class="cat2b-pasos" id="cat2b-pasos"></ol></div><div class="enunciado enunciado-teorema" id="cat02-zq"><p class="enunciado-t"><b>Teorema 2.10</b> <span class="nombre">(Z → Q es epi en Ring)</span></p><p>La inclusión <span class="math">i:\mathbb Z\to\mathbb Q</span> es mono y epi en <span class="math">\mathbf{Ring}</span>, y no es isomorfismo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-zq">Teorema 2.10</a></summary><p>Es mono porque es inyectiva: si <span class="math">i\circ u=i\circ v</span>, entonces <span class="math">u=v</span>. Para ver que es epi, sean <span class="math">g,h:\mathbb Q\to R</span> con <span class="math">g\circ i=h\circ i</span>, es decir <span class="math">g(n)=h(n)</span> para todo entero <span class="math">n</span>. Para <span class="math">q\neq0</span>,</p><div class="math-display" id="eq:cat02-zq">g(1/q)=g(1/q)\,h(q)\,h(1/q)=g(1/q)\,g(q)\,h(1/q)=g(1)\,h(1/q)=h(1/q).\tag{2.4}</div><p>La primera igualdad usa <span class="math">h(q)h(1/q)=h(1)=1</span>; la segunda, que <span class="math">g</span> y <span class="math">h</span> coinciden en el entero <span class="math">q</span>; la tercera, que <span class="math">g</span> conserva el producto. Entonces, para toda fracción, <span class="math">g(p/q)=g(p)\,g(1/q)=h(p)\,h(1/q)=h(p/q)</span>, o sea <span class="math">g=h</span>. Finalmente, no es iso: una inversa <span class="math">\mathbb Q\to\mathbb Z</span> tendría que mandar <span class="math">\tfrac12</span> a un entero <span class="math">y</span> con <span class="math">2y=1</span>, que no existe. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La razón es que un homomorfismo desde <span class="math">\mathbb Q</span> queda determinado por lo que hace en <span class="math">\mathbb Z</span>: la inversa de un elemento, si existe, es única. No se dice que <span class="math">g</span> exista para todo <span class="math">R</span>; para <span class="math">R=\mathbb Z/7</span> no hay ningún homomorfismo desde <span class="math">\mathbb Q</span>, porque <span class="math">7</span> tendría que ser invertible y es cero. Epi es una afirmación sobre <b>pares</b>, y con cero o un homomorfismo no hay par que separar. La misma cuenta sirve para la <a href="https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html" target="_blank" rel="noopener">propiedad universal del cuerpo de fracciones</a>: invertir elementos produce epimorfismos.</p><p>Otro epi no sobreyectivo, en espacios: entre espacios de <a href="https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html" target="_blank" rel="noopener">Hausdorff</a>, una continua <span class="math">f:A\to B</span> con imagen <b>densa</b> (<i>dense</i>: toda vecindad de todo punto la corta) es epi. Si <span class="math">g,h:B\to W</span> coinciden sobre la imagen y <span class="math">g(b)\neq h(b)</span>, sean <span class="math">U,V</span> abiertos disjuntos que separan los dos valores; <span class="math">g^{-1}(U)\cap h^{-1}(V)</span> es un abierto que contiene a <span class="math">b</span>, así que corta a la imagen en un <span class="math">y</span>, y entonces <span class="math">g(y)=h(y)</span> estaría en <span class="math">U</span> y en <span class="math">V</span>. Por eso <span class="math">\mathbb Q\to\mathbb R</span> es epi en la categoría de Hausdorff. No contradice la <a class="ref" href="#cat02-top">Proposición 2.9</a>: el espacio indiscreto de dos puntos que separaba allí no es de Hausdorff.</p></div></section>
+<section><h2>Secciones, retracciones y epimorfismos que se parten (el axioma de elección en Set)</h2><div class="prose"><p>Una sola de las ecuaciones <a class="ref" href="#eq:cat02-iso">(2.1)</a> ya es interesante.</p></div><div class="enunciado enunciado-definicion" id="cat02-seccion"><p class="enunciado-t"><b>Definición 2.11</b> <span class="nombre">(sección y retracción)</span></p><p>Sean <span class="math">s:A\to B</span> y <span class="math">r:B\to A</span> con <span class="math">r\circ s=\operatorname{id}_A</span>. Se dice que <span class="math">s</span> es una <b>sección</b> (<i>section</i>) de <span class="math">r</span> y que <span class="math">r</span> es una <b>retracción</b> (<i>retraction</i>) de <span class="math">s</span>. Una sección se llama también <b>mono partido</b> (<i>split monomorphism</i>) y una retracción, <b>epi partido</b> (<i>split epimorphism</i>).</p></div><div class="enunciado enunciado-teorema" id="cat02-partidos"><p class="enunciado-t"><b>Teorema 2.12</b> <span class="nombre">(las secciones son monos y las retracciones epis)</span></p><p>(a) Toda sección es mono y toda retracción es epi. (b) Una sección que además es epi es un isomorfismo. (c) Una retracción que además es mono es un isomorfismo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-partidos">Teorema 2.12</a></summary><p>(a) Sea <span class="math">r\circ s=\operatorname{id}</span>. Si <span class="math">s\circ g=s\circ h</span>, componiendo con <span class="math">r</span> queda <span class="math">g=h</span>: <span class="math">s</span> es mono. Si <span class="math">g\circ r=h\circ r</span>, componiendo a la derecha con <span class="math">s</span> queda <span class="math">g=h</span>: <span class="math">r</span> es epi. (b) <span class="math">s</span> sección y epi. Se tiene <span class="math">(s\circ r)\circ s=s\circ(r\circ s)=s=\operatorname{id}_B\circ s</span>; como <span class="math">s</span> es epi, <span class="math">s\circ r=\operatorname{id}_B</span>, y con <span class="math">r\circ s=\operatorname{id}_A</span> es iso. (c) <span class="math">r</span> retracción y mono: <span class="math">r\circ(s\circ r)=(r\circ s)\circ r=r=r\circ\operatorname{id}_B</span>; como <span class="math">r</span> es mono, <span class="math">s\circ r=\operatorname{id}_B</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La pregunta inversa es cuándo un mono o un epi <b>se parte</b>. En <span class="math">\mathbf{Set}</span> casi siempre:</p><ul><li>Una inyectiva <span class="math">s:A\to B</span> con <span class="math">A\neq\varnothing</span> tiene retracción, sin elecciones raras: se fija <span class="math">a_0\in A</span>, y <span class="math">r(b)</span> es la única preimagen de <span class="math">b</span> si la hay, y <span class="math">a_0</span> si no.</li><li>La única excepción es <span class="math">\varnothing\to B</span> con <span class="math">B\neq\varnothing</span>, que es mono y no tiene retracción, porque no hay funciones <span class="math">B\to\varnothing</span>.</li></ul></div><div class="enunciado enunciado-teorema" id="cat02-eleccion"><p class="enunciado-t"><b>Teorema 2.13</b> <span class="nombre">(partir epis en Set es el axioma de elección)</span></p><p>Son equivalentes: (a) toda función sobreyectiva tiene una sección; (b) el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/12-axioma-de-eleccion.html" target="_blank" rel="noopener">axioma de elección</a> (<i>axiom of choice</i>): de toda familia de conjuntos no vacíos <span class="math">(X_i)_{i\in I}</span> se puede elegir un elemento de cada uno.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-eleccion">Teorema 2.13</a></summary><p>(b) <span class="math">\Rightarrow</span> (a): si <span class="math">p:E\to B</span> es sobreyectiva, la familia de fibras (<i>fibers</i>) <span class="math">X_b=p^{-1}(b)</span> es de conjuntos no vacíos; una elección <span class="math">s(b)\in X_b</span> es una función con <span class="math">p\circ s=\operatorname{id}_B</span>. (a) <span class="math">\Rightarrow</span> (b): sea <span class="math">E=\{(i,x):i\in I,\ x\in X_i\}</span> y <span class="math">p:E\to I</span>, <span class="math">p(i,x)=i</span>, sobreyectiva porque cada <span class="math">X_i</span> es no vacío. Una sección <span class="math">s</span> de <span class="math">p</span> tiene <span class="math">s(i)=(i,x_i)</span> con <span class="math">x_i\in X_i</span>: es la elección. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-6"><div class="lienzo"><svg data-pulido="1" viewBox="0 0 380 330" role="img" aria-label="Una función sobreyectiva p va de un conjunto E de siete puntos, agrupados en tres fibras, a un conjunto B de tres puntos. Una sección s va de B a E eligiendo un punto de cada fibra, de modo que p compuesta con s es la identidad de B." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat02-6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat02-6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker></defs>
+<text x="70.0" y="24.0" class="t t-b" text-anchor="middle">E</text>
+<text x="320.0" y="24.0" class="t t-b" text-anchor="middle">B</text>
+<rect x="20" y="36" width="100" height="54" rx="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<circle cx="70" cy="50" r="5" style="fill:var(--ink)"/>
+<circle cx="70" cy="76" r="7" style="fill:var(--good)"/>
+<circle cx="320" cy="75" r="7" style="fill:var(--good)"/>
+<path d="M125.0 59.0 Q216.5 65.0 308.0 71.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat02-6-muted)"/>
+<path d="M308.0 79.0 Q195.1 101.5 82.0 80.0" style="fill:none;stroke:var(--good);stroke-width:1.8" stroke-dasharray="6 5" marker-end="url(#cat02-6-good)"/>
+<rect x="20" y="116" width="100" height="80" rx="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<circle cx="70" cy="130" r="7" style="fill:var(--good)"/>
+<circle cx="70" cy="156" r="5" style="fill:var(--ink)"/>
+<circle cx="70" cy="182" r="5" style="fill:var(--ink)"/>
+<circle cx="320" cy="160" r="7" style="fill:var(--good)"/>
+<path d="M125.0 152.0 Q216.5 154.0 308.0 156.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat02-6-muted)"/>
+<path d="M308.0 164.0 Q197.9 127.2 82.0 134.0" style="fill:none;stroke:var(--good);stroke-width:1.8" stroke-dasharray="6 5" marker-end="url(#cat02-6-good)"/>
+<rect x="20" y="226" width="100" height="56" rx="14" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<circle cx="70" cy="240" r="5" style="fill:var(--ink)"/>
+<circle cx="70" cy="268" r="7" style="fill:var(--good)"/>
+<circle cx="320" cy="255" r="7" style="fill:var(--good)"/>
+<path d="M125.0 250.0 Q216.5 250.5 308.0 251.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat02-6-muted)"/>
+<path d="M308.0 259.0 Q193.7 243.5 82.0 272.0" style="fill:none;stroke:var(--good);stroke-width:1.8" stroke-dasharray="6 5" marker-end="url(#cat02-6-good)"/>
+<text x="195.0" y="30.0" class="t t-s" text-anchor="middle" style="fill:var(--muted);font-size:13px">p (sobreyectiva)</text>
+<text x="190.0" y="302.0" class="t t-b t-s" text-anchor="middle" style="fill:var(--good);font-size:13px">s (sección): un punto de cada fibra</text>
+<text x="190.0" y="322.0" class="t t-b t-s" text-anchor="middle" style="fill:var(--good);font-size:13px">p ∘ s = id<tspan dy=".25em" font-size="75%">B</tspan><tspan dy="-.1875em">​</tspan></text>
+</svg></div><figcaption><b>Una sección elige un representante por fibra.</b> Una función sobreyectiva aplasta grupos de puntos (las fibras) sobre los puntos de abajo. Una sección va en sentido contrario y toma un punto de cada grupo, de modo que bajar después de elegir devuelve el punto de partida.</figcaption></figure><div class="prose"><p>En los demás mundos no basta elegir, porque la sección tiene que respetar la estructura.</p><ul><li><b>Grupos.</b> <span class="math">\mathbb Z/4\to\mathbb Z/2</span>, <span class="math">x\mapsto x\bmod 2</span>, es epi y <b>no</b> se parte: una sección mandaría <span class="math">1</span> a un elemento de orden 1 o 2 de <span class="math">\mathbb Z/4</span> que sea impar, y los de orden 1 o 2 son <span class="math">0</span> y <span class="math">2</span>. En cambio el signo <span class="math">S_3\to\mathbb Z/2</span> sí se parte: basta mandar <span class="math">1</span> a una transposición.</li><li><b>Espacios.</b> <span class="math">p:[0,1]\to S^1</span>, <span class="math">t\mapsto e^{2\pi it}</span>, es sobreyectiva y no tiene sección continua. Si <span class="math">s</span> lo fuera, sería inyectiva (porque <span class="math">p\circ s=\operatorname{id}</span>), y como <span class="math">S^1</span> es compacto y conexo, <span class="math">s(S^1)</span> sería un intervalo <span class="math">[a,b]</span> y <span class="math">s:S^1\to[a,b]</span> un homeomorfismo. Quitar un punto interior desconecta <span class="math">[a,b]</span> y no desconecta el círculo (<a href="https://aaramirez.github.io/mate-topologia/07-conexidad.html" target="_blank" rel="noopener">conexidad</a>). No existe tampoco una retracción del disco sobre su borde: es el teorema de Brouwer del <a href="12-topologia-algebraica.html">cap. 12</a>.</li><li><b>Tipos.</b> Una sección es un par <code>codificar :: A -&gt; B</code> y <code>decodificar :: B -&gt; A</code> con <code>decodificar . codificar = id</code>: serializar y leer de vuelta.</li><li><b>Espacios vectoriales.</b> En <span class="math">\mathbf{Vect}_K</span> todo mono y todo epi se parten, porque hay bases (otra vez con elección en dimensión infinita).</li></ul></div></section>
+<section><h2>Objetos iniciales y terminales, y su unicidad salvo único isomorfismo, con demostración</h2><div class="prose"><p>Ahora las propiedades son de <b>objetos</b>, y dicen cómo se relaciona uno con todos los demás a la vez.</p></div><div class="enunciado enunciado-definicion" id="cat02-terminal"><p class="enunciado-t"><b>Definición 2.14</b> <span class="nombre">(objeto inicial, terminal y cero)</span></p><p>Un objeto <span class="math">1</span> es <b>terminal</b> (<i>terminal object</i>) si desde cada objeto <span class="math">A</span> hay exactamente una flecha <span class="math">A\to1</span>, que se escribe <span class="math">!_A</span>. Un objeto <span class="math">0</span> es <b>inicial</b> (<i>initial object</i>) si hacia cada objeto <span class="math">A</span> hay exactamente una flecha <span class="math">0\to A</span>. Un objeto que es inicial y terminal a la vez es un <b>objeto cero</b> (<i>zero object</i>).</p></div><div class="enunciado enunciado-observacion" id="cat02-gal-triangulo"><p class="enunciado-t"><b>Observación 2.15</b> <span class="nombre">(La galería)</span></p><p><b>El triángulo <span class="math">\mathcal T</span></b> (entró en el cap. 1): objetos <span class="math">A,B,C</span>, con <span class="math">f:A\to B</span>, <span class="math">g:B\to C</span> y <span class="math">h=g\circ f</span>, seis flechas contando las identidades. <b><span class="math">\mathbf B G</span></b> (también del cap. 1) es un grupo <span class="math">G</span> visto como categoría de un objeto <span class="math">\ast</span> con una flecha por elemento. En el laboratorio aparece <span class="math">\mathbf B(\mathbb Z/2)</span>.</p></div><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Buscar el terminal: en una categoría dibujada, señala un objeto y mira si de cada otro llega exactamente una flecha</h3></div><p class="hint">Elige una categoría (arranca en <span class="math">\operatorname{Div}(12)</span>) y señala un candidato. El laboratorio marca las flechas que llegan y cuenta, para cada objeto <span class="math">Y</span>, cuántas hay en <span class="math">\operatorname{Hom}(Y,\text{candidato})</span>; las compuestas e identidades cuentan aunque no estén dibujadas al empezar. Si crees que no hay ninguno, dilo con el botón. También puedes buscar iniciales.</p><style>
+[id="02-lab-3"] .cat2c-tabla{width:100%;border-collapse:collapse;font-size:.86rem;table-layout:fixed}
+[id="02-lab-3"] .cat2c-tabla th,[id="02-lab-3"] .cat2c-tabla td{border:1px solid var(--line);padding:3px 4px;text-align:center;overflow-wrap:anywhere}
+[id="02-lab-3"] .cat2c-tabla td.mal{color:var(--warm);font-weight:700}
+</style>
+<div class="opciones">
+  <label>Categoría<select id="cat2c-cat"></select></label>
+  <label>Busco un objeto<select id="cat2c-q"><option value="term" selected>terminal</option><option value="ini">inicial</option></select></label>
+</div>
+<p class="hint" id="cat2c-desc"></p>
+<svg id="cat2c-svg" role="img" aria-label="Categoría dibujada con objetos que se pueden señalar y arrastrar. Al señalar uno se marcan las flechas que entran o salen de él."></svg>
+<div class="btns" id="cat2c-objs"></div>
+<div class="btns"><button type="button" id="cat2c-ninguno">Creo que no hay ninguno</button></div>
+<div class="readout texto" id="cat2c-out" aria-live="polite"></div>
+<div id="cat2c-tab"></div></div><div class="enunciado enunciado-teorema" id="cat02-unicidad"><p class="enunciado-t"><b>Teorema 2.16</b> <span class="nombre">(unicidad salvo único isomorfismo)</span></p><p>Si <span class="math">T</span> y <span class="math">T'</span> son terminales de la misma categoría, hay un isomorfismo <span class="math">T\cong T'</span>, y es el único. Lo mismo para dos objetos iniciales.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-unicidad">Teorema 2.16</a></summary><p>Como <span class="math">T'</span> es terminal, hay una única <span class="math">u:T\to T'</span>; como <span class="math">T</span> es terminal, hay una única <span class="math">v:T'\to T</span>. La composición <span class="math">v\circ u:T\to T</span> es una flecha que llega a <span class="math">T</span>, y también lo es <span class="math">\operatorname{id}_T</span>; como hay <b>exactamente una</b> flecha <span class="math">T\to T</span>, <span class="math">v\circ u=\operatorname{id}_T</span>. Del mismo modo <span class="math">u\circ v=\operatorname{id}_{T'}</span>. Así <span class="math">u</span> es un isomorfismo, y es el único porque hay una sola flecha <span class="math">T\to T'</span>. Para los iniciales el argumento es el mismo con las flechas al revés (es la sección de dualidad). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-7"><div class="lienzo"><svg data-pulido="1" viewBox="0 0 380 240" role="img" aria-label="Dos objetos terminales T y T primo. Hay una única flecha u de T a T primo y una única flecha v de T primo a T. La composición v con u es una flecha de T a T, y solo hay una: la identidad. Lo mismo con u con v." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat02-7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker></defs>
+<circle cx="80" cy="90" r="24" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="80.0" y="95.0" class="t t-b" text-anchor="middle">T</text>
+<circle cx="300" cy="90" r="24" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="300.0" y="95.0" class="t t-b" text-anchor="middle">T′</text>
+<path d="M104.0 78.0 Q190.0 44.0 276.0 78.0" style="fill:none;stroke:var(--good);stroke-width:1.8" stroke-dasharray="6 5" marker-end="url(#cat02-7-good)"/>
+<path d="M276.0 102.0 Q190.0 136.0 104.0 102.0" style="fill:none;stroke:var(--good);stroke-width:1.8" stroke-dasharray="6 5" marker-end="url(#cat02-7-good)"/>
+<text x="190.0" y="40.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">∃! u</text>
+<text x="190.0" y="152.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">∃! v</text>
+<rect x="6" y="180" width="180" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="96.0" y="198.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">v ∘ u : T → T</text>
+<text x="96.0" y="215.5" class="t t-s" text-anchor="middle" style="font-size:13px">solo hay una: id<tspan dy=".25em" font-size="75%">T</tspan><tspan dy="-.1875em">​</tspan></text>
+<rect x="194" y="180" width="180" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="284.0" y="198.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">u ∘ v : T′ → T′</text>
+<text x="284.0" y="215.5" class="t t-s" text-anchor="middle" style="font-size:13px">solo hay una: id<tspan dy=".25em" font-size="75%">T′</tspan><tspan dy="-.1875em">​</tspan></text>
+</svg></div><figcaption><b>Unicidad de un objeto terminal.</b> Dos candidatos <span class="math">T</span> y <span class="math">T'</span> con una flecha única en cada sentido. Las dos composiciones son flechas de un terminal a sí mismo y tienen que ser la identidad, porque solo hay una.</figcaption></figure><div class="prose"><p>En los cuatro mundos:</p><ul><li><b>Conjuntos.</b> <span class="math">\varnothing</span> es inicial (la función vacía es la única) y cualquier conjunto de un punto es terminal. No hay objeto cero.</li><li><b>Grupos.</b> El grupo trivial <span class="math">\{e\}</span> es inicial y terminal: es un objeto cero.</li><li><b>Espacios.</b> El espacio vacío es inicial y el de un punto, terminal.</li><li><b>Tipos.</b> El tipo sin valores (<code>Void</code> en Haskell) es inicial, con la función <code>absurd</code>; <code>()</code> es terminal.</li><li><b>Anillos.</b> <span class="math">\mathbb Z</span> es inicial, porque un homomorfismo tiene que mandar <span class="math">1</span> a <span class="math">1</span> y por lo tanto <span class="math">n</span> a <span class="math">n\cdot 1_R</span>, que respeta las operaciones. El anillo cero es terminal. No salen homomorfismos del anillo cero a uno donde <span class="math">1\neq0</span>, porque tendrían que mandar <span class="math">0=1</span> a la vez a <span class="math">0</span> y a <span class="math">1</span>.</li><li><b>Órdenes.</b> En <span class="math">\operatorname{Div}(12)</span>, <span class="math">1</span> es inicial y <span class="math">12</span> terminal; en general son el mínimo y el máximo.</li></ul></div><figure class="fig fig-comparacion" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 380 334" role="img" aria-label="Tabla de objetos iniciales y terminales. Conjuntos: inicial el vacío, terminal un punto, sin objeto cero. Grupos: el grupo trivial es inicial y terminal, es objeto cero. Espacios: inicial el vacío, terminal el punto. Tipos: inicial Void, terminal la unidad. Anillos: inicial Z, terminal el anillo cero. El orden de los divisores de 12: inicial 1, terminal 12." style="max-width:520px;margin:0 auto">
+<defs></defs>
+<rect x="5" y="6" width="78" height="46" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="44.0" y="33.0" class="t t-b" text-anchor="middle">mundo</text>
+<rect x="83" y="6" width="84" height="46" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="33.0" class="t t-b" text-anchor="middle">inicial 0</text>
+<rect x="167" y="6" width="102" height="46" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="218.0" y="33.0" class="t t-b" text-anchor="middle">terminal 1</text>
+<rect x="269" y="6" width="106" height="46" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="322.0" y="33.0" class="t t-b" text-anchor="middle">objeto cero</text>
+<rect x="5" y="52" width="78" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="44.0" y="79.0" class="t t-b" text-anchor="middle">Set</text>
+<rect x="83" y="52" width="84" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="79.0" class="t" text-anchor="middle">∅</text>
+<rect x="167" y="52" width="102" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="218.0" y="79.0" class="t" text-anchor="middle">{∗}</text>
+<rect x="269" y="52" width="106" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="322.0" y="79.0" class="t" text-anchor="middle">no</text>
+<rect x="5" y="98" width="78" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="44.0" y="125.0" class="t t-b" text-anchor="middle">Grp</text>
+<rect x="83" y="98" width="84" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="125.0" class="t" text-anchor="middle">{e}</text>
+<rect x="167" y="98" width="102" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="218.0" y="125.0" class="t" text-anchor="middle">{e}</text>
+<rect x="269" y="98" width="106" height="46" rx="8" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="322.0" y="125.0" class="t" text-anchor="middle">sí, {e}</text>
+<rect x="5" y="144" width="78" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="44.0" y="171.0" class="t t-b" text-anchor="middle">Top</text>
+<rect x="83" y="144" width="84" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="171.0" class="t" text-anchor="middle">∅</text>
+<rect x="167" y="144" width="102" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="218.0" y="171.0" class="t" text-anchor="middle">un punto</text>
+<rect x="269" y="144" width="106" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="322.0" y="171.0" class="t" text-anchor="middle">no</text>
+<rect x="5" y="190" width="78" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="44.0" y="217.0" class="t t-b" text-anchor="middle">Tip</text>
+<rect x="83" y="190" width="84" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="217.0" class="t" text-anchor="middle">Void</text>
+<rect x="167" y="190" width="102" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="218.0" y="217.0" class="t" text-anchor="middle">()</text>
+<rect x="269" y="190" width="106" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="322.0" y="217.0" class="t" text-anchor="middle">no</text>
+<rect x="5" y="236" width="78" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="44.0" y="263.0" class="t t-b" text-anchor="middle">Ring</text>
+<rect x="83" y="236" width="84" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="263.0" class="t" text-anchor="middle">ℤ</text>
+<rect x="167" y="236" width="102" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="218.0" y="263.0" class="t" text-anchor="middle">anillo cero</text>
+<rect x="269" y="236" width="106" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="322.0" y="263.0" class="t" text-anchor="middle">no</text>
+<rect x="5" y="282" width="78" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="44.0" y="309.0" class="t t-b" text-anchor="middle">Div(12)</text>
+<rect x="83" y="282" width="84" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="309.0" class="t" text-anchor="middle">1</text>
+<rect x="167" y="282" width="102" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="218.0" y="309.0" class="t" text-anchor="middle">12</text>
+<rect x="269" y="282" width="106" height="46" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="322.0" y="309.0" class="t" text-anchor="middle">no</text>
+</svg></div><figcaption><b>Iniciales y terminales en los cuatro mundos.</b> Una tabla con el objeto inicial, el terminal y si hay objeto cero en conjuntos, grupos, espacios, tipos, anillos y un orden.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat02-salen-terminal"><p class="enunciado-t"><b>Proposición 2.17</b> <span class="nombre">(las flechas que salen de un terminal son secciones)</span></p><p>Si <span class="math">1</span> es terminal, toda flecha <span class="math">x:1\to A</span> es una sección, y por lo tanto es mono.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-salen-terminal">Proposición 2.17</a></summary><p>La flecha <span class="math">!_A\circ x:1\to1</span> es una flecha que llega al terminal, y solo hay una, <span class="math">\operatorname{id}_1</span>. Entonces <span class="math">!_A\circ x=\operatorname{id}_1</span>, y el <a class="ref" href="#cat02-partidos">Teorema 2.12</a> da que <span class="math">x</span> es mono. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Detectores de mono, epi, inicial y terminal en una categoría finita</h3></div><p>Vas a escribir funciones que revisan <b>todos</b> los pares de una categoría finita. Se reutiliza <code>catfin.py</code>, el módulo de la carpeta <code>categorias</code> del <a href="01-categorias.html">cap. 1</a>. Activa su entorno:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>morfismos.py</code> junto a <code>catfin.py</code> y ejecútalo con <code>python morfismos.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Monomorfismos, epimorfismos, isomorfismos y objetos universales en una categoría finita.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python morfismos.py   (en la misma carpeta que catfin.py)</span>
+<span class="ln">"""</span>
+<span class="ln">import sys</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln">from catfin import Categoria, verificar, triangulo, divisores, monoide</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_mono(c, f):</span>
+<span class="ln">    """f∘g = f∘h implica g = h, para todo par g, h que llegue al dominio de f."""</span>
+<span class="ln">    entran = [g for g in c.flechas if c.cod(g) == c.dom(f)]</span>
+<span class="ln">    return all(g == h or c.dom(g) != c.dom(h) or c.comp[f, g] != c.comp[f, h]</span>
+<span class="ln">               for g, h in product(entran, repeat=2))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_epi(c, f):</span>
+<span class="ln">    """g∘f = h∘f implica g = h, para todo par g, h que salga del codominio de f."""</span>
+<span class="ln">    salen = [g for g in c.flechas if c.dom(g) == c.cod(f)]</span>
+<span class="ln">    return all(g == h or c.cod(g) != c.cod(h) or c.comp[g, f] != c.comp[h, f]</span>
+<span class="ln">               for g, h in product(salen, repeat=2))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_iso(c, f):</span>
+<span class="ln">    a, b = c.dom(f), c.cod(f)</span>
+<span class="ln">    return any(c.comp[g, f] == f"id_{a}" and c.comp[f, g] == f"id_{b}" for g in c.hom(b, a))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def iniciales(c):</span>
+<span class="ln">    return [a for a in c.objetos if all(len(c.hom(a, x)) == 1 for x in c.objetos)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def terminales(c):</span>
+<span class="ln">    return [a for a in c.objetos if all(len(c.hom(x, a)) == 1 for x in c.objetos)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def informe(nombre, c):</span>
+<span class="ln">    assert verificar(c) == []</span>
+<span class="ln">    fl = list(c.flechas)</span>
+<span class="ln">    print(f"{nombre}: {len(fl)} flechas")</span>
+<span class="ln">    print(f"  mono: {sum(es_mono(c, f) for f in fl)}  epi: {sum(es_epi(c, f) for f in fl)}"</span>
+<span class="ln">          f"  iso: {sum(es_iso(c, f) for f in fl)}")</span>
+<span class="ln">    print(f"  ni mono ni epi: {[f for f in fl if not es_mono(c, f) and not es_epi(c, f)]}")</span>
+<span class="ln">    print(f"  iniciales: {iniciales(c)}  terminales: {terminales(c)}")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln">    informe("triángulo", triangulo())</span>
+<span class="ln">    informe("divisores de 12", divisores(12))</span>
+<span class="ln">    informe("Z/3", monoide(range(3), lambda x, y: (x + y) % 3, 0))</span>
+<span class="ln">    informe("{1, a} con a∘a = a", monoide([1, 0], lambda x, y: x * y, 1))</span>
+<span class="ln">    paralelas = Categoria("ABC", {"s": ("A", "B"), "t": ("A", "B"), "g": ("B", "C"), "k": ("A", "C")},</span>
+<span class="ln">                          {("g", "s"): "k", ("g", "t"): "k"})</span>
+<span class="ln">    informe("flechas paralelas", paralelas)</span>
+<span class="ln">    print("  g es mono:", es_mono(paralelas, "g"), "(g∘s = g∘t con s ≠ t)")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 57 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>La salida en esta máquina fue:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">triángulo: 6 flechas</span>
+<span class="ln">  mono: 6  epi: 6  iso: 3</span>
+<span class="ln">  ni mono ni epi: []</span>
+<span class="ln">  iniciales: ['A']  terminales: ['C']</span>
+<span class="ln">divisores de 12: 18 flechas</span>
+<span class="ln">  mono: 18  epi: 18  iso: 6</span>
+<span class="ln">  ni mono ni epi: []</span>
+<span class="ln">  iniciales: [1]  terminales: [12]</span>
+<span class="ln">Z/3: 3 flechas</span>
+<span class="ln">  mono: 3  epi: 3  iso: 3</span>
+<span class="ln">  ni mono ni epi: []</span>
+<span class="ln">  iniciales: []  terminales: []</span>
+<span class="ln">{1, a} con a∘a = a: 2 flechas</span>
+<span class="ln">  mono: 1  epi: 1  iso: 1</span>
+<span class="ln">  ni mono ni epi: ['0']</span>
+<span class="ln">  iniciales: []  terminales: []</span>
+<span class="ln">flechas paralelas: 7 flechas</span>
+<span class="ln">  mono: 6  epi: 7  iso: 3</span>
+<span class="ln">  ni mono ni epi: []</span>
+<span class="ln">  iniciales: []  terminales: ['C']</span>
+<span class="ln">  g es mono: False (g∘s = g∘t con s ≠ t)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 21 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> en los dos órdenes (triángulo y divisores de 12) las 6 y las 18 flechas son mono y epi, y sin embargo solo las identidades son isos. En el monoide <span class="math">\{1,a\}</span> la flecha <code>'0'</code> (el elemento <span class="math">a</span>) no es mono ni epi, porque <span class="math">a\circ a=a\circ 1</span>. Y en <span class="math">\mathbb Z/3</span> todo es iso, porque es un grupo. Cambia <code>paralelas</code> borrando la igualdad <code>g∘t = k</code> (con una flecha nueva) y mira cómo <code>g</code> pasa a ser mono.</p></div></section>
+<section><h2>Elementos generalizados: flechas desde un objeto de prueba</h2><div class="prose"><p>Un elemento de un conjunto <span class="math">A</span> es lo mismo que una función <span class="math">1\to A</span>. La idea de <b>elemento generalizado</b> (<i>generalized element</i>) es no conformarse con <span class="math">1</span>: una flecha <span class="math">x:T\to A</span> es un «elemento de <span class="math">A</span> visto desde <span class="math">T</span>», y una <span class="math">f:A\to B</span> actúa sobre él componiendo, <span class="math">f\circ x</span>. El objeto <span class="math">T</span> es la <b>forma</b> (<i>shape</i>) del elemento: un punto, una curva, un intervalo.</p><p>Elegir bien el objeto de prueba importa. En <span class="math">\mathbf{Grp}</span> hay un solo homomorfismo <span class="math">1\to G</span>, así que los elementos <b>globales</b> (<i>global elements</i>, los desde el terminal) no distinguen nada; desde <span class="math">\mathbb Z</span>, en cambio, cada <span class="math">a\in G</span> aparece una vez. En <span class="math">\mathbf{Ring}</span> es peor: desde el terminal, el anillo cero, no sale ningún homomorfismo a un anillo no nulo, y el objeto de prueba es <span class="math">\mathbb Z[x]</span>. Un objeto <span class="math">T</span> que basta para distinguir cualquier par de flechas paralelas se llama <b>separador</b> (<i>separator</i>): <span class="math">1</span> en <span class="math">\mathbf{Set}</span> y en <span class="math">\mathbf{Top}</span>, <span class="math">\mathbb Z</span> en <span class="math">\mathbf{Grp}</span>, <code>()</code> en tipos cuyos valores se pueden escribir.</p></div><figure class="fig fig-esquema" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 380 470" role="img" aria-label="Un elemento generalizado de A es una flecha x de un objeto de prueba T hacia A; componiendo con f se obtiene un elemento de B. Debajo, los objetos de prueba que distinguen flechas: un punto en conjuntos y en espacios, Z en grupos, Z corchete x en anillos y la unidad en tipos." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat02-9-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker><marker id="cat02-9-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat02-9-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<circle cx="40" cy="70" r="22" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="40.0" y="75.0" class="t t-b" text-anchor="middle">T</text>
+<circle cx="200" cy="70" r="22" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="200.0" y="75.0" class="t t-b" text-anchor="middle">A</text>
+<circle cx="340" cy="70" r="22" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="340.0" y="75.0" class="t t-b" text-anchor="middle">B</text>
+<path d="M62.0 70.0 Q119.0 70.0 176.0 70.0" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat02-9-accent)"/>
+<path d="M222.0 70.0 Q269.0 70.0 316.0 70.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat02-9-ink)"/>
+<text x="121.0" y="60.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">x</text>
+<text x="270.0" y="60.0" class="t t-b" text-anchor="middle">f</text>
+<path d="M56.0 88.0 Q190.0 148.0 324.0 88.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat02-9-good)"/>
+<text x="190.0" y="141.0" class="t t-b t-s" text-anchor="middle" style="fill:var(--good);font-size:13px">f ∘ x: un elemento de B</text>
+<text x="190.0" y="24.0" class="t t-s" text-anchor="middle" style="fill:var(--accent);font-size:13px">x: un elemento de A visto desde T</text>
+<rect x="5" y="160" width="56" height="50" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="33.0" y="189.0" class="t t-b" text-anchor="middle">mundo</text>
+<rect x="61" y="160" width="128" height="50" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="189.0" class="t t-b" text-anchor="middle">objeto de prueba</text>
+<rect x="189" y="160" width="186" height="50" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="282.0" y="189.0" class="t t-b" text-anchor="middle">con el terminal</text>
+<rect x="5" y="210" width="56" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="33.0" y="239.0" class="t t-b" text-anchor="middle">Set</text>
+<rect x="61" y="210" width="128" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="231.0" class="t" text-anchor="middle">T = 1</text>
+<text x="125.0" y="247.0" class="t" text-anchor="middle">sus elementos</text>
+<rect x="189" y="210" width="186" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="282.0" y="239.0" class="t" text-anchor="middle">separa</text>
+<rect x="5" y="260" width="56" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="33.0" y="289.0" class="t t-b" text-anchor="middle">Grp</text>
+<rect x="61" y="260" width="128" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="281.0" class="t" text-anchor="middle">T = ℤ</text>
+<text x="125.0" y="297.0" class="t" text-anchor="middle">cada a ∈ G</text>
+<rect x="189" y="260" width="186" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="282.0" y="281.0" class="t" text-anchor="middle">1 → G no separa:</text>
+<text x="282.0" y="297.0" class="t" text-anchor="middle">solo hay una</text>
+<rect x="5" y="310" width="56" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="33.0" y="339.0" class="t t-b" text-anchor="middle">Top</text>
+<rect x="61" y="310" width="128" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="331.0" class="t" text-anchor="middle">T = punto</text>
+<text x="125.0" y="347.0" class="t" text-anchor="middle">sus puntos</text>
+<rect x="189" y="310" width="186" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="282.0" y="339.0" class="t" text-anchor="middle">separa</text>
+<rect x="5" y="360" width="56" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="33.0" y="389.0" class="t t-b" text-anchor="middle">Ring</text>
+<rect x="61" y="360" width="128" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="381.0" class="t" text-anchor="middle">T = ℤ[x]</text>
+<text x="125.0" y="397.0" class="t" text-anchor="middle">cada a ∈ R</text>
+<rect x="189" y="360" width="186" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="282.0" y="381.0" class="t" text-anchor="middle">1 = anillo cero:</text>
+<text x="282.0" y="397.0" class="t" text-anchor="middle">no separa</text>
+<rect x="5" y="410" width="56" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="33.0" y="439.0" class="t t-b" text-anchor="middle">Tip</text>
+<rect x="61" y="410" width="128" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="431.0" class="t" text-anchor="middle">T = ()</text>
+<text x="125.0" y="447.0" class="t" text-anchor="middle">sus valores</text>
+<rect x="189" y="410" width="186" height="50" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="282.0" y="431.0" class="t" text-anchor="middle">separa si se</text>
+<text x="282.0" y="447.0" class="t" text-anchor="middle">pueden escribir</text>
+</svg></div><figcaption><b>Ver un objeto desde otro.</b> Las flechas desde un objeto de prueba <span class="math">T</span> hacia <span class="math">A</span> son los elementos generalizados de <span class="math">A</span>; componer con <span class="math">f</span> las lleva a elementos de <span class="math">B</span>. Debajo, el objeto de prueba que funciona en cada mundo.</figcaption></figure><div class="prose"><p>Con esta mirada, las definiciones del capítulo son frases sobre la función <span class="math">f\circ-:\operatorname{Hom}(T,A)\to\operatorname{Hom}(T,B)</span>: <span class="math">f</span> es mono si y solo si es inyectiva para todo <span class="math">T</span>. También se dice así el isomorfismo.</p></div><div class="enunciado enunciado-teorema" id="cat02-iso-elementos"><p class="enunciado-t"><b>Teorema 2.18</b> <span class="nombre">(iso se ve en los elementos generalizados)</span></p><p><span class="math">f:A\to B</span> es un isomorfismo si y solo si, para todo objeto <span class="math">T</span>, la función <span class="math">x\mapsto f\circ x</span> de <span class="math">\operatorname{Hom}(T,A)</span> en <span class="math">\operatorname{Hom}(T,B)</span> es biyectiva.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-iso-elementos">Teorema 2.18</a></summary><p>Si <span class="math">f</span> es iso, <span class="math">y\mapsto f^{-1}\circ y</span> es la inversa de esa función. Recíprocamente, con <span class="math">T=B</span> la sobreyectividad da una <span class="math">g:B\to A</span> con <span class="math">f\circ g=\operatorname{id}_B</span>. Con <span class="math">T=A</span>, las flechas <span class="math">g\circ f</span> e <span class="math">\operatorname{id}_A</span> tienen la misma imagen: <span class="math">f\circ(g\circ f)=(f\circ g)\circ f=f=f\circ\operatorname{id}_A</span>. Por inyectividad, <span class="math">g\circ f=\operatorname{id}_A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es el primer paso de una idea que se cumple entera en el <a href="07-lema-de-yoneda.html">lema de Yoneda</a>: un objeto queda determinado por lo que ven de él los demás.</p></div></section>
+<section><h2>El principio de dualidad: cada teorema demostrado regala otro</h2><div class="prose"><p>Las definiciones del capítulo vienen de a pares: mono y epi, sección y retracción, inicial y terminal. Todos los pares se obtienen de la misma manera, <b>invirtiendo las flechas</b>. La <a href="01-categorias.html">categoría opuesta</a> <span class="math">\mathcal C^{op}</span> tiene los mismos objetos y las mismas flechas, con dominio y codominio intercambiados y la composición en el orden contrario.</p></div><div class="enunciado enunciado-definicion" id="cat02-dual"><p class="enunciado-t"><b>Definición 2.19</b> <span class="nombre">(enunciado dual)</span></p><p>El <b>dual</b> (<i>dual statement</i>) de un enunciado sobre una categoría, escrito con objetos, flechas, dominios, codominios, composición e identidades, es el que se obtiene intercambiando «dominio» y «codominio» y escribiendo <span class="math">g\circ f</span> donde decía <span class="math">f\circ g</span>.</p></div><div class="enunciado enunciado-teorema" id="cat02-dualidad"><p class="enunciado-t"><b>Teorema 2.20</b> <span class="nombre">(principio de dualidad)</span></p><p>Si un enunciado es verdadero en <b>todas</b> las categorías, su dual también.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat02-dualidad">Teorema 2.20</a></summary><p>Sea <span class="math">\varphi</span> verdadero en toda categoría y <span class="math">\varphi^{op}</span> su dual. Por construcción, <span class="math">\varphi^{op}</span> es verdadero en <span class="math">\mathcal C</span> exactamente cuando <span class="math">\varphi</span> lo es en <span class="math">\mathcal C^{op}</span>, porque en <span class="math">\mathcal C^{op}</span> se invierten precisamente las cosas que el dual cambia. Como <span class="math">\mathcal C^{op}</span> es una categoría, <span class="math">\varphi</span> vale en ella y por lo tanto <span class="math">\varphi^{op}</span> vale en <span class="math">\mathcal C</span>. Además <span class="math">(\mathcal C^{op})^{op}=\mathcal C</span>, de modo que dualizar dos veces devuelve el enunciado original. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El espejo de la dualidad: escribe un enunciado con flechas y mira su dual traducido palabra por palabra</h3></div><p class="hint">Elige un enunciado de partida o escribe el tuyo: declara flechas como <code>f: A → B</code>, compón con ∘ y usa palabras como mono, sección o terminal. A la derecha aparece el dual, con lo que cambió resaltado, y los dos diagramas de flechas lado a lado. Con «Pasar el dual a la caja» vuelves a dualizar y compruebas que regresas al original.</p><style>
+[id="02-lab-4"] textarea{width:100%;box-sizing:border-box;font:inherit;font-size:1rem;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="02-lab-4"] .cat2d-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+[id="02-lab-4"] .cat2d-caja{border:1px solid var(--line);border-radius:10px;padding:8px 10px;overflow-wrap:anywhere;min-width:0}
+[id="02-lab-4"] .cat2d-caja p{margin:4px 0}
+[id="02-lab-4"] mark{background:var(--accent-soft);color:inherit;border-bottom:2px solid var(--accent);padding:0 1px}
+</style>
+<div class="opciones">
+  <label>Enunciado de partida<select id="cat2d-pre"></select></label>
+</div>
+<label for="cat2d-txt" class="hint">Edítalo o escribe el tuyo. Usa f: A → B para declarar flechas y ∘ para componer.</label>
+<textarea id="cat2d-txt" rows="4"></textarea>
+<div class="btns"><button type="button" id="cat2d-c">Insertar ∘</button><button type="button" id="cat2d-a">Insertar →</button><button type="button" id="cat2d-inv">Pasar el dual a la caja</button></div>
+<div class="cat2d-dos">
+  <div class="cat2d-caja"><b>El enunciado</b><p id="cat2d-orig"></p><svg id="cat2d-s1" role="img" aria-label="Las flechas declaradas en el enunciado."></svg></div>
+  <div class="cat2d-caja"><b>Su dual</b><p id="cat2d-dual"></p><svg id="cat2d-s2" role="img" aria-label="Las mismas flechas invertidas, como aparecen en el enunciado dual."></svg></div>
+</div>
+<div class="readout texto" id="cat2d-out" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="02-diagrama-10"><div class="lienzo"><svg viewBox="0 0 380 390" role="img" aria-label="Tabla de conceptos duales: monomorfismo y epimorfismo, sección y retracción, inicial y terminal, flecha que sale de un terminal y flecha que llega a un inicial. Cada fila de la izquierda es un resultado y la de la derecha el que se obtiene invirtiendo las flechas." style="max-width:520px;margin:0 auto">
+<defs></defs>
+<rect x="3" y="6" width="176" height="48" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="91.0" y="34.0" class="t t-b" text-anchor="middle">en 𝒞</text>
+<rect x="179" y="6" width="22" height="48" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="34.0" class="t t-b" text-anchor="middle"></text>
+<rect x="201" y="6" width="176" height="48" rx="8" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="289.0" y="34.0" class="t t-b" text-anchor="middle">con las flechas al revés</text>
+<rect x="3" y="54" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="91.0" y="74.0" class="t t-b" text-anchor="middle">mono: f∘g = f∘h</text>
+<text x="91.0" y="90.0" class="t" text-anchor="middle">⇒ g = h</text>
+<rect x="179" y="54" width="22" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="82.0" class="t" text-anchor="middle">↔</text>
+<rect x="201" y="54" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="289.0" y="74.0" class="t" text-anchor="middle">epi: g∘f = h∘f</text>
+<text x="289.0" y="90.0" class="t" text-anchor="middle">⇒ g = h</text>
+<rect x="3" y="102" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="91.0" y="122.0" class="t t-b" text-anchor="middle">sección (inversa</text>
+<text x="91.0" y="138.0" class="t" text-anchor="middle">a izquierda)</text>
+<rect x="179" y="102" width="22" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="130.0" class="t" text-anchor="middle">↔</text>
+<rect x="201" y="102" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="289.0" y="122.0" class="t" text-anchor="middle">retracción (inversa</text>
+<text x="289.0" y="138.0" class="t" text-anchor="middle">a derecha)</text>
+<rect x="3" y="150" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="91.0" y="178.0" class="t t-b" text-anchor="middle">toda sección es mono</text>
+<rect x="179" y="150" width="22" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="178.0" class="t" text-anchor="middle">↔</text>
+<rect x="201" y="150" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="289.0" y="178.0" class="t" text-anchor="middle">toda retracción es epi</text>
+<rect x="3" y="198" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="91.0" y="226.0" class="t t-b" text-anchor="middle">objeto terminal 1</text>
+<rect x="179" y="198" width="22" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="226.0" class="t" text-anchor="middle">↔</text>
+<rect x="201" y="198" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="289.0" y="226.0" class="t" text-anchor="middle">objeto inicial 0</text>
+<rect x="3" y="246" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="91.0" y="274.0" class="t t-b" text-anchor="middle">1 → A es una sección</text>
+<rect x="179" y="246" width="22" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="274.0" class="t" text-anchor="middle">↔</text>
+<rect x="201" y="246" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="289.0" y="266.0" class="t" text-anchor="middle">A → 0 es una</text>
+<text x="289.0" y="282.0" class="t" text-anchor="middle">retracción</text>
+<rect x="3" y="294" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="91.0" y="322.0" class="t t-b" text-anchor="middle">g∘f mono ⇒ f mono</text>
+<rect x="179" y="294" width="22" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="322.0" class="t" text-anchor="middle">↔</text>
+<rect x="201" y="294" width="176" height="48" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="289.0" y="322.0" class="t" text-anchor="middle">f∘g epi ⇒ f epi</text>
+<text x="190.0" y="362.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">Demostrar la columna izquierda para toda</text>
+<text x="190.0" y="380.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">categoría demuestra la derecha.</text>
+</svg></div><figcaption><b>El espejo.</b> Una tabla con los pares de conceptos duales (mono y epi, sección y retracción, inicial y terminal) y un teorema demostrado a un lado con el que se obtiene gratis al otro.</figcaption></figure><div class="prose"><p>Así quedan demostradas sin trabajo adicional muchas cosas de este capítulo. La segunda mitad de la <a class="ref" href="#cat02-composicion">Proposición 2.6</a> es la dual de la primera: de «si <span class="math">k\circ f</span> es mono, <span class="math">f</span> es mono» sale «si <span class="math">f\circ k</span> es epi, <span class="math">f</span> es epi», que con los nombres cambiados es lo que allí se probó aparte. La unicidad del inicial es la dual de la del terminal. Y la dual de la <a class="ref" href="#cat02-salen-terminal">Proposición 2.17</a> dice que toda flecha <span class="math">A\to0</span> hacia un inicial es una retracción, y por tanto epi.</p></div><div class="enunciado enunciado-observacion" id="cat02-no-transferir"><p class="enunciado-t"><b>Observación 2.21</b></p><p>Dualidad habla de <b>todas</b> las categorías. No permite pasar una verdad de una categoría concreta a sí misma. En <span class="math">\mathbf{Set}</span> todo epi se parte (con el axioma de elección), pero no todo mono: <span class="math">\varnothing\to\{\ast\}</span> no se parte. Lo que sí vale es que en <span class="math">\mathbf{Set}^{op}</span> todo mono se parte, que es otra categoría.</p></div><div class="ml"><b>En la práctica</b><p><b>Las mismas palabras en software.</b> La biblioteca matemática de Lean, mathlib, tiene <code>CategoryTheory.Mono</code> y <code>CategoryTheory.Epi</code> para las cancelaciones, <code>IsIso</code> para los isomorfismos, <code>IsSplitMono</code> e <code>IsSplitEpi</code> para las secciones y retracciones, y <code>Limits.IsTerminal</code> e <code>IsInitial</code>; los teoremas vienen con su versión para la categoría opuesta (<code>op</code>), que es el principio de dualidad puesto en el código. En Haskell, el tipo <code>Void</code> y su función <code>absurd</code> son el objeto inicial de los tipos. Y en ingeniería de datos, comprobar que una serialización es una sección (<code>decodificar</code> después de <code>codificar</code> devuelve lo mismo) es una prueba de ida y vuelta (<i>round-trip test</i>).</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cat02-ej-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En el triángulo <span class="math">\mathcal T</span>, di qué flechas son mono, epi e iso, y cuál es el inicial y cuál el terminal. Justifica en general para cualquier categoría con a lo más una flecha entre cada par de objetos.</p></div><details class="pista"><summary>Pista</summary><p>¿Qué pasa con dos flechas paralelas en un orden?</p></details><details class="solucion"><summary>Solución</summary><p>Si entre cada par hay a lo más una flecha, dos flechas paralelas son iguales y la cancelación se cumple siempre: las 6 flechas son mono y epi. Los isos necesitan una flecha de vuelta, así que solo las 3 identidades. <span class="math">A</span> es inicial (hay una flecha a cada objeto: <span class="math">\operatorname{id}_A</span>, <span class="math">f</span>, <span class="math">h</span>) y <span class="math">C</span> terminal (<span class="math">h</span>, <span class="math">g</span>, <span class="math">\operatorname{id}_C</span>).</p></details><div class="ejercicio" id="cat02-ej-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">A=\{1,2,3\}</span> y <span class="math">B=\{x,y\}</span>, cuenta los monos <span class="math">B\to A</span> y los epis <span class="math">A\to B</span> de <span class="math">\mathbf{Set}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Cuenta inyectivas y sobreyectivas.</p></details><details class="solucion"><summary>Solución</summary><p>Monos <span class="math">B\to A</span>: inyectivas de 2 elementos en 3: <span class="math">3\cdot 2=6</span>. Epis <span class="math">A\to B</span>: de las <span class="math">2^3=8</span> funciones, se quitan las 2 constantes: <span class="math">6</span>.</p></details><div class="ejercicio" id="cat02-ej-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">f:A\to B</span> y <span class="math">k:B\to C</span> son flechas tales que <span class="math">f</span> y <span class="math">k\circ f</span> son isomorfismos, entonces <span class="math">k</span> es un isomorfismo.</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">k</span> en función de <span class="math">k\circ f</span> y <span class="math">f^{-1}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">k=(k\circ f)\circ f^{-1}</span>, composición de dos isomorfismos, que es iso por la <a class="ref" href="#cat02-inversa-unica">Proposición 2.2</a>. Con los dos sentidos, de dos de las tres flechas <span class="math">f</span>, <span class="math">k</span>, <span class="math">k\circ f</span> isos sale la tercera.</p></details><div class="ejercicio" id="cat02-ej-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En la categoría de un objeto <span class="math">(\mathbb N,+)</span>, donde las flechas son los naturales y componer es sumar, ¿qué flechas son mono, epi e iso?</p></div><details class="pista"><summary>Pista</summary><p>Escribe <span class="math">f\circ g=f\circ h</span> como una ecuación de naturales.</p></details><details class="solucion"><summary>Solución</summary><p>Mono: <span class="math">f+g=f+h\Rightarrow g=h</span>, cierto para toda <span class="math">f</span>; epi: <span class="math">g+f=h+f\Rightarrow g=h</span>, también. Iso: hace falta <span class="math">g</span> con <span class="math">g+f=0</span>, así que solo <span class="math">f=0</span>. Otra categoría donde todo es mono y epi sin ser iso.</p></details><div class="ejercicio" id="cat02-ej-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que no hay ninguna retracción del homomorfismo <span class="math">\mathbb Z/2\to\mathbb Z/4</span>, <span class="math">x\mapsto 2x</span>, aunque sea mono.</p></div><details class="pista"><summary>Pista</summary><p>Un homomorfismo <span class="math">r:\mathbb Z/4\to\mathbb Z/2</span> queda fijado por <span class="math">r(1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los homomorfismos <span class="math">\mathbb Z/4\to\mathbb Z/2</span> son <span class="math">x\mapsto 0</span> y <span class="math">x\mapsto x\bmod 2</span>. Los dos mandan <span class="math">2</span> a <span class="math">0</span>, así que <span class="math">r(2\cdot 1)=0\neq 1</span>: ninguno cumple <span class="math">r\circ s=\operatorname{id}</span>.</p></details><div class="ejercicio" id="cat02-ej-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que la categoría de los cuerpos con homomorfismos de anillos no tiene objeto inicial ni terminal.</p></div><details class="pista"><summary>Pista</summary><p>¿Hay homomorfismos entre cuerpos de distinta característica?</p></details><details class="solucion"><summary>Solución</summary><p>Un homomorfismo de cuerpos <span class="math">f</span> es inyectivo: si <span class="math">x\neq0</span>, <span class="math">f(x)f(x^{-1})=f(1)=1\neq0</span>, así que <span class="math">f(x)\neq0</span>. Como conserva <span class="math">1</span>, <span class="math">p\cdot1</span> es cero en el dominio exactamente cuando lo es en el codominio: los dos cuerpos tienen la misma característica. Un inicial tendría flechas hacia <span class="math">\mathbb Q</span> (característica 0) y hacia <span class="math">\mathbb F_2</span> (característica 2), y necesitaría las dos características. Lo mismo para un terminal, con flechas que llegan desde ambos.</p></details><div class="ejercicio" id="cat02-ej-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que la inclusión <span class="math">\mathbb Z\to\mathbb Z[\tfrac12]</span> (las fracciones con denominador potencia de 2) es epi en <span class="math">\mathbf{Ring}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Repite la cadena <a class="ref" href="#eq:cat02-zq">(2.4)</a> con <span class="math">q=2^k</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">g,h:\mathbb Z[\tfrac12]\to R</span> iguales en <span class="math">\mathbb Z</span>. Para <span class="math">q=2^k</span>, <span class="math">h(q)h(1/q)=1</span> y <span class="math">g(q)=h(q)</span>, así que <span class="math">g(1/q)=g(1/q)g(q)h(1/q)=h(1/q)</span>. Todo elemento es <span class="math">p\cdot(1/q)</span>, de modo que <span class="math">g=h</span>. El mismo argumento vale para cualquier anillo obtenido invirtiendo elementos.</p></details><div class="ejercicio" id="cat02-ej-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\mathcal C</span> una categoría con objeto inicial <span class="math">0</span> y terminal <span class="math">1</span>. Demuestra que tiene objeto cero si y solo si existe una flecha <span class="math">1\to0</span>. ¿Qué concluyes para <span class="math">\mathbf{Set}</span>?</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">f:1\to0</span> y la única <span class="math">g:0\to1</span>, mira las dos composiciones.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">Z</span> es un objeto cero, <span class="math">1\cong Z\cong0</span> por el <a class="ref" href="#cat02-unicidad">Teorema 2.16</a>, y hay una flecha <span class="math">1\to0</span>. Recíprocamente, sean <span class="math">f:1\to0</span> y <span class="math">g:0\to1</span>. La composición <span class="math">f\circ g</span> sale del inicial y llega a él, así que es <span class="math">\operatorname{id}_0</span>; <span class="math">g\circ f</span> sale del terminal y llega a él, así que es <span class="math">\operatorname{id}_1</span>. Luego <span class="math">0\cong1</span>, y <span class="math">0</span> también es terminal: es un objeto cero. En <span class="math">\mathbf{Set}</span> no hay ninguna función <span class="math">\{\ast\}\to\varnothing</span>, así que no tiene objeto cero.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Refuta o confirma conmigo</h3></div><div class="code-copia"><pre><code>Dame una categoría pequeña (con objetos, flechas y tabla de composición) y una flecha. Yo diré si es monomorfismo, epimorfismo o isomorfismo. Si digo que no, debo dar un par de flechas paralelas que lo prueben; si digo que sí, debo justificar. Corrígeme paso por paso sin adelantar la respuesta.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Traducir al dual</h3></div><div class="code-copia"><pre><code>Te doy un enunciado sobre flechas y su demostración. Pídeme primero que escriba el enunciado dual y su demostración, y luego revisa si invertí la composición en todos los sitios y si la demostración dual está bien.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>En una categoría no se mira dentro de los objetos: se mira cómo se componen las flechas. Mono y epi son cancelaciones; iso es tener inversa; inicial y terminal son tener exactamente una flecha hacia o desde cada objeto. Y como cada definición se puede leer con las flechas al revés, cada teorema cierto en toda categoría viene con su gemelo. <b>En una categoría las propiedades se dicen con flechas, y cada enunciado tiene un dual que también es verdadero.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué pide ser monomorfismo?</summary><p>Que <span class="math">f\circ g=f\circ h</span> implique <span class="math">g=h</span>, para todo objeto de prueba <span class="math">T</span> y todo par <span class="math">g,h:T\to A</span>.</p></details><details><summary>¿Es siempre iso una flecha mono y epi? Da un contraejemplo.</summary><p>No: en un orden parcial toda flecha es mono y epi, y <span class="math">1\to 2</span> en <span class="math">\operatorname{Div}(12)</span> no tiene inversa.</p></details><details><summary>¿Por qué <span class="math">\mathbb Z\to\mathbb Q</span> es epi en anillos?</summary><p>Porque un homomorfismo desde <span class="math">\mathbb Q</span> queda fijado por sus valores en <span class="math">\mathbb Z</span>, ya que la inversa de <span class="math">q</span> es única.</p></details><details><summary>¿Qué afirmación sobre <span class="math">\mathbf{Set}</span> equivale al axioma de elección?</summary><p>Que toda función sobreyectiva tiene una sección.</p></details><details><summary>¿Cuál es el objeto inicial de <span class="math">\mathbf{Ring}</span> y cuál el terminal?</summary><p><span class="math">\mathbb Z</span> y el anillo cero.</p></details><details><summary>¿Cuántos isomorfismos hay entre dos objetos terminales?</summary><p>Exactamente uno.</p></details><details><summary>¿Cuál es el dual de «toda sección es mono»?</summary><p>«Toda retracción es epi».</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un monomorfismo regular y un epimorfismo extremal, y por qué en algunas categorías no todo mono es «bueno»?<small>Pista: busca «regular monomorphism» y «extremal epimorphism».</small></li><li>¿Cómo se define un subobjeto como clase de monomorfismos?<small>Pista: busca «subobject as equivalence class of monomorphisms».</small></li><li>¿Qué es una <b>categoría balanceada</b> (<i>balanced category</i>), y lo son la de grupos abelianos y la de espacios de Hausdorff compactos?<small>Pista: busca «balanced category mono epi isomorphism».</small></li><li>¿Qué es un objeto <b>proyectivo</b> (<i>projective object</i>) y qué tiene que ver con partir epimorfismos?<small>Pista: busca «projective object category theory».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Monomorphism" target="_blank" rel="noopener">Monomorphism <small>definición, ejemplos y el caso de las categorías algebraicas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Epimorphism" target="_blank" rel="noopener">Epimorphism <small>los epimorfismos que no son sobreyectivos en anillos y espacios, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Initial_and_terminal_objects" target="_blank" rel="noopener">Initial and terminal objects <small>ejemplos en muchas categorías, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Section_%28category_theory%29" target="_blank" rel="noopener">Section (category theory) <small>secciones y retracciones, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/generalized+element" target="_blank" rel="noopener">nLab: generalized element <small>elementos desde un objeto de prueba, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1612.09375" target="_blank" rel="noopener">Leinster, Basic Category Theory <small>libro introductorio de acceso libre, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/EpiMono.html" target="_blank" rel="noopener">mathlib4: EpiMono <small>monos y epis partidos formalizados en Lean, en inglés</small></a><a class="vid" href="https://hackage.haskell.org/package/base/docs/Data-Void.html" target="_blank" rel="noopener">Data.Void en Haskell <small>el tipo sin valores y la función absurd, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  // Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*LOGICA*/
+  const rango=n=>[...Array(n).keys()];
+  const conj=(nom,els)=>({nom,els,ops:[],unos:[],abiertos:null});
+  const zn=n=>({nom:'ℤ/'+n,els:rango(n).map(String),ops:[rango(n).map(a=>rango(n).map(b=>(a+b)%n))],unos:[0],abiertos:null});
+  const perms=[[0,1,2],[1,2,0],[2,0,1],[1,0,2],[2,1,0],[0,2,1]], nomS3=['e','ρ','ρ²','τ₁','τ₂','τ₃'];
+  const igual=(s,t)=>s.every((v,i)=>v===t[i]);
+  const S3={nom:'S₃',els:nomS3,ops:[perms.map(s=>perms.map(t=>perms.findIndex(u=>igual(u,[0,1,2].map(i=>s[t[i]])))))],unos:[0],abiertos:null};
+  // anillos finitos: ops = [suma, producto]; unos = [0, 1]
+  const anilloZ=n=>({nom:'ℤ/'+n,els:rango(n).map(String),ops:[rango(n).map(a=>rango(n).map(b=>(a+b)%n)),rango(n).map(a=>rango(n).map(b=>(a*b)%n))],unos:[0,1],abiertos:null});
+  const mul4=(a,b)=>{let r=0;for(let i=0;i<2;i++)if(b>>i&1)r^=a<<i;if(r&4)r^=7;return r;};
+  const F2=Object.assign(anilloZ(2),{nom:'𝔽₂'});
+  const F4={nom:'𝔽₄',els:['0','1','ω','ω+1'],ops:[rango(4).map(a=>rango(4).map(b=>a^b)),rango(4).map(a=>rango(4).map(b=>mul4(a,b)))],unos:[0,1],abiertos:null};
+  const producto=(A,B)=>{const n=B.els.length,N=A.els.length*n;return {nom:A.nom+'×'+B.nom,els:rango(N).map(i=>'('+A.els[i/n|0]+','+B.els[i%n]+')'),
+    ops:A.ops.map((t,k)=>rango(N).map(i=>rango(N).map(j=>t[i/n|0][j/n|0]*n+B.ops[k][i%n][j%n]))),unos:A.unos.map((u,k)=>u*n+B.unos[k]),abiertos:null};};
+  const esp=(nom,els,abiertos)=>({nom,els,ops:[],unos:[],abiertos});
+  const D2=esp('D (discreto)',['a','b'],[0,1,2,3]), Sier=esp('S (Sierpiński)',['0','1'],[0,2,3]), Ind=esp('I (indiscreto)',['u','v'],[0,3]), Pto=esp('1 (punto)',['∗'],[0,1]);
+  // morfismos A→B como tabla de imágenes (índices); retroceso con poda
+  const cache=new Map();
+  function homs(A,B){
+    const clave=A.nom+'|'+B.nom;if(cache.has(clave))return cache.get(clave);
+    const n=A.els.length,m=B.els.length,res=[],f=Array(n).fill(-1);
+    const vale=()=>A.ops.every((t,k)=>{for(let i=0;i<n;i++)for(let j=0;j<n;j++){const s=t[i][j];if(f[i]>=0&&f[j]>=0&&f[s]>=0&&B.ops[k][f[i]][f[j]]!==f[s])return false;}return true;});
+    const continua=()=>!B.abiertos||B.abiertos.every(U=>{let V=0;for(let i=0;i<n;i++)if(U>>f[i]&1)V|=1<<i;return A.abiertos.includes(V);});
+    (function ir(i){
+      if(i===n){if(continua())res.push(f.slice());return;}
+      const k=A.unos.indexOf(i);
+      for(let v=0;v<m;v++){if(k>=0&&v!==B.unos[k])continue;f[i]=v;if(vale())ir(i+1);f[i]=-1;}
+    })(0);
+    cache.set(clave,res);return res;
+  }
+  const A=conj('A={1,2,3}',['1','2','3']),B=conj('B={x,y}',['x','y']),W2=conj('{0,1}',['0','1']),W3=conj('{u,v,w}',['u','v','w']);
+  const Z2=zn(2),Z3=zn(3),Z4=zn(4),F44=producto(F4,F4),Z33=producto(anilloZ(3),anilloZ(3)),Z3r=anilloZ(3);
+  const fl=(nom,d,c,t,w)=>({nom,d,c,t,w});
+  const CATS={
+    set:{T:'1 = {∗}: cada flecha 1 → A es un elemento de A',flechas:[
+      fl('f₁',A,B,[0,0,1],[W2,W3]),fl('f₂',B,A,[0,2],[W2,W3]),fl('f₃',A,A,[1,2,0],[W2,W3]),fl('f₄',A,B,[0,0,0],[W2,W3])]},
+    grp:{T:'ℤ: cada homomorfismo ℤ → A queda fijado por la imagen de 1, un elemento de A',flechas:[
+      fl('f₁',Z3,S3,[0,1,2],[Z2,S3]),fl('f₂',S3,Z2,[0,0,0,1,1,1],[Z2,S3]),fl('f₃',Z2,Z4,[0,2],[Z2,Z4]),fl('f₄',Z4,Z2,[0,1,0,1],[Z2,Z4]),fl('f₅',Z4,Z4,[0,3,2,1],[Z2,Z4])]},
+    ring:{T:'ℤ[x]: cada homomorfismo ℤ[x] → A queda fijado por la imagen de x, un elemento de A',flechas:[
+      fl('f₁',F2,F4,[0,1],[F4,F44]),fl('f₂',F44,F4,rango(16).map(i=>i/4|0),[F4,F44]),fl('f₃',Z3r,Z33,[0,4,8],[Z3r,Z33]),fl('f₄',F4,F4,[0,1,3,2],[F4,F44])]},
+    top:{T:'1 (punto): cada flecha 1 → A es un punto de A',flechas:[
+      fl('f₁',D2,Sier,[0,1],[Ind,Sier]),fl('f₂',Pto,Sier,[1],[Ind,Sier]),fl('f₃',Sier,Pto,[0,0],[Ind,Sier]),fl('f₄',Sier,Sier,[0,0],[Ind,Sier])]}
+  };
+  const comp=(g,f)=>f.map(x=>g[x]);
+  // pares g≠h con la misma composición: para mono g,h son elementos de A; para epi, morfismos B→W
+  const lados=(f,q,w)=>q==='mono'?rango(f.d.els.length).map(a=>[a]):homs(f.c,w);
+  const cancela=(f,q,g,h)=>q==='mono'?igual(comp(f.t,g),comp(f.t,h)):igual(comp(g,f.t),comp(h,f.t));
+  function malos(f,q){
+    const res=[],ws=q==='mono'?[null]:f.w;let total=0;
+    ws.forEach((w,k)=>{const L=lados(f,q,w);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){total++;if(cancela(f,q,L[i],L[j]))res.push({k,i,j});}});
+    return {res,total};
+  }
+  const inyectiva=t=>new Set(t).size===t.length, sobre=f=>new Set(f.t).size===f.c.els.length;
+  /*FIN*/
+  const svg=$('#cat2a-svg');
+  const D=diagramaCat(svg,{pre:'cat2a',w:360,h:150,radio:21});
+  let intentos=[],revisado=false,mostrar=false;
+  const cat=()=>CATS[$('#cat2a-cat').value], f=()=>cat().flechas[+$('#cat2a-fl').value], q=()=>$('#cat2a-q').value, w=()=>q()==='mono'?null:f().w[+$('#cat2a-w').value];
+  const nombreLado=(L,i)=>{
+    const F=f();
+    if(q()==='mono'){const c=$('#cat2a-cat').value,a=F.d.els[L[i][0]];return c==='grp'?'1 ↦ '+a:c==='ring'?'x ↦ '+a:'∗ ↦ '+a;}
+    const t=L[i],W=w();return F.c.els.length>6?'n.º '+(i+1)+' de '+L.length+' ('+t.slice(0,4).map((v,a)=>F.c.els[a]+'↦'+W.els[v]).join(', ')+'…)':t.map((v,a)=>F.c.els[a]+'↦'+W.els[v]).join(', ');
+  };
+  const opciones=(sel,lista)=>{sel.innerHTML=lista.map((t,i)=>'<option value="'+i+'">'+t+'</option>').join('');};
+  function ponerFlechas(){opciones($('#cat2a-fl'),cat().flechas.map(x=>x.nom+': '+x.d.nom+' → '+x.c.nom));}
+  function ponerW(){
+    const s=$('#cat2a-w');
+    if(q()==='mono'){opciones(s,[cat().T.split(':')[0]]);s.disabled=true;}
+    else{opciones(s,f().w.map(W=>'W = '+W.nom));s.disabled=false;}
+  }
+  function ponerGH(){
+    const L=lados(f(),q(),w()),n=L.map((x,i)=>nombreLado(L,i));
+    opciones($('#cat2a-g'),n);opciones($('#cat2a-h'),n);
+  }
+  function descripcion(){
+    const F=f();
+    let t='<b>'+F.nom+': '+F.d.nom+' → '+F.c.nom+'</b>, dada por ';
+    t+=F.d.els.length>6?'la primera coordenada, (s,t) ↦ s':F.d.els.map((e,i)=>e+' ↦ '+F.c.els[F.t[i]]).join(', ');
+    t+='. ';
+    if($('#cat2a-cat').value==='top')t+='Abiertos: en D, todos; en S, ∅, {1} y S; en I, solo ∅ e I. ';
+    if($('#cat2a-cat').value==='grp'&&(F.d===S3||F.c===S3))t+='En S₃, ρ es una rotación de orden 3 y τ₁, τ₂, τ₃ son las transposiciones. ';
+    if($('#cat2a-cat').value==='ring'&&(F.d.nom.includes('𝔽')))t+='𝔽₄ es el cuerpo de cuatro elementos, con ω² = ω + 1. ';
+    $('#cat2a-desc').innerHTML=t+(q()==='mono'?'Prueba con '+cat().T+'.':'Elige el objeto W y dos flechas de '+F.c.nom+' a W.');
+  }
+  function dibujar(){
+    const F=f(),g=+$('#cat2a-g').value,h=+$('#cat2a-h').value,L=lados(F,q(),w()),mal=g!==h&&intentos.some(p=>p.cancela&&p.g===g&&p.h===h&&p.w===+$('#cat2a-w').value);
+    const col=mal?'--warm':'--accent',T=q()==='mono'?{set:'1',grp:'ℤ',ring:'ℤ[x]',top:'1'}[$('#cat2a-cat').value]:null;
+    if(q()==='mono'){
+      D.objetos=[{id:'T',x:45,y:75,t:T,fijo:true},{id:'A',x:190,y:75,t:'A',fijo:true},{id:'B',x:315,y:75,t:'B',fijo:true}];
+      D.flechas=[{id:'g',a:'T',b:'A',t:'g',curva:40,color:col},{id:'h',a:'T',b:'A',t:'h',curva:-40,color:col},{id:'f',a:'A',b:'B',t:F.nom}];
+    }else{
+      D.objetos=[{id:'A',x:45,y:75,t:'A',fijo:true},{id:'B',x:170,y:75,t:'B',fijo:true},{id:'W',x:315,y:75,t:'W',fijo:true}];
+      D.flechas=[{id:'f',a:'A',b:'B',t:F.nom},{id:'g',a:'B',b:'W',t:'g',curva:40,color:col},{id:'h',a:'B',b:'W',t:'h',curva:-40,color:col}];
+    }
+    D.dibujar();
+    const td=(v,dif)=>'<td'+(dif?' class="dif"':'')+'>'+v+'</td>';
+    let html='<table class="cat2a-tabla">';
+    if(q()==='mono'){
+      const a=L[g][0],b=L[h][0];
+      html+='<tr><th></th><th>g</th><th>h</th></tr><tr><th>elemento de A</th>'+td(F.d.els[a])+td(F.d.els[b],a!==b)+'</tr><tr><th>'+F.nom+' después</th>'+td(F.c.els[F.t[a]])+td(F.c.els[F.t[b]],F.t[a]!==F.t[b])+'</tr>';
+    }else{
+      const W=w(),x=L[g],y=L[h];
+      html+='<tr><th>a en A</th><th>f(a)</th><th>g(f(a))</th><th>h(f(a))</th></tr>';
+      F.d.els.forEach((e,i)=>{const b=F.t[i];html+='<tr>'+td(e)+td(F.c.els[b])+td(W.els[x[b]])+td(W.els[y[b]],x[b]!==y[b])+'</tr>';});
+    }
+    $('#cat2a-tab').innerHTML=html+'</table>';
+  }
+  const prop=()=>q()==='mono'?'monomorfismo':'epimorfismo';
+  function leer(msg){
+    const F=f(),r=malos(F,q()),hallado=intentos.find(p=>p.cancela);
+    let h='';
+    if(hallado){
+      h='<span class="big warn">Refutado: f no es '+prop()+'.</span><span>Hay dos flechas distintas, g ≠ h, con '+(q()==='mono'?'f ∘ g = f ∘ h':'g ∘ f = h ∘ f')+': g: '+hallado.tg+' y h: '+hallado.th+'. f no se puede cancelar.</span>';
+    }else if(revisado&&!r.res.length){
+      h='<span class="big ok">Confirmado: f es '+prop()+'.</span><span>Pares distintos revisados: '+r.total+'. Ninguno da la misma composición.</span>';
+      h+=q()==='mono'?'<span>No depende del objeto de prueba: para g, h: X → A cualesquiera, f(g(x)) = f(h(x)) obliga g(x) = h(x), porque f no junta elementos distintos.</span>'
+        :'<span>No depende de W: cada b de B es un f(a), así que g(f(a)) = h(f(a)) para todo a obliga g(b) = h(b) para todo b.</span>';
+    }else if(revisado){
+      h='<span class="big">Todavía no: entre los pares que ofrece el laboratorio hay al menos uno que la refuta.</span><span>Sigue buscando'+(q()==='epi'?', y prueba también el otro objeto W':'')+'.</span>';
+    }else{
+      h='<span class="big">Sin veredicto todavía. Pares probados: '+intentos.length+'.</span><span>'+(msg||('Elige g ≠ h y pulsa «Probar este par». Refutas si '+(q()==='mono'?'f ∘ g = f ∘ h':'g ∘ f = h ∘ f')+'.'))+'</span>';
+      if($('#cat2a-cat').value==='set'&&F.d===A&&F.c===B)h+='<span>Galería: |A| = 3 y |B| = 2.</span>';
+    }
+    $('#cat2a-out').innerHTML=h;
+    $('#cat2a-lista').innerHTML=intentos.map(p=>'<li>g: '+p.tg+' · h: '+p.th+' → '+(p.cancela?'<b style="color:var(--warm)">misma composición</b>':'composiciones distintas')+'</li>').join('');
+    const distintos=new Set(intentos.map(p=>p.clave)).size,necesarios=Math.min(3,r.total);
+    $('#cat2a-todos').disabled=distintos<necesarios;
+    $('#cat2a-todos').textContent=distintos<necesarios?'Revisar todos (tras '+necesarios+(necesarios===1?' par)':' pares)'):'Revisar todos los pares';
+    $('#cat2a-uno').hidden=!(revisado&&r.res.length&&!hallado);
+    dibujar();
+  }
+  function reiniciar(){intentos=[];revisado=false;descripcion();ponerGH();leer();}
+  function probar(){
+    const F=f(),g=+$('#cat2a-g').value,h=+$('#cat2a-h').value,L=lados(F,q(),w()),k=+$('#cat2a-w').value;
+    if(g===h){leer('g y h son la misma flecha: un par así no prueba nada. Elige dos distintas.');return;}
+    const clave=k+':'+Math.min(g,h)+','+Math.max(g,h);
+    const p={g,h,w:k,clave,cancela:cancela(F,q(),L[g],L[h]),tg:nombreLado(L,g)+(q()==='epi'?' (W = '+w().nom+')':''),th:nombreLado(L,h)};
+    if(!intentos.some(x=>x.clave===clave))intentos.push(p);
+    leer(p.cancela?'':'Este par no refuta: las dos composiciones ya son distintas. Prueba otro.');
+  }
+  $('#cat2a-cat').addEventListener('change',()=>{ponerFlechas();ponerW();reiniciar();});
+  $('#cat2a-fl').addEventListener('change',()=>{ponerW();reiniciar();});
+  $('#cat2a-q').addEventListener('change',()=>{ponerW();reiniciar();});
+  $('#cat2a-w').addEventListener('change',()=>{ponerGH();leer('Cambiaste W: elige de nuevo g y h.');});
+  ['#cat2a-g','#cat2a-h'].forEach(id=>$(id).addEventListener('change',()=>dibujar()));
+  $('#cat2a-probar').addEventListener('click',probar);
+  $('#cat2a-todos').addEventListener('click',()=>{revisado=true;leer();});
+  $('#cat2a-uno').addEventListener('click',()=>{const m=malos(f(),q()).res[0];if(!m)return;if(q()==='epi'){$('#cat2a-w').value=m.k;ponerGH();}$('#cat2a-g').value=m.i;$('#cat2a-h').value=m.j;probar();});
+  $('#cat2a-borrar').addEventListener('click',reiniciar);
+  ponerFlechas();ponerW();reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  // Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*LOGICA*/
+  const mcd=(a,b)=>b?mcd(b,a%b):Math.abs(a);
+  const fr=(n,d=1)=>{if(d<0){n=-n;d=-d;}const g=mcd(n,d)||1;return [n/g,d/g];};
+  const por=(a,b)=>fr(a[0]*b[0],a[1]*b[1]), mas=(a,b)=>fr(a[0]*b[1]+b[0]*a[1],a[1]*b[1]);
+  const ver=a=>(a[0]<0?'−':'')+Math.abs(a[0])+(a[1]===1?'':'/'+a[1]);
+  const esc=x=>[[x,[0,1]],[[0,1],x]];
+  const mm=(A,B)=>[0,1].map(i=>[0,1].map(j=>mas(por(A[i][0],B[0][j]),por(A[i][1],B[1][j]))));
+  const verM=A=>A[0][0][0]===A[1][1][0]&&A[0][0][1]===A[1][1][1]&&!A[0][1][0]&&!A[1][0][0]?ver(A[0][0])+'·I':'['+A.map(f=>f.map(ver).join(', ')).join('; ')+']';
+  const igualM=(A,B)=>JSON.stringify(A)===JSON.stringify(B);
+  // Y = propuesta de h(1/q) como matriz 2×2 (en ℚ se usa el múltiplo escalar); devuelve si cumple h(q)·h(1/q) = 1
+  function prueba(p,q,Y){
+    const hq=esc(fr(q)),unoR=mm(hq,Y),ok=igualM(unoR,esc([1,1])),gInv=esc(fr(1,q));
+    return {ok,unoR,gInv,h:mm(esc(fr(p)),Y),g:mm(esc(fr(p)),gInv)};
+  }
+  /*FIN*/
+  const D=diagramaCat($('#cat2b-svg'),{pre:'cat2b',w:360,h:150,radio:21});
+  let paso=0;
+  function datos(){
+    const m=$('#cat2b-r').value==='m',p=+$('#cat2b-p').value,q=+$('#cat2b-q').value;
+    ['p','q','n','d','a','b','c','e'].forEach(k=>{$('#cat2b-'+k+'-o').textContent=String($('#cat2b-'+k).value).replace('-','−');});
+    $('#cat2b-uq').hidden=m;$('#cat2b-um').hidden=!m;
+    const v=k=>+$('#cat2b-'+k).value;
+    const Y=m?[[fr(v('a'),q),fr(v('b'),q)],[fr(v('c'),q),fr(v('e'),q)]]:esc(fr(v('n'),v('d')));
+    const ver1=A=>m?verM(A):ver(A[0][0]);
+    return {m,p,q,Y,ver1,r:prueba(p,q,Y)};
+  }
+  function leer(){
+    const {m,p,q,Y,ver1,r}=datos(),R=m?'M₂(ℚ)':'ℚ',s=x=>String(x).replace('-','−');
+    D.objetos=[{id:'Z',x:45,y:75,t:'ℤ',fijo:true},{id:'Q',x:165,y:75,t:'ℚ',fijo:true},{id:'R',x:315,y:75,t:'R',fijo:true}];
+    D.flechas=[{id:'i',a:'Z',b:'Q',t:'i'},{id:'g',a:'Q',b:'R',t:'g',curva:40,color:'--accent'},{id:'h',a:'Q',b:'R',t:r.ok?'h = g':'h ?',curva:-40,color:r.ok?'--good':'--warm'}];
+    D.dibujar();
+    const uno=m?'I':'1';
+    let h='<span class="big">R = '+R+': g(1/'+q+') = '+ver1(r.gInv)+', tu h(1/'+q+') = '+ver1(Y)+'</span>';
+    h+=r.ok?'<span class="ok">Tu h(1/'+q+') cumple h('+q+')·h(1/'+q+') = '+uno+'. Y es el mismo que g(1/'+q+').</span>'
+      :'<span class="warn">Esa h no es un homomorfismo: h('+q+')·h(1/'+q+') = '+ver1(r.unoR)+', y debería ser '+uno+' porque '+q+'·(1/'+q+') = 1 y h conserva el producto y el 1.</span>';
+    $('#cat2b-out').innerHTML=h;
+    const pasos=[
+      ['g(1/'+q+') = g(1/'+q+') · '+uno,'el 1 es neutro'],
+      ['= g(1/'+q+') · h('+q+') · h(1/'+q+')','h conserva producto y 1: h('+q+')·h(1/'+q+') = h(1) = '+uno],
+      ['= g(1/'+q+') · g('+q+') · h(1/'+q+')','g y h coinciden en ℤ: h('+q+') = g('+q+')'],
+      ['= g(1) · h(1/'+q+') = h(1/'+q+')','g conserva el producto: g(1/'+q+')·g('+q+') = g(1) = '+uno],
+      ['h('+s(p)+'/'+q+') = h('+s(p)+')·h(1/'+q+') = g('+s(p)+')·g(1/'+q+') = g('+s(p)+'/'+q+') = '+ver1(r.g),'p es entero y el paso anterior dio h(1/'+q+') = g(1/'+q+')']
+    ];
+    const tope=r.ok?5:2;if(paso>tope)paso=tope;
+    $('#cat2b-pasos').innerHTML=pasos.slice(0,paso).map((x,i)=>'<li'+(!r.ok&&i===1?' class="roto"':'')+'>'+x[0]+' <small>('+(!r.ok&&i===1?'aquí se rompe: con tu valor, h('+q+')·h(1/'+q+') no es '+uno:x[1])+')</small></li>').join('')
+      +(paso===0?'<li class="pend">Pulsa «Paso siguiente» para seguir la cadena de igualdades con tus números.</li>':'');
+    $('#cat2b-sig').disabled=paso>=tope;
+  }
+  ['r','p','q','n','d','a','b','c','e'].forEach(k=>$('#cat2b-'+k).addEventListener(k==='r'?'change':'input',leer));
+  $('#cat2b-sig').addEventListener('click',()=>{paso++;leer();});
+  $('#cat2b-ini').addEventListener('click',()=>{paso=0;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  // Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*LOGICA*/
+  // cada categoría: objetos [id,x,y], flechas no identidad [nombre,dom,cod] y las compuestas que se dibujan solo al señalar
+  const divi=[1,2,3,4,6,12];
+  const fd=[];divi.forEach(a=>divi.forEach(b=>{if(a!==b&&b%a===0)fd.push([a+'→'+b,String(a),String(b)]);}));
+  const hasse=['1→2','1→3','2→4','2→6','3→6','4→12','6→12'];
+  const CATS=[
+    {nom:'Div(12): divisores de 12',desc:'Hay una flecha a → b cuando a divide a b. Se dibujan solo las flechas que no se descomponen; las compuestas y las identidades también están.',
+      obj:[['1',180,232],['2',55,170],['3',310,170],['4',290,40],['6',215,135],['12',60,50]],fl:fd,ocultas:fd.map(f=>f[0]).filter(n=>!hasse.includes(n))},
+    {nom:'El triángulo 𝒯',desc:'Tres objetos, las flechas f, g y h = g∘f, y las identidades.',obj:[['A',60,60],['B',300,60],['C',180,210]],fl:[['f','A','B'],['g','B','C'],['h','A','C']],ocultas:[]},
+    {nom:'Tres objetos',desc:'i y j son inversas entre sí; v = i∘u. Además están las identidades.',obj:[['X',60,130],['P',270,50],['Q',270,210]],
+      fl:[['u','X','P'],['v','X','Q'],['i','P','Q'],['j','Q','P']],ocultas:[],comp:{'i∘u':'v','j∘v':'u','j∘i':'id','i∘j':'id'}},
+    {nom:'Flechas paralelas',desc:'s y t son distintas, pero g∘s = g∘t = k. Además están las identidades.',obj:[['A',60,60],['B',190,190],['C',310,70]],fl:[['s','A','B'],['t','A','B'],['g','B','C'],['k','A','C']],ocultas:[],comp:{'g∘s':'k','g∘t':'k'}},
+    {nom:'Una horquilla',desc:'Solo f y g, además de las identidades.',obj:[['A',180,60],['B',70,200],['C',290,200]],fl:[['f','A','B'],['g','A','C']],ocultas:[]},
+    {nom:'B(ℤ/2): un grupo como categoría',desc:'Un solo objeto ∗ y dos flechas: la identidad y s, con s∘s = id.',obj:[['∗',180,150]],fl:[['s','∗','∗']],ocultas:[],comp:{'s∘s':'id'}}
+  ];
+  // Hom(a,b) incluye la identidad si a = b
+  const hom=(C,a,b)=>(a===b?['id']:[]).concat(C.fl.filter(f=>f[1]===a&&f[2]===b).map(f=>f[0]));
+  const fila=(C,x,q)=>C.obj.map(o=>({y:o[0],fl:q==='term'?hom(C,o[0],x):hom(C,x,o[0])}));
+  const esU=(C,x,q)=>fila(C,x,q).every(r=>r.fl.length===1);
+  const universales=(C,q)=>C.obj.map(o=>o[0]).filter(x=>esU(C,x,q));
+  /*FIN*/
+  const D=diagramaCat($('#cat2c-svg'),{pre:'cat2c',w:360,h:260,radio:19,onObj:id=>{sel=id;ninguno=false;vistos.add(id);leer();}});
+  let sel=null,ninguno=false,vistos=new Set();
+  const C=()=>CATS[+$('#cat2c-cat').value],q=()=>$('#cat2c-q').value;
+  $('#cat2c-cat').innerHTML=CATS.map((c,i)=>'<option value="'+i+'">'+c.nom+'</option>').join('');
+  function cargar(){
+    sel=null;ninguno=false;vistos=new Set();
+    D.objetos=C().obj.map(o=>({id:o[0],x:o[1],y:o[2],t:o[0]}));
+    $('#cat2c-desc').textContent=C().desc+' Señala un objeto (toca el círculo o usa los botones).';
+    $('#cat2c-objs').innerHTML=C().obj.map(o=>'<button type="button" data-o="'+o[0]+'">'+o[0]+'</button>').join('');
+    $('#cat2c-objs').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{sel=b.getAttribute('data-o');ninguno=false;vistos.add(sel);leer();}));
+    leer();
+  }
+  function leer(){
+    const c=C(),t=q()==='term';
+    D.objetos.forEach(o=>{o.color=o.id===sel?'--accent':undefined;});
+    const toca=f=>sel!==null&&(t?f[2]===sel:f[1]===sel);
+    D.flechas=c.fl.filter(f=>toca(f)||!c.ocultas.includes(f[0])).map(f=>{
+      const otra=c.fl.filter(g=>(g[1]===f[1]&&g[2]===f[2])||(g[1]===f[2]&&g[2]===f[1]));
+      let curva=0;
+      if(f[1]===f[2])return {id:f[0],a:f[1],b:f[2],t:f[0],lado:-90,color:toca(f)?'--accent':'--ink'};
+      if(otra.length>1)curva=(f[1]===otra[0][1]&&f[0]===otra[0][0])?38:(f[1]===otra[0][1]?-38:38);
+      else if(c.ocultas.includes(f[0]))curva={'1→4':-45,'1→6':20,'1→12':-70,'2→12':34,'3→12':-45}[f[0]];
+      return {id:f[0],a:f[1],b:f[2],t:f[0].includes('→')?'':f[0],curva,color:toca(f)?'--accent':'--muted'};
+    });
+    D.dibujar();
+    $('#cat2c-objs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('data-o')===sel));
+    const nombre=t?'terminal':'inicial';
+    let h='',tab='';
+    if(ninguno){
+      const u=universales(c,q());
+      h=u.length?'<span class="big warn">Sí hay al menos uno: sigue señalando objetos.</span>'
+        :'<span class="big ok">Correcto: esta categoría no tiene objeto '+nombre+'.</span><span>Para cada candidato hay algún objeto con ninguna flecha '+(t?'hacia él':'desde él')+', o con dos o más. Señálalos uno por uno para verlo.</span>';
+    }else if(sel===null){
+      h='<span class="big">¿Cuál es '+nombre+'? Señala un candidato.</span><span>'+(t?'Terminal: de cada objeto llega exactamente una flecha.':'Inicial: hacia cada objeto sale exactamente una flecha.')+'</span>';
+    }else{
+      const filas=fila(c,sel,q()),ok=esU(c,sel,q());
+      h=ok?'<span class="big ok">'+sel+' es '+nombre+'.</span>':'<span class="big warn">'+sel+' no es '+nombre+'.</span>';
+      h+='<span>'+(t?'Flechas que llegan a '+sel+' desde cada objeto':'Flechas que salen de '+sel+' hacia cada objeto')+': hace falta exactamente una en todas.</span>';
+      const hallados=universales(c,q()).filter(x=>vistos.has(x));
+      if(ok&&hallados.length>1)h+='<span>Ya encontraste '+hallados.join(' y ')+'. Entre los dos hay exactamente una flecha en cada sentido, y son inversas: son isomorfos de una sola manera.</span>';
+      tab='<table class="cat2c-tabla"><tr><th>objeto Y</th><th>'+(t?'Hom(Y, '+sel+')':'Hom('+sel+', Y)')+'</th><th>cuántas</th></tr>'+filas.map(r=>'<tr><td>'+r.y+'</td><td>'+(r.fl.map(n=>n==='id'?'id':n).join(', ')||'—')+'</td><td'+(r.fl.length!==1?' class="mal"':'')+'>'+r.fl.length+'</td></tr>').join('')+'</table>';
+    }
+    $('#cat2c-out').innerHTML=h;$('#cat2c-tab').innerHTML=tab;
+  }
+  $('#cat2c-cat').addEventListener('change',cargar);
+  $('#cat2c-q').addEventListener('change',()=>{sel=null;ninguno=false;vistos=new Set();leer();});
+  $('#cat2c-ninguno').addEventListener('click',()=>{ninguno=true;sel=null;leer();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  // Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*LOGICA*/
+  const PARES=[['monomorfismos','epimorfismos'],['monomorfismo','epimorfismo'],['monos','epis'],['mono','epi'],['iniciales','terminales'],['inicial','terminal'],['secciones','retracciones'],['sección','retracción'],['coproductos','productos'],['coproducto','producto'],['colímites','límites'],['colímite','límite'],['salen de','llegan a'],['sale de','llega a'],['desde','hacia'],['dominio','codominio'],['a la izquierda','a la derecha'],['precomposición','poscomposición'],['precomponer','poscomponer']];
+  const MAPA=new Map();PARES.forEach(([a,b])=>{MAPA.set(a,b);MAPA.set(b,a);});
+  const PALABRAS=[...MAPA.keys()].sort((a,b)=>b.length-a.length);
+  const NOM='[\\p{L}\\p{N}_′\']+';
+  const OBJ='[A-Z0-9𝒞][′\'₀-₉]*';
+  const RE=new RegExp('(?<comp>'+NOM+'(?:\\s*∘\\s*'+NOM+')+)|(?<hom>Hom\\(\\s*('+OBJ+')\\s*,\\s*('+OBJ+')\\s*\\))|(?<fle>(?<![\\p{L}\\p{N}])('+OBJ+')\\s*→\\s*('+OBJ+')(?![\\p{L}\\p{N}]))|(?<pal>(?<![\\p{L}])(?:'+PALABRAS.join('|')+')(?![\\p{L}]))','giu');
+  // devuelve [{t, cambiado}] con los trozos del texto dual
+  function dual(texto){
+    const s=texto.replace(/->/g,'→'),out=[];let fin=0;
+    for(const m of s.matchAll(RE)){
+      const g=m.groups;let r;
+      if(g.comp!==undefined)r=g.comp.split(/\s*∘\s*/).reverse().join('∘');
+      else if(g.hom!==undefined)r='Hom('+m[4]+', '+m[3]+')';
+      else if(g.fle!==undefined)r=m[7]+' → '+m[6];
+      else{const k=g.pal.toLowerCase();r=MAPA.get(k);if(g.pal[0]!==k[0])r=r[0].toUpperCase()+r.slice(1);}
+      out.push({t:s.slice(fin,m.index),c:false},{t:r,c:true});fin=m.index+m[0].length;
+    }
+    out.push({t:s.slice(fin),c:false});return out;
+  }
+  const plano=t=>dual(t).map(x=>x.t).join('');
+  const flechas=t=>[...t.replace(/->/g,'→').matchAll(/([\p{L}][′'₀-₉]*)\s*:\s*([A-Z0-9][′'₀-₉]*)\s*→\s*([A-Z0-9][′'₀-₉]*)/gu)].map(m=>({n:m[1],a:m[2],b:m[3]})).slice(0,5);
+  const PRE=[
+    ['Definición de monomorfismo','Sea f: A → B. f es mono si para todo par g: T → A y h: T → A con f∘g = f∘h se tiene g = h.'],
+    ['Si una composición es mono','Sean f: A → B y g: B → C. Si g∘f es mono, entonces f es mono.'],
+    ['Toda sección es mono','Sean s: A → B y r: B → A con r∘s = id. Entonces s es una sección y es mono.'],
+    ['Definición de terminal','Un objeto 1 es terminal si desde cada objeto A hay exactamente una flecha hacia 1.'],
+    ['Unicidad del terminal','Dos objetos terminales son isomorfos mediante un único isomorfismo.'],
+    ['Flechas que salen de un terminal','Si 1 es terminal, toda flecha x: 1 → A es una sección, y por lo tanto es mono.']
+  ];
+  /*FIN*/
+  const D1=diagramaCat($('#cat2d-s1'),{pre:'cat2d1',w:280,h:200,radio:17}),D2=diagramaCat($('#cat2d-s2'),{pre:'cat2d2',w:280,h:200,radio:17});
+  const escH=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  let pos={};
+  // «orden» fija dónde va cada objeto: el mismo en los dos dibujos, para que se vea que las flechas se invierten
+  function dibujo(D,fl,orden){
+    const presentes=fl.flatMap(f=>[f.a,f.b]);
+    const objs=[...new Set([...orden.filter(o=>presentes.includes(o)),...presentes])];
+    D.objetos=objs.map((o,i)=>{const an=Math.PI+2*Math.PI*i/Math.max(objs.length,2);return {id:o,t:o,x:140+(objs.length>1?90*Math.cos(an):0),y:100+(objs.length>2?65*Math.sin(an):0)};});
+    D.flechas=fl.map((f,i)=>{const mismas=fl.filter(g=>(g.a===f.a&&g.b===f.b)||(g.a===f.b&&g.b===f.a)),k=mismas.indexOf(f);
+      const lado=k===0?34:-34;return {id:i,a:f.a,b:f.b,t:f.n,curva:mismas.length>1?(f.a<f.b?lado:-lado):0,color:'--accent'};});
+    D.dibujar();
+  }
+  function leer(){
+    const t=$('#cat2d-txt').value,trozos=dual(t);
+    $('#cat2d-orig').textContent=t||'(vacío)';
+    $('#cat2d-dual').innerHTML=trozos.map(x=>x.c?'<mark>'+escH(x.t)+'</mark>':escH(x.t)).join('')||'(vacío)';
+    const d=trozos.map(x=>x.t).join('');
+    const orden=[...new Set(flechas(t).flatMap(f=>[f.a,f.b]))];
+    dibujo(D1,flechas(t),orden);dibujo(D2,flechas(d),orden);
+    const n=trozos.filter(x=>x.c).length,vuelta=plano(d)===t.replace(/->/g,'→').replace(/\s*∘\s*/g,'∘');
+    let h='<span class="big">Trozos traducidos: '+n+'</span>';
+    h+=n?'<span>'+(vuelta?'Dualizar dos veces devuelve el texto original.':'Dualizar dos veces cambia algún espacio o mayúscula, no el contenido.')+'</span>':'<span>No hay palabras ni flechas que cambien: el enunciado es su propio dual, o usa términos que el traductor no conoce.</span>';
+    h+='<span>El traductor cambia palabras: la concordancia y el sentido los revisas tú.</span>';
+    $('#cat2d-out').innerHTML=h;
+  }
+  $('#cat2d-pre').innerHTML=PRE.map((p,i)=>'<option value="'+i+'">'+p[0]+'</option>').join('');
+  const poner=()=>{$('#cat2d-txt').value=PRE[+$('#cat2d-pre').value][1];leer();};
+  $('#cat2d-pre').addEventListener('change',poner);
+  $('#cat2d-txt').addEventListener('input',leer);
+  const ins=c=>{const e=$('#cat2d-txt'),a=e.selectionStart,b=e.selectionEnd;e.value=e.value.slice(0,a)+c+e.value.slice(b);e.focus();e.setSelectionRange(a+c.length,a+c.length);leer();};
+  $('#cat2d-c').addEventListener('click',()=>ins('∘'));
+  $('#cat2d-a').addEventListener('click',()=>ins(' → '));
+  $('#cat2d-inv').addEventListener('click',()=>{$('#cat2d-txt').value=plano($('#cat2d-txt').value);leer();});
+  poner();
+})();
+</script>
+</body>
+</html>

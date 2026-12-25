@@ -1,0 +1,1134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Productos y coproductos · Teoría de categorías · Teoría de categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Categorías, funtores y transformaciones naturales, límites y colímites, el lema de Yoneda, adjunciones, categorías cartesianas cerradas, mónadas, álgebras iniciales y la topología algebraica vista con flechas, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="productos-y-coproductos">
+<header class="topbar"><a class="brand" href="index.html">Teoría de <b>categorías</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 13</span><h1>Propiedades universales: productos y coproductos</h1><p class="lede">El par ordenado, el producto de grupos, la topología producto y el tipo par de un lenguaje parecen cuatro construcciones distintas. Son una sola: la de un objeto que, entre todos los que apuntan a A y a B, es el mejor. Este capítulo convierte «el mejor» en una definición precisa, la propiedad universal, demuestra que fija el objeto salvo un único isomorfismo y la sigue hasta su reflejo, el coproducto: la unión disjunta, el producto libre de grupos, el supremo de un orden y el tipo suma. También muestra cuándo no existen.</p><p class="descargas"><a href="05-productos-y-coproductos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="01-categorias.html">cap. 1</a> dio objetos, flechas y composición; el <a href="02-morfismos-y-dualidad.html">cap. 2</a>, los isomorfismos, los objetos iniciales y terminales y el principio de dualidad. Con eso se puede hacer algo que a primera vista suena imposible: <b>definir un objeto sin decir de qué está hecho</b>, solo diciendo qué flechas tiene con todos los demás. Los cuatro mundos del curso, <span class="math">\mathbf{Set}</span>, <span class="math">\mathbf{Grp}</span>, <span class="math">\mathbf{Top}</span> y <span class="math">\mathbf{Tip}</span>, van a dar cuatro respuestas a la misma pregunta.</p></div></section>
+<section><h2>Una propiedad universal define un objeto salvo único isomorfismo</h2><div class="analogia"><b>Imagínalo así</b><p>Una ciudad busca su punto de encuentro. No pide «un edificio de tres pisos con techo rojo», pide un lugar que cumpla una condición frente a <b>todos</b> los que puedan llegar: desde cualquier barrio hay exactamente un camino hasta él que respeta los dos buses que la gente necesita tomar. No importa de qué material esté hecho. Si dos lugares cumplen la condición, desde cada uno se llega al otro por ese camino único, ida y vuelta, así que para la ciudad son el mismo lugar.</p></div><div class="prose"><p>Eso es una <b>propiedad universal</b> (<i>universal property</i>): se fija una colección de <b>candidatos</b>, objetos equipados con ciertas flechas, y se pide uno que sea el mejor de todos, en el sentido de que cada candidato tenga <b>una y solo una</b> flecha hacia él (o desde él) que respete sus flechas. La definición tiene dos mitades, y las dos son necesarias:</p><ul><li><b>existencia</b>: para cada candidato hay una flecha que hace lo pedido;</li><li><b>unicidad</b>: no hay ninguna otra que lo haga.</li></ul></div><div class="enunciado enunciado-definicion" id="cat05-universal"><p class="enunciado-t"><b>Definición 5.1</b> <span class="nombre">(propiedad universal)</span></p><p>Sea <span class="math">\mathcal K</span> una categoría cuyos objetos son los candidatos (cada uno un objeto de <span class="math">\mathcal C</span> junto con ciertas flechas) y cuyas flechas son las de <span class="math">\mathcal C</span> que respetan esos datos. Un candidato tiene la <b>propiedad universal</b> si es un objeto terminal de <span class="math">\mathcal K</span> (desde todo candidato le llega exactamente una flecha) o, en la versión dual, un objeto inicial (de él sale exactamente una flecha a cada candidato).</p></div><div class="prose"><p>Esta definición no inventa nada: reutiliza los objetos terminales e iniciales del <a href="02-morfismos-y-dualidad.html">cap. 2</a>, en una categoría hecha a la medida del problema. De allí sale gratis el resultado que justifica el nombre «el» objeto: si dos objetos son terminales, hay un único isomorfismo entre ellos.</p></div><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 400 400" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="La propiedad universal como concurso. Tres candidatos X, Y y Z tienen cada uno una flecha hacia A y otra hacia B. El candidato P, el producto, es el mejor: de cada uno de los otros sale exactamente una flecha discontinua hacia P, y las flechas del candidato hacia A y B pasan por las de P.">
+<defs><marker id="cat05-1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker><marker id="cat05-1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat05-1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker></defs>
+<text x="200.0" y="18.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">candidatos: tienen flechas a A y a B</text>
+<circle cx="55" cy="55" r="20" style="fill:var(--card);stroke:var(--muted);stroke-width:1.8"/>
+<text x="55.0" y="59.5" class="t t-b" text-anchor="middle" style="font-size:14px">X</text>
+<circle cx="200" cy="55" r="20" style="fill:var(--card);stroke:var(--muted);stroke-width:1.8"/>
+<text x="200.0" y="59.5" class="t t-b" text-anchor="middle" style="font-size:14px">Y</text>
+<circle cx="345" cy="55" r="20" style="fill:var(--card);stroke:var(--muted);stroke-width:1.8"/>
+<text x="345.0" y="59.5" class="t t-b" text-anchor="middle" style="font-size:14px">Z</text>
+<circle cx="200" cy="195" r="26" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8"/>
+<text x="200.0" y="199.5" class="t t-b" text-anchor="middle" style="font-size:14px">P</text>
+<circle cx="80" cy="305" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="80.0" y="309.5" class="t t-b" text-anchor="middle" style="font-size:14px">A</text>
+<circle cx="320" cy="305" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="320.0" y="309.5" class="t t-b" text-anchor="middle" style="font-size:14px">B</text>
+<path d="M70.8 70.3 Q127.5 125.0 178.4 174.2" style="fill:none;stroke:var(--good);stroke-width:2.2" stroke-dasharray="6 5" marker-end="url(#cat05-1-good)"/>
+<text x="117.8" y="139.6" class="t t-b" text-anchor="end" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">u₁</text>
+<path d="M200.0 77.0 Q200.0 125.0 200.0 165.0" style="fill:none;stroke:var(--good);stroke-width:2.2" stroke-dasharray="6 5" marker-end="url(#cat05-1-good)"/>
+<text x="186.0" y="129.5" class="t t-b" text-anchor="end" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">u₂</text>
+<path d="M329.2 70.3 Q272.5 125.0 221.6 174.2" style="fill:none;stroke:var(--good);stroke-width:2.2" stroke-dasharray="6 5" marker-end="url(#cat05-1-good)"/>
+<text x="282.2" y="139.6" class="t t-b" text-anchor="start" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">u₃</text>
+<path d="M178.6 214.6 Q140.0 250.0 97.0 289.5" style="fill:none;stroke:var(--accent);stroke-width:2.4" marker-end="url(#cat05-1-accent)"/>
+<text x="130.5" y="244.2" class="t t-b" text-anchor="end" style="font-size:14px;fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₁</text>
+<path d="M221.4 214.6 Q260.0 250.0 303.0 289.5" style="fill:none;stroke:var(--accent);stroke-width:2.4" marker-end="url(#cat05-1-accent)"/>
+<text x="269.5" y="244.2" class="t t-b" text-anchor="start" style="font-size:14px;fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₂</text>
+<path d="M48.2 75.9 Q12.8 185.5 68.7 285.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat05-1-muted)"/>
+<path d="M351.8 75.9 Q387.2 185.5 331.3 285.0" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat05-1-muted)"/>
+<text x="232.0" y="200.0" class="t t-b" text-anchor="start" style="font-size:14px;fill:var(--accent)">el producto</text>
+<text x="200.0" y="362.0" class="t t-s" text-anchor="middle" style="font-size:13px">De cada candidato llega a P exactamente</text>
+<text x="200.0" y="382.0" class="t t-s" text-anchor="middle" style="font-size:13px">una flecha que respeta las de A y B.</text>
+</svg></div><figcaption><b>El mejor candidato.</b> Cada candidato tiene una flecha a <span class="math">A</span> y otra a <span class="math">B</span>. El que gana recibe de cada uno exactamente una flecha que respeta las dos. Las flechas discontinuas son las que la propiedad universal promete.</figcaption></figure></section>
+<section><h2>El producto: el par ordenado, el producto de grupos y la topología producto (en Topología)</h2><div class="prose"><p>El ejemplo central: los candidatos son los objetos que «miran» a la vez hacia <span class="math">A</span> y hacia <span class="math">B</span>.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una ficha de inventario debe permitir leer dos cosas: el color y la talla. Muchos sistemas pueden hacerlo, con fichas que guardan datos de más o de menos. La ficha <b>mínima y completa</b> es el par (color, talla): cualquier otro sistema que lea color y talla se traduce a pares de una única manera.</p></div><div class="enunciado enunciado-definicion" id="cat05-producto"><p class="enunciado-t"><b>Definición 5.2</b> <span class="nombre">(producto)</span></p><p>Un <b>producto</b> (<i>product</i>) de <span class="math">A</span> y <span class="math">B</span> en <span class="math">\mathcal C</span> es un objeto <span class="math">A\times B</span> con dos flechas <span class="math">\pi_1:A\times B\to A</span> y <span class="math">\pi_2:A\times B\to B</span>, las <b>proyecciones</b>, tales que para todo objeto <span class="math">X</span> y todo par de flechas <span class="math">f:X\to A</span>, <span class="math">g:X\to B</span> existe <b>una única</b> flecha <span class="math">u:X\to A\times B</span> con</p><div class="math-display" id="eq:cat05-conmutan">\begin{gathered}\pi_1\circ u=f,\\ \pi_2\circ u=g.\end{gathered}\tag{5.1}</div><p>Esa flecha se escribe <span class="math">\langle f,g\rangle</span>.</p></div><div class="prose"><p>En el lenguaje de la definición anterior, los candidatos son los triples <span class="math">(X,f,g)</span>, a los que se llama <b>conos</b> (<i>cone</i>) sobre <span class="math">A</span> y <span class="math">B</span> (el nombre vuelve en el <a href="06-limites-y-colimites.html">cap. 6</a>). Una flecha de <span class="math">(X,f,g)</span> a <span class="math">(Y,f',g')</span> es un <span class="math">h:X\to Y</span> con <span class="math">f'\circ h=f</span> y <span class="math">g'\circ h=g</span>, y el producto es el cono terminal.</p></div><figure class="fig fig-esquema" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 400 450" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Diagrama conmutativo de la propiedad universal del producto. Arriba el objeto de prueba X con las flechas f hacia A y g hacia B. Abajo, A, el producto A por B y B, unidos por las proyecciones pi uno y pi dos. La flecha discontinua u, el par de f y g, va de X al producto, existe y es única. Debajo, las dos ecuaciones: pi uno compuesta con u es f y pi dos compuesta con u es g.">
+<defs><marker id="cat05-2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat05-2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<circle cx="200" cy="36" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="200.0" y="40.5" class="t t-b" text-anchor="middle" style="font-size:14px">X</text>
+<circle cx="200" cy="190" r="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="200.0" y="194.5" class="t t-b" text-anchor="middle" style="font-size:14px">A×B</text>
+<circle cx="50" cy="270" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="50.0" y="274.5" class="t t-b" text-anchor="middle" style="font-size:14px">A</text>
+<circle cx="350" cy="270" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="350.0" y="274.5" class="t t-b" text-anchor="middle" style="font-size:14px">B</text>
+<path d="M182.1 48.9 Q78.7 123.3 54.4 247.4" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-2-ink)"/>
+<text x="91.7" y="136.2" class="t t-b" text-anchor="end" style="font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">f</text>
+<path d="M217.9 48.9 Q321.3 123.3 345.6 247.4" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-2-ink)"/>
+<text x="308.3" y="136.2" class="t t-b" text-anchor="start" style="font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">g</text>
+<path d="M171.8 205.1 Q125.0 230.0 70.3 259.2" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-2-good)"/>
+<text x="118.4" y="222.1" class="t t-b" text-anchor="end" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₁</text>
+<path d="M228.2 205.1 Q275.0 230.0 329.7 259.2" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-2-good)"/>
+<text x="281.6" y="222.1" class="t t-b" text-anchor="start" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₂</text>
+<path d="M200.0 58.0 Q200.0 113.0 200.0 156.0" style="fill:none;stroke:var(--good);stroke-width:2.6" stroke-dasharray="6 5" marker-end="url(#cat05-2-good)"/>
+<text x="210.0" y="117.5" class="t t-b" text-anchor="start" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">∃! u</text>
+<rect x="40.0" y="305.0" width="320.0" height="135.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="332.0" class="t t-s" text-anchor="middle" style="font-size:13px">Para todo X y todo par f, g</text>
+<text x="200.0" y="362.0" class="t t-s" text-anchor="middle" style="font-size:13px">hay una única u = ⟨f, g⟩ : X → A×B con</text>
+<text x="200.0" y="392.0" class="t t-b" text-anchor="middle" style="font-size:14px">π₁ ∘ u = f</text>
+<text x="200.0" y="422.0" class="t t-b" text-anchor="middle" style="font-size:14px">π₂ ∘ u = g</text>
+</svg></div><figcaption><b>La propiedad universal del producto.</b> La flecha discontinua <span class="math">u=\langle f,g\rangle</span> existe, es única y hace conmutar los dos triángulos.</figcaption></figure><div class="enunciado enunciado-observacion" id="cat05-galeria-conjuntos"><p class="enunciado-t"><b>Observación 5.3</b> <span class="nombre">(La galería)</span></p><p><b>Conjuntos pequeños</b> (entran aquí; vuelven en el <a href="09-cartesianas-cerradas-y-topos.html">cap. 9</a>): <span class="math">A=\{1,2,3\}</span> y <span class="math">B=\{x,y\}</span>, con <span class="math">\lvert A\times B\rvert=6</span> y <span class="math">\lvert A\sqcup B\rvert=5</span>.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El producto como cono: arrastra el objeto de prueba, elige sus dos flechas y mira aparecer la flecha única</h3></div><p class="hint">Con los conjuntos de la galería, <span class="math">A=\{1,2,3\}</span> y <span class="math">B=\{x,y\}</span>. Elige cuántos elementos tiene <span class="math">X</span> y qué valen <span class="math">f</span> y <span class="math">g</span>: la flecha <span class="math">u</span> se calcula sola. Cambia <span class="math">u</span> a mano y la lectura cuenta, entre las <span class="math">6^{\lvert X\rvert}</span> funciones posibles, cuántas hacen conmutar los dos triángulos.</p><style>
+[id="05-lab-1"] .cat5a-tabla{display:grid;gap:6px}
+[id="05-lab-1"] .cat5a-fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--paper)}
+[id="05-lab-1"] select{font:600 .9rem var(--f-mono);padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+[id="05-lab-1"] .cat5a-ok{color:var(--good);font-weight:600}
+[id="05-lab-1"] .cat5a-mal{color:var(--warm);font-weight:600}
+</style>
+<div class="opciones"><label>Elementos del objeto de prueba X
+  <select id="cat5a-n"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label></div>
+<div class="btns"><button type="button" id="cat5a-auto">Volver a u = ⟨f, g⟩</button></div>
+<svg id="cat5a-svg" role="group" aria-label="Cono sobre A y B: el objeto de prueba X con sus flechas f y g, el producto A por B con sus proyecciones, y la flecha u de X al producto"></svg>
+<div class="cat5a-tabla" id="cat5a-tabla"></div>
+<div class="readout texto" id="cat5a-out" aria-live="polite"></div>
+<p class="hint">Cambia f y g en cada elemento de X. Cambia también u a mano: el diagrama se pone naranja cuando alguno de los dos triángulos deja de conmutar. Los objetos se arrastran.</p></div><div class="prose"><p>La condición «una única <span class="math">u</span>» se puede decir sin dibujar flechas sueltas, como una correspondencia entre conjuntos.</p></div><div class="enunciado enunciado-proposicion" id="cat05-hom"><p class="enunciado-t"><b>Proposición 5.4</b> <span class="nombre">(producto y conjuntos hom)</span></p><p>Sean <span class="math">p:P\to A</span> y <span class="math">q:P\to B</span>. Entonces <span class="math">(P,p,q)</span> es un producto si y solo si, para todo objeto <span class="math">X</span>, la función</p><div class="math-display" id="eq:cat05-hom">\begin{gathered}\operatorname{Hom}(X,P)\\ \to\operatorname{Hom}(X,A)\\ \times\operatorname{Hom}(X,B),\\ u\mapsto(p\circ u,\\ q\circ u)\end{gathered}\tag{5.2}</div><p>es biyectiva. (Se supone <span class="math">\mathcal C</span> localmente pequeña, para que sean conjuntos.)</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-hom">Proposición 5.4</a></summary><p>La función está definida para cualquier <span class="math">(P,p,q)</span>. Es sobreyectiva exactamente cuando para cada par <span class="math">(f,g)</span> hay al menos una <span class="math">u</span> con <span class="math">p\circ u=f</span> y <span class="math">q\circ u=g</span>, y es inyectiva exactamente cuando hay a lo sumo una. Las dos cosas juntas para todo <span class="math">X</span> son la definición de producto.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbf{Set}</span> los elementos de <span class="math">P</span> son las flechas <span class="math">1\to P</span> desde un conjunto de un punto, así que <a class="ref" href="#eq:cat05-hom">(5.2)</a> con <span class="math">X=1</span> dice que un elemento de <span class="math">A\times B</span> es un elemento de <span class="math">A</span> y uno de <span class="math">B</span>.</p></div><div class="enunciado enunciado-teorema" id="cat05-unicidad"><p class="enunciado-t"><b>Teorema 5.5</b> <span class="nombre">(el producto es único salvo un único isomorfismo)</span></p><p>Si <span class="math">(P,\pi_1,\pi_2)</span> y <span class="math">(Q,q_1,q_2)</span> son productos de <span class="math">A</span> y <span class="math">B</span>, hay una única flecha <span class="math">u:Q\to P</span> con <span class="math">\pi_i\circ u=q_i</span>, y es un isomorfismo.</p></div><div class="prose"><p>La idea: cada uno es un candidato para el otro, y la composición de ida y vuelta compite con la identidad.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-unicidad">Teorema 5.5</a></summary><p>Como <span class="math">P</span> es producto, el cono <span class="math">(Q,q_1,q_2)</span> da una única <span class="math">u:Q\to P</span> con <span class="math">\pi_i\circ u=q_i</span>. Como <span class="math">Q</span> es producto, el cono <span class="math">(P,\pi_1,\pi_2)</span> da una única <span class="math">v:P\to Q</span> con <span class="math">q_i\circ v=\pi_i</span>. La flecha <span class="math">u\circ v:P\to P</span> cumple <span class="math">\pi_i\circ(u\circ v)=(\pi_i\circ u)\circ v=q_i\circ v=\pi_i</span>. La identidad <span class="math">\operatorname{id}_P</span> cumple también <span class="math">\pi_i\circ\operatorname{id}_P=\pi_i</span>. Por la unicidad en la propiedad de <span class="math">P</span> aplicada al cono <span class="math">(P,\pi_1,\pi_2)</span>, <span class="math">u\circ v=\operatorname{id}_P</span>. El mismo argumento con <span class="math">Q</span> da <span class="math">v\circ u=\operatorname{id}_Q</span>.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 400 390" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Demostración de la unicidad. Dos productos P y Q del mismo par A y B. Como Q es producto hay una única v de P a Q, y como P lo es hay una única u de Q a P. La composición u con v respeta las proyecciones de P, igual que la identidad; por la unicidad, u compuesta con v es la identidad de P. El mismo argumento con los papeles cambiados da v compuesta con u igual a la identidad de Q.">
+<defs><marker id="cat05-3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat05-3-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<circle cx="70" cy="60" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="70.0" y="64.5" class="t t-b" text-anchor="middle" style="font-size:14px">P</text>
+<circle cx="330" cy="60" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="330.0" y="64.5" class="t t-b" text-anchor="middle" style="font-size:14px">Q</text>
+<circle cx="70" cy="260" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="70.0" y="264.5" class="t t-b" text-anchor="middle" style="font-size:14px">A</text>
+<circle cx="330" cy="260" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="330.0" y="264.5" class="t t-b" text-anchor="middle" style="font-size:14px">B</text>
+<path d="M91.3 54.4 Q200.0 26.0 307.7 54.2" style="fill:none;stroke:var(--good);stroke-width:2.4" stroke-dasharray="6 5" marker-end="url(#cat05-3-good)"/>
+<text x="200.0" y="34.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">v</text>
+<path d="M308.7 65.6 Q200.0 94.0 92.3 65.8" style="fill:none;stroke:var(--good);stroke-width:2.4" stroke-dasharray="6 5" marker-end="url(#cat05-3-good)"/>
+<text x="200.0" y="94.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">u</text>
+<path d="M70.0 82.0 Q70.0 160.0 70.0 237.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-3-ink)"/>
+<text x="84.0" y="164.5" class="t t-b" text-anchor="start" style="font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₁</text>
+<path d="M87.4 73.4 Q200.0 160.0 311.8 246.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-3-ink)"/>
+<text x="269.7" y="203.0" class="t t-b" text-anchor="start" style="font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₂</text>
+<path d="M312.6 73.4 Q200.0 160.0 88.2 246.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-3-ink)"/>
+<text x="130.3" y="203.0" class="t t-b" text-anchor="end" style="font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">q₁</text>
+<path d="M330.0 82.0 Q330.0 160.0 330.0 237.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-3-ink)"/>
+<text x="316.0" y="164.5" class="t t-b" text-anchor="end" style="font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">q₂</text>
+<text x="200.0" y="312.0" class="t t-s" text-anchor="middle" style="font-size:13px">π ∘ (u ∘ v) = π = π ∘ id de P,</text>
+<text x="200.0" y="336.0" class="t t-s" text-anchor="middle" style="font-size:13px">luego u ∘ v = id de P: la flecha es única.</text>
+<text x="200.0" y="360.0" class="t t-s" text-anchor="middle" style="font-size:13px">Al revés, v ∘ u = id de Q.</text>
+</svg></div><figcaption><b>La demostración en un dibujo.</b> <span class="math">u</span> y <span class="math">v</span> salen de las dos propiedades universales, y la unicidad las obliga a ser inversas.</figcaption></figure><div class="prose"><p>El teorema dice más que «son isomorfos»: hay <b>un solo</b> isomorfismo que respeta las proyecciones. Puede haber muchos isomorfismos que no las respeten. Con <span class="math">A=\{1,2\}</span>, el conjunto <span class="math">A\times A</span> tiene <span class="math">4!=24</span> biyecciones consigo mismo, y solo la identidad cumple <span class="math">\pi_i\circ h=\pi_i</span>; el intercambio <span class="math">(a,b)\mapsto(b,a)</span> es otra, pero cambia <span class="math">\pi_1</span> por <span class="math">\pi_2</span>. Vale también el recíproco.</p></div><div class="enunciado enunciado-proposicion" id="cat05-transporte"><p class="enunciado-t"><b>Proposición 5.6</b> <span class="nombre">(lo isomorfo al producto es producto)</span></p><p>Si <span class="math">(P,\pi_1,\pi_2)</span> es producto y <span class="math">h:Q\to P</span> es un isomorfismo, entonces <span class="math">(Q,\pi_1\circ h,\pi_2\circ h)</span> es producto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-transporte">Proposición 5.6</a></summary><p>Dados <span class="math">f:X\to A</span> y <span class="math">g:X\to B</span>, sea <span class="math">w=\langle f,g\rangle:X\to P</span>. La flecha <span class="math">h^{-1}\circ w</span> cumple <span class="math">(\pi_i\circ h)\circ h^{-1}\circ w=\pi_i\circ w</span>, que es <span class="math">f</span> o <span class="math">g</span>. Si <span class="math">u:X\to Q</span> cumple <span class="math">(\pi_i\circ h)\circ u</span> igual a <span class="math">f</span> y <span class="math">g</span>, entonces <span class="math">h\circ u</span> cumple las ecuaciones de <span class="math">w</span>, así que <span class="math">h\circ u=w</span> y <span class="math">u=h^{-1}\circ w</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La unicidad salvo isomorfismo: construye dos productos distintos del mismo par y busca el isomorfismo canónico entre ellos</h3></div><p class="hint"><span class="math">P</span> es el conjunto de pares. <span class="math">Q</span> es otro conjunto de seis etiquetas con proyecciones repartidas según la semilla. Construye <span class="math">u:Q\to P</span> eligiendo a qué par va cada etiqueta: la lectura cuenta, entre las 720 biyecciones, cuántas respetan las proyecciones. Con la opción «Q defectuoso» dos etiquetas comparten proyecciones y <span class="math">Q</span> deja de ser un producto.</p><style>
+[id="05-lab-2"] .cat5b-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:6px}
+[id="05-lab-2"] .cat5b-fila{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;border:1.5px solid var(--line);border-radius:8px;padding:5px 9px;background:var(--paper);font:600 .9rem var(--f-mono)}
+[id="05-lab-2"] .cat5b-fila.si{border-color:var(--good)}
+[id="05-lab-2"] .cat5b-fila.no{border-color:var(--warm)}
+[id="05-lab-2"] select{font:600 .9rem var(--f-mono);padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink)}
+</style>
+<div class="opciones"><label>El segundo candidato Q
+  <select id="cat5b-q"><option value="bueno" selected>Q normal (sí es un producto)</option><option value="malo">Q defectuoso (dos iguales)</option></select></label></div>
+<div class="btns"><button type="button" id="cat5b-semilla">Otra semilla</button><button type="button" id="cat5b-canon">Mostrar la flecha ⟨q₁, q₂⟩</button></div>
+<svg id="cat5b-svg" role="group" aria-label="Dos candidatos a producto de A y B, P y Q, con sus proyecciones hacia A y B y la flecha u de Q a P"></svg>
+<div class="cat5b-tabla" id="cat5b-tabla"></div>
+<div class="readout texto" id="cat5b-out" aria-live="polite"></div>
+<p class="hint">P es el producto de pares. Q es otro conjunto de seis elementos con sus propias proyecciones q₁ y q₂. Elige a qué par manda u cada etiqueta de Q hasta que las proyecciones coincidan en las seis.</p></div><div class="prose"><p>El siguiente dibujo resume cómo se comprueba a mano que algo es un producto.</p></div><figure class="fig fig-flujo" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 400 580" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Diagrama de flujo para comprobar si un objeto P con flechas p uno hacia A y p dos hacia B es un producto. Paso uno: comprobar que p uno y p dos tienen los extremos correctos. Paso dos: tomar un objeto de prueba X y un par de flechas f y g. Paso tres: contar las flechas u de X a P que hacen conmutar los dos triángulos. Si son cero falla la existencia; si son dos o más falla la unicidad; si es exactamente una para todos los X y todos los pares, P es el producto.">
+<defs><marker id="cat05-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat05-4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker><marker id="cat05-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20.0" y="10.0" width="360.0" height="64.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="37.0" class="t t-b" text-anchor="middle" style="font-size:14px">1. El candidato</text>
+<text x="200.0" y="59.0" class="t t-s" text-anchor="middle" style="font-size:13px">un objeto P con p₁ : P → A y p₂ : P → B</text>
+<rect x="20.0" y="105.0" width="360.0" height="64.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="132.0" class="t t-b" text-anchor="middle" style="font-size:14px">2. Un objeto de prueba</text>
+<text x="200.0" y="154.0" class="t t-s" text-anchor="middle" style="font-size:13px">un X y un par f : X → A, g : X → B</text>
+<rect x="20.0" y="200.0" width="360.0" height="64.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="227.0" class="t t-b" text-anchor="middle" style="font-size:14px">3. Contar las u : X → P con</text>
+<text x="200.0" y="249.0" class="t t-s" text-anchor="middle" style="font-size:13px">p₁ ∘ u = f y p₂ ∘ u = g</text>
+<rect x="20.0" y="420.0" width="360.0" height="64.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="447.0" class="t t-b" text-anchor="middle" style="font-size:14px">4. ¿Quedan X o pares sin revisar?</text>
+<text x="200.0" y="469.0" class="t t-s" text-anchor="middle" style="font-size:13px">sí: volver al paso 2</text>
+<rect x="20.0" y="520.0" width="360.0" height="42.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="200.0" y="547.0" class="t t-b" text-anchor="middle" style="font-size:14px">(P, p₁, p₂) es un producto</text>
+<path d="M200.0 76.0 Q200.0 89.5 200.0 103.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-4-ink)"/>
+<path d="M200.0 171.0 Q200.0 184.5 200.0 198.0" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-4-ink)"/>
+<path d="M200.0 266.0 Q200.0 342.0 200.0 418.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-4-good)"/>
+<path d="M200.0 486.0 Q200.0 502.0 200.0 518.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-4-good)"/>
+<text x="208.0" y="400.0" class="t t-s" text-anchor="start" style="font-size:13px;fill:var(--good)">justo 1</text>
+<rect x="10.0" y="305.0" width="150.0" height="62.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="85.0" y="331.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">falla la existencia:</text>
+<text x="85.0" y="353.0" class="t t-s" text-anchor="middle" style="font-size:13px">P no es producto</text>
+<text x="85.0" y="390.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">0 flechas</text>
+<rect x="240.0" y="305.0" width="150.0" height="62.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="315.0" y="331.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">falla la unicidad:</text>
+<text x="315.0" y="353.0" class="t t-s" text-anchor="middle" style="font-size:13px">P no es producto</text>
+<text x="315.0" y="390.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">2 o más</text>
+<path d="M119.4 264.8 Q102.5 284.5 85.6 304.2" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat05-4-warm)"/>
+<path d="M280.6 264.8 Q297.5 284.5 314.4 304.2" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat05-4-warm)"/>
+</svg></div><figcaption><b>Comprobar un candidato.</b> Los dos fallos posibles son distintos: que no haya flecha (existencia) o que haya varias (unicidad).</figcaption></figure><div class="prose"><p>Ahora los cuatro mundos. En los cuatro la construcción empieza por el conjunto de pares, pero hay que ganarse las flechas.</p></div><div class="enunciado enunciado-teorema" id="cat05-mundos"><p class="enunciado-t"><b>Teorema 5.7</b> <span class="nombre">(el producto en los cuatro mundos)</span></p><p>(a) En <span class="math">\mathbf{Set}</span>, <span class="math">A\times B=\{(a,b)\}</span> con las proyecciones. (b) En <span class="math">\mathbf{Grp}</span>, el mismo conjunto con <span class="math">(g,h)(g',h')=(gg',hh')</span>. (c) En <span class="math">\mathbf{Top}</span>, el mismo conjunto con la topología producto. (d) En <span class="math">\mathbf{Tip}</span>, el tipo par <code>(A, B)</code> con <code>fst</code> y <code>snd</code>. En los cuatro casos es un producto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-mundos">Teorema 5.7</a></summary><p>(a) Dadas <span class="math">f:X\to A</span> y <span class="math">g:X\to B</span>, la función <span class="math">u(x)=(f(x),g(x))</span> cumple <a class="ref" href="#eq:cat05-conmutan">(5.1)</a>. Si <span class="math">u'</span> también la cumple, <span class="math">u'(x)=(\pi_1(u'(x)),\pi_2(u'(x)))=(f(x),g(x))</span>, porque un par queda determinado por sus componentes.</p><p>(b) Con esa operación <span class="math">G\times H</span> es un grupo (el neutro y los inversos se toman componente a componente) y las proyecciones son homomorfismos. Si <span class="math">f,g</span> son homomorfismos, <span class="math">u(xy)=(f(x)f(y),g(x)g(y))=u(x)\,u(y)</span>. La unicidad es la de (a), porque dos homomorfismos iguales como funciones son iguales.</p><p>(c) La <b>topología producto</b> (<i>product topology</i>; en <a href="https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html" target="_blank" rel="noopener">Topología</a>) tiene por base los «rectángulos» <span class="math">U\times V</span> con <span class="math">U,V</span> abiertos. Las proyecciones son continuas, porque <span class="math">\pi_1^{-1}(U)=U\times B</span>. Si <span class="math">f,g</span> son continuas, <span class="math">u^{-1}(U\times V)=f^{-1}(U)\cap g^{-1}(V)</span> es abierto, y la preimagen de una unión es la unión de las preimágenes: <span class="math">u</span> es continua. La unicidad vuelve a ser la de (a).</p><p>(d) <code>u x = (f x, g x)</code> es una función total si <code>f</code> y <code>g</code> lo son, y cumple <span class="math">\operatorname{fst}\circ u=f</span>, <span class="math">\operatorname{snd}\circ u=g</span>. Si <span class="math">u'</span> cumple lo mismo, para cada <span class="math">x</span> el valor <span class="math">u'(x)</span> es un par <span class="math">p</span>, y <span class="math">p=(\operatorname{fst}p,\operatorname{snd}p)</span>; luego <span class="math">u'(x)=(f(x),g(x))</span>. Dos funciones de <span class="math">\mathbf{Tip}</span> con los mismos valores son iguales.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion"><p class="enunciado-t"><b>Observación 5.8</b> <span class="nombre">(Lo que se esconde en los tipos reales)</span></p><p>El paso <span class="math">p=(\operatorname{fst}p,\operatorname{snd}p)</span> vale para valores definidos. En Haskell, un programa que no termina (<span class="math">\bot</span>) como par se distingue de <span class="math">(\bot,\bot)</span>, y la unicidad falla. Por eso <span class="math">\mathbf{Tip}</span> usa funciones totales; el <a href="11-categorias-y-programacion.html">cap. 11</a> vuelve sobre ello.</p></div><figure class="fig fig-comparacion" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 400 700" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="El producto en los cuatro mundos, en cuatro paneles apilados. Conjuntos: pares ordenados, 3 por 2 da 6 elementos. Grupos: pares con la operación componente a componente, Z dos por Z tres es isomorfo a Z seis. Espacios topológicos: el producto de conjuntos con la topología producto, el plano es el producto de dos rectas. Tipos: el tipo par con las funciones fst y snd.">
+<defs><marker id="cat05-5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker></defs>
+<rect x="10.0" y="8.0" width="380.0" height="165.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="32.0" class="t t-b" text-anchor="middle" style="font-size:14px">Set: conjuntos</text>
+<text x="200.0" y="62.0" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">A × B = { (a, b) }</text>
+<path d="M148.1 70.7 Q102.5 89.0 68.0 102.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-5-good)"/>
+<text x="98.0" y="82.4" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₁</text>
+<path d="M251.9 70.7 Q297.5 89.0 332.0 102.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-5-good)"/>
+<text x="302.0" y="82.4" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₂</text>
+<text x="55.0" y="120.0" class="t t-b" text-anchor="middle" style="font-size:14px">A</text>
+<text x="345.0" y="120.0" class="t t-b" text-anchor="middle" style="font-size:14px">B</text>
+<text x="200.0" y="138.0" class="t t-s" text-anchor="middle" style="font-size:13px">pares ordenados</text>
+<text x="200.0" y="160.0" class="t t-s" text-anchor="middle" style="font-size:13px">{1,2,3} × {x,y} tiene 6 elementos</text>
+<rect x="10.0" y="181.0" width="380.0" height="165.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="205.0" class="t t-b" text-anchor="middle" style="font-size:14px">Grp: grupos</text>
+<text x="200.0" y="235.0" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">G × H</text>
+<path d="M148.1 243.7 Q102.5 262.0 68.0 275.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-5-good)"/>
+<text x="98.0" y="255.4" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₁</text>
+<path d="M251.9 243.7 Q297.5 262.0 332.0 275.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-5-good)"/>
+<text x="302.0" y="255.4" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₂</text>
+<text x="55.0" y="293.0" class="t t-b" text-anchor="middle" style="font-size:14px">G</text>
+<text x="345.0" y="293.0" class="t t-b" text-anchor="middle" style="font-size:14px">H</text>
+<text x="200.0" y="311.0" class="t t-s" text-anchor="middle" style="font-size:13px">(g, h)(g′, h′) = (gg′, hh′)</text>
+<text x="200.0" y="333.0" class="t t-s" text-anchor="middle" style="font-size:13px">ℤ/2 × ℤ/3 ≅ ℤ/6</text>
+<rect x="10.0" y="354.0" width="380.0" height="165.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="378.0" class="t t-b" text-anchor="middle" style="font-size:14px">Top: espacios</text>
+<text x="200.0" y="408.0" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">X × Y</text>
+<path d="M148.1 416.7 Q102.5 435.0 68.0 448.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-5-good)"/>
+<text x="98.0" y="428.4" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₁</text>
+<path d="M251.9 416.7 Q297.5 435.0 332.0 448.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-5-good)"/>
+<text x="302.0" y="428.4" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₂</text>
+<text x="55.0" y="466.0" class="t t-b" text-anchor="middle" style="font-size:14px">X</text>
+<text x="345.0" y="466.0" class="t t-b" text-anchor="middle" style="font-size:14px">Y</text>
+<text x="200.0" y="484.0" class="t t-s" text-anchor="middle" style="font-size:13px">topología producto: base U × V</text>
+<text x="200.0" y="506.0" class="t t-s" text-anchor="middle" style="font-size:13px">ℝ × ℝ = ℝ²</text>
+<rect x="10.0" y="527.0" width="380.0" height="165.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="551.0" class="t t-b" text-anchor="middle" style="font-size:14px">Tip: tipos</text>
+<text x="200.0" y="581.0" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">(A, B)</text>
+<path d="M148.1 589.7 Q102.5 608.0 68.0 621.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-5-good)"/>
+<text x="98.0" y="601.4" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₁</text>
+<path d="M251.9 589.7 Q297.5 608.0 332.0 621.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-5-good)"/>
+<text x="302.0" y="601.4" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₂</text>
+<text x="55.0" y="639.0" class="t t-b" text-anchor="middle" style="font-size:14px">A</text>
+<text x="345.0" y="639.0" class="t t-b" text-anchor="middle" style="font-size:14px">B</text>
+<text x="200.0" y="657.0" class="t t-s" text-anchor="middle" style="font-size:13px">registro o par</text>
+<text x="200.0" y="679.0" class="t t-s" text-anchor="middle" style="font-size:13px">fst y snd leen cada parte</text>
+</svg></div><figcaption><b>Los cuatro mundos.</b> El mismo par de proyecciones, con lo que cada categoría exige a las flechas.</figcaption></figure><div class="enunciado enunciado-observacion" id="cat05-galeria-div"><p class="enunciado-t"><b>Observación 5.9</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\operatorname{Div}(12)</span></b> (entró en el <a href="01-categorias.html">cap. 1</a>; vuelve en el <a href="08-adjunciones.html">cap. 8</a>): los divisores de 12, con una flecha <span class="math">a\to b</span> si <span class="math">a</span> divide a <span class="math">b</span>. Aquí entra como cuarto ejemplo del laboratorio; la sección sobre órdenes demuestra lo que allí se ve.</p></div><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un mismo diagrama en cuatro mundos: el producto en Set, Grp, Top y un orden parcial, lado a lado</h3></div><p class="hint">Cambia el objeto de prueba y las flechas en cada panel. En grupos, <span class="math">X</span> puede ser <span class="math">\mathbb Z/2</span>, <span class="math">\mathbb Z/3</span>, <span class="math">\mathbb Z/6</span> o <span class="math">S_3</span>; en espacios, <span class="math">S</span> es el espacio de Sierpiński (dos puntos, con un solo abierto no trivial). La lectura compara <span class="math">\lvert\operatorname{Hom}(X,P)\rvert</span> con el producto de los dos conteos, como pide <a class="ref" href="#eq:cat05-hom">(5.2)</a>.</p><style>
+[id="05-lab-3"] .cat5c-rejilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){[id="05-lab-3"] .cat5c-rejilla{grid-template-columns:minmax(0,1fr)}}
+[id="05-lab-3"] .cat5c-mundo{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:8px;align-content:start;min-width:0;background:var(--card)}
+[id="05-lab-3"] .cat5c-mundo b{font-family:var(--f-display)}
+[id="05-lab-3"] .cat5c-sel{display:flex;flex-wrap:wrap;gap:6px 12px;font:500 .86rem var(--f-display)}
+[id="05-lab-3"] select{font:600 .86rem var(--f-mono);padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);max-width:100%}
+[id="05-lab-3"] .readout{font-size:.8rem}
+</style>
+<div class="cat5c-rejilla">
+  <div class="cat5c-mundo"><b>Set: conjuntos</b><div class="cat5c-sel" id="cat5c-s0"></div><svg id="cat5c-g0" role="group" aria-label="Producto en conjuntos"></svg><div class="readout texto" id="cat5c-o0" aria-live="polite"></div></div>
+  <div class="cat5c-mundo"><b>Grp: grupos</b><div class="cat5c-sel" id="cat5c-s1"></div><svg id="cat5c-g1" role="group" aria-label="Producto en grupos"></svg><div class="readout texto" id="cat5c-o1" aria-live="polite"></div></div>
+  <div class="cat5c-mundo"><b>Top: espacios</b><div class="cat5c-sel" id="cat5c-s2"></div><svg id="cat5c-g2" role="group" aria-label="Producto en espacios topológicos"></svg><div class="readout texto" id="cat5c-o2" aria-live="polite"></div></div>
+  <div class="cat5c-mundo"><b>Un orden: Div(12)</b><div class="cat5c-sel" id="cat5c-s3"></div><svg id="cat5c-g3" role="group" aria-label="Producto en el orden de los divisores de 12"></svg><div class="readout texto" id="cat5c-o3" aria-live="polite"></div></div>
+</div>
+<p class="hint">En los cuatro paneles el dibujo es el mismo: un objeto de prueba X con dos flechas y la flecha única u hacia el producto. Cambia X, f y g.</p></div><div class="prose"><p>La propiedad universal tiene además consecuencias que se demuestran una sola vez para los cuatro mundos.</p></div><div class="enunciado enunciado-proposicion" id="cat05-simetria"><p class="enunciado-t"><b>Proposición 5.10</b> <span class="nombre">(el producto es conmutativo)</span></p><p>Si existen los productos, <span class="math">A\times B\cong B\times A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-simetria">Proposición 5.10</a></summary><p>El objeto <span class="math">A\times B</span> con las flechas <span class="math">(\pi_2,\pi_1)</span> es un producto de <span class="math">B</span> y <span class="math">A</span>: la única <span class="math">u</span> para el par <span class="math">(g,f)</span> es <span class="math">\langle f,g\rangle</span>, porque las dos ecuaciones son las mismas en otro orden. Por el <a class="ref" href="#cat05-unicidad">Teorema 5.5</a>, es isomorfo a <span class="math">B\times A</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Igual de rutinarias son la asociatividad y <span class="math">A\times 1\cong A</span> si hay terminal <span class="math">1</span> (ejercicios 3 y 4). Además, <span class="math">\times</span> actúa en flechas: dadas <span class="math">f:A\to A'</span> y <span class="math">g:B\to B'</span>, se define <span class="math">f\times g=\langle f\circ\pi_1,\;g\circ\pi_2\rangle:A\times B\to A'\times B'</span>.</p></div></section>
+<section><h2>El coproducto: unión disjunta, producto libre de grupos y suma directa</h2><div class="prose"><p>El principio de dualidad del <a href="02-morfismos-y-dualidad.html">cap. 2</a> dice que dar vuelta todas las flechas de una definición da otra definición, y que cada teorema regala su dual.</p></div><div class="analogia"><b>Imagínalo así</b><p>Un producto pregunta «¿cómo se lee de aquí?»; un coproducto pregunta «¿cómo se entra aquí?». Una ventanilla única recibe solicitudes de dos oficinas. Para decidir qué hacer con cualquier solicitud basta decir qué hacer con las de la primera y qué con las de la segunda, y con eso queda todo decidido.</p></div><div class="enunciado enunciado-definicion" id="cat05-coproducto"><p class="enunciado-t"><b>Definición 5.11</b> <span class="nombre">(coproducto)</span></p><p>Un <b>coproducto</b> (<i>coproduct</i>) de <span class="math">A</span> y <span class="math">B</span> es un objeto <span class="math">A+B</span> con <b>inclusiones</b> <span class="math">\iota_1:A\to A+B</span> y <span class="math">\iota_2:B\to A+B</span> tales que para todo par <span class="math">f:A\to X</span>, <span class="math">g:B\to X</span> existe una única <span class="math">[f,g]:A+B\to X</span> con <span class="math">[f,g]\circ\iota_1=f</span> y <span class="math">[f,g]\circ\iota_2=g</span>.</p></div><div class="prose"><p>Es el producto en la categoría opuesta <span class="math">\mathcal C^{op}</span>. Por tanto es único salvo un único isomorfismo, sin demostrar nada de nuevo, y <span class="math">\operatorname{Hom}(A+B,X)\cong\operatorname{Hom}(A,X)\times\operatorname{Hom}(B,X)</span>.</p></div><figure class="fig fig-esquema" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 400 620" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Arriba, el diagrama del coproducto: A y B entran en A más B por las inclusiones iota uno e iota dos, y para cualquier par f y g hacia X hay una única flecha discontinua de A más B a X. Abajo, la unión disjunta de los conjuntos 1, 2, 3 y x, y: cinco elementos, tres marcados como venidos de A y dos de B.">
+<defs><marker id="cat05-6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat05-6-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<circle cx="200" cy="40" r="20" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="200.0" y="44.5" class="t t-b" text-anchor="middle" style="font-size:14px">X</text>
+<circle cx="200" cy="175" r="30" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="200.0" y="179.5" class="t t-b" text-anchor="middle" style="font-size:14px">A+B</text>
+<circle cx="50" cy="265" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="50.0" y="269.5" class="t t-b" text-anchor="middle" style="font-size:14px">A</text>
+<circle cx="350" cy="265" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="350.0" y="269.5" class="t t-b" text-anchor="middle" style="font-size:14px">B</text>
+<path d="M54.4 243.4 Q79.2 122.0 181.0 52.9" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-6-ink)"/>
+<text x="92.1" y="135.1" class="t t-b" text-anchor="end" style="font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">f</text>
+<path d="M345.6 243.4 Q320.8 122.0 219.0 52.9" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat05-6-ink)"/>
+<text x="307.9" y="135.1" class="t t-b" text-anchor="start" style="font-size:14px;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">g</text>
+<path d="M68.9 253.7 Q125.0 220.0 171.7 192.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-6-good)"/>
+<text x="132.2" y="236.5" class="t t-b" text-anchor="start" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">ι₁</text>
+<path d="M331.1 253.7 Q275.0 220.0 228.3 192.0" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-6-good)"/>
+<text x="267.8" y="236.5" class="t t-b" text-anchor="end" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">ι₂</text>
+<path d="M200.0 143.0 Q200.0 107.5 200.0 63.0" style="fill:none;stroke:var(--good);stroke-width:2.6" stroke-dasharray="6 5" marker-end="url(#cat05-6-good)"/>
+<text x="190.0" y="112.0" class="t t-b" text-anchor="end" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">∃! [f, g]</text>
+<text x="200.0" y="310.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">El producto con las flechas al revés.</text>
+<rect x="60.0" y="328.0" width="280.0" height="282.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="354.0" class="t t-b" text-anchor="middle" style="font-size:14px">En Set: A ⊔ B</text>
+<rect x="100.0" y="370.0" width="100.0" height="32.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="150.0" y="391.0" class="t t-b" text-anchor="middle" style="font-size:14px">(1, 1)</text>
+<text x="218.0" y="391.0" class="t t-s" text-anchor="start" style="font-size:13px">1 de A</text>
+<rect x="100.0" y="410.0" width="100.0" height="32.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="150.0" y="431.0" class="t t-b" text-anchor="middle" style="font-size:14px">(2, 1)</text>
+<text x="218.0" y="431.0" class="t t-s" text-anchor="start" style="font-size:13px">2 de A</text>
+<rect x="100.0" y="450.0" width="100.0" height="32.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="150.0" y="471.0" class="t t-b" text-anchor="middle" style="font-size:14px">(3, 1)</text>
+<text x="218.0" y="471.0" class="t t-s" text-anchor="start" style="font-size:13px">3 de A</text>
+<rect x="100.0" y="490.0" width="100.0" height="32.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="150.0" y="511.0" class="t t-b" text-anchor="middle" style="font-size:14px">(x, 2)</text>
+<text x="218.0" y="511.0" class="t t-s" text-anchor="start" style="font-size:13px">x de B</text>
+<rect x="100.0" y="530.0" width="100.0" height="32.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="150.0" y="551.0" class="t t-b" text-anchor="middle" style="font-size:14px">(y, 2)</text>
+<text x="218.0" y="551.0" class="t t-s" text-anchor="start" style="font-size:13px">y de B</text>
+<text x="200.0" y="592.0" class="t t-s" text-anchor="middle" style="font-size:13px">3 + 2 = 5 elementos</text>
+</svg></div><figcaption><b>El coproducto es el producto al revés.</b> A la derecha, la <b>unión disjunta</b> (<i>disjoint union</i>) de los conjuntos de la galería.</figcaption></figure><div class="enunciado enunciado-teorema" id="cat05-coprod-sencillos"><p class="enunciado-t"><b>Teorema 5.12</b> <span class="nombre">(coproductos en Set, Top y Tip)</span></p><p>(a) En <span class="math">\mathbf{Set}</span>, <span class="math">A\sqcup B=\{(a,1)\}\cup\{(b,2)\}</span>. (b) En <span class="math">\mathbf{Top}</span>, <span class="math">A\sqcup B</span> con los abiertos <span class="math">W</span> tales que <span class="math">\iota_1^{-1}(W)</span> e <span class="math">\iota_2^{-1}(W)</span> son abiertos. (c) En <span class="math">\mathbf{Tip}</span>, <code>Either A B</code> con <code>Left</code> y <code>Right</code>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-coprod-sencillos">Teorema 5.12</a></summary><p>(a) Las etiquetas <span class="math">1,2</span> hacen disjuntas las dos copias aunque <span class="math">A</span> y <span class="math">B</span> se solapen. Cada elemento es de una sola forma, así que <span class="math">[f,g](a,1)=f(a)</span> y <span class="math">[f,g](b,2)=g(b)</span> define una función, y las dos ecuaciones la obligan: es única.</p><p>(b) Las inclusiones son continuas por la definición de la topología. Si <span class="math">f,g</span> son continuas y <span class="math">O\subseteq X</span> es abierto, <span class="math">\iota_1^{-1}([f,g]^{-1}O)=f^{-1}(O)</span> e <span class="math">\iota_2^{-1}([f,g]^{-1}O)=g^{-1}(O)</span> son abiertos, así que <span class="math">[f,g]^{-1}O</span> es abierto.</p><p>(c) Todo valor de <code>Either A B</code> es <code>Left a</code> o <code>Right b</code>, de una sola forma. La función que decide por casos es total y es la única que cumple las ecuaciones.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><h3>El producto libre de grupos</h3><p>En <span class="math">\mathbf{Grp}</span> la unión disjunta no es un grupo: falta multiplicar un elemento de <span class="math">G</span> con uno de <span class="math">H</span>, y no hay ninguna relación que deba cumplirse entre ellos.</p></div><div class="enunciado enunciado-definicion" id="cat05-palabra"><p class="enunciado-t"><b>Definición 5.13</b> <span class="nombre">(palabra reducida)</span></p><p>Con <span class="math">G</span> y <span class="math">H</span> disjuntos, una <b>palabra reducida</b> (<i>reduced word</i>) es una sucesión finita (puede ser vacía) de elementos distintos del neutro de <span class="math">G</span> o de <span class="math">H</span> en la que dos letras seguidas son de grupos distintos.</p></div><div class="enunciado enunciado-teorema" id="cat05-libre"><p class="enunciado-t"><b>Teorema 5.14</b> <span class="nombre">(el producto libre es el coproducto en Grp)</span></p><p>El conjunto <span class="math">W</span> de las palabras reducidas es un grupo, el <b>producto libre</b> (<i>free product</i>) <span class="math">G*H</span>, y con las inclusiones de <span class="math">G</span> y <span class="math">H</span> como palabras de una letra es su coproducto en <span class="math">\mathbf{Grp}</span>.</p></div><div class="prose"><p>La idea: probar la asociatividad de «juntar y reducir» es engorroso. El truco de van der Waerden la evita: se hace actuar cada grupo sobre las palabras y se toma el grupo de permutaciones que generan.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-libre">Teorema 5.14</a></summary><p>Cada palabra <span class="math">w</span> se escribe de una sola manera como <span class="math">xv</span>, con <span class="math">x\in G</span> y <span class="math">v</span> una palabra reducida que no empieza con letra de <span class="math">G</span> (si <span class="math">x=1</span>, se entiende que no hay letra y <span class="math">w=v</span>). Para <span class="math">g\in G</span> sea <span class="math">\lambda_g(xv)=(gx)v</span>: «multiplicar por <span class="math">g</span> a la izquierda». Entonces <span class="math">\lambda_g(\lambda_{g'}(xv))=(gg'x)v=\lambda_{gg'}(xv)</span> y <span class="math">\lambda_1=\operatorname{id}</span>, de modo que <span class="math">g\mapsto\lambda_g</span> es un homomorfismo de <span class="math">G</span> al grupo de permutaciones de <span class="math">W</span>. Lo mismo para <span class="math">H</span>. Sea <span class="math">\Gamma</span> el grupo de permutaciones generado por todas las <span class="math">\lambda_g</span> y <span class="math">\lambda_h</span>.</p><p>Un elemento de <span class="math">\Gamma</span> es un producto <span class="math">\lambda_{x_1}\circ\dots\circ\lambda_{x_n}</span>. Juntando las letras seguidas del mismo grupo (por ser homomorfismos) y quitando las identidades, las veces que haga falta (cada paso acorta la sucesión), se llega a <span class="math">\lambda_{w_1}\circ\dots\circ\lambda_{w_m}</span> con <span class="math">w=w_1\cdots w_m</span> reducida. Aplicado a la palabra vacía da exactamente <span class="math">w</span>. Por tanto cada elemento de <span class="math">\Gamma</span> corresponde a una sola palabra reducida: <span class="math">W\leftrightarrow\Gamma</span> es una biyección y <span class="math">W</span> hereda la estructura de grupo de <span class="math">\Gamma</span>.</p><p>Universalidad: sean <span class="math">f:G\to K</span> y <span class="math">k:H\to K</span>. A una sucesión de letras <span class="math">x_1,\dots,x_n</span> se le asigna el producto en <span class="math">K</span> de sus imágenes por <span class="math">f</span> o <span class="math">k</span>. Los dos pasos de reducción (juntar letras del mismo grupo y borrar neutros) no cambian ese producto, porque <span class="math">f</span> y <span class="math">k</span> son homomorfismos. Entonces <span class="math">\varphi(x_1\cdots x_n)</span>, definido como el producto de las imágenes, depende solo del elemento de <span class="math">\Gamma</span> y es multiplicativo: es un homomorfismo <span class="math">G*H\to K</span> que extiende a <span class="math">f</span> y <span class="math">k</span>. Es el único, porque las letras generan <span class="math">G*H</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="cat05-galeria-libre"><p class="enunciado-t"><b>Observación 5.15</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\mathbb Z/2*\mathbb Z/3</span></b> (entra aquí; vuelve en el <a href="12-topologia-algebraica.html">cap. 12</a>): letras <span class="math">a</span> (con <span class="math">a^2=1</span>) y <span class="math">b,b^2</span> (con <span class="math">b^3=1</span>). Es isomorfo a <span class="math">\operatorname{PSL}_2(\mathbb Z)</span>, el <a href="https://en.wikipedia.org/wiki/Modular_group" target="_blank" rel="noopener">grupo modular</a>.</p></div><figure class="fig fig-esquema" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 400 440" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Arriba, la reducción de la palabra a b b b a a b: las tres b seguidas son el neutro y desaparecen, quedando a a a b; las dos primeras a se cancelan y queda a b, palabra reducida de longitud dos. Abajo, barras con el número de palabras reducidas del producto libre de Z dos y Z tres por longitud de 0 a 8: 1, 3, 4, 6, 8, 12, 16, 24, 32.">
+<defs></defs>
+<rect x="20.0" y="8.0" width="150.0" height="30.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="95.0" y="28.0" class="t t-b" text-anchor="middle" style="font-size:14px">a b b b a a b</text>
+<text x="185.0" y="28.0" class="t t-s" text-anchor="start" style="font-size:13px">se escribe tal cual</text>
+<rect x="20.0" y="44.0" width="150.0" height="30.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="95.0" y="64.0" class="t t-b" text-anchor="middle" style="font-size:14px">a b³ a² b</text>
+<text x="185.0" y="64.0" class="t t-s" text-anchor="start" style="font-size:13px">junta cada factor</text>
+<rect x="20.0" y="80.0" width="150.0" height="30.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="95.0" y="100.0" class="t t-b" text-anchor="middle" style="font-size:14px">a a² b</text>
+<text x="185.0" y="100.0" class="t t-s" text-anchor="start" style="font-size:13px">b³ = 1: desaparece</text>
+<rect x="20.0" y="116.0" width="150.0" height="30.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="95.0" y="136.0" class="t t-b" text-anchor="middle" style="font-size:14px">a³ b</text>
+<text x="185.0" y="136.0" class="t t-s" text-anchor="start" style="font-size:13px">las a quedan juntas</text>
+<rect x="20.0" y="152.0" width="150.0" height="30.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="95.0" y="172.0" class="t t-b" text-anchor="middle" style="font-size:14px">a b</text>
+<text x="185.0" y="172.0" class="t t-s" text-anchor="start" style="font-size:13px">a² = 1: reducida</text>
+<text x="200.0" y="215.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">palabras reducidas por longitud</text>
+<rect x="14.0" y="385.6" width="32.0" height="4.4" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="30.0" y="378.6" class="t t-b" text-anchor="middle" style="font-size:14px">1</text>
+<text x="30.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">0</text>
+<rect x="56.0" y="376.8" width="32.0" height="13.2" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="72.0" y="369.8" class="t t-b" text-anchor="middle" style="font-size:14px">3</text>
+<text x="72.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">1</text>
+<rect x="98.0" y="372.4" width="32.0" height="17.6" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="114.0" y="365.4" class="t t-b" text-anchor="middle" style="font-size:14px">4</text>
+<text x="114.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">2</text>
+<rect x="140.0" y="363.6" width="32.0" height="26.4" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="156.0" y="356.6" class="t t-b" text-anchor="middle" style="font-size:14px">6</text>
+<text x="156.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">3</text>
+<rect x="182.0" y="354.8" width="32.0" height="35.2" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="198.0" y="347.8" class="t t-b" text-anchor="middle" style="font-size:14px">8</text>
+<text x="198.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">4</text>
+<rect x="224.0" y="337.2" width="32.0" height="52.8" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="240.0" y="330.2" class="t t-b" text-anchor="middle" style="font-size:14px">12</text>
+<text x="240.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">5</text>
+<rect x="266.0" y="319.6" width="32.0" height="70.4" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="282.0" y="312.6" class="t t-b" text-anchor="middle" style="font-size:14px">16</text>
+<text x="282.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">6</text>
+<rect x="308.0" y="284.4" width="32.0" height="105.6" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="324.0" y="277.4" class="t t-b" text-anchor="middle" style="font-size:14px">24</text>
+<text x="324.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">7</text>
+<rect x="350.0" y="249.2" width="32.0" height="140.8" rx="3" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="366.0" y="242.2" class="t t-b" text-anchor="middle" style="font-size:14px">32</text>
+<text x="366.0" y="409.0" class="t t-s" text-anchor="middle" style="font-size:13px">8</text>
+<text x="200.0" y="431.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">longitud</text>
+</svg></div><figcaption><b>Reducir y contar.</b> Arriba, cómo se reduce una palabra. Abajo, cuántas palabras reducidas hay de cada longitud: 1, 3, 4, 6, 8, 12, 16, 24, 32.</figcaption></figure><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El producto libre de grupos: combina generadores de ℤ/2 y ℤ/3 y mira crecer las palabras reducidas</h3></div><p class="hint">Teclea letras y mira cómo se reducen. El árbol tiene una rama por palabra reducida, hasta la longitud que elijas, y resalta el camino de la tuya. La lectura compara con lo que pasaría si <span class="math">a</span> y <span class="math">b</span> conmutaran.</p><style>
+[id="05-lab-4"] .cat5d-pal{display:flex;flex-wrap:wrap;gap:4px;align-items:center;min-height:34px}
+[id="05-lab-4"] .cat5d-l{font:700 .95rem var(--f-mono);border:1.5px solid var(--line);border-radius:6px;padding:3px 8px;background:var(--paper)}
+[id="05-lab-4"] .cat5d-l.g{border-color:var(--accent);color:var(--accent)}
+[id="05-lab-4"] .cat5d-l.h{border-color:var(--good);color:var(--good)}
+[id="05-lab-4"] svg{width:100%;height:auto;display:block;max-width:640px;margin:auto}
+</style>
+<div class="btns"><button type="button" data-l="a">Agregar a</button><button type="button" data-l="b">Agregar b</button><button type="button" data-l="c">Agregar b²</button><button type="button" id="cat5d-borrar">Quitar la última</button><button type="button" id="cat5d-vaciar">Palabra vacía</button><button type="button" id="cat5d-azar">Palabra al azar (otra semilla)</button></div>
+<div class="ctls"><label class="ctl">Longitud máxima del árbol <output id="cat5d-n-o"></output><input id="cat5d-n" type="range" min="1" max="8" step="1" value="5"></label></div>
+<p class="hint">Letras tecleadas:</p>
+<div class="cat5d-pal" id="cat5d-crudo"></div>
+<p class="hint">Palabra reducida:</p>
+<div class="cat5d-pal" id="cat5d-red"></div>
+<svg id="cat5d-svg" role="img" aria-label="Árbol radial de las palabras reducidas del producto libre de Z/2 y Z/3, con la palabra actual resaltada"></svg>
+<div class="readout texto" id="cat5d-out" aria-live="polite"></div></div><div class="prose"><h3>La suma directa</h3><p>En los grupos abelianos la historia cambia. La <b>suma directa</b> (<i>direct sum</i>) <span class="math">G\oplus H</span> es el grupo de pares, el mismo que el producto.</p></div><div class="enunciado enunciado-proposicion" id="cat05-suma-directa"><p class="enunciado-t"><b>Proposición 5.16</b> <span class="nombre">(la suma directa es el coproducto en Ab)</span></p><p>En <span class="math">\mathbf{Ab}</span>, con <span class="math">\iota_1(g)=(g,0)</span> e <span class="math">\iota_2(h)=(0,h)</span>, <span class="math">G\oplus H</span> es un coproducto de <span class="math">G</span> y <span class="math">H</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-suma-directa">Proposición 5.16</a></summary><p>Dadas <span class="math">f:G\to K</span>, <span class="math">k:H\to K</span> con <span class="math">K</span> abeliano, <span class="math">u(g,h)=f(g)+k(h)</span> es homomorfismo porque en <span class="math">K</span> se puede reordenar la suma, y cumple <span class="math">u\circ\iota_1=f</span>, <span class="math">u\circ\iota_2=k</span>. Toda <span class="math">u'</span> así cumple <span class="math">u'(g,h)=u'(\iota_1(g))+u'(\iota_2(h))=f(g)+k(h)</span>.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbf{Grp}</span> la suma directa <b>no</b> es el coproducto, y los conteos de homomorfismos de la galería lo muestran. Si <span class="math">\mathbb Z/6\cong\mathbb Z/2\oplus\mathbb Z/3</span> fuera el coproducto, habría tantos homomorfismos <span class="math">\mathbb Z/6\to S_3</span> como pares de homomorfismos desde <span class="math">\mathbb Z/2</span> y <span class="math">\mathbb Z/3</span>. Hay 6 de los primeros y <span class="math">4\cdot3=12</span> pares. El coproducto correcto es <span class="math">\mathbb Z/2*\mathbb Z/3</span>, infinito, con 12 homomorfismos a <span class="math">S_3</span>.</p></div><div class="enunciado enunciado-observacion" id="cat05-galeria-grupos"><p class="enunciado-t"><b>Observación 5.17</b> <span class="nombre">(La galería)</span></p><p><b>Grupos pequeños</b> (entraron en el <a href="03-funtores.html">cap. 3</a>): las cifras <span class="math">\lvert\operatorname{Hom}(\mathbb Z/6,S_3)\rvert=6</span>, <span class="math">\lvert\operatorname{Hom}(\mathbb Z/2,S_3)\rvert=4</span> y <span class="math">\lvert\operatorname{Hom}(\mathbb Z/3,S_3)\rvert=3</span> salen de la tabla de la galería.</p></div><div class="prose"><p>Entonces «el» coproducto no es una construcción fija: depende de la categoría. <span class="math">\mathbb Z/2</span> y <span class="math">\mathbb Z/3</span> tienen coproducto <span class="math">\mathbb Z/6</span> entre los abelianos y <span class="math">\mathbb Z/2*\mathbb Z/3</span> entre todos los grupos, porque en <span class="math">\mathbf{Ab}</span> los candidatos son menos.</p></div></section>
+<section><h2>En un orden parcial: el producto es el ínfimo y el coproducto el supremo</h2><div class="prose"><p>Un orden parcial (los órdenes están en <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/08-ordenes.html" target="_blank" rel="noopener">Lógica y conjuntos</a>) es una categoría con a lo sumo una flecha entre dos objetos. La unicidad de <span class="math">u</span> es entonces automática, y queda la existencia.</p></div><div class="enunciado enunciado-proposicion" id="cat05-orden"><p class="enunciado-t"><b>Proposición 5.18</b> <span class="nombre">(producto = ínfimo, coproducto = supremo)</span></p><p>En un orden parcial visto como categoría, <span class="math">p</span> es producto de <span class="math">a</span> y <span class="math">b</span> si y solo si <span class="math">p</span> es su <b>ínfimo</b> (<i>infimum</i>, o <i>meet</i>). Dualmente, el coproducto es el <b>supremo</b> (<i>supremum</i>, o <i>join</i>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-orden">Proposición 5.18</a></summary><p>Las proyecciones <span class="math">p\to a</span>, <span class="math">p\to b</span> dicen <span class="math">p\le a</span> y <span class="math">p\le b</span>. Un cono <span class="math">(x,f,g)</span> es un <span class="math">x</span> con <span class="math">x\le a</span> y <span class="math">x\le b</span>, y la flecha <span class="math">x\to p</span> dice <span class="math">x\le p</span>. La propiedad universal dice entonces que <span class="math">p</span> es cota inferior y que es mayor o igual que toda cota inferior: es el ínfimo. La unicidad de la flecha está garantizada. El caso del supremo es el dual.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\operatorname{Div}(12)</span> el ínfimo es el máximo común divisor y el supremo el mínimo común múltiplo: para 4 y 6 el producto es <span class="math">2</span> y el coproducto <span class="math">12</span>. El mcd aparece sin hacer cuentas con los números: basta mirar las flechas.</p></div><figure class="fig fig-esquema" id="05-diagrama-8"><div class="lienzo"><svg viewBox="0 0 400 580" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Diagrama de Hasse de los divisores de 12 con 4 y 6 marcados. Su producto es el ínfimo, 2, el mayor de los que dividen a ambos; 1 también divide a ambos pero pasa por 2. Su coproducto es el supremo, 12, el menor de los múltiplos comunes.">
+<defs><marker id="cat05-8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat05-8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker><marker id="cat05-8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<path d="M204.0 304.9 Q175.0 277.5 146.7 250.8" style="fill:none;stroke:var(--muted);stroke-width:1.6" marker-end="url(#cat05-8-muted)"/>
+<path d="M236.0 304.9 Q265.0 277.5 293.3 250.8" style="fill:none;stroke:var(--muted);stroke-width:1.6" marker-end="url(#cat05-8-muted)"/>
+<path d="M118.7 216.1 Q100.0 185.0 81.8 154.7" style="fill:none;stroke:var(--good);stroke-width:2.8" marker-end="url(#cat05-8-good)"/>
+<path d="M144.7 218.6 Q175.0 185.0 204.6 152.1" style="fill:none;stroke:var(--good);stroke-width:2.8" marker-end="url(#cat05-8-good)"/>
+<path d="M295.3 218.6 Q265.0 185.0 235.4 152.1" style="fill:none;stroke:var(--muted);stroke-width:1.6" marker-end="url(#cat05-8-muted)"/>
+<path d="M88.3 122.8 Q145.0 85.0 200.9 47.8" style="fill:none;stroke:var(--warm);stroke-width:2.8" marker-end="url(#cat05-8-warm)"/>
+<path d="M220.0 113.0 Q220.0 85.0 220.0 58.0" style="fill:none;stroke:var(--warm);stroke-width:2.8" marker-end="url(#cat05-8-warm)"/>
+<circle cx="220" cy="320" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="220.0" y="324.5" class="t t-b" text-anchor="middle" style="font-size:14px">1</text>
+<circle cx="130" cy="235" r="20" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.8"/>
+<text x="130.0" y="239.5" class="t t-b" text-anchor="middle" style="font-size:14px">2</text>
+<circle cx="310" cy="235" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="310.0" y="239.5" class="t t-b" text-anchor="middle" style="font-size:14px">3</text>
+<circle cx="70" cy="135" r="20" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8"/>
+<text x="70.0" y="139.5" class="t t-b" text-anchor="middle" style="font-size:14px">4</text>
+<circle cx="220" cy="135" r="20" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.8"/>
+<text x="220.0" y="139.5" class="t t-b" text-anchor="middle" style="font-size:14px">6</text>
+<circle cx="220" cy="35" r="20" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.8"/>
+<text x="220.0" y="39.5" class="t t-b" text-anchor="middle" style="font-size:14px">12</text>
+<text x="200.0" y="360.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">Una flecha a → b si a divide a b.</text>
+<rect x="40.0" y="375.0" width="320.0" height="92.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="200.0" y="403.0" class="t t-b" text-anchor="middle" style="font-size:14px">coproducto de 4 y 6 = 12</text>
+<text x="200.0" y="427.0" class="t t-s" text-anchor="middle" style="font-size:13px">el supremo (mcm): 4 → 12 ← 6</text>
+<text x="200.0" y="451.0" class="t t-s" text-anchor="middle" style="font-size:13px">todo múltiplo común recibe a 12</text>
+<rect x="40.0" y="478.0" width="320.0" height="92.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="200.0" y="506.0" class="t t-b" text-anchor="middle" style="font-size:14px">producto de 4 y 6 = 2</text>
+<text x="200.0" y="530.0" class="t t-s" text-anchor="middle" style="font-size:13px">el ínfimo (mcd): 4 ← 2 → 6</text>
+<text x="200.0" y="554.0" class="t t-s" text-anchor="middle" style="font-size:13px">todo divisor común divide a 2</text>
+</svg></div><figcaption><b>Productos y coproductos en un orden.</b> <span class="math">1</span> también es una cota inferior de 4 y 6, pero no la mayor: pasa por 2.</figcaption></figure><div class="prose"><p>Si dos elementos tienen varias cotas inferiores y ninguna es mayor que las demás, no hay ínfimo, y entonces tampoco producto. Los órdenes en que todo par tiene ínfimo y supremo se llaman <b>retículos</b> (<i>lattices</i>).</p></div></section>
+<section><h2>Productos y coproductos infinitos, y cuándo no existen</h2><div class="prose"><p>La definición sirve igual para una familia <span class="math">(A_i)_{i\in I}</span>: un producto <span class="math">\prod_iA_i</span> tiene una proyección <span class="math">\pi_i</span> por índice, y para toda familia <span class="math">f_i:X\to A_i</span> hay una única <span class="math">u</span> con <span class="math">\pi_i\circ u=f_i</span>. Con <span class="math">I=\varnothing</span> no hay condiciones: <span class="math">u:X\to\prod</span> es única para todo <span class="math">X</span>. Luego el <b>producto vacío es el objeto terminal</b> y, dualmente, el coproducto vacío es el inicial.</p><p>En <span class="math">\mathbf{Set}</span>, <span class="math">\prod_iA_i</span> son las funciones de elección <span class="math">i\mapsto a_i\in A_i</span>; que no sea vacío cuando todos los <span class="math">A_i</span> son no vacíos es el <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/12-axioma-de-eleccion.html" target="_blank" rel="noopener">axioma de elección</a>. En <span class="math">\mathbf{Grp}</span> también hay productos infinitos, componente a componente. En <span class="math">\mathbf{Top}</span> hay que elegir bien la topología: la de las «cajas» <span class="math">\prod_iU_i</span>, con todos los <span class="math">U_i</span> abiertos cualesquiera, <b>no</b> da el producto.</p></div><div class="enunciado enunciado-ejemplo" id="cat05-cajas"><p class="enunciado-t"><b>Ejemplo 5.19</b> <span class="nombre">(la topología de cajas no sirve)</span></p><p>En <span class="math">\mathbb R^{\mathbb N}</span> sea <span class="math">\Delta(t)=(t,t,t,\dots)</span>. Cada <span class="math">\pi_n\circ\Delta=\operatorname{id}</span> es continua, así que en el producto <span class="math">\Delta</span> debe ser continua. Con la topología de cajas, <span class="math">\prod_n(-\tfrac1n,\tfrac1n)</span> es abierto, pero su preimagen es <span class="math">\bigcap_n(-\tfrac1n,\tfrac1n)=\{0\}</span>, que no es abierto en <span class="math">\mathbb R</span>. La topología producto pide que solo finitos <span class="math">U_i</span> sean distintos del total, y entonces las preimágenes son intersecciones finitas.</p></div><div class="prose"><p>Y a veces no existe nada. Tres casos, con sus demostraciones.</p></div><div class="enunciado enunciado-teorema" id="cat05-sin-finitos"><p class="enunciado-t"><b>Teorema 5.20</b> <span class="nombre">(los grupos finitos no tienen todos los coproductos)</span></p><p>En la categoría de grupos finitos no existe el coproducto de <span class="math">\mathbb Z/2</span> y <span class="math">\mathbb Z/2</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-sin-finitos">Teorema 5.20</a></summary><p>Supón que <span class="math">(P,i_1,i_2)</span> lo es. El grupo <b>diedral</b> (<i>dihedral</i>) <span class="math">D_n</span>, de orden <span class="math">2n</span>, se genera con dos reflexiones <span class="math">s</span> y <span class="math">sr</span>. Los homomorfismos <span class="math">1\mapsto s</span> y <span class="math">1\mapsto sr</span> desde <span class="math">\mathbb Z/2</span> dan <span class="math">h:P\to D_n</span>. Su imagen contiene <span class="math">s</span> y <span class="math">sr</span>, y por tanto <span class="math">r=s(sr)</span>: es todo <span class="math">D_n</span>. Así <span class="math">\lvert P\rvert\ge2n</span> para todo <span class="math">n\ge3</span>, imposible si <span class="math">P</span> es finito.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbf{Grp}</span> sí existe: es el producto libre <span class="math">\mathbb Z/2*\mathbb Z/2</span>, el diedral infinito. Para los productos: en los conjuntos finitos no hay un producto de una cantidad numerable de copias de <span class="math">\{0,1\}</span>, porque sus puntos, las flechas <span class="math">1\to P</span>, serían las sucesiones de ceros y unos, que no son numerables. En los cuerpos, <span class="math">\mathbb F_2\times\mathbb F_3</span> no existe: un morfismo de cuerpos <span class="math">K\to\mathbb F_2</span> obliga a que <span class="math">K</span> tenga característica 2, y <span class="math">K\to\mathbb F_3</span> a que tenga característica 3, así que no hay ni un solo cono.</p></div><figure class="fig fig-comparacion" id="05-diagrama-9"><div class="lienzo"><svg viewBox="0 0 400 620" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Tres maneras de que un producto o coproducto no exista, en tres paneles apilados. Primero: en los grupos finitos no hay coproducto de Z dos y Z dos, porque tendría que cubrir todos los grupos diedrales, de orden 6, 8, 10 y así sin límite. Segundo: en los conjuntos finitos no hay producto de infinitas copias de un conjunto de dos elementos, porque sus puntos serían no numerables. Tercero: en los cuerpos no hay producto de F dos y F tres, porque ningún cuerpo tiene morfismos a ambos.">
+<defs><marker id="cat05-9-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10.0" y="8.0" width="380.0" height="260.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="33.0" class="t t-b" text-anchor="middle" style="font-size:14px">Grupos finitos</text>
+<text x="200.0" y="55.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">ℤ/2 ⊔ ℤ/2 no existe</text>
+<circle cx="200" cy="90" r="20" style="fill:var(--card);stroke:var(--warm);stroke-width:1.8"/>
+<text x="200.0" y="94.5" class="t t-b" text-anchor="middle" style="font-size:14px">P</text>
+<circle cx="100" cy="170" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="100.0" y="174.5" class="t t-b" text-anchor="middle" style="font-size:14px">D₃</text>
+<path d="M182.8 103.7 Q150.0 130.0 118.0 155.6" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat05-9-warm)"/>
+<circle cx="200" cy="170" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="200.0" y="174.5" class="t t-b" text-anchor="middle" style="font-size:14px">D₄</text>
+<path d="M200.0 112.0 Q200.0 130.0 200.0 147.0" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat05-9-warm)"/>
+<circle cx="300" cy="170" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="300.0" y="174.5" class="t t-b" text-anchor="middle" style="font-size:14px">D₅</text>
+<path d="M217.2 103.7 Q250.0 130.0 282.0 155.6" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat05-9-warm)"/>
+<text x="200.0" y="222.0" class="t t-s" text-anchor="middle" style="font-size:13px">P cubriría cada Dₙ, de orden 2n:</text>
+<text x="200.0" y="244.0" class="t t-s" text-anchor="middle" style="font-size:13px">|P| ≥ 2n para todo n</text>
+<rect x="10.0" y="276.0" width="380.0" height="120.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="301.0" class="t t-b" text-anchor="middle" style="font-size:14px">Conjuntos finitos</text>
+<text x="200.0" y="323.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">2 × 2 × 2 × ⋯ no existe</text>
+<text x="200.0" y="352.0" class="t t-s" text-anchor="middle" style="font-size:13px">Un punto de P por cada sucesión de ceros</text>
+<text x="200.0" y="374.0" class="t t-s" text-anchor="middle" style="font-size:13px">y unos: no caben en un conjunto finito.</text>
+<rect x="10.0" y="404.0" width="380.0" height="208.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="429.0" class="t t-b" text-anchor="middle" style="font-size:14px">Cuerpos</text>
+<text x="200.0" y="451.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">𝔽₂ × 𝔽₃ no existe</text>
+<circle cx="200" cy="485" r="20" style="fill:var(--card);stroke:var(--warm);stroke-width:1.8"/>
+<text x="200.0" y="489.5" class="t t-b" text-anchor="middle" style="font-size:14px">K</text>
+<circle cx="100" cy="550" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="100.0" y="554.5" class="t t-b" text-anchor="middle" style="font-size:14px">𝔽₂</text>
+<circle cx="300" cy="550" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="300.0" y="554.5" class="t t-b" text-anchor="middle" style="font-size:14px">𝔽₃</text>
+<path d="M181.6 497.0 Q150.0 517.5 119.3 537.5" style="fill:none;stroke:var(--warm);stroke-width:1.8" stroke-dasharray="6 5" marker-end="url(#cat05-9-warm)"/>
+<path d="M218.4 497.0 Q250.0 517.5 280.7 537.5" style="fill:none;stroke:var(--warm);stroke-width:1.8" stroke-dasharray="6 5" marker-end="url(#cat05-9-warm)"/>
+<text x="200.0" y="598.0" class="t t-s" text-anchor="middle" style="font-size:13px">K tendría característica 2 y 3 a la vez.</text>
+</svg></div><figcaption><b>Tres maneras de no existir.</b> Falta tamaño, faltan puntos o no hay candidatos.</figcaption></figure><div class="prose"><p>¿Podría una categoría <b>pequeña</b> tener todos los productos? Sí, pero solo si es un <b>preorden</b> (<i>preorder</i>).</p></div><div class="enunciado enunciado-teorema" id="cat05-freyd"><p class="enunciado-t"><b>Teorema 5.21</b> <span class="nombre">(Freyd: pequeña y completa en productos implica preorden)</span></p><p>Si <span class="math">\mathcal C</span> es pequeña y tiene todos los productos indexados por conjuntos, entre dos objetos hay a lo sumo una flecha.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-freyd">Teorema 5.21</a></summary><p>Supón <span class="math">f\ne g:A\to B</span> y sea <span class="math">I</span> el conjunto de todas las flechas de <span class="math">\mathcal C</span>. Sea <span class="math">P=\prod_{i\in I}B</span>. Las familias con cada componente igual a <span class="math">f</span> o a <span class="math">g</span> dan flechas distintas <span class="math">A\to P</span>, así que <span class="math">\lvert\operatorname{Hom}(A,P)\rvert\ge2^{\lvert I\rvert}</span>. Pero <span class="math">\operatorname{Hom}(A,P)\subseteq I</span>, y por Cantor <span class="math">2^{\lvert I\rvert}&gt;\lvert I\rvert</span>: contradicción.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Antes de leer más, prueba el buscador. Arranca en una categoría nueva, con una flecha de más. También son nuevos el orden de cinco objetos y el preorden; en el triángulo del <a href="01-categorias.html">cap. 1</a> todavía no se ha calculado ningún producto, y <span class="math">\operatorname{Div}(12)</span>, ya resuelta, sirve de control.</p></div><div class="lab" id="05-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Hay producto? En una categoría finita dibujada, elige dos objetos y el laboratorio busca el candidato o el contraejemplo</h3></div><p class="hint">Toca objetos para elegir <span class="math">A</span>, <span class="math">B</span> y un candidato <span class="math">P</span> con sus proyecciones. Si <span class="math">P</span> no sirve, la lectura muestra el objeto de prueba <span class="math">X</span> y el par de flechas que lo refutan, con cuántas flechas <span class="math">u</span> aparecen. El botón «Buscar» recorre toda la categoría. Predice antes de pulsarlo.</p><style>
+[id="05-lab-5"] select{font:600 .9rem var(--f-mono);padding:4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);max-width:100%}
+[id="05-lab-5"] .cat5e-sel{display:flex;flex-wrap:wrap;gap:8px 16px;font:500 .9rem var(--f-display)}
+</style>
+<div class="opciones"><label>Categoría
+  <select id="cat5e-cat">
+    <option value="extra" selected>Con una flecha de más</option>
+    <option value="cotas">Un orden de cinco objetos</option>
+    <option value="gemelos">Un preorden con isomorfos</option>
+    <option value="tri">El triángulo 𝒯</option>
+    <option value="div12">Div(12)</option>
+  </select></label></div>
+<div class="btns" id="cat5e-modo"><button type="button" data-m="A" aria-pressed="false">Tocar elige A</button><button type="button" data-m="B" aria-pressed="false">Tocar elige B</button><button type="button" data-m="P" aria-pressed="true">Tocar elige el candidato P</button></div>
+<svg id="cat5e-svg" role="group" aria-label="Categoría finita dibujada; toca los objetos para elegir A, B y el candidato a producto"></svg>
+<div class="cat5e-sel" id="cat5e-proy"></div>
+<div class="btns"><button type="button" id="cat5e-buscar">Buscar en toda la categoría</button></div>
+<div class="readout texto" id="cat5e-out" aria-live="polite"></div>
+<p class="hint">Toca un objeto para elegirlo. Para el candidato P, elige también sus dos proyecciones. Las identidades no se dibujan y hay una por objeto. En los órdenes solo se dibujan las flechas directas del diagrama de Hasse; las compuestas también existen.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Construir el producto y el coproducto en Python y contar las flechas que conmutan</h3></div><p>En la carpeta <code>categorias</code> del <a href="01-categorias.html">cap. 1</a>, con el entorno activado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda este programa como <code>productos.py</code> junto a <code>catfin.py</code> y ejecútalo con <code>python productos.py</code>. Las funciones entre conjuntos finitos son diccionarios; el programa cuenta <b>por fuerza bruta</b> todas las funciones que hacen conmutar los triángulos, y al final busca productos en una categoría de <code>catfin</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln">from catfin import divisores, triangulo</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")  # catfin usa «→»</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def funciones(X, Y):</span>
+<span class="ln">    """Todas las funciones X → Y, como diccionarios."""</span>
+<span class="ln">    for valores in product(Y, repeat=len(X)):</span>
+<span class="ln">        yield dict(zip(X, valores))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def producto(A, B):</span>
+<span class="ln">    P = [(a, b) for a in A for b in B]</span>
+<span class="ln">    return P, {p: p[0] for p in P}, {p: p[1] for p in P}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def par(f, g):</span>
+<span class="ln">    """⟨f, g⟩ : X → A×B."""</span>
+<span class="ln">    return {x: (f[x], g[x]) for x in f}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def coproducto(A, B):</span>
+<span class="ln">    S = [(1, a) for a in A] + [(2, b) for b in B]</span>
+<span class="ln">    return S, {a: (1, a) for a in A}, {b: (2, b) for b in B}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def copar(f, g):</span>
+<span class="ln">    """[f, g] : A+B → Y."""</span>
+<span class="ln">    return {**{(1, a): y for a, y in f.items()}, **{(2, b): y for b, y in g.items()}}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def tras(g, f):</span>
+<span class="ln">    """La composición g ∘ f."""</span>
+<span class="ln">    return {x: g[f[x]] for x in f}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">A, B, X, Y = [1, 2, 3], ["x", "y"], ["s", "t"], [0, 1]</span>
+<span class="ln">P, p1, p2 = producto(A, B)</span>
+<span class="ln">S, i1, i2 = coproducto(A, B)</span>
+<span class="ln">print("|AxB| =", len(P), " |A+B| =", len(S))</span>
+<span class="ln"></span>
+<span class="ln">f, g = {"s": 1, "t": 3}, {"s": "y", "t": "x"}</span>
+<span class="ln">u = par(f, g)</span>
+<span class="ln">print("&lt;f, g&gt; =", u)</span>
+<span class="ln">buenas = [h for h in funciones(X, P) if tras(p1, h) == f and tras(p2, h) == g]</span>
+<span class="ln">print("funciones X -&gt; AxB:", len(P) ** len(X), "; hacen conmutar:", len(buenas), buenas == [u])</span>
+<span class="ln"></span>
+<span class="ln">h, k = {1: 0, 2: 1, 3: 1}, {"x": 1, "y": 0}</span>
+<span class="ln">v = copar(h, k)</span>
+<span class="ln">buenas = [w for w in funciones(S, Y) if tras(w, i1) == h and tras(w, i2) == k]</span>
+<span class="ln">print("funciones A+B -&gt; Y:", len(Y) ** len(S), "; hacen conmutar:", len(buenas), buenas == [v])</span>
+<span class="ln"></span>
+<span class="ln"># para TODOS los pares (f, g), no solo para uno</span>
+<span class="ln">todos = all(sum(tras(p1, w) == f and tras(p2, w) == g for w in funciones(X, P)) == 1</span>
+<span class="ln">            for f in funciones(X, A) for g in funciones(X, B))</span>
+<span class="ln">print("unicidad para los", len(A) ** len(X) * len(B) ** len(X), "pares (f, g):", todos)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def productos(c, a, b):</span>
+<span class="ln">    """Todos los (P, p, q) que son producto de a y b en la categoría finita c."""</span>
+<span class="ln">    def sirve(P, p, q):</span>
+<span class="ln">        return all(sum(c.comp[p, w] == f and c.comp[q, w] == g for w in c.hom(X, P)) == 1</span>
+<span class="ln">                   for X in c.objetos for f in c.hom(X, a) for g in c.hom(X, b))</span>
+<span class="ln">    return [(P, p, q) for P in c.objetos for p in c.hom(P, a) for q in c.hom(P, b) if sirve(P, p, q)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("Div(12), 4 y 6:", productos(divisores(12), 4, 6))</span>
+<span class="ln">print("triángulo, A y B:", productos(triangulo(), "A", "B"))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 71 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La salida es:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">|AxB| = 6  |A+B| = 5</span>
+<span class="ln">&lt;f, g&gt; = {'s': (1, 'y'), 't': (3, 'x')}</span>
+<span class="ln">funciones X -&gt; AxB: 36 ; hacen conmutar: 1 True</span>
+<span class="ln">funciones A+B -&gt; Y: 32 ; hacen conmutar: 1 True</span>
+<span class="ln">unicidad para los 36 pares (f, g): True</span>
+<span class="ln">Div(12), 4 y 6: [(2, '2→4', '2→6')]</span>
+<span class="ln">triángulo, A y B: [('A', 'id_A', 'f')]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Qué observar: de las 36 funciones posibles exactamente una conmuta, y es la que se arma con las dos componentes; la flecha única queda determinada por <span class="math">f</span> y <span class="math">g</span> y por ninguna otra cosa. En el triángulo del <a href="01-categorias.html">cap. 1</a> el producto de <span class="math">A</span> y <span class="math">B</span> es <span class="math">A</span> mismo: cambia <code>"A", "B"</code> por <code>"B", "C"</code> y predice antes de correrlo.</p></div></section>
+<section><h2>Objetos cero y categorías con biproductos: los espacios vectoriales</h2><div class="prose"><p>Un <b>objeto cero</b> (<i>zero object</i>) <span class="math">0</span> es a la vez inicial y terminal. Entonces entre cada par de objetos hay una flecha distinguida <span class="math">0_{AB}:A\to0\to B</span>. <span class="math">\mathbf{Set}</span> no tiene cero (su inicial es <span class="math">\varnothing</span> y su terminal un punto); <span class="math">\mathbf{Grp}</span>, <span class="math">\mathbf{Ab}</span> y <span class="math">\mathbf{Vect}_K</span> sí.</p></div><div class="enunciado enunciado-definicion" id="cat05-biproducto"><p class="enunciado-t"><b>Definición 5.22</b> <span class="nombre">(biproducto)</span></p><p>En una categoría con objeto cero, un <b>biproducto</b> (<i>biproduct</i>) de <span class="math">A</span> y <span class="math">B</span> es un objeto <span class="math">A\oplus B</span> con <span class="math">\iota_1,\iota_2,\pi_1,\pi_2</span> tal que <span class="math">(A\oplus B,\pi_1,\pi_2)</span> es producto, <span class="math">(A\oplus B,\iota_1,\iota_2)</span> es coproducto, <span class="math">\pi_i\circ\iota_i=\operatorname{id}</span> y <span class="math">\pi_j\circ\iota_i=0</span> si <span class="math">i\ne j</span>.</p></div><div class="enunciado enunciado-teorema" id="cat05-vect"><p class="enunciado-t"><b>Teorema 5.23</b> <span class="nombre">(en Vect la suma directa es biproducto)</span></p><p>En <span class="math">\mathbf{Vect}_K</span>, <span class="math">V\oplus W</span> con <span class="math">\iota_1(v)=(v,0)</span>, <span class="math">\iota_2(w)=(0,w)</span> y las proyecciones es un biproducto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-vect">Teorema 5.23</a></summary><p>Producto: <span class="math">\langle f,g\rangle(x)=(fx,gx)</span> es lineal y única, como en (a) del <a class="ref" href="#cat05-mundos">Teorema 5.7</a>. Coproducto: dadas lineales <span class="math">f:V\to Z</span>, <span class="math">g:W\to Z</span>, la aplicación <span class="math">[f,g](v,w)=fv+gw</span> es lineal, cumple <span class="math">[f,g]\circ\iota_1=f</span> y <span class="math">[f,g]\circ\iota_2=g</span>, y es la única porque <span class="math">(v,w)=\iota_1(v)+\iota_2(w)</span>. Las ecuaciones de <span class="math">\pi_j\circ\iota_i</span> se leen de las fórmulas.</p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-arquitectura" id="05-diagrama-10"><div class="lienzo"><svg viewBox="0 0 400 530" style="display:block;width:100%;max-width:520px;margin:0 auto" role="img" aria-label="Arriba, el biproducto V más W en espacios vectoriales: dos inclusiones y dos proyecciones que cumplen que proyectar tras incluir en el mismo sumando es la identidad y en sumandos distintos es cero. Abajo, una flecha de A uno más A dos a B uno más B dos queda descrita por una matriz de cuatro flechas.">
+<defs><marker id="cat05-10-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker><marker id="cat05-10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker></defs>
+<text x="200.0" y="20.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">A la vez producto y coproducto</text>
+<circle cx="40" cy="110" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="40.0" y="114.5" class="t t-b" text-anchor="middle" style="font-size:14px">V</text>
+<circle cx="200" cy="110" r="34" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="200.0" y="114.5" class="t t-b" text-anchor="middle" style="font-size:14px">V⊕W</text>
+<circle cx="360" cy="110" r="20" style="fill:var(--card);stroke:var(--ink);stroke-width:1.8"/>
+<text x="360.0" y="114.5" class="t t-b" text-anchor="middle" style="font-size:14px">W</text>
+<path d="M60.1 101.0 Q120.0 74.0 166.3 94.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-10-good)"/>
+<text x="120.0" y="78.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">ι₁</text>
+<path d="M166.3 125.2 Q120.0 146.0 61.0 119.4" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat05-10-accent)"/>
+<text x="120.0" y="146.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₁</text>
+<path d="M339.9 101.0 Q280.0 74.0 233.7 94.8" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat05-10-good)"/>
+<text x="280.0" y="78.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">ι₂</text>
+<path d="M233.7 125.2 Q280.0 146.0 339.0 119.4" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat05-10-accent)"/>
+<text x="280.0" y="146.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">π₂</text>
+<text x="115.0" y="195.0" class="t t-b" text-anchor="middle" style="font-size:14px">π₁ ∘ ι₁ = id</text>
+<text x="285.0" y="195.0" class="t t-b" text-anchor="middle" style="font-size:14px">π₂ ∘ ι₂ = id</text>
+<text x="115.0" y="223.0" class="t t-b" text-anchor="middle" style="font-size:14px">π₁ ∘ ι₂ = 0</text>
+<text x="285.0" y="223.0" class="t t-b" text-anchor="middle" style="font-size:14px">π₂ ∘ ι₁ = 0</text>
+<rect x="40.0" y="250.0" width="320.0" height="272.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="277.0" class="t t-b" text-anchor="middle" style="font-size:14px">h : A₁⊕A₂ → B₁⊕B₂</text>
+<text x="200.0" y="301.0" class="t t-s" text-anchor="middle" style="font-size:13px">hᵢⱼ = πᵢ ∘ h ∘ ιⱼ : Aⱼ → Bᵢ</text>
+<rect x="117.0" y="316.0" width="80.0" height="50.0" rx="6" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="157.0" y="347.0" class="t t-b" text-anchor="middle" style="font-size:14px">h₁₁</text>
+<rect x="203.0" y="316.0" width="80.0" height="50.0" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="243.0" y="347.0" class="t t-b" text-anchor="middle" style="font-size:14px">h₁₂</text>
+<rect x="117.0" y="374.0" width="80.0" height="50.0" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="157.0" y="405.0" class="t t-b" text-anchor="middle" style="font-size:14px">h₂₁</text>
+<rect x="203.0" y="374.0" width="80.0" height="50.0" rx="6" style="fill:var(--good-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="243.0" y="405.0" class="t t-b" text-anchor="middle" style="font-size:14px">h₂₂</text>
+<text x="200.0" y="464.0" class="t t-s" text-anchor="middle" style="font-size:13px">columnas: el coproducto (de dónde sale)</text>
+<text x="200.0" y="488.0" class="t t-s" text-anchor="middle" style="font-size:13px">filas: el producto (a dónde llega)</text>
+</svg></div><figcaption><b>Biproducto y matrices.</b> Las cuatro ecuaciones y la forma que toma una flecha entre biproductos.</figcaption></figure><div class="prose"><p>Como <span class="math">A_1\oplus A_2</span> es coproducto, una flecha que sale de él se determina por sus restricciones; como <span class="math">B_1\oplus B_2</span> es producto, una que llega se determina por sus componentes. Luego <span class="math">h:A_1\oplus A_2\to B_1\oplus B_2</span> equivale a la <b>matriz</b> de las cuatro flechas <span class="math">h_{ij}=\pi_i\circ h\circ\iota_j:A_j\to B_i</span>. En <span class="math">\mathbf{Vect}_K</span> la composición es el producto de matrices: como <span class="math">\iota_1\circ\pi_1+\iota_2\circ\pi_2=\operatorname{id}</span>,</p><div class="math-display" id="eq:cat05-matrices">\begin{aligned}(k\circ h)_{il}&amp;=\pi_i\circ k\circ h\circ\iota_l\\ &amp;=\sum_{j}(\pi_i\circ k\circ\iota_j)\\ &amp;\qquad\circ(\pi_j\circ h\circ\iota_l)\\ &amp;=\sum_{j}k_{ij}\circ h_{jl}.\end{aligned}\tag{5.3}</div><p>También la suma de aplicaciones se reconstruye solo con flechas: <span class="math">f+g=[\operatorname{id},\operatorname{id}]\circ(f\oplus g)\circ\langle\operatorname{id},\operatorname{id}\rangle</span>, porque envía <span class="math">x</span> a <span class="math">(x,x)</span>, luego a <span class="math">(fx,gx)</span> y por fin a <span class="math">fx+gx</span>.</p><p>Haya o no biproductos, cuando hay objeto cero, productos y coproductos existe una flecha canónica <span class="math">G+H\to G\times H</span>: la de matriz con identidades en la diagonal y ceros fuera. En <span class="math">\mathbf{Grp}</span>, para <span class="math">\mathbb Z/2</span> y <span class="math">\mathbb Z/3</span> es <span class="math">\mathbb Z/2*\mathbb Z/3\to\mathbb Z/6</span>: sobreyectiva y no iso, porque el dominio es infinito y el codominio no. (Si un factor es el grupo trivial, sí es iso.) Tener biproductos es pedir que esa flecha sea iso. Con infinitos sumandos la igualdad se rompe incluso en <span class="math">\mathbf{Vect}_K</span>: la suma directa <span class="math">\bigoplus_{\mathbb N}K</span> son las sucesiones con finitos términos no nulos y es el coproducto; el producto <span class="math">K^{\mathbb N}</span> son todas. La sucesión constante <span class="math">1</span> está en una y no en la otra.</p></div></section>
+<section><h2>Los tipos producto y suma de un lenguaje (los tipos algebraicos están en Lenguajes de programación)</h2><div class="prose"><p>Los lenguajes llaman a estas construcciones por otros nombres. Un <b>tipo producto</b> es un par, una tupla, un registro o una <code>struct</code>; un <b>tipo suma</b> es un <code>enum</code> con datos, un <code>Either</code>, una unión etiquetada (<i>tagged union</i>). La tabla es la de los <a href="https://aaramirez.github.io/lenguajes-de-programacion/11-tipos-algebraicos-y-subtipos.html" target="_blank" rel="noopener">tipos algebraicos</a>:</p><div class="tbl"><table><thead><tr><th>Tipo</th><th>Haskell y Rust</th><th>Construir y consumir</th></tr></thead><tbody><tr><td><span class="math">A\times B</span></td><td><code>(a, b)</code> · <code>(A, B)</code></td><td><span class="math">\langle f,g\rangle</span> · <code>fst</code>, <code>snd</code></td></tr><tr><td><span class="math">A+B</span></td><td><code>Either</code> · <code>Result</code></td><td><code>Left</code>, <code>Right</code> · <span class="math">[f,g]</span></td></tr><tr><td><span class="math">1</span></td><td><code>()</code> · <code>()</code></td><td>un valor · nada</td></tr><tr><td><span class="math">0</span></td><td><code>Void</code> · <code>Infallible</code></td><td>imposible · <code>absurd</code></td></tr></tbody></table></div><p>El nombre «algebraico» viene de que los tamaños se suman y multiplican: con <span class="math">\lvert A\rvert=3</span> y <span class="math">\lvert B\rvert=2</span>, <span class="math">\lvert A\times B\rvert=6</span> y <span class="math">\lvert A+B\rvert=5</span>. Algunas leyes del álgebra son isomorfismos de <span class="math">\mathbf{Set}</span> y de <span class="math">\mathbf{Tip}</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat05-distributiva"><p class="enunciado-t"><b>Proposición 5.24</b> <span class="nombre">(distributividad en Set y Tip)</span></p><p><span class="math">A\times(B+C)\cong(A\times B)+(A\times C)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat05-distributiva">Proposición 5.24</a></summary><p>De izquierda a derecha: <code>(a, Left b)</code> va a <code>Left (a, b)</code> y <code>(a, Right c)</code> a <code>Right (a, c)</code>. De derecha a izquierda: <code>Left (a, b)</code> va a <code>(a, Left b)</code> y <code>Right (a, c)</code> a <code>(a, Right c)</code>. Las dos son totales y componerlas en cualquier orden devuelve el valor inicial caso por caso.</p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>No es general: en <span class="math">\mathbf{Vect}_K</span> con <span class="math">\oplus</span> como producto y coproducto, <span class="math">\dim A\oplus(B\oplus C)=a+b+c</span> y <span class="math">\dim(A\oplus B)\oplus(A\oplus C)=2a+b+c</span>. Una categoría con productos y coproductos donde esta ley vale se llama <b>distributiva</b>.</p><p>En <span class="math">\mathbf{Tip}</span> la propiedad universal es un contrato de refactorización: si una función devuelve un par, da lo mismo calcular dos funciones por separado, porque solo hay una forma de juntarlas. Y el <code>match</code> obliga a tratar cada caso de la suma, que es la otra mitad del mismo contrato.</p></div><div class="ml"><b>En la práctica</b><p>Rust usa <code>Option</code> y <code>Result</code> como sumas, y su operador <code>?</code> propaga el caso de error. TypeScript modela sumas con <a href="https://www.typescriptlang.org/docs/handbook/2/narrowing.html" target="_blank" rel="noopener">uniones discriminadas</a>, que estrechan el tipo según una etiqueta. En Lean, la biblioteca mathlib define las propiedades universales con los nombres <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Shapes/BinaryProducts/BinaryFan.html" target="_blank" rel="noopener"><code>CategoryTheory.Limits.BinaryFan</code></a> para los conos, y <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Shapes/BinaryProducts/BinaryProducts.html" target="_blank" rel="noopener"><code>prod.lift</code> y <code>coprod.desc</code></a> para <span class="math">\langle f,g\rangle</span> y <span class="math">[f,g]</span>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cat05-ej1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En <span class="math">\operatorname{Div}(12)</span>, calcula el producto y el coproducto de <span class="math">3</span> y <span class="math">4</span>, de <span class="math">2</span> y <span class="math">6</span>, y di cuál es el objeto terminal.</p></div><details class="pista"><summary>Pista</summary><p>Producto es el mcd, coproducto el mcm.</p></details><details class="solucion"><summary>Solución</summary><p>De <span class="math">3</span> y <span class="math">4</span>: producto <span class="math">1</span>, coproducto <span class="math">12</span>. De <span class="math">2</span> y <span class="math">6</span>: producto <span class="math">2</span>, coproducto <span class="math">6</span>. El terminal es <span class="math">12</span>, que es el producto vacío.</p></details><div class="ejercicio" id="cat05-ej2"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">X</span> de 4 elementos, <span class="math">A=\{1,2,3\}</span> y <span class="math">B=\{x,y\}</span>, ¿cuántas funciones <span class="math">X\to A\times B</span> hay? Comprueba <a class="ref" href="#eq:cat05-hom">(5.2)</a> contando los pares.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\lvert\operatorname{Hom}(X,Y)\rvert=\lvert Y\rvert^{\lvert X\rvert}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">6^4=1296</span>, y <span class="math">3^4\cdot2^4=81\cdot16=1296</span>. Cada función corresponde a un solo par.</p></details><div class="ejercicio" id="cat05-ej3"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que si <span class="math">1</span> es terminal, <span class="math">(A,\operatorname{id}_A,!_A)</span> es un producto de <span class="math">A</span> y <span class="math">1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Dados <span class="math">f:X\to A</span> y <span class="math">g:X\to1</span>, ¿qué puede ser <span class="math">g</span>?</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">!_A:A\to1</span> la única flecha. Como <span class="math">1</span> es terminal, <span class="math">g=!_X</span>. La flecha <span class="math">u=f</span> cumple <span class="math">\operatorname{id}\circ u=f</span> y <span class="math">!_A\circ f=!_X</span>. Cualquier <span class="math">u'</span> con <span class="math">\operatorname{id}\circ u'=f</span> es <span class="math">f</span>. Por el <a class="ref" href="#cat05-unicidad">Teorema 5.5</a>, <span class="math">A\times1\cong A</span>.</p></details><div class="ejercicio" id="cat05-ej4"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">(A\times B)\times C\cong A\times(B\times C)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Muestra que los dos son productos de la familia de tres objetos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(A\times B)\times C</span> con <span class="math">\pi_1\circ\pi_1</span>, <span class="math">\pi_2\circ\pi_1</span> y <span class="math">\pi_2</span> es un producto de <span class="math">A,B,C</span>: dadas <span class="math">f,g,h</span> desde <span class="math">X</span>, la única <span class="math">u</span> es <span class="math">\langle\langle f,g\rangle,h\rangle</span>, por aplicar dos veces la propiedad. Análogamente <span class="math">A\times(B\times C)</span>. Y un producto de una familia es único salvo único iso, con la misma demostración que para dos factores.</p></details><div class="ejercicio" id="cat05-ej5"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathbf{Set}</span>, ¿cuándo es sobreyectiva <span class="math">\pi_1:A\times B\to A</span>? Da un ejemplo donde no lo sea.</p></div><details class="pista"><summary>Pista</summary><p>Mira <span class="math">B=\varnothing</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Es sobreyectiva si y solo si <span class="math">B\ne\varnothing</span> o <span class="math">A=\varnothing</span>. Con <span class="math">B\ne\varnothing</span>, dado <span class="math">a</span> toma <span class="math">(a,b)</span>. Con <span class="math">B=\varnothing</span> y <span class="math">A\ne\varnothing</span>, <span class="math">A\times B=\varnothing</span> y no cubre <span class="math">A</span>. Las proyecciones no tienen por qué ser epimorfismos.</p></details><div class="ejercicio" id="cat05-ej6"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Reduce en <span class="math">\mathbb Z/2*\mathbb Z/3</span> la palabra <span class="math">a\,b\,a\,a\,b\,b\,a</span>. Después demuestra que hay <span class="math">3\cdot2^m</span> palabras reducidas de longitud <span class="math">2m+1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Las letras alternan entre <span class="math">a</span> y una de <span class="math">b,b^2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a\,b\,a\,a\,b\,b\,a\to a\,b\,b\,b\,a\to a\,a\to</span> vacía: es el neutro. Longitud <span class="math">2m+1</span> con alternancia: si empieza en <span class="math">a</span> hay <span class="math">m</span> posiciones de <span class="math">\{b,b^2\}</span>, <span class="math">2^m</span> palabras; si empieza en <span class="math">b</span> hay <span class="math">m+1</span> posiciones, <span class="math">2^{m+1}</span>. En total <span class="math">3\cdot2^m</span>. Para <span class="math">m=0,1,2,3</span> da <span class="math">3,6,12,24</span>.</p></details><div class="ejercicio" id="cat05-ej7"><p class="enunciado-t"><b>Ejercicio 5.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>El grupo de Klein <span class="math">V_4=\mathbb Z/2\times\mathbb Z/2</span> no es el coproducto de <span class="math">\mathbb Z/2</span> consigo mismo en <span class="math">\mathbf{Grp}</span>. Usa que <span class="math">\lvert\operatorname{Hom}(V_4,S_3)\rvert=10</span>.</p></div><details class="pista"><summary>Pista</summary><p>¿Cuántos pares de homomorfismos <span class="math">\mathbb Z/2\to S_3</span> hay?</p></details><details class="solucion"><summary>Solución</summary><p>Si fuera el coproducto, <span class="math">\lvert\operatorname{Hom}(V_4,S_3)\rvert=\lvert\operatorname{Hom}(\mathbb Z/2,S_3)\rvert^2=4^2=16\ne10</span>. Los 6 pares que faltan son los de dos transposiciones distintas, que no conmutan.</p></details><div class="ejercicio" id="cat05-ej8"><p class="enunciado-t"><b>Ejercicio 5.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en <span class="math">\mathbf{Ab}</span> la suma directa infinita <span class="math">\bigoplus_{n\in\mathbb N}\mathbb Z/2</span> es el coproducto y que <b>no</b> es isomorfa al producto <span class="math">\prod_{n}\mathbb Z/2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Cuenta cardinales.</p></details><details class="solucion"><summary>Solución</summary><p>Dados <span class="math">f_n:\mathbb Z/2\to K</span>, <span class="math">u(x)=\sum_nf_n(x_n)</span> es una suma finita (casi todos los <span class="math">x_n</span> son <span class="math">0</span>), es homomorfismo y cumple <span class="math">u\circ\iota_n=f_n</span>; es única porque los <span class="math">\iota_n(1)</span> generan. La suma directa es numerable (unión numerable de conjuntos finitos) y el producto tiene <span class="math">2^{\aleph_0}</span> elementos, no numerable: no hay biyección.</p></details><div class="ejercicio" id="cat05-ej9"><p class="enunciado-t"><b>Ejercicio 5.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que en una categoría con objeto cero y biproductos, <span class="math">[\operatorname{id},0]:A\oplus B\to A</span> coincide con <span class="math">\pi_1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa la unicidad del coproducto: ¿qué hacen ambas flechas tras <span class="math">\iota_1</span> y <span class="math">\iota_2</span>?</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\pi_1\circ\iota_1=\operatorname{id}</span> y <span class="math">\pi_1\circ\iota_2=0</span>, que son las ecuaciones que definen <span class="math">[\operatorname{id},0]</span>. Por unicidad en la propiedad del coproducto, <span class="math">\pi_1=[\operatorname{id},0]</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme una propiedad universal</h3></div><div class="code-copia"><pre><code>Elige una categoría concreta (conjuntos finitos, grupos pequeños, un orden dibujado o tipos) y dos objetos, y pídeme el producto o el coproducto. Yo daré el objeto y las flechas. Después dame un objeto de prueba con dos flechas y pídeme la flecha única. Corrige señalando si me falla la existencia o la unicidad.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de unicidad</h3></div><div class="code-copia"><pre><code>Te voy a pasar una demostración de que dos objetos con la misma propiedad universal son isomorfos. Comprueba que construyo las dos flechas con las propiedades correctas, que uso la unicidad para identificar cada composición con la identidad y que no supongo lo que quiero probar. Señala el primer error sin escribir la solución.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una propiedad universal describe un objeto por las flechas que todos los demás tienen hacia él (o desde él): se pide existencia y unicidad, y con eso queda determinado. El producto es el cono terminal, el coproducto su dual, y la misma frase produce el par ordenado, el producto de grupos, la topología producto, el ínfimo, el producto libre y los tipos de un lenguaje. Que exista es otra cosa, y depende de la categoría. <b>Un objeto definido por una propiedad universal queda determinado salvo un único isomorfismo.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos cosas pide la propiedad universal del producto?</summary><p>Para todo <span class="math">X</span> y todo par <span class="math">f,g</span>, que exista una flecha <span class="math">u</span> con <span class="math">\pi_1\circ u=f</span> y <span class="math">\pi_2\circ u=g</span>, y que sea la única.</p></details><details><summary>¿Por qué dos productos son isomorfos?</summary><p>Cada uno da una flecha única al otro; las composiciones respetan las proyecciones, igual que la identidad, así que son la identidad.</p></details><details><summary>¿Cuál es el coproducto de <span class="math">\mathbb Z/2</span> y <span class="math">\mathbb Z/3</span> en <span class="math">\mathbf{Ab}</span> y en <span class="math">\mathbf{Grp}</span>?</summary><p><span class="math">\mathbb Z/6</span> en <span class="math">\mathbf{Ab}</span> y el producto libre infinito <span class="math">\mathbb Z/2*\mathbb Z/3</span> en <span class="math">\mathbf{Grp}</span>.</p></details><details><summary>En un orden parcial, ¿qué son el producto y el coproducto?</summary><p>El ínfimo y el supremo.</p></details><details><summary>¿Qué es el producto de una familia vacía?</summary><p>El objeto terminal.</p></details><details><summary>¿Por qué la topología de cajas no da el producto infinito?</summary><p>La diagonal tiene componentes continuas y no es continua para ella.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una categoría extensiva y por qué las uniones disjuntas de <span class="math">\mathbf{Set}</span> se comportan mejor que los coproductos de grupos?<small>Pista: busca «extensive category coproducts pullback stable».</small></li><li>Si los dos lados de una unión de TypeScript comparten valores, como <code>'a' | 'b'</code> con <code>'b' | 'c'</code>, ¿sigue siendo un coproducto?<small>Pista: busca «tagged vs untagged union».</small></li><li>¿Cómo se prueba que un producto de compactos es compacto, y por qué usa el axioma de elección?<small>Pista: busca «Tychonoff theorem axiom of choice».</small></li><li>¿Qué es un álgebra libre y en qué se parece al producto libre?<small>Pista: busca «free algebra coproduct».</small></li><li>¿Qué son las categorías aditivas?<small>Pista: busca «additive category biproducts enriched over abelian groups».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Product_%28category_theory%29" target="_blank" rel="noopener">Product (category theory) <small>definición, ejemplos y el diagrama del producto, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Coproduct" target="_blank" rel="noopener">Coproduct <small>el dual en muchas categorías, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Universal_property" target="_blank" rel="noopener">Universal property <small>la noción general con flechas universales, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Free_product" target="_blank" rel="noopener">Free product <small>palabras reducidas y producto libre de grupos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Product_topology" target="_blank" rel="noopener">Product topology <small>la topología producto y su propiedad universal, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1612.09375" target="_blank" rel="noopener">Basic Category Theory, de Tom Leinster <small>libro de acceso libre con propiedades universales desde el primer capítulo, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1803.05316" target="_blank" rel="noopener">Seven Sketches in Compositionality, de Fong y Spivak <small>categorías aplicadas, con órdenes y productos, en inglés</small></a><a class="vid" href="https://hackage.haskell.org/package/base/docs/Data-Either.html" target="_blank" rel="noopener">Data.Either <small>el coproducto en la biblioteca de Haskell, en inglés</small></a><a class="vid" href="https://doc.rust-lang.org/std/result/" target="_blank" rel="noopener">std::result en Rust <small>el tipo suma para errores, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*CALC*/
+  const A=[1,2,3], B=['x','y'];
+  const P=[]; A.forEach(a=>B.forEach(b=>P.push([a,b])));
+  const nombreP=p=>'('+p[0]+', '+p[1]+')';
+  // todas las funciones de {0..n-1} en un conjunto de m elementos, como listas de índices
+  function funciones(n,m){let out=[[]];for(let i=0;i<n;i++){const s=[];out.forEach(f=>{for(let j=0;j<m;j++)s.push(f.concat(j));});out=s;}return out;}
+  // cuántas u: X → A×B cumplen π1∘u = f y π2∘u = g
+  function contarU(f,g){return funciones(f.length,P.length).filter(u=>u.every((p,i)=>P[p][0]===A[f[i]]&&P[p][1]===B[g[i]])).length;}
+  const par=(f,g)=>f.map((a,i)=>a*B.length+g[i]);
+  /*FIN*/
+  const D=diagramaCat($('#cat5a-svg'),{pre:'cat5a',w:420,h:300});
+  D.objetos=[{id:'X',x:210,y:36,t:'X',color:'--accent'},{id:'P',x:210,y:160,t:'A×B'},{id:'A',x:56,y:256,t:'A'},{id:'B',x:364,y:256,t:'B'}];
+  let f=[0,1,2],g=[0,1,0],u=par(f,g),manual=false;
+  const n=()=>+$('#cat5a-n').value;
+  function opciones(vals,sel){return vals.map((v,i)=>'<option value="'+i+'"'+(i===sel?' selected':'')+'>'+v+'</option>').join('');}
+  function pintar(){
+    const k=n();if(!manual)u=par(f,g);
+    const okF=[],okG=[];for(let i=0;i<k;i++){okF.push(P[u[i]][0]===A[f[i]]);okG.push(P[u[i]][1]===B[g[i]]);}
+    const t1=okF.every(Boolean),t2=okG.every(Boolean),bien=t1&&t2;
+    D.flechas=[{id:'f',a:'X',b:'A',t:'f',curva:34,color:t1?'--ink':'--warm'},{id:'g',a:'X',b:'B',t:'g',curva:-34,color:t2?'--ink':'--warm'},
+      {id:'p1',a:'P',b:'A',t:'π₁',color:t1?'--good':'--warm'},{id:'p2',a:'P',b:'B',t:'π₂',ladoTexto:-1,color:t2?'--good':'--warm'},
+      {id:'u',a:'X',b:'P',t:bien?'∃! u':'u',sep:27,color:bien?'--good':'--warm',guion:true,grosor:2.6}];
+    D.dibujar();
+    let h='';
+    for(let i=0;i<k;i++){
+      const et='x'+(i+1);
+      h+='<div class="cat5a-fila"><b>'+['x₁','x₂','x₃'][i]+'</b>'
+        +'<label>f <select data-q="f" data-i="'+i+'" aria-label="f de '+et+'">'+opciones(A,f[i])+'</select></label>'
+        +'<label>g <select data-q="g" data-i="'+i+'" aria-label="g de '+et+'">'+opciones(B,g[i])+'</select></label>'
+        +'<label>u <select data-q="u" data-i="'+i+'" aria-label="u de '+et+'">'+opciones(P.map(nombreP),u[i])+'</select></label>'
+        +'<span class="'+(okF[i]&&okG[i]?'cat5a-ok':'cat5a-mal')+'">'+(okF[i]&&okG[i]?'✓ π₁u = f, π₂u = g':'✗ falla '+(!okF[i]&&!okG[i]?'en los dos':!okF[i]?'π₁u = f':'π₂u = g'))+'</span></div>';
+    }
+    $('#cat5a-tabla').innerHTML=h;
+    const ff=f.slice(0,k),gg=g.slice(0,k),total=Math.pow(P.length,k),c=contarU(ff,gg);
+    $('#cat5a-out').innerHTML='<span class="big">|A × B| = 3 · 2 = 6</span>'
+      +'<span>De las 6'+['¹','²','³'][k-1]+' = '+total+' funciones X → A×B, las que hacen conmutar los dos triángulos son: <b>'+c+'</b>.</span>'
+      +'<span>Pares (f, g): 3'+['¹','²','³'][k-1]+' · 2'+['¹','²','³'][k-1]+' = '+(Math.pow(3,k)*Math.pow(2,k))+'. Hay tantos pares como funciones X → A×B.</span>'
+      +'<span class="'+(bien?'ok':'warn')+'">'+(bien?'Tu u es la flecha única ⟨f, g⟩: conmuta.':'Tu u no es la flecha única: algún triángulo no conmuta.')+'</span>';
+  }
+  $('#cat5a-tabla').addEventListener('change',e=>{const s=e.target,q=s.dataset.q,i=+s.dataset.i;if(!q)return;if(q==='f')f[i]=+s.value;else if(q==='g')g[i]=+s.value;else{manual=true;u[i]=+s.value;}pintar();
+    const nuevo=$('#cat5a-tabla').querySelector('select[data-q="'+q+'"][data-i="'+i+'"]');if(nuevo)nuevo.focus();});
+  $('#cat5a-n').addEventListener('change',pintar);
+  $('#cat5a-auto').addEventListener('click',()=>{manual=false;pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*CALC*/
+  const A=[1,2,3], B=['x','y'];
+  const P=[]; A.forEach(a=>B.forEach(b=>P.push([a,b])));
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  // Q: q[i] = par de proyecciones de la etiqueta i
+  function hacerQ(semilla,malo){
+    const r=mulberry32(semilla),q=P.map(p=>p.slice());
+    for(let i=q.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[q[i],q[j]]=[q[j],q[i]];}
+    if(malo)q[5]=q[0].slice();
+    return q;
+  }
+  function permutaciones(n){if(n===0)return [[]];const out=[];permutaciones(n-1).forEach(p=>{for(let i=0;i<=p.length;i++)out.push(p.slice(0,i).concat(n-1,p.slice(i)));});return out;}
+  const compatible=(u,q)=>u.every((k,i)=>P[k][0]===q[i][0]&&P[k][1]===q[i][1]);
+  const cuentaBiyecciones=q=>permutaciones(6).filter(u=>compatible(u,q)).length;
+  const canonica=q=>q.map(p=>P.findIndex(x=>x[0]===p[0]&&x[1]===p[1]));
+  /*FIN*/
+  const D=diagramaCat($('#cat5b-svg'),{pre:'cat5b',w:420,h:290});
+  D.objetos=[{id:'Q',x:210,y:40,t:'Q',color:'--accent'},{id:'P',x:210,y:165,t:'P'},{id:'A',x:56,y:246,t:'A'},{id:'B',x:364,y:246,t:'B'}];
+  let semilla=2026,q=hacerQ(semilla,false),u=[0,1,2,3,4,5];
+  const par=p=>'('+p[0]+', '+p[1]+')';
+  function pintar(){
+    const ok=q.map((p,i)=>P[u[i]][0]===p[0]&&P[u[i]][1]===p[1]),nok=ok.filter(Boolean).length,biy=new Set(u).size===6;
+    const todo=nok===6;
+    D.flechas=[{id:'q1',a:'Q',b:'A',t:'q₁',curva:34},{id:'q2',a:'Q',b:'B',t:'q₂',curva:-34},{id:'p1',a:'P',b:'A',t:'π₁'},{id:'p2',a:'P',b:'B',t:'π₂',ladoTexto:-1},
+      {id:'u',a:'Q',b:'P',t:todo?(biy?'u ≅':'u'):'u',sep:27,color:todo?'--good':'--warm',guion:true,grosor:2.6}];
+    D.dibujar();
+    $('#cat5b-tabla').innerHTML=q.map((p,i)=>'<div class="cat5b-fila '+(ok[i]?'si':'no')+'"><span>q'+'₁₂₃₄₅₆'[i]+' ↦ '+par(p)+'</span><label>u: <select data-i="'+i+'" aria-label="u de la etiqueta '+(i+1)+' de Q">'
+      +P.map((x,k)=>'<option value="'+k+'"'+(k===u[i]?' selected':'')+'>'+par(x)+'</option>').join('')+'</select></label><span>'+(ok[i]?'✓':'✗')+'</span></div>').join('');
+    const c=cuentaBiyecciones(q),repet=u.length-new Set(u).size;
+    let h='<span class="big">|P| = |Q| = 6 · biyecciones Q → P: 720</span>'
+      +'<span>Etiquetas en las que π ∘ u coincide con q: <b class="'+(todo?'ok':'warn')+'">'+nok+' de 6</b>.</span>'
+      +'<span>Biyecciones Q → P que respetan las dos proyecciones: <b>'+c+'</b>.</span>';
+    if(todo&&biy)h+='<span class="ok">u es un isomorfismo y es el único compatible con las proyecciones: Q también es producto.</span>';
+    else if(todo)h+='<span class="warn">u = ⟨q₁, q₂⟩ respeta las proyecciones pero no es biyectiva ('+repet+' valor repetido): Q con q₁, q₂ no es un producto. Falta una etiqueta para algún par.</span>';
+    else h+='<span class="warn">Esta u no respeta las proyecciones.</span>';
+    $('#cat5b-out').innerHTML=h;
+  }
+  $('#cat5b-tabla').addEventListener('change',e=>{const i=+e.target.dataset.i;u[i]=+e.target.value;pintar();const s=$('#cat5b-tabla').querySelector('select[data-i="'+i+'"]');if(s)s.focus();});
+  const nuevo=()=>{q=hacerQ(semilla,$('#cat5b-q').value==='malo');u=[0,1,2,3,4,5];pintar();};
+  $('#cat5b-q').addEventListener('change',nuevo);
+  $('#cat5b-semilla').addEventListener('click',()=>{semilla++;nuevo();});
+  $('#cat5b-canon').addEventListener('click',()=>{u=canonica(q);pintar();});
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*CALC*/
+  // Set: X = {∗}, A = {1,2,3}, B = {x,y}
+  // Grp: A = Z/2, B = Z/3; un homomorfismo desde X queda dado por las imágenes de los generadores
+  const GRUPOS={
+    'Z/2':{n:2,el:[0,1],op:(a,b)=>(a+b)%2},
+    'Z/3':{n:3,el:[0,1,2],op:(a,b)=>(a+b)%3},
+    'Z/6':{n:6,el:[0,1,2,3,4,5],op:(a,b)=>(a+b)%6},
+    'S3':(()=>{const el=['012','021','102','120','201','210'];return {n:6,el:[0,1,2,3,4,5],perm:el,op:(a,b)=>el.indexOf([0,1,2].map(i=>el[a][+el[b][i]]).join(''))};})()
+  };
+  function todas(n,m){let out=[[]];for(let i=0;i<n;i++){const s=[];out.forEach(f=>{for(let j=0;j<m;j++)s.push(f.concat(j));});out=s;}return out;}
+  function homs(X,Y){const G=GRUPOS[X],H=typeof Y==='string'?GRUPOS[Y]:Y;return todas(G.n,H.n).filter(f=>G.el.every(a=>G.el.every(b=>f[G.op(a,b)]===H.op(f[a],f[b]))));}
+  const Z2Z3={n:6,op:(a,b)=>((Math.floor(a/3)+Math.floor(b/3))%2)*3+((a%3+b%3)%3)};
+  // Top: espacios finitos; abiertos como máscaras de bits
+  const ESP={'punto':{n:1,ab:[0,1]},'Sierpiński':{n:2,ab:[0,2,3]},'discreto de 2':{n:2,ab:[0,1,2,3]}};
+  const S=ESP['Sierpiński'];
+  const continua=(f,X,Y)=>Y.ab.every(V=>{let m=0;for(let i=0;i<X.n;i++)if(V>>f[i]&1)m|=1<<i;return X.ab.includes(m);});
+  const continuas=(X,Y)=>todas(X.n,Y.n).filter(f=>continua(f,X,Y));
+  // topología producto de S×S: punto (a,b) es el índice 2a+b
+  function productoTop(Y,Z){const base=[];Y.ab.forEach(U=>Z.ab.forEach(V=>{let m=0;for(let a=0;a<Y.n;a++)for(let b=0;b<Z.n;b++)if((U>>a&1)&&(V>>b&1))m|=1<<(a*Z.n+b);base.push(m);}));
+    const ab=new Set(base);let cambio=true;while(cambio){cambio=false;[...ab].forEach(x=>[...ab].forEach(y=>{if(!ab.has(x|y)){ab.add(x|y);cambio=true;}}));}return {n:Y.n*Z.n,ab:[...ab].sort((a,b)=>a-b)};}
+  const SS=productoTop(S,S);
+  const DIV=[1,2,3,4,6,12];
+  const hayFlecha=(a,b)=>b%a===0;
+  /*FIN*/
+  const sel=(id,etq,ops,i)=>'<label>'+etq+' <select id="'+id+'" aria-label="'+id+' '+etq+'">'+ops.map((o,k)=>'<option value="'+k+'"'+(k===(i||0)?' selected':'')+'>'+o+'</option>').join('')+'</select></label>';
+  const paneles=[0,1,2,3].map(i=>{
+    const D=diagramaCat($('#cat5c-g'+i),{pre:'cat5c'+i,w:300,h:240,radio:21});
+    D.objetos=[{id:'X',x:150,y:30,t:'X',color:'--accent'},{id:'P',x:150,y:128,t:'P'},{id:'A',x:38,y:206,t:'A'},{id:'B',x:262,y:206,t:'B'}];
+    return D;});
+  function dibujar(i,nombres,existe){
+    const D=paneles[i];D.objetos.forEach(o=>{o.t=nombres[o.id];});
+    D.flechas=[{id:'p1',a:'P',b:'A',t:'π₁',color:'--good'},{id:'p2',a:'P',b:'B',t:'π₂',ladoTexto:-1,color:'--good'}];
+    if(existe){D.flechas.push({id:'f',a:'X',b:'A',t:'f',curva:26},{id:'g',a:'X',b:'B',t:'g',curva:-26},{id:'u',a:'X',b:'P',t:'∃! u',sep:27,color:'--good',guion:true,grosor:2.6});}
+    D.dibujar();
+  }
+  const A=[1,2,3],B=['x','y'];
+  $('#cat5c-s0').innerHTML=sel('cat5c-f0','f(∗)',A,1)+sel('cat5c-g0b','g(∗)',B,1);
+  function m0(){const a=A[+$('#cat5c-f0').value],b=B[+$('#cat5c-g0b').value];
+    dibujar(0,{X:'{∗}',P:'A×B',A:'A',B:'B'},true);
+    $('#cat5c-o0').innerHTML='<span class="big">u(∗) = ('+a+', '+b+')</span><span>|Hom(X, A)| · |Hom(X, B)| = 3 · 2 = 6 = |Hom(X, P)|</span>';}
+  // grupos
+  const GN=['Z/2','Z/3','Z/6','S3'],GT=['ℤ/2','ℤ/3','ℤ/6','S₃'];
+  $('#cat5c-s1').innerHTML=sel('cat5c-x1','X',GT,2)+'<span id="cat5c-fg1" class="cat5c-sel"></span>';
+  const nombreHom=(X,h,m)=>{if(h.every(v=>v===0))return 'trivial';if(X==='S3')return 'signo';return '1 ↦ '+h[1];};
+  function m1opc(){const X=GN[+$('#cat5c-x1').value];
+    $('#cat5c-fg1').innerHTML=sel('cat5c-f1','f',homs(X,'Z/2').map(h=>nombreHom(X,h)),homs(X,'Z/2').length-1)+sel('cat5c-g1b','g',homs(X,'Z/3').map(h=>nombreHom(X,h)),homs(X,'Z/3').length-1);m1();}
+  function m1(){const X=GN[+$('#cat5c-x1').value],hf=homs(X,'Z/2'),hg=homs(X,'Z/3');const f=hf[+$('#cat5c-f1').value],g=hg[+$('#cat5c-g1b').value];
+    const u=f.map((v,i)=>'('+v+', '+g[i]+')');const gen=X==='S3'?'en (0 1): '+u[2]+', en (0 1 2): '+u[3]:'u(1) = '+u[1];
+    dibujar(1,{X:GT[+$('#cat5c-x1').value],P:'ℤ/6',A:'ℤ/2',B:'ℤ/3'},true);
+    $('#cat5c-o1').innerHTML='<span class="big">'+gen+'</span><span>P = ℤ/2 × ℤ/3 ≅ ℤ/6</span><span>|Hom(X, ℤ/2)| · |Hom(X, ℤ/3)| = '+hf.length+' · '+hg.length+' = '+(hf.length*hg.length)+' = |Hom(X, P)| = '+homs(X,Z2Z3).length+'</span>';}
+  // espacios
+  const EN=['punto','Sierpiński','discreto de 2'],ET=['punto','S','2 discreto'];
+  $('#cat5c-s2').innerHTML=sel('cat5c-x2','X',ET,1)+'<span id="cat5c-fg2" class="cat5c-sel"></span>';
+  const nombreF=f=>'('+f.join(', ')+')';
+  function m2opc(){const X=ESP[EN[+$('#cat5c-x2').value]],c=continuas(X,S);
+    $('#cat5c-fg2').innerHTML=sel('cat5c-f2','f',c.map(nombreF),c.length>1?1:0)+sel('cat5c-g2b','g',c.map(nombreF),c.length-1);m2();}
+  function m2(){const X=ESP[EN[+$('#cat5c-x2').value]],c=continuas(X,S);const f=c[+$('#cat5c-f2').value],g=c[+$('#cat5c-g2b').value];
+    const u=f.map((a,i)=>a*2+g[i]);const cont=continua(u,X,SS);
+    dibujar(2,{X:ET[+$('#cat5c-x2').value],P:'S×S',A:'S',B:'S'},true);
+    $('#cat5c-o2').innerHTML='<span class="big">u = ('+u.map(k=>'('+(k>>1)+','+(k&1)+')').join(', ')+')</span><span class="'+(cont?'ok':'warn')+'">'+(cont?'u es continua':'u no es continua')+'</span><span>S = {0, 1}, abierto {1}. S × S tiene '+SS.ab.length+' abiertos.</span><span>Continuas X → S×S: '+continuas(X,SS).length+' = '+c.length+' · '+c.length+'</span>';}
+  // orden
+  $('#cat5c-s3').innerHTML=sel('cat5c-x3','X',DIV.map(String),1);
+  function m3(){const X=DIV[+$('#cat5c-x3').value],existe=hayFlecha(X,4)&&hayFlecha(X,6);
+    dibujar(3,{X:String(X),P:'2',A:'4',B:'6'},existe);
+    const h4=hayFlecha(X,4)?1:0,h6=hayFlecha(X,6)?1:0,hp=hayFlecha(X,2)?1:0;
+    $('#cat5c-o3').innerHTML='<span class="big">producto de 4 y 6 = mcd = 2</span><span>|Hom(X, 4)| · |Hom(X, 6)| = '+h4+' · '+h6+' = '+(h4*h6)+' = |Hom(X, 2)| = '+hp+'</span>'+(existe?'<span class="ok">'+X+' divide a 4 y a 6, así que hay f y g; y '+X+' divide a 2: u existe y es única.</span>':'<span class="warn">No hay par de flechas: '+X+' no divide a '+(!hayFlecha(X,4)&&!hayFlecha(X,6)?'4 ni a 6':!hayFlecha(X,4)?'4':'6')+'. No hay nada que factorizar.</span>');}
+  $('#cat5c-s0').addEventListener('change',m0);
+  $('#cat5c-s1').addEventListener('change',e=>{e.target.id==='cat5c-x1'?m1opc():m1();});
+  $('#cat5c-s2').addEventListener('change',e=>{e.target.id==='cat5c-x2'?m2opc():m2();});
+  $('#cat5c-s3').addEventListener('change',m3);
+  m0();m1opc();m2opc();m3();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*CALC*/
+  // letras: 'a' (de Z/2), 'b' y 'c' = b² (de Z/3)
+  const EXP={b:1,c:2},DE=[null,'b','c'];
+  function agregar(w,l){
+    const u=w.slice(),x=u[u.length-1];
+    if(l==='a'){if(x==='a')u.pop();else u.push('a');return u;}
+    if(x==='b'||x==='c'){u.pop();const s=(EXP[x]+EXP[l])%3;if(s)u.push(DE[s]);return u;}
+    u.push(l);return u;
+  }
+  const reducir=ls=>ls.reduce(agregar,[]);
+  function niveles(n){const niv=[[[]]];for(let k=1;k<=n;k++){const s=[];niv[k-1].forEach(w=>{const x=w[w.length-1];['a','b','c'].forEach(l=>{if(x===undefined||(x==='a')!==(l==='a'))s.push(w.concat(l));});});niv.push(s);}return niv;}
+  const enZ6=ls=>({a:ls.filter(l=>l==='a').length%2,b:ls.reduce((s,l)=>s+(EXP[l]||0),0)%3});
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  /*FIN*/
+  const NS='http://www.w3.org/2000/svg';
+  let crudo=['a','b','a','c'],semilla=2026;
+  const nom={a:'a',b:'b',c:'b²'};
+  const chips=ls=>ls.length?ls.map(l=>'<span class="cat5d-l '+(l==='a'?'g':'h')+'">'+nom[l]+'</span>').join(''):'<span class="cat5d-l">vacía (el neutro 1)</span>';
+  function el(n,at,p){const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e;}
+  function arbol(n,w){
+    const svg=$('#cat5d-svg'),R=230,c=250;svg.setAttribute('viewBox','0 0 500 500');svg.textContent='';
+    const niv=niveles(n),total=niv[n].length;
+    // ángulo de cada nodo: las hojas se reparten y cada padre queda en el centro de sus hijos
+    const ang={};niv[n].forEach((p,i)=>{ang[p.join('')]=2*Math.PI*(i+.5)/total-Math.PI/2;});
+    for(let k=n-1;k>=0;k--)niv[k].forEach(p=>{const h=niv[k+1].filter(q=>q.slice(0,k).join('')===p.join(''));ang[p.join('')]=h.reduce((s,q)=>s+ang[q.join('')],0)/h.length;});
+    const pos=p=>{const r=R*p.length/n;return [c+r*Math.cos(ang[p.join('')]),c+r*Math.sin(ang[p.join('')])];};
+    const enCamino=p=>p.length<=w.length&&p.every((l,i)=>w[i]===l);
+    for(let k=1;k<=n;k++)niv[k].forEach(p=>{const [x1,y1]=pos(p.slice(0,-1)),[x2,y2]=pos(p),si=enCamino(p);
+      el('line',{x1,y1,x2,y2,style:'stroke:var('+(si?'--warm':p[p.length-1]==='a'?'--accent':'--good')+');stroke-width:'+(si?4.5:1.6)},svg);});
+    for(let k=0;k<=n;k++)niv[k].forEach(p=>{const [x,y]=pos(p),fin=enCamino(p)&&p.length===w.length;
+      el('circle',{cx:x,cy:y,r:fin&&k?8:k===0?17:n>6?2.4:3.6,style:'fill:var('+(fin?'--warm':'--card')+');stroke:var(--ink);stroke-width:1.2'},svg);});
+    [['1',c,c]].forEach(([t,x,y])=>{const e=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central'},svg);e.style.cssText='font:700 26px var(--f-body);fill:var(--ink)';e.textContent=t;});
+    if(n<=3)for(let k=1;k<=n;k++)niv[k].forEach(p=>{const [x,y]=pos(p);const e=el('text',{x:x,y:y-9,'text-anchor':'middle'},svg);e.style.cssText='font:600 20px var(--f-body);fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:4px';e.textContent=p.map(l=>nom[l]).join('');});
+  }
+  function pintar(){
+    const w=reducir(crudo),n=+$('#cat5d-n').value;$('#cat5d-n-o').textContent=n;
+    $('#cat5d-crudo').innerHTML=chips(crudo);$('#cat5d-red').innerHTML=chips(w);
+    arbol(n,w);
+    const cuenta=niveles(8).map(x=>x.length),z=enZ6(crudo);
+    $('#cat5d-out').innerHTML='<span class="big">longitud reducida: '+w.length+(w.length>n?' (sale del árbol dibujado)':'')+'</span>'
+      +'<span>Palabras reducidas de longitud 0 a 8: '+cuenta.join(', ')+'.</span>'
+      +'<span>En el árbol hasta longitud '+n+': '+cuenta.slice(0,n+1).reduce((a,b)=>a+b,0)+' palabras.</span>'
+      +'<span>La misma palabra en ℤ/2 ⊕ ℤ/3, donde a y b conmutan: ('+z.a+', '+z.b+'). Ese grupo tiene solo 6 elementos.</span>';
+  }
+  document.getElementById('05-lab-4').querySelectorAll('button[data-l]').forEach(b=>b.addEventListener('click',()=>{if(crudo.length<24)crudo.push(b.dataset.l);pintar();}));
+  $('#cat5d-borrar').addEventListener('click',()=>{crudo.pop();pintar();});
+  $('#cat5d-vaciar').addEventListener('click',()=>{crudo=[];pintar();});
+  $('#cat5d-azar').addEventListener('click',()=>{const r=mulberry32(semilla++);crudo=[];for(let i=0;i<10;i++)crudo.push('abc'[Math.floor(r()*3)]);pintar();});
+  $('#cat5d-n').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*CALC*/
+  // categoría finita: fl = {nombre:[dom,cod]} sin identidades; comp(g,f) = g∘f
+  function hacer(objs,fl,tabla){
+    const F={};objs.forEach(o=>{F['id_'+o]=[o,o];});Object.assign(F,fl);
+    const comp=(g,f)=>{if(f.startsWith('id_'))return g;if(g.startsWith('id_'))return f;
+      const k=g+'|'+f;if(tabla&&tabla[k])return tabla[k];
+      const a=F[f][0],c=F[g][1],h=Object.keys(F).filter(n=>F[n][0]===a&&F[n][1]===c);return h[0];};
+    return {objs,F,comp,hom:(a,b)=>Object.keys(F).filter(n=>F[n][0]===a&&F[n][1]===b)};
+  }
+  function orden(objs,menor){const fl={};objs.forEach(a=>objs.forEach(b=>{if(a!==b&&menor(a,b))fl[a+'→'+b]=[a,b];}));return hacer(objs,fl);}
+  const COTAS={Z:['Z','X','Y','A','B'],X:['X','A','B'],Y:['Y','A','B'],A:['A'],B:['B']};
+  const CATS={
+    div12:{c:orden(['1','2','3','4','6','12'],(a,b)=>(+b)%(+a)===0),A:'4',B:'6',pos:{'1':[210,300],'2':[130,218],'3':[290,218],'4':[70,130],'6':[210,130],'12':[210,42]},hasse:[['1','2'],['1','3'],['2','4'],['2','6'],['3','6'],['4','12'],['6','12']]},
+    tri:{c:hacer(['A','B','C'],{f:['A','B'],g:['B','C'],h:['A','C']},{'g|f':'h'}),A:'A',B:'B',pos:{A:[60,260],B:[210,60],C:[360,260]},curvas:{f:0,g:0,h:0}},
+    cotas:{c:orden(['Z','X','Y','A','B'],(a,b)=>COTAS[a].includes(b)),A:'A',B:'B',pos:{Z:[210,300],X:[120,200],Y:[300,200],A:[120,60],B:[300,60]},hasse:[['Z','X'],['Z','Y'],['X','A'],['X','B'],['Y','A'],['Y','B']]},
+    extra:{c:hacer(['P','A','B'],{p:['P','A'],q:['P','B'],e:['P','P']},{'e|e':'e','p|e':'p','q|e':'q'}),A:'A',B:'B',pos:{P:[210,110],A:[70,270],B:[350,270]}},
+    gemelos:{c:orden(['X','P','Q','A','B'],(a,b)=>({X:['P','Q','A','B'],P:['Q','A','B'],Q:['P','A','B'],A:[],B:[]})[a].includes(b)),A:'A',B:'B',pos:{X:[210,300],P:[130,190],Q:[290,190],A:[120,60],B:[300,60]},hasse:[['X','P'],['X','Q'],['P','Q'],['Q','P'],['P','A'],['Q','A'],['P','B'],['Q','B']]}
+  };
+  // Para cada X y cada par (f,g) cuenta las u: X→P con p∘u=f y q∘u=g
+  function examinar(C,A,B,P,p,q){
+    for(const X of C.objs)for(const f of C.hom(X,A))for(const g of C.hom(X,B)){
+      const n=C.hom(X,P).filter(u=>C.comp(p,u)===f&&C.comp(q,u)===g).length;
+      if(n!==1)return {X,f,g,n};
+    }
+    return null;
+  }
+  function buscar(C,A,B){const out=[];C.objs.forEach(P=>C.hom(P,A).forEach(p=>C.hom(P,B).forEach(q=>{if(!examinar(C,A,B,P,p,q))out.push({P,p,q});})));return out;}
+  /*FIN*/
+  const D=diagramaCat($('#cat5e-svg'),{pre:'cat5e',w:420,h:340,onObj:tocar});
+  let k='extra',A,B,P=null,modo='P',res=null;
+  const nom=n=>n.startsWith('id_')?'id de '+n.slice(3):n;
+  function tocar(id){if(modo==='A'){A=id;P=null;}else if(modo==='B'){B=id;P=null;}else P=id;res=null;proy();pintar();}
+  function proy(){
+    const C=CATS[k].c,d=$('#cat5e-proy');
+    if(!P){d.innerHTML='';return;}
+    const ps=C.hom(P,A),qs=C.hom(P,B);
+    const s=(id,et,ops)=>'<label>'+et+' <select id="'+id+'">'+(ops.length?ops.map(o=>'<option>'+o+'</option>').join(''):'<option value="">no hay</option>')+'</select></label>';
+    d.innerHTML=s('cat5e-p','π₁ : P → A',ps)+s('cat5e-q','π₂ : P → B',qs);
+  }
+  function sel(){const a=$('#cat5e-p'),b=$('#cat5e-q');return P&&a&&a.value&&b.value?{p:a.value,q:b.value}:null;}
+  function pintar(){
+    const S=CATS[k],C=S.c,s=sel();
+    D.objetos=D.objetos.map(o=>({...o,color:(o.id===P||o.id===A||o.id===B)?'--accent':undefined}));
+    const lista=S.hasse?S.hasse.map(([a,b])=>({n:a+'→'+b,a,b,t:''})):Object.keys(C.F).filter(n=>!n.startsWith('id_')).map(n=>({n,a:C.F[n][0],b:C.F[n][1],t:n}));
+    D.flechas=lista.map(x=>{const marcada=s&&(x.n===s.p||x.n===s.q);const doble=lista.some(y=>y.a===x.b&&y.b===x.a&&x.a!==x.b);
+      return {id:x.n,a:x.a,b:x.b,t:x.t,color:marcada?'--accent':'--muted',grosor:marcada?3.4:1.8,curva:k==='tri'?0:doble?22:0,lado:-90};});
+    // una proyección que en el orden es compuesta se dibuja aparte
+    if(s)[s.p,s.q].forEach(n=>{if(!n.startsWith('id_')&&!D.flechas.some(f=>f.id===n))D.flechas.push({id:n,a:C.F[n][0],b:C.F[n][1],color:'--accent',grosor:2.6,curva:C.F[n][0]<C.F[n][1]?40:-40});});
+    D.dibujar();
+    let h='<span>Objetos: '+C.objs.length+' · flechas con identidades: '+Object.keys(C.F).length+'</span><span>Factores: '+A+' y '+B+(P?' · candidato P = '+P:'')+'</span>';
+    if(P&&!s)h+='<span class="warn">Desde '+P+' no hay flecha a '+(C.hom(P,A).length?B:A)+': no puede ser el producto.</span>';
+    else if(P){const m=examinar(C,A,B,P,s.p,s.q);
+      if(!m)h+='<span class="ok">Sí: ('+P+', '+nom(s.p)+', '+nom(s.q)+') es un producto de '+A+' y '+B+'. Desde cada objeto, cada par de flechas factoriza por una única u.</span>';
+      else h+='<span class="warn">No. Contraejemplo: X = '+m.X+', f = '+nom(m.f)+', g = '+nom(m.g)+': hay '+m.n+(m.n===1?' flecha u':' flechas u')+' que sirven (debe haber exactamente 1).</span>';}
+    else h+='<span>Elige un candidato P o pulsa «Buscar».</span>';
+    if(res)h+='<span class="big">'+(res.length?'Productos de '+A+' y '+B+': '+res.map(r=>'('+r.P+', '+nom(r.p)+', '+nom(r.q)+')').join('; '):'No existe el producto de '+A+' y '+B+' en esta categoría.')+'</span>';
+    $('#cat5e-out').innerHTML=h;
+  }
+  function cargar(){
+    k=$('#cat5e-cat').value;const S=CATS[k];A=S.A;B=S.B;P=null;res=null;
+    D.objetos=S.c.objs.map(o=>({id:o,t:o,x:S.pos[o][0],y:S.pos[o][1]}));proy();pintar();
+  }
+  $('#cat5e-cat').addEventListener('change',cargar);
+  $('#cat5e-proy').addEventListener('change',()=>{res=null;pintar();});
+  $('#cat5e-modo').addEventListener('click',e=>{const m=e.target.dataset.m;if(!m)return;modo=m;$('#cat5e-modo').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===m)));});
+  $('#cat5e-buscar').addEventListener('click',()=>{res=buscar(CATS[k].c,A,B);pintar();});
+  cargar();
+})();
+</script>
+</body>
+</html>

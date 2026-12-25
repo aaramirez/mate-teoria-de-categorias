@@ -1,0 +1,867 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Categorías monoidales · Teoría de categorías · Teoría de categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Categorías, funtores y transformaciones naturales, límites y colímites, el lema de Yoneda, adjunciones, categorías cartesianas cerradas, mónadas, álgebras iniciales y la topología algebraica vista con flechas, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="categorias-monoidales">
+<header class="topbar"><a class="brand" href="index.html">Teoría de <b>categorías</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 13 DE 13</span><h1>Categorías monoidales y diagramas de cuerdas</h1><p class="lede">Componer es poner una cosa después de otra. Los circuitos, los espacios de estados de dos partículas y los experimentos con dos monedas piden además poner una cosa al lado de otra. Una categoría monoidal tiene las dos operaciones, y sus ecuaciones se pueden demostrar deformando dibujos: cuerdas, cajas, cruces y lazos. Este es el último capítulo del curso, y termina mirando hacia atrás y hacia adelante.</p><p class="descargas"><a href="13-categorias-monoidales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En los doce capítulos anteriores la forma principal de juntar flechas fue la composición <span class="math">g\circ f</span>. El <a href="05-productos-y-coproductos.html">cap. 5</a> agregó el producto, que permite hablar de dos cosas a la vez, pero con proyecciones: siempre se puede recuperar cada parte y copiar un dato. Hay situaciones donde «dos cosas a la vez» no permite ni una ni otra. Este capítulo aísla la operación «poner al lado», le pide lo mínimo y descubre que sus ecuaciones se pueden leer en un dibujo.</p><p><b>Convención de todo el capítulo:</b> los diagramas de cuerdas se leen <b>de abajo hacia arriba</b>; lo que está en paralelo, de izquierda a derecha.</p></div></section>
+<section><h2>El producto tensorial abstracto: asociador, unidades y los diagramas de coherencia</h2><div class="analogia"><b>Imagínalo así</b><p>En una cocina hay recetas en serie (picar y después freír) y en paralelo (mientras hierve el agua, se pela la verdura). «En paralelo» no significa que se mezclen: cada tarea tiene sus ingredientes y su resultado. Y si hay tres tareas, da lo mismo pensar «(las dos primeras) y la tercera» que «la primera y (las otras dos)»: son la misma cocina, descrita con distintos paréntesis. Una categoría monoidal formaliza ese «al lado de» y exige que los cambios de paréntesis no den problemas.</p></div><div class="prose"><p>La palabra clave es que <span class="math">(A\otimes B)\otimes C</span> y <span class="math">A\otimes(B\otimes C)</span> casi nunca son <b>iguales</b>: son <b>isomorfos</b>, por un isomorfismo que hay que dar y que debe ser natural.</p></div><div class="enunciado enunciado-definicion" id="cat13-monoidal"><p class="enunciado-t"><b>Definición 13.1</b> <span class="nombre">(categoría monoidal)</span></p><p>Una <b>categoría monoidal</b> (<i>monoidal category</i>) es una categoría <span class="math">\mathcal C</span> con un funtor <span class="math">\otimes:\mathcal C\times\mathcal C\to\mathcal C</span>, el <b>producto tensorial</b> (<i>tensor product</i>), un objeto <span class="math">I</span>, la <b>unidad</b> (<i>unit object</i>), e isomorfismos naturales</p><div class="math-display" id="eq:cat13-isos">\begin{aligned}\alpha_{A,B,C}&amp;:(A\otimes B)\otimes C\to A\otimes(B\otimes C),\\ \lambda_A&amp;:I\otimes A\to A,\\ \rho_A&amp;:A\otimes I\to A,\end{aligned}\tag{13.1}</div><p>el <b>asociador</b> (<i>associator</i>) y las unidades izquierda y derecha, tales que conmutan el <b>pentágono</b></p><div class="math-display" id="eq:cat13-pentagono">\begin{aligned}&amp;\alpha_{A,B,C\otimes D}\circ\alpha_{A\otimes B,C,D}\\ &amp;=(\operatorname{id}_A\otimes\alpha_{B,C,D})\\ &amp;\quad\circ\alpha_{A,B\otimes C,D}\\ &amp;\quad\circ(\alpha_{A,B,C}\otimes\operatorname{id}_D)\end{aligned}\tag{13.2}</div><p>y el <b>triángulo</b></p><div class="math-display" id="eq:cat13-triangulo">\begin{gathered}(\operatorname{id}_A\otimes\lambda_B)\circ\alpha_{A,I,B}\\ =\rho_A\otimes\operatorname{id}_B.\end{gathered}\tag{13.3}</div><p>Es <b>estricta</b> (<i>strict</i>) si <span class="math">\alpha</span>, <span class="math">\lambda</span> y <span class="math">\rho</span> son identidades.</p></div><div class="prose"><p>Que <span class="math">\otimes</span> sea un funtor ya dice mucho. Actúa en objetos y en flechas, y respeta la composición, que en <span class="math">\mathcal C\times\mathcal C</span> se hace componente a componente. De ahí sale la <b>ley de intercambio</b> (<i>interchange law</i>).</p></div><div class="enunciado enunciado-teorema" id="cat13-intercambio"><p class="enunciado-t"><b>Teorema 13.2</b> <span class="nombre">(ley de intercambio)</span></p><p>Para flechas componibles <span class="math">h:A\to B</span>, <span class="math">f:B\to C</span>, <span class="math">k:A'\to B'</span> y <span class="math">g:B'\to C'</span>,</p><div class="math-display" id="eq:cat13-intercambio">\begin{gathered}(f\otimes g)\circ(h\otimes k)\\ =(f\circ h)\otimes(g\circ k),\end{gathered}\tag{13.4}</div><p>y <span class="math">\operatorname{id}_A\otimes\operatorname{id}_B=\operatorname{id}_{A\otimes B}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-intercambio">Teorema 13.2</a></summary><p>En <span class="math">\mathcal C\times\mathcal C</span> es <span class="math">(f,g)\circ(h,k)=(f\circ h,g\circ k)</span>. Aplicar el funtor <span class="math">\otimes</span> a los dos lados y usar que respeta la composición da <a class="ref" href="#eq:cat13-intercambio">(13.4)</a>. La identidad de <span class="math">(A,B)</span> es <span class="math">(\operatorname{id}_A,\operatorname{id}_B)</span>, y un funtor manda identidades a identidades. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="cat13-deslizar"><p class="enunciado-t"><b>Corolario 13.3</b> <span class="nombre">(deslizar)</span></p><p>Para <span class="math">f:A\to B</span> y <span class="math">g:C\to D</span>,</p><div class="math-display" id="eq:cat13-deslizar">\begin{aligned}f\otimes g&amp;\\ =(f&amp;\otimes\operatorname{id}_D)\circ(\operatorname{id}_A\otimes g)\\ =(\operatorname{id}_B&amp;\otimes g)\circ(f\otimes\operatorname{id}_C).\end{aligned}\tag{13.5}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-deslizar">Corolario 13.3</a></summary><p>En cada igualdad se aplica <a class="ref" href="#eq:cat13-intercambio">(13.4)</a> y se simplifican las identidades: <span class="math">(f\circ\operatorname{id}_A)\otimes(\operatorname{id}_D\circ g)=f\otimes g</span>, y del mismo modo la segunda. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplos de categorías monoidales, todos conocidos:</p><div class="tbl"><table><thead><tr><th><span class="math">\mathcal C</span></th><th><span class="math">\otimes</span></th><th><span class="math">I</span></th><th><span class="math">\alpha</span></th></tr></thead><tbody><tr><td><span class="math">\mathbf{Set}</span></td><td><span class="math">\times</span></td><td><span class="math">\{\ast\}</span></td><td>reagrupa</td></tr><tr><td><span class="math">\mathbf{Set}</span></td><td><span class="math">\sqcup</span></td><td><span class="math">\varnothing</span></td><td>reetiqueta</td></tr><tr><td><span class="math">\mathbf{Vect}_K</span></td><td><span class="math">\otimes_K</span></td><td><span class="math">K</span></td><td>reagrupa</td></tr><tr><td><span class="math">\mathbf{Mat}_K</span></td><td>Kronecker</td><td><span class="math">1</span></td><td>identidad</td></tr><tr><td><span class="math">\mathbf{Rel}</span></td><td><span class="math">\times</span></td><td><span class="math">\{\ast\}</span></td><td>reagrupa</td></tr><tr><td><span class="math">[\mathcal C,\mathcal C]</span></td><td><span class="math">\circ</span></td><td><span class="math">\operatorname{Id}</span></td><td>identidad</td></tr></tbody></table></div><p>En <span class="math">\mathbf{Mat}_K</span> el tensor de objetos es <span class="math">m\cdot n</span>; <span class="math">[\mathcal C,\mathcal C]</span> son los endofuntores de <span class="math">\mathcal C</span>, con la composición; <span class="math">\mathbf{Mat}_K</span> y <span class="math">[\mathcal C,\mathcal C]</span> son estrictas.</p><p>El último conecta con el <a href="10-monadas.html">cap. 10</a>. Un <b>monoide</b> (<i>monoid object</i>) en una categoría monoidal es un objeto <span class="math">M</span> con <span class="math">\mu:M\otimes M\to M</span> y <span class="math">\eta:I\to M</span>, asociativos y unitarios. En <span class="math">(\mathbf{Set},\times)</span> es un monoide corriente; en los endofuntores con la composición es exactamente una mónada. De ahí la frase «una mónada es un monoide en la categoría de endofuntores».</p></div><div class="enunciado enunciado-observacion" id="cat13-gal-div"><p class="enunciado-t"><b>Observación 13.4</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\operatorname{Div}(12)</span></b> (entró en el <a href="01-categorias.html">cap. 1</a>): los divisores de 12 con una flecha <span class="math">a\to b</span> si <span class="math">a\mid b</span>. Es monoidal con <span class="math">a\otimes b=\operatorname{mcm}(a,b)</span> e <span class="math">I=1</span>: si <span class="math">a\mid c</span> y <span class="math">b\mid d</span>, entonces <span class="math">\operatorname{mcm}(a,b)\mid\operatorname{mcm}(c,d)</span>, así que <span class="math">\otimes</span> actúa en flechas. Como hay a lo sumo una flecha entre dos objetos, todo diagrama conmuta: el pentágono y el triángulo salen solos.</p></div><div class="prose"><p>En los <b>cuatro mundos</b> del curso el producto categórico da una estructura monoidal; el asociador es el reagrupamiento de pares y el pentágono se comprueba mirando elementos. Hazlo en <span class="math">\mathbf{Set}</span>: partiendo de <span class="math">(((a,b),c),d)</span>, los dos lados de <a class="ref" href="#eq:cat13-pentagono">(13.2)</a> terminan en <span class="math">(a,(b,(c,d)))</span>. El triángulo también: <span class="math">((a,\ast),b)</span> va a <span class="math">(a,b)</span> por los dos caminos.</p></div><figure class="fig fig-comparacion" id="13-diagrama-1"><div class="lienzo"><svg viewBox="0 0 400 330" role="img" aria-label="Los cuatro mundos como categorías monoidales. Conjuntos: el producto cartesiano con un conjunto de un punto como unidad; también la unión disjunta con el vacío. Grupos: el producto directo con el grupo trivial. Espacios topológicos: el producto con un punto. Tipos: el par (a, b) con el tipo de un solo valor, (). En los cuatro el producto es el producto categórico, así que hay copiar y borrar.">
+<defs></defs>
+<rect x="6.0" y="10.0" width="190.0" height="128.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="101.0" y="34.0" class="t t-b" text-anchor="middle" style="font-size:14px">Conjuntos</text>
+<text x="101.0" y="64.0" class="t" text-anchor="middle" style="font-size:14px">⊗ :  A × B</text>
+<text x="101.0" y="90.0" class="t" text-anchor="middle" style="font-size:14px">I = {∗}</text>
+<text x="101.0" y="120.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">también (⊔, ∅)</text>
+<rect x="204.0" y="10.0" width="190.0" height="128.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="299.0" y="34.0" class="t t-b" text-anchor="middle" style="font-size:14px">Grupos</text>
+<text x="299.0" y="64.0" class="t" text-anchor="middle" style="font-size:14px">⊗ :  G × H</text>
+<text x="299.0" y="90.0" class="t" text-anchor="middle" style="font-size:14px">I = grupo trivial</text>
+<text x="299.0" y="120.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">también (∗, trivial)</text>
+<rect x="6.0" y="148.0" width="190.0" height="128.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="101.0" y="172.0" class="t t-b" text-anchor="middle" style="font-size:14px">Espacios</text>
+<text x="101.0" y="202.0" class="t" text-anchor="middle" style="font-size:14px">⊗ :  X × Y producto</text>
+<text x="101.0" y="228.0" class="t" text-anchor="middle" style="font-size:14px">I = un punto</text>
+<text x="101.0" y="258.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">también (⊔, ∅)</text>
+<rect x="204.0" y="148.0" width="190.0" height="128.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="299.0" y="172.0" class="t t-b" text-anchor="middle" style="font-size:14px">Tipos</text>
+<text x="299.0" y="202.0" class="t" text-anchor="middle" style="font-size:14px">⊗ :  (a, b)</text>
+<text x="299.0" y="228.0" class="t" text-anchor="middle" style="font-size:14px">I = ()</text>
+<text x="299.0" y="258.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">también (Either, Void)</text>
+<text x="200.0" y="303.0" class="t t-s" text-anchor="middle" style="font-size:13px">Con el producto categórico hay copiar (Δ)</text>
+<text x="200.0" y="322.0" class="t t-s" text-anchor="middle" style="font-size:13px">y borrar (!); con ⊗ lineal, no en general.</text>
+</svg></div><figcaption><b>Los cuatro mundos.</b> En conjuntos, grupos, espacios y tipos, el producto categórico es un tensor. Hay además otro tensor, la suma; en grupos, esa suma es el producto libre del <a href="05-productos-y-coproductos.html">cap. 5</a>.</figcaption></figure><figure class="fig fig-esquema" id="13-diagrama-2"><div class="lienzo"><svg viewBox="0 0 400 360" role="img" aria-label="El pentágono de Mac Lane. Las cinco maneras de poner paréntesis a cuatro objetos A, B, C y D, unidas por asociadores. Desde ((A⊗B)⊗C)⊗D hay dos caminos hasta A⊗(B⊗(C⊗D)): por arriba, con dos asociadores; por abajo, con tres. El axioma exige que coincidan.">
+<defs><marker id="cat13-2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker><marker id="cat13-2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker></defs>
+<rect x="8.0" y="162.0" width="96.0" height="36.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="56.0" y="184.5" class="t t-b" text-anchor="middle" style="font-size:14px">((AB)C)D</text>
+<rect x="152.0" y="22.0" width="96.0" height="36.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.8"/>
+<text x="200.0" y="44.5" class="t t-b" text-anchor="middle" style="font-size:14px">(AB)(CD)</text>
+<rect x="296.0" y="162.0" width="96.0" height="36.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="344.0" y="184.5" class="t t-b" text-anchor="middle" style="font-size:14px">A(B(CD))</text>
+<rect x="48.0" y="292.0" width="96.0" height="36.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.8"/>
+<text x="96.0" y="314.5" class="t t-b" text-anchor="middle" style="font-size:14px">(A(BC))D</text>
+<rect x="256.0" y="292.0" width="96.0" height="36.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.8"/>
+<text x="304.0" y="314.5" class="t t-b" text-anchor="middle" style="font-size:14px">A((BC)D)</text>
+<path d="M70 160L164 62" style="fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-2-good)"/>
+<text x="104.0" y="100.0" class="t t-b" text-anchor="end" style="font-size:14px;fill:var(--good)">α</text>
+<path d="M236 62L330 160" style="fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-2-good)"/>
+<text x="296.0" y="100.0" class="t t-b" text-anchor="start" style="font-size:14px;fill:var(--good)">α</text>
+<path d="M58 200L84 290" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-2-accent)"/>
+<text x="62.0" y="252.0" class="t t-b" text-anchor="end" style="font-size:14px;fill:var(--accent)">α⊗id</text>
+<path d="M146 310L254 310" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-2-accent)"/>
+<text x="200.0" y="302.0" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">α</text>
+<path d="M316 290L342 200" style="fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-2-accent)"/>
+<text x="338.0" y="252.0" class="t t-b" text-anchor="start" style="font-size:14px;fill:var(--accent)">id⊗α</text>
+<text x="200.0" y="180.0" class="t" text-anchor="middle" style="font-size:14px">los dos caminos</text>
+<text x="200.0" y="200.0" class="t" text-anchor="middle" style="font-size:14px">son la misma flecha</text>
+<text x="200.0" y="350.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">XY abrevia X ⊗ Y</text>
+</svg></div><figcaption><b>El pentágono.</b> Las cinco maneras de poner paréntesis a cuatro objetos y los asociadores que las unen. El camino de arriba usa dos pasos y el de abajo, tres: el axioma dice que dan la misma flecha.</figcaption></figure><figure class="fig fig-flujo" id="13-diagrama-3"><div class="lienzo"><svg viewBox="0 0 400 470" role="img" aria-label="Diagrama de flujo para verificar que una categoría con un tensor es monoidal: primero comprobar que ⊗ es un funtor de C × C a C; luego que los asociadores y las unidades son isomorfismos naturales; después el pentágono; después el triángulo. Cualquier fallo indica el contraejemplo; si todo pasa, la categoría es monoidal.">
+<defs><marker id="cat13-3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat13-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<rect x="6.0" y="10.0" width="240.0" height="60.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="126.0" y="36.0" class="t t-b" text-anchor="middle" style="font-size:14px">¿⊗ es un funtor C × C → C?</text>
+<text x="126.0" y="57.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">identidades e intercambio</text>
+<path d="M246 40L282 40" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-3-warm)"/>
+<text x="264.0" y="32.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">no</text>
+<rect x="282.0" y="16.0" width="112.0" height="48.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="338.0" y="36.0" class="t t-s" text-anchor="middle" style="font-size:13px">no lo es:</text>
+<text x="338.0" y="54.0" class="t t-s" text-anchor="middle" style="font-size:13px">contraejemplo</text>
+<path d="M126 70L126 110" style="fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-3-good)"/>
+<text x="140.0" y="95.0" class="t t-s" text-anchor="start" style="font-size:13px;fill:var(--good)">sí</text>
+<rect x="6.0" y="110.0" width="240.0" height="60.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="126.0" y="136.0" class="t t-b" text-anchor="middle" style="font-size:14px">¿α, λ, ρ son isos naturales?</text>
+<text x="126.0" y="157.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">un cuadrado por cada flecha</text>
+<path d="M246 140L282 140" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-3-warm)"/>
+<text x="264.0" y="132.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">no</text>
+<rect x="282.0" y="116.0" width="112.0" height="48.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="338.0" y="136.0" class="t t-s" text-anchor="middle" style="font-size:13px">no lo es:</text>
+<text x="338.0" y="154.0" class="t t-s" text-anchor="middle" style="font-size:13px">contraejemplo</text>
+<path d="M126 170L126 210" style="fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-3-good)"/>
+<text x="140.0" y="195.0" class="t t-s" text-anchor="start" style="font-size:13px;fill:var(--good)">sí</text>
+<rect x="6.0" y="210.0" width="240.0" height="60.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="126.0" y="236.0" class="t t-b" text-anchor="middle" style="font-size:14px">¿Conmuta el pentágono?</text>
+<text x="126.0" y="257.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">cuatro objetos</text>
+<path d="M246 240L282 240" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-3-warm)"/>
+<text x="264.0" y="232.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">no</text>
+<rect x="282.0" y="216.0" width="112.0" height="48.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="338.0" y="236.0" class="t t-s" text-anchor="middle" style="font-size:13px">no lo es:</text>
+<text x="338.0" y="254.0" class="t t-s" text-anchor="middle" style="font-size:13px">contraejemplo</text>
+<path d="M126 270L126 310" style="fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-3-good)"/>
+<text x="140.0" y="295.0" class="t t-s" text-anchor="start" style="font-size:13px;fill:var(--good)">sí</text>
+<rect x="6.0" y="310.0" width="240.0" height="60.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="126.0" y="336.0" class="t t-b" text-anchor="middle" style="font-size:14px">¿Conmuta el triángulo?</text>
+<text x="126.0" y="357.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">dos objetos</text>
+<path d="M246 340L282 340" style="fill:none;stroke:var(--warm);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-3-warm)"/>
+<text x="264.0" y="332.0" class="t t-s" text-anchor="middle" style="font-size:13px;fill:var(--warm)">no</text>
+<rect x="282.0" y="316.0" width="112.0" height="48.0" rx="10" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="338.0" y="336.0" class="t t-s" text-anchor="middle" style="font-size:13px">no lo es:</text>
+<text x="338.0" y="354.0" class="t t-s" text-anchor="middle" style="font-size:13px">contraejemplo</text>
+<path d="M126 370L126 410" style="fill:none;stroke:var(--good);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-3-good)"/>
+<text x="140.0" y="395.0" class="t t-s" text-anchor="start" style="font-size:13px;fill:var(--good)">sí</text>
+<rect x="16.0" y="412.0" width="220.0" height="48.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:2.2"/>
+<text x="126.0" y="441.0" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good)">categoría monoidal</text>
+</svg></div><figcaption><b>Verificar una estructura monoidal.</b> Cuatro comprobaciones, en orden. El primer «no» es un contraejemplo.</figcaption></figure></section>
+<section><h2>El teorema de coherencia de Mac Lane: todos los diagramas razonables conmutan</h2><div class="prose"><p>Con cuatro objetos hay cinco paréntesis; con cinco hay 14, unidos por 21 asociadores. ¿Hace falta pedir un axioma nuevo para cada tamaño? No: el pentágono y el triángulo bastan. Es el teorema de <b>coherencia</b> (<i>coherence theorem</i>).</p></div><div class="enunciado enunciado-teorema" id="cat13-coherencia"><p class="enunciado-t"><b>Teorema 13.5</b> <span class="nombre">(coherencia de Mac Lane)</span></p><p>En una categoría monoidal, sean <span class="math">v</span> y <span class="math">w</span> dos expresiones formales hechas de variables, <span class="math">\otimes</span> e <span class="math">I</span>. Dos flechas <span class="math">v\to w</span> construidas <b>formalmente</b> con <span class="math">\alpha</span>, <span class="math">\lambda</span>, <span class="math">\rho</span>, sus inversas, identidades, <span class="math">\circ</span> y <span class="math">\otimes</span> son iguales al sustituir las variables por objetos cualesquiera.</p></div><div class="prose"><p>La demostración (Mac Lane, 1963, con más axiomas sobre la unidad, que Kelly redujo en 1964; también en el capítulo VII de <i>Categories for the Working Mathematician</i>) reduce cada expresión a una forma normal con los paréntesis a un lado y muestra, por inducción, que todos los caminos hacia ella coinciden. No la repetimos: <a href="https://ncatlab.org/nlab/show/coherence+theorem+for+monoidal+categories" target="_blank" rel="noopener">nLab la desarrolla</a>.</p><p>La frase del temario, «todos los diagramas razonables conmutan», hay que leerla con cuidado. «Razonable» quiere decir <b>formal</b>: las flechas se construyen a partir de expresiones con variables, no de objetos concretos que por casualidad coinciden.</p></div><div class="enunciado enunciado-ejemplo" id="cat13-accidente"><p class="enunciado-t"><b>Ejemplo 13.6</b> <span class="nombre">(una coincidencia que no cuenta)</span></p><p>En una categoría puede ocurrir que <span class="math">(A\otimes A)\otimes A</span> y <span class="math">A\otimes(A\otimes A)</span> sean <b>el mismo objeto</b> <span class="math">X</span>. Entonces <span class="math">\alpha_{A,A,A}</span> y <span class="math">\operatorname{id}_X</span> son dos flechas <span class="math">X\to X</span>, y la coherencia no dice que sean iguales, porque <span class="math">\operatorname{id}_X</span> no sale de ninguna expresión formal que vaya de <span class="math">(a\otimes b)\otimes c</span> a <span class="math">a\otimes(b\otimes c)</span>. Un argumento de Isbell muestra que en un esqueleto de <span class="math">\mathbf{Set}</span>, donde un conjunto infinito numerable <span class="math">D</span> cumple <span class="math">D\times D=D</span>, no se puede tomar <span class="math">\alpha=\operatorname{id}</span>: forzaría a que funciones arbitrarias <span class="math">D\to D</span> fueran iguales.</p></div><div class="prose"><p>Para ver que los axiomas mandan algo, conviene un asociador que no sea el obvio. El ejercicio 3 construye uno con signos: con un asociador que vale <span class="math">-1</span> en una sola terna el pentágono se cumple, y con <span class="math">-1</span> constante falla.</p><p>Consecuencia práctica: toda categoría monoidal es equivalente, por un funtor que respeta <span class="math">\otimes</span>, a una <b>estricta</b> (teorema de estrictificación, <i>strictification</i>). Por eso desde ahora escribimos <span class="math">A\otimes B\otimes C</span> sin paréntesis y <span class="math">I\otimes A=A</span>, y por eso se pueden dibujar cuerdas, que no saben de paréntesis. Las demostraciones que siguen se hacen en el caso estricto.</p></div><div class="enunciado enunciado-proposicion" id="cat13-escalares"><p class="enunciado-t"><b>Proposición 13.7</b> <span class="nombre">(los escalares conmutan)</span></p><p>Las flechas <span class="math">I\to I</span> de una categoría monoidal, los <b>escalares</b> (<i>scalars</i>), conmutan entre sí.</p></div><div class="prose"><p>La idea: en el dibujo, un escalar es una caja sin cuerdas, que puede moverse libremente y pasar por el costado de otra.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-escalares">Proposición 13.7</a></summary><p>Sean <span class="math">s,t:I\to I</span>. En el caso estricto <span class="math">s\otimes\operatorname{id}_I=s</span> e <span class="math">\operatorname{id}_I\otimes t=t</span>. Por <a class="ref" href="#eq:cat13-deslizar">(13.5)</a>, <span class="math">s\otimes t=(s\otimes\operatorname{id}_I)\circ(\operatorname{id}_I\otimes t)=s\circ t</span>, y también <span class="math">s\otimes t=(\operatorname{id}_I\otimes t)\circ(s\otimes\operatorname{id}_I)=t\circ s</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbf{Vect}_K</span> los escalares <span class="math">K\to K</span> son los números de <span class="math">K</span>, y la proposición dice que se multiplican en cualquier orden.</p></div></section>
+<section><h2>Categorías monoidales simétricas y trenzadas</h2><div class="analogia"><b>Imagínalo así</b><p>Dos cintas transportadoras que se cruzan. En una fábrica plana el cruce es un intercambio: si se cruzan dos veces, todo vuelve a como estaba. Con cintas en el espacio, una pasa <b>por encima</b> de la otra, y dos cruces seguidos en el mismo sentido dejan las cintas enredadas: no se deshacen sin cortar.</p></div><div class="enunciado enunciado-definicion" id="cat13-trenza"><p class="enunciado-t"><b>Definición 13.8</b> <span class="nombre">(categoría trenzada y simétrica)</span></p><p>Una <b>trenza</b> (<i>braiding</i>) en una categoría monoidal es un isomorfismo natural <span class="math">\sigma_{A,B}:A\otimes B\to B\otimes A</span> que cumple dos <b>hexágonos</b>. El primero mueve <span class="math">A</span> más allá de <span class="math">B\otimes C</span> y el segundo, <span class="math">A\otimes B</span> más allá de <span class="math">C</span>:</p><div class="math-display">\begin{aligned}&amp;\alpha_{B,C,A}\circ\sigma_{A,B\otimes C}\circ\alpha_{A,B,C}\\ &amp;\ =(\operatorname{id}_B\otimes\sigma_{A,C})\circ\alpha_{B,A,C}\circ(\sigma_{A,B}\otimes\operatorname{id}_C),\\ &amp;\alpha^{-1}_{C,A,B}\circ\sigma_{A\otimes B,C}\circ\alpha^{-1}_{A,B,C}\\ &amp;\ =(\sigma_{A,C}\otimes\operatorname{id}_B)\circ\alpha^{-1}_{A,C,B}\circ(\operatorname{id}_A\otimes\sigma_{B,C}).\end{aligned}</div><p>En el caso estricto los asociadores desaparecen y quedan</p><div class="math-display" id="eq:cat13-hexagonos">\begin{aligned}&amp;\sigma_{A,B\otimes C}\\ &amp;\ =(\operatorname{id}_B\otimes\sigma_{A,C})\circ(\sigma_{A,B}\otimes\operatorname{id}_C),\\ &amp;\sigma_{A\otimes B,C}\\ &amp;\ =(\sigma_{A,C}\otimes\operatorname{id}_B)\circ(\operatorname{id}_A\otimes\sigma_{B,C}).\end{aligned}\tag{13.6}</div><p>La categoría es <b>trenzada</b> (<i>braided</i>). Es <b>simétrica</b> (<i>symmetric</i>) si además <span class="math">\sigma_{B,A}\circ\sigma_{A,B}=\operatorname{id}_{A\otimes B}</span>.</p></div><div class="prose"><p><span class="math">\mathbf{Set}</span>, <span class="math">\mathbf{Vect}_K</span> (con <span class="math">\otimes_K</span>), <span class="math">\mathbf{Rel}</span> y todos los ejemplos con producto categórico son simétricos, con <span class="math">\sigma(a,b)=(b,a)</span> o <span class="math">\sigma(u\otimes v)=v\otimes u</span>. El caso trenzado sin simetría aparece en los grupos cuánticos (<i>quantum groups</i>) y en la teoría de nudos. Sale de matrices como la siguiente, sobre <span class="math">V=K^2</span> con la base <span class="math">e_1\otimes e_1, e_1\otimes e_2, e_2\otimes e_1, e_2\otimes e_2</span>:</p><div class="math-display" id="eq:cat13-R">R=\begin{pmatrix}q&amp;0&amp;0&amp;0\\0&amp;0&amp;1&amp;0\\0&amp;1&amp;q-q^{-1}&amp;0\\0&amp;0&amp;0&amp;q\end{pmatrix}.\tag{13.7}</div><p>Para <span class="math">q=1</span> es el intercambio. Para <span class="math">q=2</span> cumple <span class="math">R^2=1{,}5\,R+\operatorname{id}</span>, que no es la identidad.</p><p>La propiedad más famosa de una trenza no es un axioma: se <b>deduce</b>.</p></div><div class="enunciado enunciado-teorema" id="cat13-yb"><p class="enunciado-t"><b>Teorema 13.9</b> <span class="nombre">(Yang-Baxter)</span></p><p>En una categoría trenzada estricta, para todos <span class="math">A,B,C</span>,</p><div class="math-display" id="eq:cat13-yb">\begin{aligned}&amp;(\sigma_{B,C}\otimes\operatorname{id}_A)\circ(\operatorname{id}_B\otimes\sigma_{A,C})\\ &amp;\quad\circ(\sigma_{A,B}\otimes\operatorname{id}_C)\\ &amp;=(\operatorname{id}_C\otimes\sigma_{A,B})\circ(\sigma_{A,C}\otimes\operatorname{id}_B)\\ &amp;\quad\circ(\operatorname{id}_A\otimes\sigma_{B,C}).\end{aligned}\tag{13.8}</div></div><div class="prose"><p>La idea: el hexágono agrupa dos cruces en uno solo de <span class="math">A</span> con el bloque <span class="math">B\otimes C</span>, y la naturalidad deja deslizar <span class="math">\sigma_{B,C}</span> a través de ese cruce.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-yb">Teorema 13.9</a></summary><p>Por el primer hexágono, el lado izquierdo es <span class="math">(\sigma_{B,C}\otimes\operatorname{id}_A)\circ\sigma_{A,B\otimes C}</span>. La trenza es natural en su segundo argumento, aplicada a <span class="math">\sigma_{B,C}:B\otimes C\to C\otimes B</span>:</p><div class="math-display">\begin{gathered}(\sigma_{B,C}\otimes\operatorname{id}_A)\circ\sigma_{A,B\otimes C}\\ =\sigma_{A,C\otimes B}\circ(\operatorname{id}_A\otimes\sigma_{B,C}).\end{gathered}</div><p>El primer hexágono, con <span class="math">B</span> y <span class="math">C</span> cambiados, da <span class="math">\sigma_{A,C\otimes B}=(\operatorname{id}_C\otimes\sigma_{A,B})\circ(\sigma_{A,C}\otimes\operatorname{id}_B)</span>. Sustituyendo queda el lado derecho. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con un solo objeto <span class="math">V</span> y una matriz <span class="math">R</span> que cumple <a class="ref" href="#eq:cat13-yb">(13.8)</a>, cada palabra en los generadores <span class="math">\sigma_i</span> (cruzar las posiciones <span class="math">i</span> e <span class="math">i+1</span>) da una matriz en <span class="math">V^{\otimes n}</span>: una representación del <b>grupo de trenzas</b> (<i>braid group</i>) <span class="math">B_n</span>. Las relaciones son <span class="math">\sigma_1\sigma_2\sigma_1=\sigma_2\sigma_1\sigma_2</span> y la conmutación de cruces separados. En una categoría simétrica se agrega <span class="math">\sigma_i^2=1</span> y queda el grupo de permutaciones.</p></div><figure class="fig fig-esquema" id="13-diagrama-4"><div class="lienzo"><svg viewBox="0 0 400 310" role="img" aria-label="La ecuación de Yang-Baxter dibujada con tres cuerdas, leídas de abajo hacia arriba. A la izquierda los cruces están en las posiciones 1-2, 2-3 y 1-2; a la derecha en 2-3, 1-2 y 2-3. Cada cuerda conserva su color y su número de abajo arriba. Una es la otra deslizando la cuerda que pasa por detrás de un cruce.">
+<defs></defs>
+<circle cx="30" cy="250" r="4" style="fill:var(--accent)"/>
+<text x="30.0" y="270.0" class="t t-s" text-anchor="middle" style="font-size:13px">1</text>
+<circle cx="80" cy="250" r="4" style="fill:var(--good)"/>
+<text x="80.0" y="270.0" class="t t-s" text-anchor="middle" style="font-size:13px">2</text>
+<circle cx="130" cy="250" r="4" style="fill:var(--warm)"/>
+<text x="130.0" y="270.0" class="t t-s" text-anchor="middle" style="font-size:13px">3</text>
+<path d="M130 250V178" style="fill:none;stroke:var(--warm);stroke-width:3;stroke-linecap:round"/>
+<path d="M80 250C80 214.0 30 214.0 30 178" style="fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round"/>
+<path d="M30 250C30 214.0 80 214.0 80 178" style="fill:none;stroke:var(--card);stroke-width:11;stroke-linecap:round"/>
+<path d="M30 250C30 214.0 80 214.0 80 178" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round"/>
+<path d="M30 178V106" style="fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round"/>
+<path d="M130 178C130 142.0 80 142.0 80 106" style="fill:none;stroke:var(--warm);stroke-width:3;stroke-linecap:round"/>
+<path d="M80 178C80 142.0 130 142.0 130 106" style="fill:none;stroke:var(--card);stroke-width:11;stroke-linecap:round"/>
+<path d="M80 178C80 142.0 130 142.0 130 106" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round"/>
+<path d="M130 106V34" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round"/>
+<path d="M80 106C80 70.0 30 70.0 30 34" style="fill:none;stroke:var(--warm);stroke-width:3;stroke-linecap:round"/>
+<path d="M30 106C30 70.0 80 70.0 80 34" style="fill:none;stroke:var(--card);stroke-width:11;stroke-linecap:round"/>
+<path d="M30 106C30 70.0 80 70.0 80 34" style="fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round"/>
+<circle cx="30" cy="34" r="4" style="fill:var(--warm)"/>
+<text x="30.0" y="22.0" class="t t-s" text-anchor="middle" style="font-size:13px">3</text>
+<circle cx="80" cy="34" r="4" style="fill:var(--good)"/>
+<text x="80.0" y="22.0" class="t t-s" text-anchor="middle" style="font-size:13px">2</text>
+<circle cx="130" cy="34" r="4" style="fill:var(--accent)"/>
+<text x="130.0" y="22.0" class="t t-s" text-anchor="middle" style="font-size:13px">1</text>
+<circle cx="270" cy="250" r="4" style="fill:var(--accent)"/>
+<text x="270.0" y="270.0" class="t t-s" text-anchor="middle" style="font-size:13px">1</text>
+<circle cx="320" cy="250" r="4" style="fill:var(--good)"/>
+<text x="320.0" y="270.0" class="t t-s" text-anchor="middle" style="font-size:13px">2</text>
+<circle cx="370" cy="250" r="4" style="fill:var(--warm)"/>
+<text x="370.0" y="270.0" class="t t-s" text-anchor="middle" style="font-size:13px">3</text>
+<path d="M270 250V178" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round"/>
+<path d="M370 250C370 214.0 320 214.0 320 178" style="fill:none;stroke:var(--warm);stroke-width:3;stroke-linecap:round"/>
+<path d="M320 250C320 214.0 370 214.0 370 178" style="fill:none;stroke:var(--card);stroke-width:11;stroke-linecap:round"/>
+<path d="M320 250C320 214.0 370 214.0 370 178" style="fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round"/>
+<path d="M370 178V106" style="fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round"/>
+<path d="M320 178C320 142.0 270 142.0 270 106" style="fill:none;stroke:var(--warm);stroke-width:3;stroke-linecap:round"/>
+<path d="M270 178C270 142.0 320 142.0 320 106" style="fill:none;stroke:var(--card);stroke-width:11;stroke-linecap:round"/>
+<path d="M270 178C270 142.0 320 142.0 320 106" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round"/>
+<path d="M270 106V34" style="fill:none;stroke:var(--warm);stroke-width:3;stroke-linecap:round"/>
+<path d="M370 106C370 70.0 320 70.0 320 34" style="fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round"/>
+<path d="M320 106C320 70.0 370 70.0 370 34" style="fill:none;stroke:var(--card);stroke-width:11;stroke-linecap:round"/>
+<path d="M320 106C320 70.0 370 70.0 370 34" style="fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round"/>
+<circle cx="270" cy="34" r="4" style="fill:var(--warm)"/>
+<text x="270.0" y="22.0" class="t t-s" text-anchor="middle" style="font-size:13px">3</text>
+<circle cx="320" cy="34" r="4" style="fill:var(--good)"/>
+<text x="320.0" y="22.0" class="t t-s" text-anchor="middle" style="font-size:13px">2</text>
+<circle cx="370" cy="34" r="4" style="fill:var(--accent)"/>
+<text x="370.0" y="22.0" class="t t-s" text-anchor="middle" style="font-size:13px">1</text>
+<text x="200.0" y="146.0" class="t t-b" text-anchor="middle" style="font-size:14px">=</text>
+<text x="80.0" y="296.0" class="t t-b" text-anchor="middle" style="font-size:14px">σ₁ σ₂ σ₁</text>
+<text x="320.0" y="296.0" class="t t-b" text-anchor="middle" style="font-size:14px">σ₂ σ₁ σ₂</text>
+</svg></div><figcaption><b>Yang-Baxter como dibujo.</b> Las dos trenzas se deforman una en la otra sin cortar cuerdas; cada cuerda conserva su color y su número. La matriz <span class="math">R</span> comprueba la misma igualdad con números.</figcaption></figure><div class="lab" id="13-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Trenzas: cruza cuerdas en un diagrama trenzado y compáralo con el caso simétrico, donde cruzar dos veces es no cruzar</h3></div><p class="hint">Agrega cruces σ₁ y σ₂ y sus inversos; el primer cruce que agregas queda abajo. La lectura dice si la matriz de la trenza, con <span class="math">R</span> y <span class="math">V=K^2</span>, es la identidad, y también si lo es la permutación de las cuerdas, que es todo lo que ve el caso simétrico. Cambia <span class="math">q</span> y observa qué pasa cuando vale 1. Matrices distintas prueban que las trenzas son distintas; matrices iguales no prueban que lo sean.</p><style>
+[id="13-lab-1"] .matriz-caja{max-width:100%;overflow-x:auto}
+[id="13-lab-1"] table.matriz{border-collapse:collapse;margin:4px auto;font:600 .8rem var(--f-mono);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+[id="13-lab-1"] table.matriz td{padding:1px 6px;text-align:center;min-width:1.4em}
+[id="13-lab-1"] table.matriz td.cero{color:var(--muted)}
+[id="13-lab-1"] select{font:600 .9rem var(--f-mono);padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);max-width:100%}
+[id="13-lab-1"] .fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}
+</style>
+<div class="opciones"><label>Parámetro q del cruce trenzado
+  <select id="cat13a-q"><option value="1">1 (intercambio)</option><option value="2" selected>2</option><option value="3">3</option></select></label></div>
+<div class="btns"><button type="button" data-g="1">+ σ₁</button><button type="button" data-g="-1">+ σ₁⁻¹</button><button type="button" data-g="2">+ σ₂</button><button type="button" data-g="-2">+ σ₂⁻¹</button><button type="button" id="cat13a-quitar">Quitar el último</button><button type="button" id="cat13a-borrar">Borrar todo</button></div>
+<div class="btns"><button type="button" data-p="1,1">Cruzar dos veces</button><button type="button" data-p="1,-1">Cruzar y descruzar</button><button type="button" data-p="1,2,1">σ₁ σ₂ σ₁</button><button type="button" data-p="2,1,2">σ₂ σ₁ σ₂</button></div>
+<svg id="cat13a-svg" role="img" aria-label="Tres cuerdas que se cruzan, leídas de abajo hacia arriba"></svg>
+<div class="readout texto" id="cat13a-out" aria-live="polite"></div>
+<details><summary>Ver la matriz 8 × 8 de la trenza</summary><div id="cat13a-m"></div></details>
+<p class="hint">Las cuerdas se leen de abajo hacia arriba: el primer cruce que agregas queda abajo. σ₁ cruza las posiciones 1 y 2; σ₂, las posiciones 2 y 3. La cuerda que pasa por encima se dibuja entera. Máximo 8 cruces.</p></div></section>
+<section><h2>Diagramas de cuerdas: componer en serie y en paralelo dibujando</h2><div class="prose"><p>En un <b>diagrama de cuerdas</b> (<i>string diagram</i>) los papeles del dibujo de flechas se invierten: los objetos son <b>cuerdas</b> y las flechas son <b>cajas</b>. Componer es apilar, tensorizar es poner al lado, <span class="math">\operatorname{id}_A</span> es una cuerda sin cajas y <span class="math">I</span> es no dibujar nada.</p></div><figure class="fig fig-esquema" id="13-diagrama-5"><div class="lienzo"><svg viewBox="0 0 400 290" role="img" aria-label="Vocabulario de los diagramas de cuerdas, leídos de abajo hacia arriba. Una cuerda sin cajas es la identidad de A. Dos cajas, f abajo y g arriba sobre la misma cuerda, son la composición g después de f. Dos cajas f y k una al lado de la otra son el producto tensorial f ⊗ k. La unidad I es no dibujar ninguna cuerda: un estado s de I a A es una caja sin cuerda debajo.">
+<defs><marker id="cat13-5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker></defs>
+<path d="M22 220L22 60" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-5-muted)"/>
+<text x="22.0" y="244.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">se lee</text>
+<text x="22.0" y="262.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">así</text>
+<path d="M75 220V60" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<text x="75.0" y="46.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<text x="75.0" y="240.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<path d="M150 220V60" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="128.0" y="155.0" width="44.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="150.0" y="174.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">f</text>
+<rect x="128.0" y="85.0" width="44.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="150.0" y="104.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">g</text>
+<text x="150.0" y="46.0" class="t" text-anchor="middle" style="font-size:14px">C</text>
+<text x="166.0" y="140.0" class="t" text-anchor="middle" style="font-size:14px">B</text>
+<text x="150.0" y="240.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<path d="M235 220V60" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="213.0" y="120.0" width="44.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="235.0" y="139.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">f</text>
+<text x="235.0" y="46.0" class="t" text-anchor="middle" style="font-size:14px">B</text>
+<text x="235.0" y="240.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<path d="M290 220V60" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="268.0" y="120.0" width="44.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="290.0" y="139.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">k</text>
+<text x="290.0" y="46.0" class="t" text-anchor="middle" style="font-size:14px">D</text>
+<text x="290.0" y="240.0" class="t" text-anchor="middle" style="font-size:14px">C</text>
+<path d="M355 130V60" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="333.0" y="125.0" width="44.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="355.0" y="144.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--good)">s</text>
+<text x="355.0" y="46.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<text x="355.0" y="188.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">nada: I</text>
+<text x="75.0" y="265.0" class="t t-s" text-anchor="middle" style="font-size:13px">identidad</text>
+<text x="75.0" y="282.0" class="t t-s" text-anchor="middle" style="font-size:13px"></text>
+<text x="150.0" y="265.0" class="t t-s" text-anchor="middle" style="font-size:13px">serie:</text>
+<text x="150.0" y="282.0" class="t t-s" text-anchor="middle" style="font-size:13px">g ∘ f</text>
+<text x="262.0" y="265.0" class="t t-s" text-anchor="middle" style="font-size:13px">paralelo:</text>
+<text x="262.0" y="282.0" class="t t-s" text-anchor="middle" style="font-size:13px">f ⊗ k</text>
+<text x="355.0" y="265.0" class="t t-s" text-anchor="middle" style="font-size:13px">estado</text>
+<text x="355.0" y="282.0" class="t t-s" text-anchor="middle" style="font-size:13px">s : I → A</text>
+</svg></div><figcaption><b>El vocabulario.</b> Serie, paralelo, identidad y un estado <span class="math">I\to A</span> (una caja sin cuerda debajo).</figcaption></figure><div class="prose"><p>Lo que antes había que demostrar, ahora se ve. La ley de intercambio <a class="ref" href="#eq:cat13-intercambio">(13.4)</a> deja de ser una ecuación: es un solo dibujo agrupado de dos maneras. Y <a class="ref" href="#eq:cat13-deslizar">(13.5)</a> dice que una caja se mueve por su cuerda sin cambiar el valor, mientras no atraviese otra caja de la misma cuerda.</p></div><div class="enunciado enunciado-teorema" id="cat13-joyal-street"><p class="enunciado-t"><b>Teorema 13.10</b> <span class="nombre">(Joyal y Street)</span></p><p>Dos expresiones construidas con <span class="math">\circ</span>, <span class="math">\otimes</span>, identidades y variables son iguales en toda categoría monoidal si y solo si sus diagramas se pueden deformar uno en el otro dentro de un rectángulo del plano, con las cuerdas sujetas a sus bordes, sin cruzarlas ni romper conexiones, sin girar las cajas y manteniendo todas las cuerdas de abajo hacia arriba (deformaciones <b>progresivas</b>, <i>progressive</i>). En el caso simétrico basta que los diagramas tengan la misma manera de conectar las cajas.</p></div><div class="prose"><p>El enunciado preciso y las variantes (trenzado, con duales) están en la <a href="https://arxiv.org/abs/0908.3347" target="_blank" rel="noopener">guía de Selinger</a>; el artículo original es de Joyal y Street (1991). Es un teorema de <b>completitud</b>: demostrar deformando dibujos no solo es intuitivo, es correcto.</p></div><div class="enunciado enunciado-ejemplo" id="cat13-matrices"><p class="enunciado-t"><b>Ejemplo 13.11</b> <span class="nombre">(las matrices del capítulo)</span></p><p>En <span class="math">\mathbf{Mat}_{\mathbb R}</span> el objeto <span class="math">A</span> es el número <span class="math">2</span>, y tomamos</p><div class="math-display">\begin{gathered}f=\begin{pmatrix}1&amp;2\\0&amp;1\end{pmatrix},\ g=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix},\\ h=\begin{pmatrix}1&amp;0\\1&amp;1\end{pmatrix},\ k=\begin{pmatrix}2&amp;0\\0&amp;1\end{pmatrix}.\end{gathered}</div><p>Componer es multiplicar y <span class="math">\otimes</span> es el <b>producto de Kronecker</b> (<i>Kronecker product</i>). Calculando,</p><div class="math-display">\begin{gathered}(f\otimes g)\circ(h\otimes k)\\ =(f\circ h)\otimes(g\circ k)\\ =\begin{pmatrix}0&amp;3&amp;0&amp;2\\6&amp;0&amp;4&amp;0\\0&amp;1&amp;0&amp;1\\2&amp;0&amp;2&amp;0\end{pmatrix}.\end{gathered}</div></div><div class="lab" id="13-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El editor de diagramas de cuerdas: conecta cajas en serie y en paralelo y mira la expresión algebraica que corresponde</h3></div><p class="hint">Arranca con las matrices del capítulo, <span class="math">(f\otimes g)\circ(h\otimes k)</span>: la capa de abajo es <span class="math">h\otimes k</span>. Elige cada caja de cada capa; prueba σ, Δ y μ. La lectura escribe la expresión (la capa de arriba va a la izquierda), su tipo y su matriz.</p><style>
+[id="13-lab-2"] .matriz-caja{max-width:100%;overflow-x:auto}
+[id="13-lab-2"] table.matriz{border-collapse:collapse;margin:4px auto;font:600 .8rem var(--f-mono);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+[id="13-lab-2"] table.matriz td{padding:1px 6px;text-align:center;min-width:1.4em}
+[id="13-lab-2"] table.matriz td.cero{color:var(--muted)}
+[id="13-lab-2"] select{font:600 .9rem var(--f-mono);padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);max-width:100%}
+[id="13-lab-2"] .fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}
+[id="13-lab-2"] .capa{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--paper)}
+</style>
+<div class="opciones"><label>Cuerdas que entran por abajo
+  <select id="cat13b-n"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label></div>
+<div class="btns"><button type="button" id="cat13b-mas">Añadir capa arriba</button><button type="button" id="cat13b-menos">Quitar la capa de arriba</button><button type="button" id="cat13b-ini">Volver a (f ⊗ g) ∘ (h ⊗ k)</button></div>
+<div id="cat13b-capas"></div>
+<svg id="cat13b-svg" role="img" aria-label="Diagrama de cuerdas armado con las cajas elegidas, leído de abajo hacia arriba"></svg>
+<div class="readout texto" id="cat13b-out" aria-live="polite"></div>
+<p class="hint">La capa 1 es la de abajo y se aplica primero. En paralelo, de izquierda a derecha. Cajas: f, g, h, k son las matrices 2 × 2 del texto; σ cruza dos cuerdas; Δ abre una en dos (eᵢ ↦ eᵢ ⊗ eᵢ); μ junta dos en una (eᵢ ⊗ eⱼ ↦ eᵢ si i = j, y 0 si no). Máximo 3 cuerdas y 4 capas.</p></div><figure class="fig fig-comparacion" id="13-diagrama-6"><div class="lienzo"><svg viewBox="0 0 400 270" role="img" aria-label="La ley de intercambio. A la izquierda, dos capas: abajo h y k en paralelo, arriba f y g en paralelo. A la derecha, dos columnas: en la primera h debajo de f, en la segunda k debajo de g. El dibujo es el mismo; solo cambia cómo se agrupan las cajas al escribirlo en una línea.">
+<defs></defs>
+<path d="M50 210V30" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="26.0" y="145.0" width="48.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="50.0" y="164.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">h</text>
+<rect x="26.0" y="65.0" width="48.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="50.0" y="84.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">f</text>
+<path d="M130 210V30" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="106.0" y="145.0" width="48.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="130.0" y="164.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">k</text>
+<rect x="106.0" y="65.0" width="48.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="130.0" y="84.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">g</text>
+<path d="M12 136h156v48h-156z" style="fill:none;stroke:var(--good);stroke-width:1.4;stroke-linecap:round" stroke-dasharray="6 5"/>
+<path d="M12 56h156v48h-156z" style="fill:none;stroke:var(--good);stroke-width:1.4;stroke-linecap:round" stroke-dasharray="6 5"/>
+<text x="90.0" y="236.0" class="t t-b" text-anchor="middle" style="font-size:14px">(f ⊗ g) ∘ (h ⊗ k)</text>
+<path d="M270 210V30" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="246.0" y="145.0" width="48.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="270.0" y="164.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">h</text>
+<rect x="246.0" y="65.0" width="48.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="270.0" y="84.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">f</text>
+<path d="M350 210V30" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="326.0" y="145.0" width="48.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="350.0" y="164.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">k</text>
+<rect x="326.0" y="65.0" width="48.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="350.0" y="84.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">g</text>
+<path d="M236 52h68v136h-68z" style="fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round" stroke-dasharray="6 5"/>
+<path d="M316 52h68v136h-68z" style="fill:none;stroke:var(--accent);stroke-width:1.4;stroke-linecap:round" stroke-dasharray="6 5"/>
+<text x="310.0" y="236.0" class="t t-b" text-anchor="middle" style="font-size:14px">(f ∘ h) ⊗ (g ∘ k)</text>
+<text x="200.0" y="124.0" class="t t-b" text-anchor="middle" style="font-size:14px">=</text>
+<text x="200.0" y="262.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">Las cajas discontinuas son los paréntesis.</text>
+</svg></div><figcaption><b>El intercambio es agrupar distinto.</b> Las cajas punteadas son los paréntesis; el dibujo no cambia.</figcaption></figure><div class="lab" id="13-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La ley de intercambio dibujada: desliza una caja hacia arriba por su cuerda y mira que el diagrama es el mismo</h3></div><p class="hint">Cuatro cajas en dos cuerdas. Desliza <span class="math">f</span>, <span class="math">g</span>, <span class="math">h</span> y <span class="math">k</span> con los controles o con el dedo: la expresión cambia de forma, la matriz se mantiene. Con el botón se fuerza a que <span class="math">f</span> y <span class="math">h</span> cambien de orden en su cuerda, lo que ningún deslizamiento permite.</p><style>
+[id="13-lab-3"] .matriz-caja{max-width:100%;overflow-x:auto}
+[id="13-lab-3"] table.matriz{border-collapse:collapse;margin:4px auto;font:600 .8rem var(--f-mono);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+[id="13-lab-3"] table.matriz td{padding:1px 6px;text-align:center;min-width:1.4em}
+[id="13-lab-3"] table.matriz td.cero{color:var(--muted)}
+[id="13-lab-3"] select{font:600 .9rem var(--f-mono);padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);max-width:100%}
+[id="13-lab-3"] .fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}
+[id="13-lab-3"] input[type=range]{width:120px;max-width:40vw}
+</style>
+<div id="cat13c-ctl"></div>
+<div class="btns"><button type="button" id="cat13c-fh" aria-pressed="false">Atravesar f y h (cambiar su orden en la cuerda)</button><button type="button" id="cat13c-ini">Volver al inicio</button></div>
+<svg id="cat13c-svg" role="img" aria-label="Dos cuerdas paralelas: en la izquierda las cajas h y f, en la derecha las cajas k y g, a las alturas elegidas; se lee de abajo hacia arriba"></svg>
+<div class="readout texto" id="cat13c-out" aria-live="polite"></div>
+<p class="hint">Desliza las cajas con los controles o arrastrándolas. Una caja sube y baja por su cuerda, pero no puede atravesar a la otra caja de la misma cuerda: para eso está el botón.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Comprueba con NumPy que los dibujos son álgebra de matrices</h3></div><p>En la carpeta <code>categorias</code> del <a href="01-categorias.html">cap. 1</a>, con el entorno activado y NumPy instalado:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Guarda el programa como <code>cuerdas.py</code> y ejecútalo con <code>python cuerdas.py</code>. <code>serie</code> compone de abajo hacia arriba y <code>par</code> es <code>np.kron</code>. Los apartados 2 y 4 del programa adelantan lo que viene (el zigzag, la traza y el copiado) y el 3 repasa la trenza <span class="math">R</span>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Diagramas de cuerdas como matrices. Cap. 13 de «Teoría de categorías». Uso: python cuerdas.py"""</span>
+<span class="ln">import random</span>
+<span class="ln">import sys</span>
+<span class="ln"></span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def serie(*cajas):</span>
+<span class="ln">    """Composición de abajo hacia arriba: serie(a, b) es b ∘ a."""</span>
+<span class="ln">    total = cajas[0]</span>
+<span class="ln">    for caja in cajas[1:]:</span>
+<span class="ln">        total = caja @ total</span>
+<span class="ln">    return total</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def par(*cajas):</span>
+<span class="ln">    """Poner en paralelo, de izquierda a derecha: el producto de Kronecker."""</span>
+<span class="ln">    total = np.eye(1, dtype=int)</span>
+<span class="ln">    for caja in cajas:</span>
+<span class="ln">        total = np.kron(total, caja)</span>
+<span class="ln">    return total</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">I = np.eye(2, dtype=int)</span>
+<span class="ln">f, g = np.array([[1, 2], [0, 1]]), np.array([[0, 1], [1, 0]])</span>
+<span class="ln">h, k = np.array([[1, 0], [1, 1]]), np.array([[2, 0], [0, 1]])</span>
+<span class="ln"></span>
+<span class="ln"># 1. intercambio: con las matrices del texto y con 1000 cuartetos al azar</span>
+<span class="ln">izq = serie(par(h, k), par(f, g))</span>
+<span class="ln">print("(f⊗g)∘(h⊗k) =", izq.tolist())</span>
+<span class="ln">print("igual a (f∘h)⊗(g∘k):", np.array_equal(izq, par(f @ h, g @ k)))</span>
+<span class="ln">azar = random.Random(2026)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def al_azar():</span>
+<span class="ln">    return np.array([[azar.randint(-3, 3) for _ in range(2)] for _ in range(2)])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">buenos = 0</span>
+<span class="ln">for _ in range(1000):</span>
+<span class="ln">    a, b, c, d = al_azar(), al_azar(), al_azar(), al_azar()</span>
+<span class="ln">    buenos += np.array_equal(serie(par(c, d), par(a, b)), par(a @ c, b @ d))</span>
+<span class="ln">print("intercambio en 1000 cuartetos al azar:", buenos)</span>
+<span class="ln">print("en otro orden, (f∘h) = (h∘f):", np.array_equal(f @ h, h @ f))</span>
+<span class="ln"></span>
+<span class="ln"># 2. zigzag y traza</span>
+<span class="ln">copa = np.array([[1], [0], [0], [1]])        # η : K → V*⊗V</span>
+<span class="ln">tapa = copa.T                                # ε : V⊗V* → K</span>
+<span class="ln">sigma = np.eye(4, dtype=int)[[0, 2, 1, 3]]   # σ : intercambia dos cuerdas</span>
+<span class="ln">print("zigzag:", serie(par(I, copa), par(tapa, I)).tolist())</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def traza(m):</span>
+<span class="ln">    return int(serie(copa, sigma, par(m, I), tapa)[0, 0])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("traza de f por cuerdas:", traza(f), " np.trace:", np.trace(f))</span>
+<span class="ln">print("Tr(f∘h), Tr(h∘f):", traza(f @ h), traza(h @ f))</span>
+<span class="ln">print("Tr(f⊗k) = Tr f · Tr k:", np.trace(par(f, k)), "=", traza(f) * traza(k))</span>
+<span class="ln"></span>
+<span class="ln"># 3. trenzas: la matriz R con q = 2 frente al intercambio</span>
+<span class="ln">q = 2</span>
+<span class="ln">R = np.array([[q, 0, 0, 0], [0, 0, 1, 0], [0, 1, q - 1 / q, 0], [0, 0, 0, q]])</span>
+<span class="ln">R1, R2 = par(R, I), par(I, R)</span>
+<span class="ln">print("σ² = id:", np.array_equal(sigma @ sigma, np.eye(4)), "  R² = id:", np.allclose(R @ R, np.eye(4)))</span>
+<span class="ln">print("R² = 1,5·R + id:", np.allclose(R @ R, (q - 1 / q) * R + np.eye(4)))</span>
+<span class="ln">print("Yang-Baxter:", np.allclose(R1 @ R2 @ R1, R2 @ R1 @ R2))</span>
+<span class="ln"></span>
+<span class="ln"># 4. copiar: la aplicación lineal e_i ↦ e_i⊗e_i no es natural</span>
+<span class="ln">delta = np.array([[1, 0], [0, 0], [0, 0], [0, 1]])</span>
+<span class="ln">print("copiar después de f:", (delta @ f).tolist())</span>
+<span class="ln">print("f en cada copia:    ", (par(f, f) @ delta).tolist())</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 74 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La salida es:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">(f⊗g)∘(h⊗k) = [[0, 3, 0, 2], [6, 0, 4, 0], [0, 1, 0, 1], [2, 0, 2, 0]]</span>
+<span class="ln">igual a (f∘h)⊗(g∘k): True</span>
+<span class="ln">intercambio en 1000 cuartetos al azar: 1000</span>
+<span class="ln">en otro orden, (f∘h) = (h∘f): False</span>
+<span class="ln">zigzag: [[1, 0], [0, 1]]</span>
+<span class="ln">traza de f por cuerdas: 2  np.trace: 2</span>
+<span class="ln">Tr(f∘h), Tr(h∘f): 4 4</span>
+<span class="ln">Tr(f⊗k) = Tr f · Tr k: 6 = 6</span>
+<span class="ln">σ² = id: True   R² = id: False</span>
+<span class="ln">R² = 1,5·R + id: True</span>
+<span class="ln">Yang-Baxter: True</span>
+<span class="ln">copiar después de f: [[1, 2], [0, 0], [0, 0], [0, 1]]</span>
+<span class="ln">f en cada copia:     [[1, 4], [0, 2], [0, 2], [0, 1]]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el intercambio se cumple en las mil pruebas porque <code>np.kron</code> es un funtor; las cajas se pueden mover en paralelo, pero en serie el orden importa (<code>f∘h</code> no es <code>h∘f</code>, aunque sus trazas coinciden). Los diagramas de cuerdas son un dibujo de esta álgebra de matrices.</p></div></section>
+<section><h2>Dualidad compacta: dobleces de cuerda y la traza</h2><div class="prose"><p>Hasta ahora las cuerdas solo suben. ¿Qué pasa si las dejamos doblar?</p></div><div class="enunciado enunciado-definicion" id="cat13-dual"><p class="enunciado-t"><b>Definición 13.12</b> <span class="nombre">(dual y categoría compacta)</span></p><p>En una categoría monoidal estricta, un <b>dual</b> (<i>dual</i>) de <span class="math">A</span> es un objeto <span class="math">A^*</span> con dos flechas, la <b>copa</b> (<i>unit</i>, <i>cup</i>) <span class="math">\eta:I\to A^*\otimes A</span> y la <b>tapa</b> (<i>counit</i>, <i>cap</i>) <span class="math">\varepsilon:A\otimes A^*\to I</span>, que cumplen las <b>identidades zigzag</b>:</p><div class="math-display" id="eq:cat13-zigzag">\begin{gathered}(\varepsilon\otimes\operatorname{id}_A)\circ(\operatorname{id}_A\otimes\eta)\\ =\operatorname{id}_A,\\ (\operatorname{id}_{A^*}\otimes\varepsilon)\circ(\eta\otimes\operatorname{id}_{A^*})\\ =\operatorname{id}_{A^*}.\end{gathered}\tag{13.9}</div><p>Una categoría simétrica en la que todo objeto tiene dual es <b>compacta cerrada</b> (<i>compact closed</i>).</p></div><div class="prose"><p>Dibujada de abajo hacia arriba, <span class="math">\eta</span> tiene forma de <span class="math">\cup</span> (nacen dos cuerdas) y <span class="math">\varepsilon</span> de <span class="math">\cap</span> (mueren dos).</p></div><div class="enunciado enunciado-teorema" id="cat13-vect-zigzag"><p class="enunciado-t"><b>Teorema 13.13</b> <span class="nombre">(los espacios de dimensión finita son compactos)</span></p><p>En <span class="math">\mathbf{Vect}_K</span>, si <span class="math">V</span> tiene base <span class="math">e_1,\dots,e_n</span> con base dual <span class="math">e^1,\dots,e^n</span>, entonces <span class="math">V^*</span> es dual de <span class="math">V</span> con <span class="math">\eta(1)=\sum_ie^i\otimes e_i</span> y <span class="math">\varepsilon(v\otimes\varphi)=\varphi(v)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-vect-zigzag">Teorema 13.13</a></summary><p>Para <span class="math">v=\sum_jv_je_j</span>: <span class="math">(\operatorname{id}\otimes\eta)(v)=\sum_iv\otimes e^i\otimes e_i</span>, y aplicar <span class="math">\varepsilon</span> a los dos primeros da <span class="math">\sum_ie^i(v)\,e_i=\sum_iv_ie_i=v</span>. Para <span class="math">\varphi\in V^*</span>: <span class="math">(\eta\otimes\operatorname{id})(\varphi)=\sum_ie^i\otimes e_i\otimes\varphi</span>, y <span class="math">\varepsilon</span> en los dos últimos da <span class="math">\sum_i\varphi(e_i)e^i=\varphi</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La dimensión finita es necesaria.</p></div><div class="enunciado enunciado-teorema" id="cat13-infinito"><p class="enunciado-t"><b>Teorema 13.14</b> <span class="nombre">(un espacio con dual tiene dimensión finita)</span></p><p>Si <span class="math">V\in\mathbf{Vect}_K</span> tiene un dual, <span class="math">\dim V&lt;\infty</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-infinito">Teorema 13.14</a></summary><p>El elemento <span class="math">\eta(1)\in W\otimes V</span> es una suma <b>finita</b> <span class="math">\sum_{i=1}^nw_i\otimes v_i</span>. La primera zigzag dice que para todo <span class="math">x\in V</span>, <span class="math">x=(\varepsilon\otimes\operatorname{id})(x\otimes\eta(1))=\sum_{i=1}^n\varepsilon(x\otimes w_i)\,v_i</span>. Luego <span class="math">v_1,\dots,v_n</span> generan <span class="math">V</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En cambio, en <span class="math">\mathbf{Set}</span> con <span class="math">\times</span> casi nada tiene dual, y lo mismo pasa en cualquier categoría con producto cartesiano.</p></div><div class="enunciado enunciado-teorema" id="cat13-cartesiana"><p class="enunciado-t"><b>Teorema 13.15</b> <span class="nombre">(lo cartesiano no es compacto)</span></p><p>Si <span class="math">\otimes</span> es el producto categórico, <span class="math">I=1</span> el terminal y <span class="math">A</span> tiene un dual, entonces <span class="math">\operatorname{id}_A</span> factoriza por <span class="math">1</span>: entre dos flechas <span class="math">X\to A</span> no hay diferencia.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-cartesiana">Teorema 13.15</a></summary><p>La primera zigzag es <span class="math">(\varepsilon\times\operatorname{id}_A)\circ(\operatorname{id}_A\times\eta)=\operatorname{id}_A</span>, sin escribir los isomorfismos de unidad. Como <span class="math">\varepsilon:A\times A^*\to1</span> es la única flecha, la composición solo conserva la última componente de <span class="math">\eta</span>: es <span class="math">a_0\circ!_A</span>, con <span class="math">a_0=\pi_2\circ\eta:1\to A</span> y <span class="math">!_A:A\to1</span>. Por tanto <span class="math">\operatorname{id}_A=a_0\circ!_A</span>, y para <span class="math">f,g:X\to A</span>: <span class="math">f=a_0\circ!_A\circ f=a_0\circ!_X=g</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbf{Set}</span> solo un conjunto de un elemento tiene dual. La «cuerda doblada» de un bit es imposible en un circuito clásico: un circuito que copia bits vive en una categoría cartesiana, y el zigzag vive en otra.</p><h3>La traza</h3><p>Cerrando una caja en un lazo se obtiene un escalar.</p></div><div class="enunciado enunciado-definicion" id="cat13-traza"><p class="enunciado-t"><b>Definición 13.16</b> <span class="nombre">(traza)</span></p><p>En una categoría compacta cerrada, la <b>traza</b> (<i>trace</i>) de <span class="math">f:A\to A</span> es</p><div class="math-display" id="eq:cat13-traza">\begin{gathered}\operatorname{Tr}(f):I\to I,\\ \operatorname{Tr}(f)=\varepsilon\circ(f\otimes\operatorname{id}_{A^*})\circ\sigma_{A^*,A}\circ\eta.\end{gathered}\tag{13.10}</div></div><div class="prose"><p>En <span class="math">\mathbf{Vect}_K</span>, <span class="math">\eta(1)=\sum e^i\otimes e_i</span> pasa por <span class="math">\sigma</span> a <span class="math">\sum e_i\otimes e^i</span>, luego a <span class="math">\sum fe_i\otimes e^i</span> y por fin a <span class="math">\sum_ie^i(fe_i)</span>: la <b>traza de matriz</b> de siempre, la suma de la diagonal. Para <span class="math">f</span> es <span class="math">1+1=2</span>.</p></div><div class="enunciado enunciado-teorema" id="cat13-ciclica"><p class="enunciado-t"><b>Teorema 13.17</b> <span class="nombre">(la traza es cíclica)</span></p><p>Para <span class="math">f:A\to B</span> y <span class="math">g:B\to A</span>, <span class="math">\operatorname{Tr}(g\circ f)=\operatorname{Tr}(f\circ g)</span>.</p></div><div class="prose"><p>La idea: se empuja la caja <span class="math">g</span> alrededor del lazo. Para doblarla se necesita su <b>transpuesta</b> <span class="math">g^*=(\operatorname{id}_{B^*}\otimes\varepsilon_A)\circ(\operatorname{id}_{B^*}\otimes g\otimes\operatorname{id}_{A^*})\circ(\eta_B\otimes\operatorname{id}_{A^*})</span>, una flecha <span class="math">A^*\to B^*</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-ciclica">Teorema 13.17</a></summary><p>De las zigzag <a class="ref" href="#eq:cat13-zigzag">(13.9)</a> y del intercambio salen dos reglas para pasar <span class="math">g:B\to A</span> por un doblez:</p><div class="math-display">\begin{aligned}(g^*\otimes\operatorname{id}_A)\circ\eta_A&amp;=(\operatorname{id}_{B^*}\otimes g)\circ\eta_B,\\ \varepsilon_A\circ(g\otimes\operatorname{id}_{A^*})&amp;=\varepsilon_B\circ(\operatorname{id}_B\otimes g^*).\end{aligned}</div><p>La primera: al sustituir <span class="math">g^*</span>, la tapa <span class="math">\varepsilon_A</span> y la copa <span class="math">\eta_A</span> quedan sobre el mismo hilo formando un zigzag, que se reemplaza por una identidad, y solo sobrevive <span class="math">g</span> sobre <span class="math">\eta_B</span>. La segunda es igual con la copa <span class="math">\eta_B</span> y la tapa <span class="math">\varepsilon_B</span>. Ahora, escribiendo <span class="math">g\circ f</span> en la traza y usando la segunda regla:</p><div class="math-display">\operatorname{Tr}(g\circ f)=\varepsilon_B\circ(f\otimes g^*)\circ\sigma_{A^*,A}\circ\eta_A.</div><p>Por intercambio <span class="math">f\otimes g^*=(f\otimes\operatorname{id}_{B^*})\circ(\operatorname{id}_A\otimes g^*)</span>, y la naturalidad de <span class="math">\sigma</span> da <span class="math">(\operatorname{id}_A\otimes g^*)\circ\sigma_{A^*,A}=\sigma_{B^*,A}\circ(g^*\otimes\operatorname{id}_A)</span>. La primera regla convierte <span class="math">(g^*\otimes\operatorname{id}_A)\circ\eta_A</span> en <span class="math">(\operatorname{id}_{B^*}\otimes g)\circ\eta_B</span>. Por naturalidad otra vez, <span class="math">\sigma_{B^*,A}\circ(\operatorname{id}_{B^*}\otimes g)=(g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}</span>. Queda <span class="math">\varepsilon_B\circ(f\circ g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}\circ\eta_B=\operatorname{Tr}(f\circ g)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con las matrices del capítulo, <span class="math">f\circ h</span> y <span class="math">h\circ f</span> son distintas y ambas tienen traza 4.</p></div><figure class="fig fig-esquema" id="13-diagrama-7"><div class="lienzo"><svg viewBox="0 0 400 310" role="img" aria-label="A la izquierda, la identidad zigzag: una cuerda que sube, gira en una tapa ε, baja como A dual, gira en una copa η y vuelve a subir, es igual a una cuerda recta. A la derecha, la traza de f: la salida de la caja f se cierra en un lazo que vuelve a su entrada, y el resultado es un escalar de I a I.">
+<defs></defs>
+<path d="M20 260V110C20 60 70 60 70 110V190C70 240 120 240 120 190V40" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<text x="20.0" y="280.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<text x="120.0" y="28.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<text x="84.0" y="154.0" class="t" text-anchor="middle" style="font-size:14px">A*</text>
+<text x="45.0" y="62.0" class="t t-s" text-anchor="middle" style="font-size:13px">ε (tapa)</text>
+<text x="95.0" y="248.0" class="t t-s" text-anchor="middle" style="font-size:13px">η (copa)</text>
+<text x="145.0" y="154.0" class="t t-b" text-anchor="middle" style="font-size:14px">=</text>
+<path d="M175 260V40" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<text x="175.0" y="280.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<text x="175.0" y="28.0" class="t" text-anchor="middle" style="font-size:14px">A</text>
+<path d="M265 190C265 250 355 250 355 190V110C355 50 265 50 265 110Z" style="fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linecap:round"/>
+<rect x="240.0" y="133.0" width="50.0" height="34.0" rx="6" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="265.0" y="154.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--accent)">f</text>
+<text x="373.0" y="154.0" class="t" text-anchor="middle" style="font-size:14px">A*</text>
+<text x="252.0" y="112.0" class="t" text-anchor="end" style="font-size:14px">A</text>
+<text x="310.0" y="280.0" class="t t-b" text-anchor="middle" style="font-size:14px">Tr(f) : I → I</text>
+<text x="95.0" y="302.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">zigzag</text>
+</svg></div><figcaption><b>Zigzag y traza.</b> A la izquierda, el serpenteo se endereza; a la derecha, una caja cerrada en un lazo es un número.</figcaption></figure><div class="lab" id="13-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El serpenteo: dobla una cuerda en una categoría compacta y mira cómo se endereza (la identidad zigzag)</h3></div><p class="hint">Elige una copa <span class="math">\eta</span> y una tapa <span class="math">\varepsilon</span> sobre <span class="math">K^2</span>: la lectura calcula el valor del serpenteo y solo si es la identidad deja estirar la cuerda. Con la copa y la tapa canónicas, que es el valor inicial, sale <span class="math">I</span>. Abajo, cierra en un lazo una matriz y lee su traza.</p><style>
+[id="13-lab-4"] .matriz-caja{max-width:100%;overflow-x:auto}
+[id="13-lab-4"] table.matriz{border-collapse:collapse;margin:4px auto;font:600 .8rem var(--f-mono);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+[id="13-lab-4"] table.matriz td{padding:1px 6px;text-align:center;min-width:1.4em}
+[id="13-lab-4"] table.matriz td.cero{color:var(--muted)}
+[id="13-lab-4"] select{font:600 .9rem var(--f-mono);padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);max-width:100%}
+[id="13-lab-4"] .fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}
+[id="13-lab-4"] input[type=range]{width:200px;max-width:60vw}
+</style>
+<div class="fila"><label>Copa η <select id="cat13d-m"></select></label><label>Tapa ε <select id="cat13d-n"></select></label></div>
+<label class="fila">Estirar la cuerda <input type="range" id="cat13d-t" min="0" max="100" value="0"> <output id="cat13d-ot">0 %</output></label>
+<svg id="cat13d-svg" role="img" aria-label="Cuerda con un serpenteo formado por una copa y una tapa, leída de abajo hacia arriba"></svg>
+<div class="readout texto" id="cat13d-out" aria-live="polite"></div>
+<div class="fila"><label>Cerrar en un lazo la caja <select id="cat13d-b"><option>f</option><option>g</option><option>h</option><option>k</option><option value="fh">f ∘ h</option><option value="hf">h ∘ f</option><option value="id">id</option></select></label></div>
+<svg id="cat13d-lazo" role="img" aria-label="La caja elegida dentro de un lazo cerrado: su traza"></svg>
+<div class="readout texto" id="cat13d-tr" aria-live="polite"></div>
+<p class="hint">Aquí A = K² y el dual A* se identifica con K² por la base canónica. La copa es η(1) = Σ Mᵢⱼ eᵢ ⊗ eⱼ y la tapa ε(eᵢ ⊗ eⱼ) = Nᵢⱼ. El lazo usa la copa y la tapa canónicas (M = N = I).</p></div></section>
+<section><h2>Usos: circuitos, redes de procesos, probabilidad categórica y el cálculo ZX de la computación cuántica</h2><div class="prose"><p>El mismo lenguaje sirve para cosas muy distintas según qué sea la categoría.</p><h3>Circuitos clásicos</h3><p>Un circuito booleano es un diagrama en <span class="math">(\mathbf{Set},\times)</span>: las cuerdas son bits, <span class="math">\{0,1\}</span>, y las cajas son compuertas. Como el tensor es el producto categórico, hay dos cajas gratis: <b>copiar</b> <span class="math">\Delta_X:X\to X\times X</span>, <span class="math">x\mapsto(x,x)</span>, y <b>borrar</b> <span class="math">!:X\to1</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat13-copiar"><p class="enunciado-t"><b>Proposición 13.18</b> <span class="nombre">(copiar es natural en lo cartesiano)</span></p><p>Para toda <span class="math">f:X\to Y</span>, <span class="math">\Delta_Y\circ f=(f\times f)\circ\Delta_X</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-copiar">Proposición 13.18</a></summary><p>Los dos lados mandan <span class="math">x</span> a <span class="math">(f(x),f(x))</span>. En general, los dos tienen proyecciones <span class="math">f</span> y <span class="math">f</span>, y son iguales por la unicidad del producto (<a href="05-productos-y-coproductos.html">cap. 5</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es decir, «calcular y luego copiar» es lo mismo que «copiar y calcular dos veces». Eso permite que un circuito reparta una señal. En <span class="math">\mathbf{Vect}_K</span> con <span class="math">K=\mathbb R</span> no hay un copiado así:</p></div><div class="enunciado enunciado-proposicion" id="cat13-nocopia"><p class="enunciado-t"><b>Proposición 13.19</b> <span class="nombre">(no hay copiado lineal natural)</span></p><p>Sobre <span class="math">K=\mathbb R</span>, si <span class="math">\Delta_V:V\to V\otimes V</span> es lineal y natural en <span class="math">V</span>, entonces <span class="math">\Delta=0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-nocopia">Proposición 13.19</a></summary><p>La naturalidad con la flecha <span class="math">2\operatorname{id}_V</span> dice <span class="math">\Delta_V\circ(2\operatorname{id})=(2\operatorname{id}\otimes2\operatorname{id})\circ\Delta_V</span>, o sea <span class="math">2\Delta_V=4\Delta_V</span>, así que <span class="math">\Delta_V=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es la versión algebraica del <a href="https://en.wikipedia.org/wiki/No-cloning_theorem" target="_blank" rel="noopener">teorema de no clonación</a>. La aplicación <span class="math">e_i\mapsto e_i\otimes e_i</span> existe (es la Δ del editor), pero copia una base elegida, no cualquier vector.</p></div><div class="lab" id="13-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un circuito como diagrama: arma compuertas con cuerdas y compara la evaluación del diagrama con la tabla de verdad</h3></div><p class="hint">Las entradas <span class="math">x</span> e <span class="math">y</span> se copian (Δ), los hilos del medio se cruzan (σ) y alimentan dos compuertas, <span class="math">P</span> y <span class="math">Q</span>, cuyas salidas entran en una compuerta final <span class="math">S</span>. Elige las tres y una función buscada: la tabla compara, fila por fila, el diagrama con la función.</p><style>
+[id="13-lab-5"] .matriz-caja{max-width:100%;overflow-x:auto}
+[id="13-lab-5"] table.matriz{border-collapse:collapse;margin:4px auto;font:600 .8rem var(--f-mono);border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+[id="13-lab-5"] table.matriz td{padding:1px 6px;text-align:center;min-width:1.4em}
+[id="13-lab-5"] table.matriz td.cero{color:var(--muted)}
+[id="13-lab-5"] select{font:600 .9rem var(--f-mono);padding:3px 4px;border:1px solid var(--line);border-radius:5px;background:var(--card);color:var(--ink);max-width:100%}
+[id="13-lab-5"] .fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:6px 0}
+[id="13-lab-5"] table.tv{border-collapse:collapse;margin:4px auto;font:600 .9rem var(--f-mono)}
+[id="13-lab-5"] table.tv td,[id="13-lab-5"] table.tv th{border:1px solid var(--line);padding:2px 10px;text-align:center}
+[id="13-lab-5"] table.tv tr.ahora{background:var(--accent-soft)}
+[id="13-lab-5"] table.tv td.mal{color:var(--warm)}
+</style>
+<div class="fila"><label>Compuerta P <select id="cat13e-p"></select></label><label>Compuerta Q <select id="cat13e-q"></select></label><label>Compuerta final S <select id="cat13e-s"></select></label></div>
+<div class="fila"><label>Función buscada <select id="cat13e-t"><option value="xor">x distinto de y (XOR)</option><option value="eq">x igual a y</option><option value="imp">si x, entonces y</option><option value="and">x y y (AND)</option></select></label></div>
+<div class="btns"><button type="button" id="cat13e-x" aria-pressed="true">x = 1</button><button type="button" id="cat13e-y" aria-pressed="false">y = 0</button></div>
+<svg id="cat13e-svg" role="img" aria-label="Circuito: las entradas x e y se copian, se cruzan y alimentan las compuertas P y Q, cuyas salidas entran en S; se lee de abajo hacia arriba"></svg>
+<div class="readout texto" id="cat13e-out" aria-live="polite"></div>
+<p class="hint">Se lee de abajo hacia arriba. Los puntos copian un bit; el cruce del centro reordena los hilos. Un hilo grueso de color lleva un 1 y uno gris lleva un 0.</p></div><div class="prose"><h3>Probabilidad y redes de procesos</h3><p>Las matrices estocásticas (columnas no negativas de suma 1) con <span class="math">\otimes</span> de Kronecker forman la categoría de los procesos al azar finitos: es la categoría de Kleisli de la mónada de distribuciones del <a href="10-monadas.html">cap. 10</a>. Componer es encadenar, y <span class="math">\otimes</span> es lanzar de forma independiente. Tiene copiar y borrar, pero copiar no es natural:</p></div><div class="enunciado enunciado-proposicion" id="cat13-determinista"><p class="enunciado-t"><b>Proposición 13.20</b> <span class="nombre">(copiar detecta el azar)</span></p><p>Un proceso <span class="math">p:X\to Y</span> cumple <span class="math">\Delta_Y\circ p=(p\otimes p)\circ\Delta_X</span> si y solo si es determinista: cada <span class="math">p(y\mid x)</span> es <span class="math">0</span> o <span class="math">1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-determinista">Proposición 13.20</a></summary><p>El lado izquierdo da a <span class="math">(y,y')</span>, con entrada <span class="math">x</span>, el valor <span class="math">p(y\mid x)</span> si <span class="math">y=y'</span> y <span class="math">0</span> si no; el derecho da <span class="math">p(y\mid x)\,p(y'\mid x)</span>. Con <span class="math">y=y'</span> exige <span class="math">p=p^2</span>, así que <span class="math">p\in\{0,1\}</span>. Recíprocamente, si cada columna tiene un único 1, las dos fórmulas coinciden. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Fritz llama <b>categorías de Markov</b> (<i>Markov categories</i>) a las simétricas donde cada objeto tiene copiar y borrar (un <b>comonoide</b> conmutativo, <i>comonoid</i>, compatible con <span class="math">\otimes</span>) y se exige que borrar sea natural, pero no copiar: allí se escriben condicionales, independencia y estadísticos suficientes con dibujos (<a href="https://arxiv.org/abs/1908.07021" target="_blank" rel="noopener">Fritz, 2020</a>).</p></div><figure class="fig fig-comparacion" id="13-diagrama-8"><div class="lienzo"><svg viewBox="0 0 400 340" role="img" aria-label="Copiar y lanzar una moneda no conmutan. A la izquierda se lanza una moneda y luego se copia el resultado: salen cara-cara o sello-sello, cada una con probabilidad un medio. A la derecha se copia la nada y se lanzan dos monedas: salen las cuatro combinaciones con probabilidad un cuarto. En conjuntos con funciones los dos órdenes dan siempre lo mismo.">
+<defs></defs>
+<rect x="6.0" y="10.0" width="180.0" height="266.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<rect x="214.0" y="10.0" width="180.0" height="266.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="96.0" y="34.0" class="t t-b" text-anchor="middle" style="font-size:14px">lanzar, luego copiar</text>
+<text x="304.0" y="34.0" class="t t-b" text-anchor="middle" style="font-size:14px">dos lanzamientos</text>
+<rect x="74.0" y="185.0" width="44.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--warm);stroke-width:1.8"/>
+<text x="96.0" y="204.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--warm)">p</text>
+<path d="M96 185V140" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<circle cx="96" cy="140" r="6" style="fill:var(--ink)"/>
+<path d="M96 140C96 105.0 56 105.0 56 70" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M96 140C96 105.0 136 105.0 136 70" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M269 185V70" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="247.0" y="185.0" width="44.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--warm);stroke-width:1.8"/>
+<text x="269.0" y="204.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--warm)">p</text>
+<path d="M339 185V70" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<rect x="317.0" y="185.0" width="44.0" height="30.0" rx="6" style="fill:var(--card);stroke:var(--warm);stroke-width:1.8"/>
+<text x="339.0" y="204.5" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--warm)">p</text>
+<text x="96.0" y="234.0" class="t t-s" text-anchor="middle" style="font-size:13px">(c, c): 1/2</text>
+<text x="96.0" y="251.0" class="t t-s" text-anchor="middle" style="font-size:13px">(s, s): 1/2</text>
+<text x="304.0" y="234.0" class="t t-s" text-anchor="middle" style="font-size:13px">(c, c), (c, s),</text>
+<text x="304.0" y="251.0" class="t t-s" text-anchor="middle" style="font-size:13px">(s, c), (s, s):</text>
+<text x="304.0" y="268.0" class="t t-s" text-anchor="middle" style="font-size:13px">1/4 cada una</text>
+<text x="200.0" y="144.0" class="t t-b" text-anchor="middle" style="font-size:14px;fill:var(--warm)">≠</text>
+<text x="200.0" y="296.0" class="t t-s" text-anchor="middle" style="font-size:13px">p : I → {c, s} es una moneda justa.</text>
+<text x="200.0" y="315.0" class="t t-s" text-anchor="middle" style="font-size:13px">Para una función p, ambos dibujos coinciden.</text>
+<text x="200.0" y="334.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">c = cara, s = sello</text>
+</svg></div><figcaption><b>Copiar no es inocente.</b> Copiar una moneda ya lanzada da dos caras iguales; lanzar dos monedas, no.</figcaption></figure><div class="prose"><p>Las <b>redes de procesos</b> (<i>process networks</i>) siguen la misma idea: redes de Petri (<i>Petri nets</i>), diagramas de flujo de señales y tuberías de datos se componen en serie y en paralelo.</p><h3>El cálculo ZX</h3><p>En computación cuántica las cuerdas son <b>qubits</b> y el tensor es el <a href="https://aaramirez.github.io/computacion-cuantica/04-varios-qubits.html" target="_blank" rel="noopener">producto tensorial</a>. El <b>cálculo ZX</b> (<i>ZX-calculus</i>, de Coecke y Duncan) usa solo dos tipos de cajas, las <b>arañas</b> (<i>spiders</i>) verdes Z y rojas X. La araña Z con fase <span class="math">\alpha</span>, de <span class="math">m</span> entradas a <span class="math">n</span> salidas, es</p><div class="math-display" id="eq:cat13-arana">\begin{aligned}Z_\alpha={}&amp;|0^n\rangle\langle0^m|\\ &amp;+e^{i\alpha}\,|1^n\rangle\langle1^m|,\end{aligned}\tag{13.11}</div><p>y la X es la misma con la base <span class="math">|+\rangle,|-\rangle</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat13-fusion"><p class="enunciado-t"><b>Proposición 13.21</b> <span class="nombre">(fusión de arañas)</span></p><p>Dos arañas del mismo color unidas por una cuerda se funden sumando fases.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat13-fusion">Proposición 13.21</a></summary><p>Con <span class="math">Z_\alpha:m\to1</span> y <span class="math">Z_\beta:1\to n</span>, <span class="math">Z_\beta\circ Z_\alpha</span> es <span class="math">\big(|0^n\rangle\langle0|+e^{i\beta}|1^n\rangle\langle1|\big)\big(|0\rangle\langle0^m|+e^{i\alpha}|1\rangle\langle1^m|\big)</span>. Los productos cruzados se anulan porque <span class="math">\langle0|1\rangle=0</span>, y queda <span class="math">|0^n\rangle\langle0^m|+e^{i(\alpha+\beta)}|1^n\rangle\langle1^m|</span>. Para la araña X es la misma cuenta en otra base. Con más patas en cualquiera de las dos, se llega a este caso doblando cuerdas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Una araña Z copia el control, y una araña X (sin fase, de dos a una) lo combina con el blanco: el resultado es la puerta <b>CNOT</b> salvo el factor <span class="math">1/\sqrt2</span> (ejercicio 7). Con copas y tapas, las cuerdas se doblan sin problema, porque los espacios de dimensión finita son compactos. La <a href="https://aaramirez.github.io/computacion-cuantica/05-entrelazamiento.html" target="_blank" rel="noopener">teleportación cuántica</a> es, dibujada, una zigzag (<a href="https://arxiv.org/abs/quant-ph/0402130" target="_blank" rel="noopener">Abramsky y Coecke</a>): el par entrelazado es la copa, la medición es la tapa, y la corrección que hace Beto, con los dos bits que le envía Alicia, arregla los otros resultados.</p></div><figure class="fig fig-esquema" id="13-diagrama-9"><div class="lienzo"><svg viewBox="0 0 400 310" role="img" aria-label="Dos reglas del cálculo ZX, leídas de abajo hacia arriba. Arriba, la fusión: dos arañas del mismo color unidas por una cuerda se funden en una sola con la suma de sus fases, α más β. Abajo, la puerta CNOT como diagrama: una araña Z copia el control y una araña X recibe esa copia y el blanco.">
+<defs></defs>
+<path d="M90 150V24" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M55 150L90 108" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M90 58L125 24" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<circle cx="90" cy="108" r="18" style="fill:var(--card);stroke:var(--good);stroke-width:3"/>
+<text x="90.0" y="112.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">α</text>
+<circle cx="90" cy="58" r="18" style="fill:var(--card);stroke:var(--good);stroke-width:3"/>
+<text x="90.0" y="62.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">β</text>
+<text x="180.0" y="92.0" class="t t-b" text-anchor="middle" style="font-size:14px">=</text>
+<path d="M270 90L270 30" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M270 90L235 150" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M270 90L270 150" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M270 90L305 30" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<circle cx="270" cy="90" r="18" style="fill:var(--card);stroke:var(--good);stroke-width:3"/>
+<text x="270.0" y="94.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">α+β</text>
+<text x="355.0" y="94.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">fusión</text>
+<path d="M90 290V185" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M200 290V185" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<path d="M90 255L200 215" style="fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round"/>
+<circle cx="90" cy="255" r="18" style="fill:var(--card);stroke:var(--good);stroke-width:3"/>
+<text x="90.0" y="259.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">Z</text>
+<circle cx="200" cy="215" r="18" style="fill:var(--card);stroke:var(--warm);stroke-width:3"/>
+<text x="200.0" y="219.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">X</text>
+<text x="90.0" y="307.0" class="t t-s" text-anchor="middle" style="font-size:13px">control</text>
+<text x="200.0" y="307.0" class="t t-s" text-anchor="middle" style="font-size:13px">blanco</text>
+<text x="310.0" y="232.0" class="t t-b" text-anchor="middle" style="font-size:14px">CNOT</text>
+<text x="310.0" y="252.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">(salvo 1/√2)</text>
+</svg></div><figcaption><b>Dos reglas ZX.</b> La fusión de arañas y la CNOT como diagrama.</figcaption></figure><div class="ml"><b>En la práctica</b><p><a href="https://pyzx.readthedocs.io/en/latest/" target="_blank" rel="noopener">PyZX</a> reescribe circuitos cuánticos con reglas ZX para reducir puertas. <a href="https://github.com/discopy/discopy" target="_blank" rel="noopener">DisCoPy</a> crea y evalúa diagramas de cuerdas en Python. <a href="https://www.algebraicjulia.org/" target="_blank" rel="noopener">AlgebraicJulia</a> (con la biblioteca Catlab.jl) usa categorías monoidales para componer modelos. En Lean, mathlib define <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monoidal/Category.html" target="_blank" rel="noopener"><code>MonoidalCategory</code></a> con su <code>pentagon</code>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monoidal/Braided/Basic.html" target="_blank" rel="noopener"><code>BraidedCategory</code> y <code>SymmetricCategory</code></a> con <code>yang_baxter</code>, y los duales como <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monoidal/Rigid/Basic.html" target="_blank" rel="noopener"><code>ExactPairing</code> y <code>RigidCategory</code></a>.</p></div></section>
+<section><h2>Hacia dónde sigue la teoría: categorías superiores y teoría de tipos homotópica, en una mirada</h2><div class="prose"><p>Una categoría monoidal es, vista de otro modo, una <b>bicategoría</b> (<i>bicategory</i>) con un solo objeto: sus objetos son las flechas de la bicategoría, <span class="math">\otimes</span> es componerlas, y sus flechas son flechas <b>entre flechas</b>. En el <a href="04-transformaciones-naturales.html">cap. 4</a> ya apareció un caso: categorías, funtores y transformaciones naturales, con composición vertical y horizontal y la misma ley de intercambio.</p><p>Subiendo niveles aparecen las <b>categorías superiores</b> (<i>higher categories</i>). En las <span class="math">\infty</span>-categorías hay flechas entre flechas entre flechas, y la composición solo está definida salvo una flecha del nivel siguiente. El ejemplo que se ve venir es el <a href="12-topologia-algebraica.html">grupoide fundamental</a>: puntos, caminos, homotopías, homotopías entre homotopías. Aquella estrictificación que aquí salió gratis en una dimensión deja de salir gratis en las superiores.</p><p>La <b>teoría de tipos homotópica</b> (<i>homotopy type theory</i>, HoTT) lee un tipo como un espacio y una prueba de igualdad <span class="math">x=y</span> como un camino. Su <b>axioma de univalencia</b> (<i>univalence</i>, de Voevodsky) dice que los tipos equivalentes son iguales, que es la manera precisa de no distinguir lo isomorfo, algo que este curso hizo desde el <a href="02-morfismos-y-dualidad.html">cap. 2</a>. El <a href="https://homotopytypetheory.org/book/" target="_blank" rel="noopener">libro de HoTT</a> es de acceso libre, y los asistentes de demostración están en <a href="https://aaramirez.github.io/logica-simbolica/13-asistentes-de-demostracion.html" target="_blank" rel="noopener">Lógica simbólica</a>.</p><h3>Lo que recorrió el curso</h3><p>Empezaste con <a href="01-categorias.html">flechas que se componen</a> y propiedades dichas solo con ellas: <a href="02-morfismos-y-dualidad.html">mono, epi y dualidad</a>. Las flechas entre categorías (<a href="03-funtores.html">funtores</a>) y entre funtores (<a href="04-transformaciones-naturales.html">naturalidad</a>) dieron sentido preciso a «sin elegir». Las construcciones universales reunieron <a href="05-productos-y-coproductos.html">productos</a> y <a href="06-limites-y-colimites.html">límites</a>. <a href="07-lema-de-yoneda.html">Yoneda</a> dijo que un objeto es lo que ven de él los demás, y las <a href="08-adjunciones.html">adjunciones</a> explicaron los libres, las <a href="09-cartesianas-cerradas-y-topos.html">exponenciales</a> y las <a href="10-monadas.html">mónadas</a>. Las <a href="11-categorias-y-programacion.html">álgebras iniciales</a> explicaron la recursión y la <a href="12-topologia-algebraica.html">topología algebraica</a> volvió al lugar donde todo empezó. Hoy, cuando dos construcciones de áreas distintas se parezcan, tienes una pregunta útil: ¿qué flechas tienen y qué propiedad universal cumplen?</p></div><figure class="fig fig-mapa" id="13-diagrama-10"><div class="lienzo"><svg viewBox="0 0 400 420" role="img" aria-label="Mapa del curso en cinco partes: categorías y funtores (capítulos 1 a 4), construcciones universales (5 y 6), Yoneda y adjunciones (7 a 9), mónadas y programación (10 y 11) y categorías en la matemática (12 y 13). Cada parte usa las anteriores.">
+<defs><marker id="cat13-10-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="8.0" width="360.0" height="68.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="200.0" y="30.0" class="t t-b" text-anchor="middle" style="font-size:14px">1. Categorías y funtores</text>
+<text x="200.0" y="50.0" class="t t-s" text-anchor="middle" style="font-size:13px">1 flechas · 2 mono, epi, dual</text>
+<text x="200.0" y="67.0" class="t t-s" text-anchor="middle" style="font-size:13px">3 funtores · 4 naturalidad</text>
+<path d="M200 76L200 92" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-10-muted)"/>
+<rect x="20.0" y="92.0" width="360.0" height="68.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="200.0" y="114.0" class="t t-b" text-anchor="middle" style="font-size:14px">2. Construcciones universales</text>
+<text x="200.0" y="134.0" class="t t-s" text-anchor="middle" style="font-size:13px">5 productos y coproductos</text>
+<text x="200.0" y="151.0" class="t t-s" text-anchor="middle" style="font-size:13px">6 límites y colímites</text>
+<path d="M200 160L200 176" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-10-muted)"/>
+<rect x="20.0" y="176.0" width="360.0" height="68.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="200.0" y="198.0" class="t t-b" text-anchor="middle" style="font-size:14px">3. Yoneda y adjunciones</text>
+<text x="200.0" y="218.0" class="t t-s" text-anchor="middle" style="font-size:13px">7 Yoneda · 8 adjunciones</text>
+<text x="200.0" y="235.0" class="t t-s" text-anchor="middle" style="font-size:13px">9 cartesianas cerradas y topos</text>
+<path d="M200 244L200 260" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-10-muted)"/>
+<rect x="20.0" y="260.0" width="360.0" height="68.0" rx="10" style="fill:var(--card);stroke:var(--good);stroke-width:1.8"/>
+<text x="200.0" y="282.0" class="t t-b" text-anchor="middle" style="font-size:14px">4. Mónadas y programación</text>
+<text x="200.0" y="302.0" class="t t-s" text-anchor="middle" style="font-size:13px">10 mónadas</text>
+<text x="200.0" y="319.0" class="t t-s" text-anchor="middle" style="font-size:13px">11 álgebras iniciales</text>
+<path d="M200 328L200 344" style="fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round" marker-end="url(#cat13-10-muted)"/>
+<rect x="20.0" y="344.0" width="360.0" height="68.0" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.8"/>
+<text x="200.0" y="366.0" class="t t-b" text-anchor="middle" style="font-size:14px">5. En la matemática</text>
+<text x="200.0" y="386.0" class="t t-s" text-anchor="middle" style="font-size:13px">12 topología algebraica</text>
+<text x="200.0" y="403.0" class="t t-s" text-anchor="middle" style="font-size:13px">13 monoidales y cuerdas</text>
+</svg></div><figcaption><b>El mapa del curso.</b> Cinco partes; cada una se apoya en las anteriores.</figcaption></figure></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cat13-ej1"><p class="enunciado-t"><b>Ejercicio 13.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con las matrices del capítulo, calcula <span class="math">g\otimes k</span> y comprueba que <span class="math">\operatorname{Tr}(g\otimes k)=\operatorname{Tr}(g)\operatorname{Tr}(k)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">g\otimes k</span> tiene un bloque <span class="math">g_{ij}k</span> en la posición <span class="math">(i,j)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los bloques de la diagonal de <span class="math">g\otimes k</span> son <span class="math">g_{11}k=0</span> y <span class="math">g_{22}k=0</span>; los de fuera, <span class="math">k</span>. Así <span class="math">g\otimes k</span> tiene filas <span class="math">(0,0,2,0)</span>, <span class="math">(0,0,0,1)</span>, <span class="math">(2,0,0,0)</span>, <span class="math">(0,1,0,0)</span>, con traza <span class="math">0</span>, y <span class="math">\operatorname{Tr}g\cdot\operatorname{Tr}k=0\cdot3=0</span>.</p></details><div class="ejercicio" id="cat13-ej2"><p class="enunciado-t"><b>Ejercicio 13.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En <span class="math">\operatorname{Div}(12)</span> con <span class="math">a\otimes b=\operatorname{mcm}(a,b)</span>, calcula <span class="math">4\otimes6</span>, halla la unidad y decide si <span class="math">\otimes=\operatorname{mcd}</span> también da una estructura monoidal.</p></div><details class="pista"><summary>Pista</summary><p>¿Qué elemento <span class="math">e</span> cumple <span class="math">\operatorname{mcd}(a,e)=a</span> para todo divisor <span class="math">a</span>?</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">4\otimes6=12</span> y la unidad del mcm es <span class="math">1</span>. El mcd es monótono, asociativo y tiene unidad <span class="math">12</span>, porque <span class="math">\operatorname{mcd}(a,12)=a</span>. Sí: es la estructura del producto categórico (<a href="05-productos-y-coproductos.html">cap. 5</a>).</p></details><div class="ejercicio" id="cat13-ej3"><p class="enunciado-t"><b>Ejercicio 13.3</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\mathcal C</span> con objetos <span class="math">0,1</span>, sin flechas entre objetos distintos y con <span class="math">\operatorname{Hom}(a,a)=\{1,-1\}</span>. El tensor suma objetos módulo 2 y multiplica flechas, y <span class="math">\lambda=\rho=1</span>. Toma <span class="math">\alpha_{a,b,c}=(-1)^{abc}</span>. Demuestra el pentágono y el triángulo, y comprueba que con <span class="math">\alpha\equiv-1</span> el pentágono falla.</p></div><details class="pista"><summary>Pista</summary><p>Todo es multiplicar signos: compara exponentes módulo 2.</p></details><details class="solucion"><summary>Solución</summary><p>La naturalidad es automática porque las flechas conmutan. El exponente del lado izquierdo de <a class="ref" href="#eq:cat13-pentagono">(13.2)</a> es <span class="math">ab(c+d)+(a+b)cd</span>; el del derecho, <span class="math">bcd+a(b+c)d+abc</span>. Ambos valen <span class="math">abc+abd+acd+bcd</span> módulo 2. El triángulo pide <span class="math">(-1)^{a\cdot0\cdot b}=1</span>. Con <span class="math">\alpha\equiv-1</span>, un lado tiene <span class="math">(-1)^2=1</span> y el otro <span class="math">(-1)^3=-1</span>.</p></details><div class="ejercicio" id="cat13-ej4"><p class="enunciado-t"><b>Ejercicio 13.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathbf{Rel}</span> todo conjunto <span class="math">X</span> es su propio dual, con <span class="math">\eta=\{(\ast,(x,x))\}</span> y <span class="math">\varepsilon=\{((x,x),\ast)\}</span>. Comprueba la zigzag.</p></div><details class="pista"><summary>Pista</summary><p>Compón las relaciones: <span class="math">a</span> se relaciona con <span class="math">b</span> si hay un intermedio.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{id}\times\eta</span> relaciona <span class="math">a</span> con las ternas <span class="math">(a,x,x)</span>. Luego <span class="math">\varepsilon\times\operatorname{id}</span> relaciona <span class="math">(a,x,y)</span> con <span class="math">y</span> solo si <span class="math">a=x</span>. La composición relaciona <span class="math">a</span> con <span class="math">y</span> si existe <span class="math">x</span> con <span class="math">a=x=y</span>: es la identidad. La otra zigzag es simétrica.</p></details><div class="ejercicio" id="cat13-ej5"><p class="enunciado-t"><b>Ejercicio 13.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en una categoría monoidal estricta el dual de <span class="math">A</span> es único salvo isomorfismo.</p></div><details class="pista"><summary>Pista</summary><p>Con dos duales <span class="math">(A^*,\eta,\varepsilon)</span> y <span class="math">(A',\eta',\varepsilon')</span>, construye <span class="math">u:A^*\to A'</span> con una copa del segundo y una tapa del primero.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">u=(\operatorname{id}_{A'}\otimes\varepsilon)\circ(\eta'\otimes\operatorname{id}_{A^*})</span> y <span class="math">v=(\operatorname{id}_{A^*}\otimes\varepsilon')\circ(\eta\otimes\operatorname{id}_{A'})</span>. En <span class="math">v\circ u</span>, por intercambio se puede juntar <span class="math">\eta'</span> con <span class="math">\varepsilon'</span>: forman la zigzag <span class="math">(\varepsilon'\otimes\operatorname{id}_A)\circ(\operatorname{id}_A\otimes\eta')=\operatorname{id}_A</span> y queda <span class="math">(\operatorname{id}_{A^*}\otimes\varepsilon)\circ(\eta\otimes\operatorname{id}_{A^*})=\operatorname{id}_{A^*}</span>. Simétricamente <span class="math">u\circ v=\operatorname{id}_{A'}</span>.</p></details><div class="ejercicio" id="cat13-ej6"><p class="enunciado-t"><b>Ejercicio 13.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">A</span> tiene dual, <span class="math">\operatorname{Hom}(A\otimes C,B)\cong\operatorname{Hom}(C,A^*\otimes B)</span>. ¿Qué relación tiene con el <a href="09-cartesianas-cerradas-y-topos.html">cap. 9</a>?</p></div><details class="pista"><summary>Pista</summary><p>En una dirección usa <span class="math">\eta</span>; en la otra, <span class="math">\varepsilon</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">\Phi(u)=(\operatorname{id}_{A^*}\otimes u)\circ(\eta\otimes\operatorname{id}_C)</span> y <span class="math">\Psi(v)=(\varepsilon\otimes\operatorname{id}_B)\circ(\operatorname{id}_A\otimes v)</span>. Entonces <span class="math">\Psi(\Phi(u))=(\varepsilon\otimes\operatorname{id}_B)\circ(\operatorname{id}_{A\otimes A^*}\otimes u)\circ(\operatorname{id}_A\otimes\eta\otimes\operatorname{id}_C)</span>; por intercambio <span class="math">\varepsilon</span> baja, forma la zigzag con <span class="math">\eta</span> y queda <span class="math">u</span>. El otro sentido usa la segunda zigzag. Así <span class="math">A^*\otimes B</span> es un <b>hom interno</b> (<i>internal hom</i>): una compacta cerrada es cerrada, aunque no necesariamente cartesiana.</p></details><div class="ejercicio" id="cat13-ej7"><p class="enunciado-t"><b>Ejercicio 13.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Comprueba que <span class="math">(\operatorname{id}\otimes X)\circ(Z\otimes\operatorname{id})</span>, con <span class="math">Z:|c\rangle\mapsto|cc\rangle</span> y <span class="math">X:|ct\rangle\mapsto\tfrac{1}{\sqrt2}|c\oplus t\rangle</span>, es la CNOT salvo un factor.</p></div><details class="pista"><summary>Pista</summary><p>Aplica la composición a <span class="math">|c\,t\rangle</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">Z\otimes\operatorname{id}</span> manda <span class="math">|ct\rangle</span> a <span class="math">|cct\rangle</span>; <span class="math">\operatorname{id}\otimes X</span> aplica <span class="math">X</span> a los dos últimos y da <span class="math">\tfrac1{\sqrt2}|c,\,c\oplus t\rangle</span>. Es la CNOT por <span class="math">1/\sqrt2</span>.</p></details><div class="ejercicio" id="cat13-ej8"><p class="enunciado-t"><b>Ejercicio 13.8</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usando <span class="math">R^2=(q-q^{-1})R+\operatorname{id}</span>, halla <span class="math">R^{-1}</span> y comprueba que <span class="math">R^2=\operatorname{id}</span> solo si <span class="math">q=\pm1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Multiplica por <span class="math">R^{-1}</span>. Para la segunda parte, usa que <span class="math">R\neq0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Multiplicando, <span class="math">R=(q-q^{-1})\operatorname{id}+R^{-1}</span>, así que <span class="math">R^{-1}=R-(q-q^{-1})\operatorname{id}</span>. <span class="math">R^2=\operatorname{id}</span> equivale a <span class="math">(q-q^{-1})R=0</span>; como <span class="math">R\ne0</span>, pide <span class="math">q=q^{-1}</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme a deformar diagramas</h3></div><div class="code-copia"><pre><code>Dame una expresión con ∘ y ⊗ y pídeme otra distinta que valga lo mismo en toda categoría monoidal, dibujada con los diagramas leídos de abajo hacia arriba. Yo diré qué caja deslicé o qué regla usé. Comprueba cada paso y señala si atravesé una caja o crucé cuerdas sin tener una trenza.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Cartesiana, simétrica o compacta</h3></div><div class="code-copia"><pre><code>Proponme una categoría con un tensor (conjuntos, relaciones, espacios vectoriales, procesos al azar) y pregúntame si tiene copiar natural, si tiene duales y qué dibujos quedan permitidos. Corrige mis respuestas con un contraejemplo concreto.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una categoría monoidal agrega a la composición una operación en paralelo, y la coherencia de Mac Lane permite olvidar los paréntesis. Con eso las expresiones se vuelven dibujos: la ley de intercambio es agrupar distinto, la trenza es un cruce, el dual es un doblez y la traza es un lazo. Qué deformaciones valen depende de la estructura: un cruce doble se deshace solo si la categoría es simétrica, y una cuerda se dobla solo si hay duales. <b>En una categoría monoidal las ecuaciones se demuestran deformando dibujos.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dos diagramas deben conmutar en una categoría monoidal?</summary><p>El pentágono (cuatro objetos) y el triángulo (dos objetos y la unidad).</p></details><details><summary>¿Qué quiere decir «razonable» en la coherencia?</summary><p>Que las flechas se construyen formalmente con α, λ y ρ, no a partir de coincidencias entre objetos.</p></details><details><summary>¿Qué distingue una categoría trenzada de una simétrica?</summary><p>En la simétrica, cruzar dos veces es la identidad.</p></details><details><summary>¿Qué es la traza en <span class="math">\mathbf{Vect}_K</span>?</summary><p>La suma de la diagonal, que se dibuja cerrando la cuerda en un lazo.</p></details><details><summary>¿Por qué <span class="math">(\mathbf{Set},\times)</span> no es compacta?</summary><p>Porque un objeto con dual tendría su identidad factorizando por el terminal.</p></details><details><summary>¿Cuándo un proceso al azar conmuta con copiar?</summary><p>Cuando es determinista.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el invariante de Jones de un nudo y cómo sale de una trenza y una traza?<small>Pista: busca «Jones polynomial braid trace Temperley-Lieb».</small></li><li>¿Cómo se enuncia la coherencia simétrica cuando las variables se permutan o se repiten?<small>Pista: busca «symmetric monoidal coherence permutation Mac Lane».</small></li><li>¿Qué son las álgebras de Frobenius y por qué las arañas obedecen sus leyes?<small>Pista: busca «special commutative Frobenius algebra spider».</small></li><li>¿Qué es la lógica lineal y por qué sus modelos son categorías monoidales cerradas?<small>Pista: busca «linear logic star-autonomous category».</small></li><li>¿Qué es una tricategoría y por qué no se puede estrictificar del todo?<small>Pista: busca «Gray category strictification tricategory».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Monoidal_category" target="_blank" rel="noopener">Monoidal category <small>definición, ejemplos y coherencia, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/coherence+theorem+for+monoidal+categories" target="_blank" rel="noopener">Teorema de coherencia en nLab <small>el enunciado preciso y su demostración, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/0908.3347" target="_blank" rel="noopener">A survey of graphical languages for monoidal categories <small>Selinger: qué dibujos valen en cada clase de categoría, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Yang%E2%80%93Baxter_equation" target="_blank" rel="noopener">Yang-Baxter equation <small>la ecuación y sus soluciones, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/quant-ph/0402130" target="_blank" rel="noopener">A categorical semantics of quantum protocols <small>Abramsky y Coecke: la teleportación como zigzag, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/2012.13966" target="_blank" rel="noopener">ZX-calculus for the working quantum computer scientist <small>una introducción completa al cálculo ZX, en inglés</small></a><a class="vid" href="https://zxcalculus.com/" target="_blank" rel="noopener">zxcalculus.com <small>recursos y artículos sobre ZX, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1908.07021" target="_blank" rel="noopener">A synthetic approach to Markov kernels <small>Fritz: las categorías de Markov, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1803.05316" target="_blank" rel="noopener">Seven Sketches in Compositionality <small>Fong y Spivak: redes y categorías monoidales aplicadas, en inglés</small></a><a class="vid" href="https://homotopytypetheory.org/book/" target="_blank" rel="noopener">Homotopy Type Theory <small>el libro de la teoría de tipos homotópica, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.kron.html" target="_blank" rel="noopener">numpy.kron <small>el producto de Kronecker en NumPy, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*CALC*/
+const mul=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,x,k)=>s+x*b[k][j],0)));
+const kron=(a,b)=>{const o=[];for(const ra of a)for(const rb of b){const r=[];for(const x of ra)for(const y of rb)r.push(x*y);o.push(r);}return o;};
+const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+const tra=a=>a[0].map((_,j)=>a.map(r=>r[j]));
+const igual=(a,b)=>a.length===b.length&&a[0].length===b[0].length&&a.every((r,i)=>r.every((x,j)=>Math.abs(x-b[i][j])<1e-9));
+const GAL={f:[[1,2],[0,1]],g:[[0,1],[1,0]],h:[[1,0],[1,1]],k:[[2,0],[0,1]]};
+/*FIN*/
+const num=x=>String(Math.round(x*1000)/1000).replace('.',',').replace('-','−');
+const tablaM=(m,nombre)=>'<div class="matriz-caja"><table class="matriz" aria-label="'+nombre+'">'+m.map(r=>'<tr>'+r.map(x=>'<td'+(x?'':' class="cero"')+'>'+num(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function lienzo(svg,w,h){
+  const NS='http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.style.cssText+=';width:100%;height:auto;display:block;margin:auto;max-width:'+Math.round(w*1.3)+'px';
+  const el=(n,at,padre)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);(padre||svg).appendChild(e);return e;};
+  const texto=(t,x,y,color,tam,anchor,padre)=>{const e=el('text',{x:x,y:y,'text-anchor':anchor||'middle','dominant-baseline':'central'},padre);
+    e.style.cssText='font:700 '+(tam||15)+'px var(--f-body);fill:var('+(color||'--ink')+');pointer-events:none';e.textContent=t;return e;};
+  const cuerda=(d,color,ancho,padre)=>el('path',{d:d,style:'fill:none;stroke:var('+(color||'--ink')+');stroke-width:'+(ancho||2.6)+';stroke-linecap:'+(ancho>9?'butt':'round')},padre);
+  const caja=(cx,cy,an,al,t,color,padre)=>{const g=el('g',{},padre);el('rect',{x:cx-an/2,y:cy-al/2,width:an,height:al,rx:6,style:'fill:var(--card);stroke:var('+(color||'--accent')+');stroke-width:2'},g);texto(t,cx,cy,color||'--accent',16,'middle',g);return g;};
+  return {el:el,texto:texto,cuerda:cuerda,caja:caja,limpiar:()=>{svg.textContent='';}};
+}
+  /*CALC*/
+  const matrizR=q=>[[q,0,0,0],[0,0,1,0],[0,1,q-1/q,0],[0,0,0,q]];
+  // generador ±1 o ±2 sobre (K²)^⊗3; la inversa de R es R − (q − 1/q) I
+  function gen(s,q){let R=matrizR(q);if(s<0)R=R.map((r,i)=>r.map((x,j)=>x-(i===j?q-1/q:0)));return Math.abs(s)===1?kron(R,eye(2)):kron(eye(2),R);}
+  const trenza=(w,q)=>w.reduce((M,s)=>mul(gen(s,q),M),eye(8));
+  const permutacion=w=>w.reduce((p,s)=>{const i=Math.abs(s)-1,n=p.slice();n[i]=p[i+1];n[i+1]=p[i];return n;},[1,2,3]);
+  /*FIN*/
+  const L=lienzo($('#cat13a-svg'),300,440);
+  let w=[1,1];
+  const X=[70,150,230], COL=['--accent','--good','--warm'];
+  const nombre=s=>(Math.abs(s)===1?'σ₁':'σ₂')+(s<0?'⁻¹':'');
+  function dibujar(){
+    L.limpiar();
+    const alto=400/Math.max(w.length,3), base=418;
+    let pos=[0,1,2];
+    X.forEach((x,i)=>{L.texto(String(i+1),x,432,COL[i],14);if(!w.length)L.cuerda('M'+x+' '+base+'V18',COL[i],3.4);});
+    w.forEach((s,n)=>{
+      const y0=base-n*alto,y1=y0-alto,i=Math.abs(s)-1,j=i+1,ym=(y0+y1)/2;
+      const curva=(a,b)=>'M'+X[a]+' '+y0+'C'+X[a]+' '+ym+' '+X[b]+' '+ym+' '+X[b]+' '+y1;
+      [0,1,2].forEach(p=>{if(p!==i&&p!==j)L.cuerda('M'+X[p]+' '+y0+'V'+y1,COL[pos[p]],3.4);});
+      // σ positivo: la cuerda que sube de izquierda a derecha pasa por encima
+      const arriba=s>0?[i,j]:[j,i], abajo=s>0?[j,i]:[i,j];
+      L.cuerda(curva(abajo[0],abajo[1]),COL[pos[abajo[0]]],3.4);
+      L.cuerda(curva(arriba[0],arriba[1]),'--paper',13);
+      L.cuerda(curva(arriba[0],arriba[1]),COL[pos[arriba[0]]],3.4);
+      L.texto(nombre(s),274,ym,'--muted',14);
+      const t=pos[i];pos[i]=pos[j];pos[j]=t;
+    });
+    if(w.length&&w.length<3){const y=base-w.length*alto;[0,1,2].forEach(p=>L.cuerda('M'+X[p]+' '+y+'V18',COL[pos[p]],3.4));}
+    const q=+$('#cat13a-q').value,M=trenza(w,q),P=permutacion(w);
+    const esI=igual(M,eye(8)),esP=P.join()==='1,2,3';
+    $('#cat13a-out').innerHTML='<span class="big">'+(w.length?w.slice().reverse().map(nombre).join(' ∘ '):'sin cruces: la identidad')+'</span>'
+      +'<span class="'+(esI?'ok':'warn')+'">Trenzada, q = '+num(q)+': la matriz '+(esI?'es la identidad.':'no es la identidad.')+'</span>'
+      +'<span class="'+(esP?'ok':'warn')+'">Simétrica (solo importa adónde va cada cuerda): de izquierda a derecha llegan arriba las cuerdas '+P.join(', ')+'; '+(esP?'es la identidad.':'no es la identidad.')+'</span>'
+      +(w.join()==='1,2,1'||w.join()==='2,1,2'?'<span class="ok">σ₁σ₂σ₁ y σ₂σ₁σ₂ dan la misma matriz: '+(igual(trenza([1,2,1],q),trenza([2,1,2],q))?'sí':'no')+' (Yang-Baxter).</span>':'');
+    $('#cat13a-m').innerHTML=tablaM(M,'matriz de la trenza');
+  }
+  $('#cat13a-q').addEventListener('change',dibujar);
+  document.querySelectorAll('[id="13-lab-1"] [data-g]').forEach(b=>b.addEventListener('click',()=>{if(w.length<8){w.push(+b.dataset.g);dibujar();}}));
+  document.querySelectorAll('[id="13-lab-1"] [data-p]').forEach(b=>b.addEventListener('click',()=>{w=b.dataset.p.split(',').map(Number);dibujar();}));
+  $('#cat13a-quitar').addEventListener('click',()=>{w.pop();dibujar();});
+  $('#cat13a-borrar').addEventListener('click',()=>{w=[];dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*CALC*/
+const mul=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,x,k)=>s+x*b[k][j],0)));
+const kron=(a,b)=>{const o=[];for(const ra of a)for(const rb of b){const r=[];for(const x of ra)for(const y of rb)r.push(x*y);o.push(r);}return o;};
+const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+const tra=a=>a[0].map((_,j)=>a.map(r=>r[j]));
+const igual=(a,b)=>a.length===b.length&&a[0].length===b[0].length&&a.every((r,i)=>r.every((x,j)=>Math.abs(x-b[i][j])<1e-9));
+const GAL={f:[[1,2],[0,1]],g:[[0,1],[1,0]],h:[[1,0],[1,1]],k:[[2,0],[0,1]]};
+/*FIN*/
+const num=x=>String(Math.round(x*1000)/1000).replace('.',',').replace('-','−');
+const tablaM=(m,nombre)=>'<div class="matriz-caja"><table class="matriz" aria-label="'+nombre+'">'+m.map(r=>'<tr>'+r.map(x=>'<td'+(x?'':' class="cero"')+'>'+num(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function lienzo(svg,w,h){
+  const NS='http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.style.cssText+=';width:100%;height:auto;display:block;margin:auto;max-width:'+Math.round(w*1.3)+'px';
+  const el=(n,at,padre)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);(padre||svg).appendChild(e);return e;};
+  const texto=(t,x,y,color,tam,anchor,padre)=>{const e=el('text',{x:x,y:y,'text-anchor':anchor||'middle','dominant-baseline':'central'},padre);
+    e.style.cssText='font:700 '+(tam||15)+'px var(--f-body);fill:var('+(color||'--ink')+');pointer-events:none';e.textContent=t;return e;};
+  const cuerda=(d,color,ancho,padre)=>el('path',{d:d,style:'fill:none;stroke:var('+(color||'--ink')+');stroke-width:'+(ancho||2.6)+';stroke-linecap:'+(ancho>9?'butt':'round')},padre);
+  const caja=(cx,cy,an,al,t,color,padre)=>{const g=el('g',{},padre);el('rect',{x:cx-an/2,y:cy-al/2,width:an,height:al,rx:6,style:'fill:var(--card);stroke:var('+(color||'--accent')+');stroke-width:2'},g);texto(t,cx,cy,color||'--accent',16,'middle',g);return g;};
+  return {el:el,texto:texto,cuerda:cuerda,caja:caja,limpiar:()=>{svg.textContent='';}};
+}
+  /*CALC*/
+  const CAJAS={id:{e:1,s:1,m:eye(2)},f:{e:1,s:1,m:GAL.f},g:{e:1,s:1,m:GAL.g},h:{e:1,s:1,m:GAL.h},k:{e:1,s:1,m:GAL.k},
+    'σ':{e:2,s:2,m:[[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1]]},'Δ':{e:1,s:2,m:[[1,0],[0,0],[0,0],[0,1]]},'μ':{e:2,s:1,m:[[1,0,0,0],[0,0,0,1]]}};
+  // ajusta una capa a n cuerdas de entrada sin pasar de 3 de salida
+  function ajustar(capa,n){const o=[];let quedan=n,sal=0;for(const c of capa){if(!quedan)break;const b=CAJAS[c];const x=(b.e<=quedan&&sal+b.s+(quedan-b.e)<=3)?c:'id';o.push(x);quedan-=CAJAS[x].e;sal+=CAJAS[x].s;}while(quedan){o.push('id');quedan--;}return o;}
+  const salidas=capa=>capa.reduce((s,c)=>s+CAJAS[c].s,0);
+  const matrizCapa=capa=>capa.reduce((M,c)=>kron(M,CAJAS[c].m),[[1]]);
+  function evaluar(n,capas){return capas.reduce((M,c)=>mul(matrizCapa(c),M),eye(2**n));}
+  const expresion=capas=>capas.slice().reverse().map(c=>c.length>1?'('+c.join(' ⊗ ')+')':c[0]).join(' ∘ ');
+  /*FIN*/
+  const L=lienzo($('#cat13b-svg'),320,360);
+  let n=2,capas=[['h','k'],['f','g']];
+  const X=(i,m)=>160+(i-(m-1)/2)*92;
+  function normalizar(){let m=n;capas=capas.map(c=>{const a=ajustar(c,m);m=salidas(a);return a;});}
+  function dibujar(){
+    L.limpiar();
+    const alto=300/capas.length;let m=n;
+    for(let i=0;i<n;i++){L.cuerda('M'+X(i,n)+' 342V328');L.texto('A',X(i,n),353,'--muted',13);}
+    capas.forEach((capa,r)=>{
+      const y0=328-r*alto,y1=y0-alto,ym=(y0+y1)/2,ms=salidas(capa);let e=0,s=0;
+      capa.forEach(c=>{const b=CAJAS[c];
+        const xs=Array.from({length:b.e},(_,i)=>X(e+i,m)),ys=Array.from({length:b.s},(_,i)=>X(s+i,ms));
+        const cx=(xs.reduce((a,v)=>a+v,0)+ys.reduce((a,v)=>a+v,0))/(xs.length+ys.length);
+        const curva=(a,p,q,z)=>'M'+a+' '+p+'C'+a+' '+((p+q)/2)+' '+z+' '+((p+q)/2)+' '+z+' '+q;
+        if(c==='id')L.cuerda(curva(xs[0],y0,y1,ys[0]));
+        else if(c==='σ'){L.cuerda(curva(xs[1],y0,y1,ys[0]));L.cuerda(curva(xs[0],y0,y1,ys[1]),'--paper',11);L.cuerda(curva(xs[0],y0,y1,ys[1]));}
+        else{xs.forEach(x=>L.cuerda(curva(x,y0,ym,cx)));ys.forEach(x=>L.cuerda(curva(cx,ym,y1,x)));
+          if(c==='Δ'||c==='μ'){L.el('circle',{cx:cx,cy:ym,r:9,style:'fill:var(--accent);stroke:var(--accent)'});L.texto(c,cx+20,ym,'--accent',15);}
+          else L.caja(cx,ym,44,30,c);}
+        e+=b.e;s+=b.s;});
+      m=ms;
+    });
+    for(let i=0;i<m;i++){L.cuerda('M'+X(i,m)+' 28V16');L.texto('A',X(i,m),8,'--muted',13);}
+  }
+  function controles(){
+    let m=n,h=[];
+    capas.forEach((capa,r)=>{let quedan=m,sal=0,fila='<div class="fila capa"><b>Capa '+(r+1)+'</b>';
+      capa.forEach((c,j)=>{const ops=Object.keys(CAJAS).map(k=>{const b=CAJAS[k],ok=b.e<=quedan&&sal+b.s+(quedan-b.e)<=3;return '<option'+(k===c?' selected':'')+(ok?'':' disabled')+'>'+k+'</option>';}).join('');
+        fila+='<select data-r="'+r+'" data-j="'+j+'" aria-label="capa '+(r+1)+', caja '+(j+1)+'">'+ops+'</select>';quedan-=CAJAS[c].e;sal+=CAJAS[c].s;});
+      m=sal;h.unshift(fila+'</div>');});
+    $('#cat13b-capas').innerHTML=h.join('');
+  }
+  function todo(){
+    normalizar();controles();dibujar();
+    const M=evaluar(n,capas),m=salidas(capas[capas.length-1]);
+    const tipo=k=>Array(k).fill('A').join(' ⊗ ');
+    $('#cat13b-out').innerHTML='<span class="big">'+expresion(capas)+'</span><span>Tipo: '+tipo(n)+' → '+tipo(m)+', con A = K². La matriz es de '+M.length+' × '+M[0].length+':</span>'+tablaM(M,'matriz del diagrama');
+  }
+  $('#cat13b-capas').addEventListener('change',ev=>{const s=ev.target,r=+s.dataset.r,j=+s.dataset.j;capas[r][j]=s.value;todo();const x=$('#cat13b-capas').querySelector('select[data-r="'+r+'"][data-j="'+j+'"]');if(x)x.focus();});
+  $('#cat13b-n').addEventListener('change',()=>{n=+$('#cat13b-n').value;todo();});
+  $('#cat13b-mas').addEventListener('click',()=>{if(capas.length<4){capas.push(['id']);todo();}});
+  $('#cat13b-menos').addEventListener('click',()=>{if(capas.length>1){capas.pop();todo();}});
+  $('#cat13b-ini').addEventListener('click',()=>{n=2;$('#cat13b-n').value='2';capas=[['h','k'],['f','g']];todo();});
+  todo();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*CALC*/
+const mul=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,x,k)=>s+x*b[k][j],0)));
+const kron=(a,b)=>{const o=[];for(const ra of a)for(const rb of b){const r=[];for(const x of ra)for(const y of rb)r.push(x*y);o.push(r);}return o;};
+const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+const tra=a=>a[0].map((_,j)=>a.map(r=>r[j]));
+const igual=(a,b)=>a.length===b.length&&a[0].length===b[0].length&&a.every((r,i)=>r.every((x,j)=>Math.abs(x-b[i][j])<1e-9));
+const GAL={f:[[1,2],[0,1]],g:[[0,1],[1,0]],h:[[1,0],[1,1]],k:[[2,0],[0,1]]};
+/*FIN*/
+const num=x=>String(Math.round(x*1000)/1000).replace('.',',').replace('-','−');
+const tablaM=(m,nombre)=>'<div class="matriz-caja"><table class="matriz" aria-label="'+nombre+'">'+m.map(r=>'<tr>'+r.map(x=>'<td'+(x?'':' class="cero"')+'>'+num(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function lienzo(svg,w,h){
+  const NS='http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.style.cssText+=';width:100%;height:auto;display:block;margin:auto;max-width:'+Math.round(w*1.3)+'px';
+  const el=(n,at,padre)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);(padre||svg).appendChild(e);return e;};
+  const texto=(t,x,y,color,tam,anchor,padre)=>{const e=el('text',{x:x,y:y,'text-anchor':anchor||'middle','dominant-baseline':'central'},padre);
+    e.style.cssText='font:700 '+(tam||15)+'px var(--f-body);fill:var('+(color||'--ink')+');pointer-events:none';e.textContent=t;return e;};
+  const cuerda=(d,color,ancho,padre)=>el('path',{d:d,style:'fill:none;stroke:var('+(color||'--ink')+');stroke-width:'+(ancho||2.6)+';stroke-linecap:'+(ancho>9?'butt':'round')},padre);
+  const caja=(cx,cy,an,al,t,color,padre)=>{const g=el('g',{},padre);el('rect',{x:cx-an/2,y:cy-al/2,width:an,height:al,rx:6,style:'fill:var(--card);stroke:var('+(color||'--accent')+');stroke-width:2'},g);texto(t,cx,cy,color||'--accent',16,'middle',g);return g;};
+  return {el:el,texto:texto,cuerda:cuerda,caja:caja,limpiar:()=>{svg.textContent='';}};
+}
+  /*CALC*/
+  // alt: altura 1..4 de cada caja; inv = f está debajo de h
+  function capasDe(alt){return [...new Set(Object.values(alt))].sort((a,b)=>a-b).map(y=>[['h','f'].find(c=>alt[c]===y)||'id',['k','g'].find(c=>alt[c]===y)||'id']);}
+  const mat=c=>c==='id'?eye(2):GAL[c];
+  const valor=capas=>capas.reduce((M,c)=>mul(kron(mat(c[0]),mat(c[1])),M),eye(4));
+  const expr=capas=>capas.slice().reverse().map(c=>'('+c[0]+' ⊗ '+c[1]+')').join(' ∘ ');
+  const REF=mul(kron(GAL.f,GAL.g),kron(GAL.h,GAL.k));
+  /*FIN*/
+  const L=lienzo($('#cat13c-svg'),300,330),svg=$('#cat13c-svg');
+  let alt={h:1,k:1,f:3,g:3},inv=false,arrastrada=null;
+  const par={h:'f',f:'h',k:'g',g:'k'}, col={h:105,f:105,k:195,g:195};
+  const debajo=c=>c==='k'||c===(inv?'f':'h');
+  const Y=a=>330-a*66;
+  function poner(c,v){const o=alt[par[c]];alt[c]=debajo(c)?Math.max(1,Math.min(v,o-1)):Math.min(4,Math.max(v,o+1));}
+  function pintar(){
+    L.limpiar();
+    [105,195].forEach(x=>L.cuerda('M'+x+' 312V20'));
+    ['A','A'].forEach((t,i)=>{L.texto(t,105+90*i,322,'--muted',13);L.texto(t,105+90*i,9,'--muted',13);});
+    for(let a=1;a<=4;a++)L.texto('altura '+a,40,Y(a),'--muted',11);
+    ['h','f','k','g'].forEach(c=>{const g=L.caja(col[c],Y(alt[c]),48,32,c);g.style.cursor='ns-resize';g.style.touchAction='none';
+      g.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+      g.addEventListener('pointerdown',e=>{arrastrada=c;try{svg.setPointerCapture(e.pointerId);}catch(x){}});});
+    const c=capasDe(alt),M=valor(c),ok=igual(M,REF);
+    $('#cat13c-out').innerHTML='<span class="big">'+expr(c)+'</span>'+tablaM(M,'matriz del diagrama')
+      +'<span class="'+(ok?'ok':'warn')+'">'+(ok?'La misma matriz que (f ⊗ g) ∘ (h ⊗ k) = (f∘h) ⊗ (g∘k): deslizar no cambia nada.':'Otra matriz: al atravesar, en la cuerda izquierda ahora se calcula h∘f en vez de f∘h.')+'</span>';
+    ['h','f','k','g'].forEach(x=>{$('#cat13c-'+x).value=alt[x];$('#cat13c-o'+x).textContent=alt[x];});
+  }
+  $('#cat13c-ctl').innerHTML=['f','g','h','k'].map(c=>'<label class="fila">Altura de '+c+' <input type="range" min="1" max="4" step="1" id="cat13c-'+c+'"> <output id="cat13c-o'+c+'"></output></label>').join('');
+  ['h','f','k','g'].forEach(c=>$('#cat13c-'+c).addEventListener('input',e=>{poner(c,+e.target.value);pintar();}));
+  svg.addEventListener('pointermove',e=>{if(!arrastrada)return;const r=svg.getBoundingClientRect(),y=(e.clientY-r.top)*330/r.height;const v=Math.max(1,Math.min(4,Math.round((330-y)/66)));if(v!==alt[arrastrada]){poner(arrastrada,v);pintar();}});
+  ['pointerup','pointercancel'].forEach(n=>svg.addEventListener(n,()=>{arrastrada=null;}));
+  $('#cat13c-fh').addEventListener('click',e=>{inv=!inv;const t=alt.f;alt.f=alt.h;alt.h=t;e.currentTarget.setAttribute('aria-pressed',String(inv));pintar();});
+  $('#cat13c-ini').addEventListener('click',()=>{inv=false;alt={h:1,k:1,f:3,g:3};$('#cat13c-fh').setAttribute('aria-pressed','false');pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*CALC*/
+const mul=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,x,k)=>s+x*b[k][j],0)));
+const kron=(a,b)=>{const o=[];for(const ra of a)for(const rb of b){const r=[];for(const x of ra)for(const y of rb)r.push(x*y);o.push(r);}return o;};
+const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+const tra=a=>a[0].map((_,j)=>a.map(r=>r[j]));
+const igual=(a,b)=>a.length===b.length&&a[0].length===b[0].length&&a.every((r,i)=>r.every((x,j)=>Math.abs(x-b[i][j])<1e-9));
+const GAL={f:[[1,2],[0,1]],g:[[0,1],[1,0]],h:[[1,0],[1,1]],k:[[2,0],[0,1]]};
+/*FIN*/
+const num=x=>String(Math.round(x*1000)/1000).replace('.',',').replace('-','−');
+const tablaM=(m,nombre)=>'<div class="matriz-caja"><table class="matriz" aria-label="'+nombre+'">'+m.map(r=>'<tr>'+r.map(x=>'<td'+(x?'':' class="cero"')+'>'+num(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function lienzo(svg,w,h){
+  const NS='http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.style.cssText+=';width:100%;height:auto;display:block;margin:auto;max-width:'+Math.round(w*1.3)+'px';
+  const el=(n,at,padre)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);(padre||svg).appendChild(e);return e;};
+  const texto=(t,x,y,color,tam,anchor,padre)=>{const e=el('text',{x:x,y:y,'text-anchor':anchor||'middle','dominant-baseline':'central'},padre);
+    e.style.cssText='font:700 '+(tam||15)+'px var(--f-body);fill:var('+(color||'--ink')+');pointer-events:none';e.textContent=t;return e;};
+  const cuerda=(d,color,ancho,padre)=>el('path',{d:d,style:'fill:none;stroke:var('+(color||'--ink')+');stroke-width:'+(ancho||2.6)+';stroke-linecap:'+(ancho>9?'butt':'round')},padre);
+  const caja=(cx,cy,an,al,t,color,padre)=>{const g=el('g',{},padre);el('rect',{x:cx-an/2,y:cy-al/2,width:an,height:al,rx:6,style:'fill:var(--card);stroke:var('+(color||'--accent')+');stroke-width:2'},g);texto(t,cx,cy,color||'--accent',16,'middle',g);return g;};
+  return {el:el,texto:texto,cuerda:cuerda,caja:caja,limpiar:()=>{svg.textContent='';}};
+}
+  /*CALC*/
+  const PARES={I:[[1,0],[0,1]],k:GAL.k,g:GAL.g,f:GAL.f,'k⁻¹':[[0.5,0],[0,1]],'f⁻¹':[[1,-2],[0,1]]};
+  const copa=M=>[[M[0][0]],[M[0][1]],[M[1][0]],[M[1][1]]];
+  const tapa=N=>[[N[0][0],N[0][1],N[1][0],N[1][1]]];
+  const zigzag=(M,N)=>mul(kron(tapa(N),eye(2)),kron(eye(2),copa(M)));
+  const SW=[[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1]];
+  const traza=b=>mul(mul(mul(tapa(eye(2)),kron(b,eye(2))),SW),copa(eye(2)))[0][0];
+  const cajaDe=n=>n==='fh'?mul(GAL.f,GAL.h):n==='hf'?mul(GAL.h,GAL.f):n==='id'?eye(2):GAL[n];
+  /*FIN*/
+  const L=lienzo($('#cat13d-svg'),300,300),Z=lienzo($('#cat13d-lazo'),300,200);
+  const ops=Object.keys(PARES).map(k=>'<option>'+k+'</option>').join('');
+  $('#cat13d-m').innerHTML=ops;$('#cat13d-n').innerHTML=ops;
+  function pintar(){
+    const m=$('#cat13d-m').value,n=$('#cat13d-n').value,z=zigzag(PARES[m],PARES[n]),ok=igual(z,eye(2)),t=ok?$('#cat13d-t').value/100:0;
+    $('#cat13d-t').disabled=!ok;$('#cat13d-ot').textContent=Math.round(t*100)+' %';
+    L.limpiar();
+    // x de los tres tramos: al estirar, los tres se juntan en el centro
+    const a=150-80*(1-t),c=150,b=150+80*(1-t),arriba=100-0*t,abajo=200,h=55*(1-t);
+    const col=ok?'--good':'--warm';
+    L.cuerda('M'+a+' 280V'+arriba+'C'+a+' '+(arriba-h)+' '+c+' '+(arriba-h)+' '+c+' '+arriba+'C'+c+' '+(arriba+40*(1-t))+' '+c+' '+(abajo-40*(1-t))+' '+c+' '+abajo+'C'+c+' '+(abajo+h)+' '+b+' '+(abajo+h)+' '+b+' '+abajo+'V20',col,3.4);
+    if(t<0.9){L.texto('tapa ε',(a+c)/2,arriba-h*0.75-14,'--muted',13);L.texto('copa η',(b+c)/2,abajo+h*0.75+14,'--muted',13);L.texto('A*',c+15,150,'--muted',13);}
+    L.texto('A',a,291,'--muted',13);L.texto('A',b,10,'--muted',13);
+    $('#cat13d-out').innerHTML='<span class="big">(ε ⊗ id) ∘ (id ⊗ η) =</span>'+tablaM(z,'valor del serpenteo')
+      +'<span class="'+(ok?'ok':'warn')+'">'+(ok?'Es la identidad: se cumple el zigzag y la cuerda se puede estirar.':'No es la identidad: esta copa y esta tapa no forman una dualidad, y la cuerda no se puede estirar sin cambiar el valor.')+'</span>';
+    Z.limpiar();
+    const nb=$('#cat13d-b'),B=cajaDe(nb.value);
+    Z.cuerda('M110 130C110 185 210 185 210 130V70C210 15 110 15 110 70Z','--accent',3);
+    Z.caja(110,100,64,34,nb.options[nb.selectedIndex].text);
+    Z.texto('A*',228,100,'--muted',13);
+    $('#cat13d-tr').innerHTML='<span class="big">Tr('+nb.options[nb.selectedIndex].text+') = '+num(traza(B))+'</span>'+tablaM(B,'matriz de la caja')
+      +'<span>La suma de la diagonal: '+num(B[0][0])+' + '+num(B[1][1])+'.</span>';
+  }
+  ['#cat13d-m','#cat13d-n','#cat13d-b'].forEach(s=>$(s).addEventListener('change',pintar));
+  $('#cat13d-t').addEventListener('input',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*CALC*/
+const mul=(a,b)=>a.map(r=>b[0].map((_,j)=>r.reduce((s,x,k)=>s+x*b[k][j],0)));
+const kron=(a,b)=>{const o=[];for(const ra of a)for(const rb of b){const r=[];for(const x of ra)for(const y of rb)r.push(x*y);o.push(r);}return o;};
+const eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>+(i===j)));
+const tra=a=>a[0].map((_,j)=>a.map(r=>r[j]));
+const igual=(a,b)=>a.length===b.length&&a[0].length===b[0].length&&a.every((r,i)=>r.every((x,j)=>Math.abs(x-b[i][j])<1e-9));
+const GAL={f:[[1,2],[0,1]],g:[[0,1],[1,0]],h:[[1,0],[1,1]],k:[[2,0],[0,1]]};
+/*FIN*/
+const num=x=>String(Math.round(x*1000)/1000).replace('.',',').replace('-','−');
+const tablaM=(m,nombre)=>'<div class="matriz-caja"><table class="matriz" aria-label="'+nombre+'">'+m.map(r=>'<tr>'+r.map(x=>'<td'+(x?'':' class="cero"')+'>'+num(x)+'</td>').join('')+'</tr>').join('')+'</table></div>';
+function lienzo(svg,w,h){
+  const NS='http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  svg.style.cssText+=';width:100%;height:auto;display:block;margin:auto;max-width:'+Math.round(w*1.3)+'px';
+  const el=(n,at,padre)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);(padre||svg).appendChild(e);return e;};
+  const texto=(t,x,y,color,tam,anchor,padre)=>{const e=el('text',{x:x,y:y,'text-anchor':anchor||'middle','dominant-baseline':'central'},padre);
+    e.style.cssText='font:700 '+(tam||15)+'px var(--f-body);fill:var('+(color||'--ink')+');pointer-events:none';e.textContent=t;return e;};
+  const cuerda=(d,color,ancho,padre)=>el('path',{d:d,style:'fill:none;stroke:var('+(color||'--ink')+');stroke-width:'+(ancho||2.6)+';stroke-linecap:'+(ancho>9?'butt':'round')},padre);
+  const caja=(cx,cy,an,al,t,color,padre)=>{const g=el('g',{},padre);el('rect',{x:cx-an/2,y:cy-al/2,width:an,height:al,rx:6,style:'fill:var(--card);stroke:var('+(color||'--accent')+');stroke-width:2'},g);texto(t,cx,cy,color||'--accent',16,'middle',g);return g;};
+  return {el:el,texto:texto,cuerda:cuerda,caja:caja,limpiar:()=>{svg.textContent='';}};
+}
+  /*CALC*/
+  const PUERTAS={AND:(a,b)=>a&b,OR:(a,b)=>a|b,NAND:(a,b)=>1-(a&b),NOR:(a,b)=>1-(a|b),'primera':(a,b)=>a,'segunda':(a,b)=>b};
+  const META={xor:(a,b)=>a^b,eq:(a,b)=>1-(a^b),imp:(a,b)=>(1-a)|b,and:(a,b)=>a&b};
+  // el diagrama, capa por capa
+  const copiar=([x,y])=>[x,x,y,y];
+  const cruzar=([a,b,c,d])=>[a,c,b,d];
+  const circuito=(p,q,s,x,y)=>{const [a,b,c,d]=cruzar(copiar([x,y]));const u=PUERTAS[p](a,b),v=PUERTAS[q](c,d);return {u:u,v:v,z:PUERTAS[s](u,v)};};
+  const tabla=(p,q,s)=>[[0,0],[0,1],[1,0],[1,1]].map(e=>circuito(p,q,s,e[0],e[1]).z).join('');
+  /*FIN*/
+  const L=lienzo($('#cat13e-svg'),300,340);
+  const ops=Object.keys(PUERTAS).map(k=>'<option>'+k+'</option>').join('');
+  ['p','q','s'].forEach(i=>$('#cat13e-'+i).innerHTML=ops);
+  $('#cat13e-p').value='AND';$('#cat13e-q').value='OR';$('#cat13e-s').value='AND';
+  let x=1,y=0;
+  function hilo(d,v){L.cuerda(d,v?'--accent':'--muted',v?5:2);}
+  function pintar(){
+    const p=$('#cat13e-p').value,q=$('#cat13e-q').value,s=$('#cat13e-s').value,m=$('#cat13e-t').value,r=circuito(p,q,s,x,y);
+    L.limpiar();
+    const S=(a,b,c,d)=>'M'+a+' '+b+'C'+a+' '+((b+d)/2)+' '+c+' '+((b+d)/2)+' '+c+' '+d;
+    hilo('M90 312V280',x);hilo('M210 312V280',y);
+    hilo(S(90,280,55,230),x);hilo(S(90,280,125,230),x);hilo(S(210,280,175,230),y);hilo(S(210,280,245,230),y);
+    hilo('M55 230V160',x);hilo(S(125,230,175,170),x);L.cuerda(S(175,230,125,170),'--paper',12);hilo(S(175,230,125,170),y);hilo('M245 230V160',y);
+    hilo('M175 170V160',x);hilo('M125 170V160',y);
+    hilo(S(90,150,125,80),r.u);hilo(S(210,150,175,80),r.v);hilo('M150 70V24',r.z);
+    [90,210].forEach((cx,i)=>L.el('circle',{cx:cx,cy:280,r:6,style:'fill:var(--ink)'}));
+    L.caja(90,152,88,30,p);L.caja(210,152,88,30,q);L.caja(150,76,100,30,s);
+    L.texto('x = '+x,90,326,'--ink',14);L.texto('y = '+y,210,326,'--ink',14);L.texto('z = '+r.z,150,12,'--ink',15);
+    const filas=[[0,0],[0,1],[1,0],[1,1]].map(e=>{const z=circuito(p,q,s,e[0],e[1]).z,t=META[m](e[0],e[1]);return '<tr'+(e[0]===x&&e[1]===y?' class="ahora"':'')+'><td>'+e[0]+'</td><td>'+e[1]+'</td><td'+(z!==t?' class="mal"':'')+'>'+z+(z!==t?' ✗':'')+'</td><td>'+t+'</td></tr>';});
+    const fallos=[[0,0],[0,1],[1,0],[1,1]].filter(e=>circuito(p,q,s,e[0],e[1]).z!==META[m](e[0],e[1])).length;
+    $('#cat13e-out').innerHTML='<span class="big">'+s+' ∘ ('+p+' ⊗ '+q+') ∘ (id ⊗ σ ⊗ id) ∘ (Δ ⊗ Δ)</span>'
+      +'<table class="tv"><tr><th>x</th><th>y</th><th>diagrama</th><th>buscada</th></tr>'+filas.join('')+'</table>'
+      +'<span class="'+(fallos?'warn':'ok')+'">'+(fallos?'El circuito difiere de la función buscada en '+fallos+' de 4 filas.':'El circuito calcula la función buscada en las 4 filas.')+'</span>';
+    [['x',x],['y',y]].forEach(([n,v])=>{const b=$('#cat13e-'+n);b.textContent=n+' = '+v;b.setAttribute('aria-pressed',String(!!v));});
+  }
+  ['p','q','s','t'].forEach(i=>$('#cat13e-'+i).addEventListener('change',pintar));
+  $('#cat13e-x').addEventListener('click',()=>{x=1-x;pintar();});
+  $('#cat13e-y').addEventListener('click',()=>{y=1-y;pintar();});
+  pintar();
+})();
+</script>
+</body>
+</html>

@@ -9,3 +9,31 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-teoria-de-categorias/temario.md)
+
+## Parte 1 · Categorías y funtores
+
+- [01. Categorías](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.md)
+- [02. Morfismos y dualidad](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.md)
+- [03. Funtores](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.md)
+- [04. Transformaciones naturales](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.md)
+
+## Parte 2 · Construcciones universales
+
+- [05. Productos y coproductos](https://aaramirez.github.io/mate-teoria-de-categorias/05-productos-y-coproductos.md)
+- [06. Límites y colímites](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.md)
+
+## Parte 3 · Yoneda y adjunciones
+
+- [07. El lema de Yoneda](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.md)
+- [08. Adjunciones](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.md)
+- [09. Cartesianas cerradas y topos](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.md)
+
+## Parte 4 · Mónadas y programación
+
+- [10. Mónadas](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.md)
+- [11. Categorías y programación](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.md)
+
+## Parte 5 · Categorías en la matemática
+
+- [12. Topología algebraica](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.md)
+- [13. Categorías monoidales](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.md)

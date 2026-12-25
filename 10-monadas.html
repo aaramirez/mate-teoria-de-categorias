@@ -1,0 +1,1143 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mónadas · Teoría de categorías · Teoría de categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Categorías, funtores y transformaciones naturales, límites y colímites, el lema de Yoneda, adjunciones, categorías cartesianas cerradas, mónadas, álgebras iniciales y la topología algebraica vista con flechas, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="monadas">
+<header class="topbar"><a class="brand" href="index.html">Teoría de <b>categorías</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 13</span><h1>Mónadas y sus álgebras</h1><p class="lede">Una lista de listas se puede aplanar en una lista. Un sorteo que decide qué dado lanzar se resume en una sola distribución. Una palabra escrita con palabras vuelve a ser una palabra. Las tres cosas son la misma estructura: un endofuntor que añade algo, una forma de meter un dato dentro y una forma de aplanar dos capas en una. Se llama mónada, sale de cada adjunción y sus álgebras recuperan los monoides y los grupos.</p><p class="descargas"><a href="10-monadas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="08-adjunciones.html">cap. 8</a> dos funtores que van y vienen, <span class="math">F\dashv G</span>, traducen flechas de un lado a otro. Si vas y vuelves, <span class="math">GF</span>, no regresas al punto de partida: quedas en la misma categoría con algo de más. Este capítulo estudia ese «algo de más»: qué estructura tiene, cómo se componen las funciones que lo producen y qué objetos saben deshacerlo.</p></div></section>
+<section><h2>La definición: un endofuntor con unidad y multiplicación, y las leyes</h2><div class="analogia"><b>Imagínalo así</b><p>Piensa en un servicio de envíos que mete cosas en cajas. Sabe empaquetar un objeto suelto (lo pone en una caja con solo ese objeto) y sabe qué hacer con una caja que contiene cajas: las abre y junta el contenido en una sola. No importa en qué orden abras cuando hay tres niveles, y abrir una caja que acabas de poner no cambia nada. Empaquetar es la <b>unidad</b>; abrir y juntar, la <b>multiplicación</b>.</p></div><div class="enunciado enunciado-definicion" id="cat10-monada"><p class="enunciado-t"><b>Definición 10.1</b> <span class="nombre">(mónada)</span></p><p>Una <b>mónada</b> (<i>monad</i>) sobre una categoría <span class="math">\mathcal C</span> es una terna <span class="math">(T,\eta,\mu)</span> formada por un <b>endofuntor</b> (<i>endofunctor</i>) <span class="math">T:\mathcal C\to\mathcal C</span> (<a href="03-funtores.html">cap. 3</a>) y dos transformaciones naturales (<a href="04-transformaciones-naturales.html">cap. 4</a>): la <b>unidad</b> (<i>unit</i>) <span class="math">\eta:\operatorname{id}_{\mathcal C}\Rightarrow T</span> y la <b>multiplicación</b> (<i>multiplication</i>) <span class="math">\mu:TT\Rightarrow T</span>, tales que para todo objeto <span class="math">A</span></p><div class="math-display" id="eq:cat10-asoc">\mu_A\circ T\mu_A=\mu_A\circ\mu_{TA}\tag{10.1}</div><div class="math-display" id="eq:cat10-unidad">\begin{gathered}\mu_A\circ\eta_{TA}=\operatorname{id}_{TA},\\ \mu_A\circ T\eta_A=\operatorname{id}_{TA}\end{gathered}\tag{10.2}</div></div><div class="prose"><p>La ecuación <a class="ref" href="#eq:cat10-asoc">(10.1)</a> es la <b>asociatividad</b>: con tres capas, <span class="math">TTTA</span>, da igual aplanar primero las dos de dentro (<span class="math">T\mu_A</span>) o las dos de fuera (<span class="math">\mu_{TA}</span>). La ecuación <a class="ref" href="#eq:cat10-unidad">(10.2)</a> dice que <span class="math">\eta</span> es <b>neutra</b> por los dos lados: tanto si envuelves por fuera (<span class="math">\eta_{TA}</span>) como si envuelves cada cosa de dentro (<span class="math">T\eta_A</span>), al aplanar recuperas lo que tenías.</p></div><figure class="fig fig-esquema" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 440 330" role="img" aria-label="Con la mónada lista: el elemento x se envuelve con eta en la lista [x]; una lista de dos listas, [a, b] y [c], se aplana con mu en la lista [a, b, c].">
+<defs><marker id="cat10-1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker><marker id="cat10-1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker></defs>
+<text x="220.0" y="22.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">η envuelve un dato</text>
+<rect x="40.0" y="40.0" width="90.0" height="50.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="85.0" y="71.7" class="t" text-anchor="middle" style="font-size:19px;fill:var(--ink)">x</text>
+<path d="M134.0 65.0 Q210.0 65.0 286.0 65.0" style="fill:none;stroke:var(--accent);stroke-width:2" marker-end="url(#cat10-1-accent)"/>
+<text x="210.0" y="56.0" class="t" text-anchor="middle" style="font-size:19px;fill:var(--accent);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">η</text>
+<rect x="290.0" y="34.0" width="110.0" height="62.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="315.0" y="43.0" width="60.0" height="44.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="345.0" y="71.7" class="t" text-anchor="middle" style="font-size:19px;fill:var(--ink)">x</text>
+<text x="220.0" y="135.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">μ quita una capa</text>
+<text x="125.0" y="154.0" class="t" text-anchor="middle" style="font-size:15px;fill:var(--muted)">TTX: lista de listas</text>
+<rect x="26.0" y="163.0" width="198.0" height="66.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<rect x="36.0" y="171.0" width="106.0" height="50.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<rect x="47.0" y="178.0" width="36.0" height="36.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="65.0" y="202.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink)">a</text>
+<rect x="91.0" y="178.0" width="36.0" height="36.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="109.0" y="202.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink)">b</text>
+<rect x="152.0" y="171.0" width="62.0" height="50.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<rect x="163.0" y="178.0" width="36.0" height="36.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="181.0" y="202.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink)">c</text>
+<path d="M201.6 233.2 Q220.0 247.0 238.4 260.8" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-1-good)"/>
+<text x="228.4" y="240.8" class="t" text-anchor="middle" style="font-size:19px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">μ</text>
+<rect x="240.0" y="240.0" width="176.0" height="62.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<rect x="254.0" y="250.0" width="44.0" height="42.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="276.0" y="277.6" class="t" text-anchor="middle" style="font-size:19px;fill:var(--ink)">a</text>
+<rect x="306.0" y="250.0" width="44.0" height="42.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="328.0" y="277.6" class="t" text-anchor="middle" style="font-size:19px;fill:var(--ink)">b</text>
+<rect x="358.0" y="250.0" width="44.0" height="42.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="380.0" y="277.6" class="t" text-anchor="middle" style="font-size:19px;fill:var(--ink)">c</text>
+<text x="320.0" y="322.0" class="t" text-anchor="middle" style="font-size:15px;fill:var(--muted)">TX: en el mismo orden</text>
+</svg></div><figcaption><b>Envolver y aplanar.</b> Con la mónada lista, un elemento suelto, la lista que lo contiene (η) y una lista de listas que μ aplana en una sola lista conservando el orden.</figcaption></figure><div class="prose"><p>El nombre viene de <b>monoide</b> (<i>monoid</i>, <a href="01-categorias.html">cap. 1</a>): un monoide tiene <span class="math">m:M\times M\to M</span> y un neutro con las mismas dos leyes. Una mónada es lo mismo con «composición de endofuntores» en lugar de producto de conjuntos; el <a href="13-categorias-monoidales.html">cap. 13</a> precisa la frase «un monoide en la categoría de los endofuntores».</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 420 530" role="img" aria-label="Arriba, el cuadrado de asociatividad: de TTTA salen T mu y mu sub TA hacia TTA, y de ambos mu llega a TA. Abajo, los dos triángulos de unidad: eta sub TA y T eta van de TA a TTA y mu vuelve a TA, igual que la identidad.">
+<defs><marker id="cat10-2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker></defs>
+<path d="M136.0 45.0 Q210.0 45.0 286.0 45.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="210.0" y="36.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">Tμ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M100.0 77.0 Q100.0 117.5 100.0 158.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="66.0" y="122.5" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">μ<tspan dy=".25em" font-size="88%">TA</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M320.0 79.0 Q320.0 117.5 320.0 156.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="346.0" y="122.5" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">μ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M134.0 190.0 Q210.0 190.0 292.0 190.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="210.0" y="211.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">μ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<circle cx="100" cy="45" r="31" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="100.0" y="50.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);font-weight:700">TTTA</text>
+<circle cx="320" cy="45" r="31" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="320.0" y="50.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);font-weight:700">TTA</text>
+<circle cx="100" cy="190" r="31" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="100.0" y="195.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);font-weight:700">TTA</text>
+<circle cx="320" cy="190" r="31" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="320.0" y="195.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);font-weight:700">TA</text>
+<text x="210.0" y="245.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">asociatividad</text>
+<path d="M90.0 310.0 Q135.0 310.0 178.0 310.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="135.0" y="301.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">η<tspan dy=".25em" font-size="88%">TA</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M330.0 310.0 Q285.0 310.0 242.0 310.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="285.0" y="301.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">Tη<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M210.0 342.0 Q210.0 382.5 210.0 425.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="234.0" y="387.5" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">μ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M81.6 330.9 Q135.0 382.5 187.0 432.8" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="125.3" y="397.6" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">id</text>
+<path d="M338.4 330.9 Q285.0 382.5 233.0 432.8" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-2-good)"/>
+<text x="294.7" y="397.6" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">id</text>
+<circle cx="60" cy="310" r="28" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="60.0" y="315.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);font-weight:700">TA</text>
+<circle cx="210" cy="310" r="28" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="210.0" y="315.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);font-weight:700">TTA</text>
+<circle cx="360" cy="310" r="28" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="360.0" y="315.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);font-weight:700">TA</text>
+<circle cx="210" cy="455" r="28" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="210.0" y="460.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);font-weight:700">TA</text>
+<text x="210.0" y="515.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">las dos unidades</text>
+</svg></div><figcaption><b>Las leyes como diagramas.</b> Arriba, el cuadrado de la asociatividad, de <span class="math">TTTA</span> a <span class="math">TA</span> por dos caminos. Abajo, los dos triángulos de la unidad, que comparten la flecha <span class="math">\mu</span> y van a la identidad de <span class="math">TA</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="cat10-ej-opc"><p class="enunciado-t"><b>Ejemplo 10.2</b> <span class="nombre">(la mónada Opc)</span></p><p>En <span class="math">\mathbf{Set}</span>, <span class="math">\operatorname{Opc}(X)=1+X</span>: un elemento de <span class="math">X</span> o «nada». La unidad <span class="math">\eta_X(x)</span> es «algo <span class="math">x</span>». La multiplicación <span class="math">\mu_X:1+(1+X)\to 1+X</span> junta los dos «nada»: «nada» va a «nada», «algo nada» va a «nada» y «algo (algo <span class="math">x</span>)» va a «algo <span class="math">x</span>». Sirve para cálculos que pueden fallar: con dos capas de posible fallo, basta saber si hubo alguno.</p></div><div class="enunciado enunciado-observacion" id="cat10-gal-funtores"><p class="enunciado-t"><b>Observación 10.3</b> <span class="nombre">(La galería)</span></p><p><b>Los funtores a <span class="math">\mathbf{Set}</span></b> (entraron en el <a href="03-funtores.html">cap. 3</a>): <span class="math">\operatorname{List}X</span> son las listas finitas de elementos de <span class="math">X</span>; <span class="math">\mathcal PX</span>, sus subconjuntos; <span class="math">\operatorname{Opc}X=1+X</span>; y <span class="math">\mathcal DX</span>, las distribuciones de probabilidad de soporte finito sobre <span class="math">X</span>. En este capítulo los cuatro reciben unidad y multiplicación y pasan a ser mónadas.</p></div><div class="prose"><p>Fíjate en que la definición pide <b>más</b> que un endofuntor: la elección de <span class="math">\mu</span> es un dato, y no cualquier elección cumple las leyes. El laboratorio permite probar la multiplicación correcta y algunos impostores.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Las leyes de la mónada: elige una mónada y verifica con diagramas la asociatividad y las identidades sobre ejemplos concretos</h3></div><p class="hint">Elige la mónada (lista, «opcional», conjunto de partes o distribuciones) y la multiplicación: la correcta o un impostor. El diagrama muestra el cuadrado de asociatividad o los triángulos de unidad y, debajo, el valor de tu ejemplo en cada vértice, por los dos caminos. Las flechas se ponen verdes si los caminos coinciden en ese ejemplo y del color de aviso si no. La lectura prueba además 300 ejemplos al azar; con «Otra semilla» cambian.</p><style>
+[id="10-lab-1"] svg{max-width:520px}
+[id="10-lab-1"] .cat10a-v{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:8px 0;font-size:.9rem}
+[id="10-lab-1"] .cat10a-v span:nth-child(odd){font-weight:700}
+[id="10-lab-1"] .cat10a-v span:nth-child(even){font-family:var(--f-mono);overflow-wrap:anywhere}
+</style>
+<div class="opciones">
+  <label>Mónada <select id="cat10a-t"><option value="lista" selected>lista</option><option value="opc">opcional (1 + X)</option><option value="partes">conjunto de partes</option><option value="dist">distribuciones</option></select></label>
+  <label>Multiplicación <select id="cat10a-m"></select></label>
+  <label>Diagrama <select id="cat10a-d"><option value="asoc" selected>asociatividad</option><option value="unidad">las dos unidades</option></select></label>
+</div>
+<svg id="cat10a-svg" role="img" aria-label="Diagrama de la ley elegida: sus vértices son TTTX, TTX y TX, y sus flechas, la multiplicación y la unidad."></svg>
+<div class="cat10a-v" id="cat10a-v"></div>
+<div class="btns"><button type="button" id="cat10a-ej">Otro ejemplo</button><button type="button" id="cat10a-sem">Otra semilla</button></div>
+<div class="readout texto" id="cat10a-out" aria-live="polite"></div></div><figure class="fig fig-comparacion" id="10-diagrama-3"><div class="lienzo"><svg data-pulido="1" viewBox="0 0 440 310" role="img" aria-label="Tabla de una mónada en cada mundo. Set: listas, eta envuelve en una lista de un elemento y mu concatena. Grp: abelianizar, eta es el cociente y mu un isomorfismo. Top: X por el intervalo de cero a infinito, eta pone tiempo cero y mu suma tiempos. Tip: Maybe, eta es Just y mu es join.">
+<defs></defs>
+<rect x="78.0" y="8.0" width="117.0" height="40.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="136.5" y="34.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">TX</text>
+<rect x="199.0" y="8.0" width="117.0" height="40.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="257.5" y="34.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">η</text>
+<rect x="320.0" y="8.0" width="117.0" height="40.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="378.5" y="34.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">μ</text>
+<rect x="2.0" y="58.0" width="70.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="37.0" y="90.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">Set</text>
+<rect x="78.0" y="58.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="136.5" y="89.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">listas de X</text>
+<rect x="199.0" y="58.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="257.5" y="89.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">x ↦ [x]</text>
+<rect x="320.0" y="58.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="378.5" y="89.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">concatenar</text>
+<rect x="2.0" y="120.0" width="70.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="37.0" y="152.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">Grp</text>
+<rect x="78.0" y="120.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="136.5" y="152.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink)">G<tspan dy="-.45em" font-size="88%">ab</tspan><tspan dy=".3375em">​</tspan></text>
+<rect x="199.0" y="120.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="257.5" y="151.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">cociente</text>
+<rect x="320.0" y="120.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="378.5" y="151.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">isomorfismo</text>
+<rect x="2.0" y="182.0" width="70.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="37.0" y="214.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">Top</text>
+<rect x="78.0" y="182.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="136.5" y="213.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">X × [0, ∞)</text>
+<rect x="199.0" y="182.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="257.5" y="213.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">x ↦ (x, 0)</text>
+<rect x="320.0" y="182.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="378.5" y="213.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">sumar tiempos</text>
+<rect x="2.0" y="244.0" width="70.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="37.0" y="276.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">Tip</text>
+<rect x="78.0" y="244.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="136.5" y="275.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">Maybe a</text>
+<rect x="199.0" y="244.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="257.5" y="275.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">Just</text>
+<rect x="320.0" y="244.0" width="117.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="378.5" y="275.2" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink)">join</text>
+</svg></div><figcaption><b>Los cuatro mundos.</b> Una mónada en conjuntos (listas), en grupos (abelianizar), en espacios topológicos (añadir un tiempo de ejecución) y en tipos (<code>Maybe</code>), con su unidad y su multiplicación.</figcaption></figure><div class="prose"><p>En los cuatro mundos hay mónadas y no se parecen tanto como su definición:</p><ul><li><span class="math">\mathbf{Set}</span>: la lista, <span class="math">\operatorname{Opc}</span>, las partes y las distribuciones.</li><li><span class="math">\mathbf{Grp}</span>: la <b>abelianización</b> (<i>abelianization</i>), <span class="math">TG=G^{ab}=G/[G,G]</span>, con <span class="math">\eta_G</span> el cociente y <span class="math">\mu_G:(G^{ab})^{ab}\to G^{ab}</span> el isomorfismo evidente (abelianizar dos veces no añade nada). Con <span class="math">S_3</span> de la galería, <span class="math">TS_3\cong\mathbb Z/2</span>.</li><li><span class="math">\mathbf{Top}</span>: <span class="math">TX=X\times[0,\infty)</span>, un resultado con su tiempo de ejecución; <span class="math">\eta_X(x)=(x,0)</span> y <span class="math">\mu_X((x,s),t)=(x,s+t)</span>. Ambas son continuas, y las leyes son <span class="math">0+t=t</span>, <span class="math">t+0=t</span> y la asociatividad de la suma.</li><li><span class="math">\mathbf{Tip}</span>: un constructor de tipos con <code>return</code> y <code>join</code>, como <code>Maybe</code> o la lista.</li></ul></div></section>
+<section><h2>Cada adjunción da una mónada, con demostración</h2><div class="prose"><p>Recuerda (<a href="08-adjunciones.html">cap. 8</a>): <span class="math">F\dashv G</span>, con <span class="math">F:\mathcal C\to\mathcal D</span>, es un par de funtores con unidad <span class="math">\eta:\operatorname{id}_{\mathcal C}\Rightarrow GF</span> y counidad (<i>counit</i>) <span class="math">\varepsilon:FG\Rightarrow\operatorname{id}_{\mathcal D}</span> que cumplen las <b>identidades triangulares</b> (<i>triangle identities</i>)</p><div class="math-display" id="eq:cat10-triang">\begin{gathered}\varepsilon_{FA}\circ F\eta_A=\operatorname{id}_{FA},\\ G\varepsilon_D\circ\eta_{GD}=\operatorname{id}_{GD}.\end{gathered}\tag{10.3}</div></div><div class="enunciado enunciado-teorema" id="cat10-teo-adj"><p class="enunciado-t"><b>Teorema 10.4</b> <span class="nombre">(toda adjunción da una mónada)</span></p><p>Si <span class="math">F\dashv G</span> con unidad <span class="math">\eta</span> y counidad <span class="math">\varepsilon</span>, entonces <span class="math">T=GF</span>, con unidad <span class="math">\eta</span> y multiplicación <span class="math">\mu_A=G\varepsilon_{FA}</span>, es una mónada sobre <span class="math">\mathcal C</span>.</p></div><div class="prose"><p>La idea: <span class="math">\mu</span> usa la counidad para «cancelar» el par <span class="math">FG</span> que queda en medio de <span class="math">GFGF</span>, y cada ley es una identidad triangular o la naturalidad de <span class="math">\varepsilon</span>.</p></div><details class="demostracion" open><summary>Demostración · <a class="ref" href="#cat10-teo-adj">Teorema 10.4</a></summary><p><b><span class="math">\mu</span> es natural.</b> Sea <span class="math">f:A\to B</span>. Por la naturalidad de <span class="math">\varepsilon</span> aplicada a la flecha <span class="math">Ff:FA\to FB</span> de <span class="math">\mathcal D</span>, <span class="math">Ff\circ\varepsilon_{FA}=\varepsilon_{FB}\circ FGFf</span>. Aplicando <span class="math">G</span>, que respeta la composición, <span class="math">GFf\circ G\varepsilon_{FA}=G\varepsilon_{FB}\circ GFGFf</span>, es decir, <span class="math">Tf\circ\mu_A=\mu_B\circ TTf</span>.</p><p><b>Unidad izquierda.</b> <span class="math">\mu_A\circ\eta_{TA}=G\varepsilon_{FA}\circ\eta_{GFA}</span>, que es <span class="math">\operatorname{id}_{GFA}</span> por la segunda identidad de <a class="ref" href="#eq:cat10-triang">(10.3)</a> con <span class="math">D=FA</span>.</p><p><b>Unidad derecha.</b> <span class="math">\mu_A\circ T\eta_A=G\varepsilon_{FA}\circ GF\eta_A=G(\varepsilon_{FA}\circ F\eta_A)=G(\operatorname{id}_{FA})=\operatorname{id}_{TA}</span>, por la primera identidad triangular.</p><p><b>Asociatividad.</b> Aplica la naturalidad de <span class="math">\varepsilon</span> a la flecha <span class="math">h=\varepsilon_{FA}:FGFA\to FA</span>. El cuadrado dice <span class="math">h\circ\varepsilon_{FGFA}=\varepsilon_{FA}\circ FGh</span>, o sea</p><div class="math-display">\varepsilon_{FA}\circ\varepsilon_{FGFA}=\varepsilon_{FA}\circ FG\varepsilon_{FA}.</div><p>Aplicando <span class="math">G</span>: a la izquierda queda <span class="math">G\varepsilon_{FA}\circ G\varepsilon_{FGFA}=\mu_A\circ\mu_{TA}</span>; a la derecha, <span class="math">G\varepsilon_{FA}\circ GFG\varepsilon_{FA}=\mu_A\circ T\mu_A</span>. Son <a class="ref" href="#eq:cat10-asoc">(10.1)</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 440 300" role="img" aria-label="Cuadrado de naturalidad de épsilon aplicado a la flecha épsilon sub FA. Arriba, épsilon sub FGFA va de FGFGFA a FGFA; a la izquierda, FG épsilon sub FA va de FGFGFA a FGFA; los dos lados restantes son épsilon sub FA hasta FA. Al aplicar G queda la asociatividad de la mónada.">
+<defs><marker id="cat10-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker></defs>
+<path d="M178.0 45.0 Q230.0 45.0 296.0 45.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-4-good)"/>
+<text x="230.0" y="32.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">ε<tspan dy=".25em" font-size="88%">FGFA</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M120.0 71.0 Q120.0 115.0 120.0 159.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-4-good)"/>
+<text x="72.0" y="120.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">FGε<tspan dy=".25em" font-size="88%">FA</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M340.0 71.0 Q340.0 115.0 340.0 159.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-4-good)"/>
+<text x="374.0" y="120.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">ε<tspan dy=".25em" font-size="88%">FA</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M168.0 185.0 Q230.0 185.0 298.0 185.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-4-good)"/>
+<text x="230.0" y="208.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good)">ε<tspan dy=".25em" font-size="88%">FA</tspan><tspan dy="-.1875em">​</tspan></text>
+<rect x="68.0" y="23.0" width="104.0" height="44.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="120.0" y="51.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">FGFGFA</text>
+<rect x="302.0" y="23.0" width="76.0" height="44.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="340.0" y="51.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">FGFA</text>
+<rect x="82.0" y="163.0" width="76.0" height="44.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="120.0" y="190.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">FGFA</text>
+<rect x="302.0" y="163.0" width="76.0" height="44.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="340.0" y="190.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">FA</text>
+<rect x="20.0" y="232.0" width="400.0" height="60.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="220.0" y="256.8" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink)">Aplica G:</text>
+<text x="220.0" y="279.8" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink)">μ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan> ∘ μ<tspan dy=".25em" font-size="88%">TA</tspan><tspan dy="-.1875em">​</tspan> = μ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan> ∘ Tμ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+</svg></div><figcaption><b>El cuadrado que da la asociatividad.</b> La naturalidad de <span class="math">\varepsilon</span> aplicada a la propia flecha <span class="math">\varepsilon_{FA}</span>. Al aplicar <span class="math">G</span> a sus cuatro lados sale el cuadrado de la mónada.</figcaption></figure><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 470 430" role="img" aria-label="Diagrama de flujo para pasar de una adjunción a una mónada: identifica F, G, eta y épsilon; comprueba las identidades triangulares; define T como G compuesta con F; conserva eta; define mu como G épsilon F; y describe mu en elementos.">
+<defs><marker id="cat10-5-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker><marker id="cat10-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<rect x="30.0" y="14.0" width="280.0" height="46.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="170.0" y="43.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">Identifica F ⊣ G, η y ε</text>
+<path d="M170.0 61.0 Q170.0 75.0 170.0 89.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-5-ink)"/>
+<rect x="30.0" y="90.0" width="280.0" height="62.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="170.0" y="116.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">¿Valen las identidades</text>
+<text x="170.0" y="137.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">triangulares?</text>
+<path d="M170.0 153.0 Q170.0 167.0 170.0 181.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-5-ink)"/>
+<text x="156.0" y="172.0" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">sí</text>
+<path d="M311.0 121.0 Q330.0 121.0 349.0 121.0" style="fill:none;stroke:var(--warm);stroke-width:2" marker-end="url(#cat10-5-warm)"/>
+<text x="330.0" y="112.0" class="t" text-anchor="middle" style="font-size:16px;fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">no</text>
+<rect x="350.0" y="90.0" width="116.0" height="62.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="408.0" y="116.1" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink)">no es una</text>
+<text x="408.0" y="137.1" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink)">adjunción</text>
+<rect x="30.0" y="182.0" width="280.0" height="46.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="170.0" y="210.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">T = G ∘ F,  unidad η</text>
+<path d="M170.0 229.0 Q170.0 243.0 170.0 257.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-5-ink)"/>
+<rect x="30.0" y="258.0" width="280.0" height="46.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="170.0" y="286.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">μ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan> = G(ε<tspan dy=".25em" font-size="88%">FA</tspan><tspan dy="-.1875em">​</tspan>)</text>
+<path d="M170.0 305.0 Q170.0 319.0 170.0 333.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-5-ink)"/>
+<rect x="30.0" y="334.0" width="280.0" height="62.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="170.0" y="359.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">Lee μ en elementos:</text>
+<text x="170.0" y="381.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">¿qué cancela FG?</text>
+</svg></div><figcaption><b>De una adjunción a una mónada.</b> Identifica <span class="math">F</span>, <span class="math">G</span>, <span class="math">\eta</span> y <span class="math">\varepsilon</span>; compón <span class="math">T=GF</span>; conserva <span class="math">\eta</span>; define <span class="math">\mu_A=G\varepsilon_{FA}</span>; y lee qué significa <span class="math">\mu</span> en elementos.</figcaption></figure><div class="prose"><p>El ejemplo central sale de la galería: <span class="math">F\dashv U</span>, grupo libre y olvidadizo, entre <span class="math">\mathbf{Set}</span> y <span class="math">\mathbf{Grp}</span>.</p></div><div class="enunciado enunciado-observacion" id="cat10-gal-libre"><p class="enunciado-t"><b>Observación 10.5</b> <span class="nombre">(La galería)</span></p><p><b>El grupo libre</b> <span class="math">F(X)</span> (entró en el <a href="03-funtores.html">cap. 3</a>) está formado por las palabras reducidas en las letras de <span class="math">X</span> y sus inversas, y <b>los grupos pequeños</b> <span class="math">\mathbb Z/2,\dots,S_3</span> son la otra pieza. La counidad <span class="math">\varepsilon_G:F(UG)\to G</span> <b>evalúa</b> una palabra: multiplica sus letras en <span class="math">G</span>.</p></div><div class="prose"><p>Aquí <span class="math">T=UF</span> manda un conjunto <span class="math">X</span> al conjunto de palabras reducidas, <span class="math">\eta_X(x)</span> es la palabra de una letra y <span class="math">\mu_X=U\varepsilon_{FX}</span> toma una palabra cuyas letras son palabras y la evalúa en <span class="math">F(X)</span>: concatena y reduce. Con una sola letra hay <span class="math">1,2,2,2</span> palabras de longitud <span class="math">0,1,2,3</span>; con dos, <span class="math">1,4,12,36,108</span> de longitud <span class="math">0</span> a <span class="math">4</span>.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>De la adjunción a la mónada: elige libre-olvidadizo en grupos y mira el endofuntor GF y su multiplicación</h3></div><p class="hint">Elige una o dos letras. Arma palabras pequeñas con los botones de letras y añádelas, como un solo símbolo o como su inverso, a una palabra de segundo nivel. La lectura muestra el resultado de <span class="math">\mu</span>: primero las palabras pegadas y luego cada cancelación. El diagrama resalta la parte que actúa en tu último paso, y una tabla cuenta las palabras reducidas por longitud.</p><style>
+[id="10-lab-2"] svg{max-width:520px}
+[id="10-lab-2"] .cat10b-p{font-family:var(--f-mono);background:var(--paper);border-radius:8px;padding:6px 10px;margin:6px 0;overflow-wrap:anywhere}
+[id="10-lab-2"] table{border-collapse:collapse;font-size:.9rem}
+[id="10-lab-2"] td,[id="10-lab-2"] th{border:1px solid var(--line);padding:3px 9px;text-align:center}
+</style>
+<div class="opciones">
+  <label>Conjunto X <select id="cat10b-x"><option value="1">una letra: a</option><option value="2" selected>dos letras: a, b</option></select></label>
+</div>
+<svg id="cat10b-svg" role="img" aria-label="Los conjuntos X, TX y TTX, con la unidad de X a TX y la multiplicación de TTX a TX."></svg>
+<p class="hint">1. Escribe una palabra de TX con las letras. 2. Úsala como un solo símbolo (o su inverso) de una palabra de TTX.</p>
+<div class="btns" id="cat10b-letras"></div>
+<div class="cat10b-p" id="cat10b-w"></div>
+<div class="btns"><button type="button" id="cat10b-mas">Añadir [palabra]</button><button type="button" id="cat10b-inv">Añadir [palabra]⁻¹</button><button type="button" id="cat10b-limpia">Vaciar la de nivel 2</button></div>
+<div class="readout texto" id="cat10b-out" aria-live="polite"></div>
+<div style="overflow-x:auto" id="cat10b-tabla"></div></div></section>
+<section><h2>Ejemplos matemáticos: la lista, el conjunto de partes, las distribuciones de probabilidad y el ultrafiltro</h2><div class="prose"><p>Las mónadas de la galería se pueden comprobar a mano, sin adjunción. En los cuatro casos hay que dar <span class="math">T</span> en flechas, <span class="math">\eta</span> y <span class="math">\mu</span>.</p><div class="tbl"><table><thead><tr><th>Mónada</th><th><span class="math">TX</span></th><th><span class="math">\eta_X(x)</span></th><th><span class="math">\mu_X</span></th></tr></thead><tbody><tr><td>Lista</td><td>listas finitas</td><td><span class="math">[x]</span></td><td>concatenar</td></tr><tr><td>Partes</td><td>subconjuntos</td><td><span class="math">\{x\}</span></td><td>unir</td></tr><tr><td>Distribuciones</td><td><span class="math">p:X\to[0,1]</span> de soporte finito, suma 1</td><td><span class="math">\delta_x</span></td><td>promediar</td></tr><tr><td>Ultrafiltro</td><td>ultrafiltros sobre <span class="math">X</span></td><td>principal en <span class="math">x</span></td><td>ver abajo</td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 440 320" role="img" aria-label="Unidad y multiplicación en tres mónadas. Lista: x va a [x] y [[1,2],[3]] se aplana en [1,2,3]. Partes: x va a {x} y {{1,2},{2,3}} se une en {1,2,3}. Distribuciones: x va a toda la masa en x, y mitad de moneda justa y mitad de cargada con tres cuartos promedian cinco octavos de cara.">
+<defs></defs>
+<rect x="6.0" y="6.0" width="210.0" height="40.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="111.0" y="31.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">lista</text>
+<rect x="224.0" y="6.0" width="210.0" height="40.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="329.0" y="31.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">η(x) = [x]</text>
+<rect x="6.0" y="50.0" width="428.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="220.0" y="82.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">μ:  [[1, 2], [3]]  ↦  [1, 2, 3]</text>
+<rect x="6.0" y="110.0" width="210.0" height="40.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="111.0" y="135.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">partes</text>
+<rect x="224.0" y="110.0" width="210.0" height="40.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="329.0" y="135.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">η(x) = {x}</text>
+<rect x="6.0" y="154.0" width="428.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="220.0" y="185.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">μ:  {{1, 2}, {2, 3}}  ↦  {1, 2, 3}</text>
+<rect x="6.0" y="214.0" width="210.0" height="40.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="111.0" y="239.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">distribuciones</text>
+<rect x="224.0" y="214.0" width="210.0" height="40.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="329.0" y="239.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">η(x) = δ<tspan dy=".25em" font-size="88%">x</tspan><tspan dy="-.1875em">​</tspan></text>
+<rect x="6.0" y="258.0" width="428.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="220.0" y="279.4" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">μ:  ½ (cara ½) + ½ (cara ¾)</text>
+<text x="220.0" y="300.4" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">↦  cara 5/8, sello 3/8</text>
+</svg></div><figcaption><b>Unidad y multiplicación en tres ejemplos.</b> El mismo patrón con datos concretos: la lista concatena, las partes unen y las distribuciones promedian con los pesos de fuera.</figcaption></figure><div class="prose"><h3>La lista</h3></div><div class="enunciado enunciado-proposicion" id="cat10-prop-lista"><p class="enunciado-t"><b>Proposición 10.6</b> <span class="nombre">(la lista es una mónada)</span></p><p><span class="math">(\operatorname{List},\eta,\mu)</span>, con <span class="math">\eta_X(x)=[x]</span> y <span class="math">\mu_X[l_1,\dots,l_n]=l_1\mathbin{+\!\!+}\cdots\mathbin{+\!\!+}l_n</span> (concatenación, con <span class="math">\mu[\,]=[\,]</span>), es una mónada sobre <span class="math">\mathbf{Set}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat10-prop-lista">Proposición 10.6</a></summary><p><b>Naturalidad:</b> <span class="math">\operatorname{List}f</span> aplica <span class="math">f</span> letra a letra, así que conserva la concatenación; luego <span class="math">\operatorname{List}f(\mu L)=\mu(\operatorname{List}\operatorname{List}f\,L)</span>. La de <span class="math">\eta</span> es <span class="math">\operatorname{List}f[x]=[f(x)]</span>. <b>Unidad:</b> <span class="math">\mu[l]=l</span>, y <span class="math">\mu(\operatorname{List}\eta\,[x_1,\dots,x_n])=\mu[[x_1],\dots,[x_n]]=[x_1,\dots,x_n]</span>. <b>Asociatividad:</b> <span class="math">\mu</span> convierte concatenaciones en concatenaciones, <span class="math">\mu(L\mathbin{+\!\!+}M)=\mu L\mathbin{+\!\!+}\mu M</span>, por la asociatividad de <span class="math">\mathbin{+\!\!+}</span>. Entonces, para <span class="math">[L_1,\dots,L_n]\in\operatorname{List}^3X</span>,</p><div class="math-display">\mu(\operatorname{List}\mu\,[L_1,\dots,L_n])=\mu L_1\mathbin{+\!\!+}\cdots\mathbin{+\!\!+}\mu L_n=\mu(L_1\mathbin{+\!\!+}\cdots\mathbin{+\!\!+}L_n),</div><p>y lo de la derecha es <span class="math">\mu(\mu_{\operatorname{List}X}[L_1,\dots,L_n])</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Es la mónada de la adjunción <b>monoide libre ⊣ olvidadizo</b>: las listas son el monoide libre.</p><h3>El conjunto de partes</h3><p><span class="math">\mathcal Pf(S)=f(S)</span>, <span class="math">\eta(x)=\{x\}</span> y <span class="math">\mu(\mathcal S)=\bigcup\mathcal S</span>. Las leyes son identidades de conjuntos: <span class="math">\bigcup\{S\}=S</span>; <span class="math">\bigcup\{\{x\}:x\in S\}=S</span>; y para una familia de familias, <span class="math">\bigcup_{\mathcal A\in\mathbb A}\bigcup\mathcal A=\bigcup\bigl(\bigcup\mathbb A\bigr)</span>, porque <span class="math">x</span> está en cualquiera de los dos lados si existen <span class="math">\mathcal A\in\mathbb A</span> y <span class="math">S\in\mathcal A</span> con <span class="math">x\in S</span>. La naturalidad es <span class="math">f(\bigcup\mathcal S)=\bigcup_{S\in\mathcal S}f(S)</span>.</p><h3>Las distribuciones finitas</h3><p>Aquí <span class="math">\eta_X(x)=\delta_x</span> (toda la masa en <span class="math">x</span>) y, para una distribución <span class="math">P</span> sobre distribuciones,</p><div class="math-display" id="eq:cat10-mu-dist">\mu_X(P)(x)=\sum_{p}P(p)\,p(x).\tag{10.4}</div><p>Se sortea una distribución <span class="math">p</span> según <span class="math">P</span> y luego un resultado según <span class="math">p</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat10-prop-dist"><p class="enunciado-t"><b>Proposición 10.7</b> <span class="nombre">(las distribuciones son una mónada)</span></p><p><span class="math">(\mathcal D,\delta,\mu)</span> es una mónada sobre <span class="math">\mathbf{Set}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat10-prop-dist">Proposición 10.7</a></summary><p><span class="math">\mu(P)</span> es una distribución: es no negativa, su soporte está en la unión de los soportes de las <span class="math">p</span> del soporte de <span class="math">P</span> (finita) y <span class="math">\sum_x\mu(P)(x)=\sum_pP(p)\sum_xp(x)=1</span>. <b>Naturalidad:</b> <span class="math">\mathcal Df(\mu P)(y)=\sum_{f(x)=y}\sum_pP(p)p(x)=\sum_pP(p)\,(\mathcal Df\,p)(y)=\sum_qq(y)\sum_{\mathcal Df\,p=q}P(p)</span>, que es <span class="math">\mu(\mathcal D\mathcal Df\,P)(y)</span>; y <span class="math">\mathcal Df\,\delta_x=\delta_{f(x)}</span>. <b>Unidad:</b> <span class="math">\mu(\delta_p)=p</span>, y <span class="math">\mu(\mathcal D\delta\,p)(x)=\sum_{x'}p(x')\,\delta_{x'}(x)=p(x)</span>. <b>Asociatividad:</b> sea <span class="math">\Theta\in\mathcal D^3X</span>. Entonces</p><div class="math-display">\mu(\mu\,\Theta)(x)=\sum_p\Bigl(\sum_Q\Theta(Q)\,Q(p)\Bigr)p(x)=\sum_Q\Theta(Q)\sum_pQ(p)\,p(x),</div><p>y la suma interior es <span class="math">\mu(Q)(x)</span>. El resultado es <span class="math">\sum_Q\Theta(Q)\,\mu(Q)(x)=\mu(\mathcal D\mu\,\Theta)(x)</span>, agrupando las <span class="math">Q</span> con el mismo <span class="math">\mu(Q)</span>. Las sumas son finitas, así que el orden se puede cambiar. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ejemplo: mitad de las veces una moneda justa y mitad una cargada con <span class="math">3/4</span> de cara. Entonces <span class="math">\mu</span> da cara con <span class="math">\tfrac12\cdot\tfrac12+\tfrac12\cdot\tfrac34=5/8</span> y sello con <span class="math">3/8</span>.</p></div><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La mónada de distribuciones: lanza dados en secuencia y mira cómo la multiplicación promedia distribuciones de distribuciones</h3></div><p class="hint">Arriba, elige con qué probabilidad sale la moneda justa y cuán cargada está la otra: las dos distribuciones de entrada se promedian en una sola, que es <span class="math">\mu</span>. Abajo, elige cuántos dados lanzar (de 1 a 4): cada dado nuevo es un paso de composición y la gráfica muestra la distribución de la suma; «Lanzar 500 veces» compara las frecuencias simuladas, con semilla 2026.</p><style>
+[id="10-lab-3"] svg{width:100%;max-width:520px;height:auto;display:block;margin:6px auto}
+</style>
+<div class="opciones">
+  <label>Probabilidad de sacar la moneda justa: <span id="cat10c-wv"></span><input type="range" id="cat10c-w" min="0" max="1" step="0.05" value="0.5"></label>
+  <label>Cara en la moneda cargada: <span id="cat10c-qv"></span><input type="range" id="cat10c-q" min="0" max="1" step="0.05" value="0.75"></label>
+</div>
+<svg id="cat10c-m" role="img" aria-label="Dos distribuciones de entrada, la de la moneda justa y la de la cargada, con su peso, y a la derecha la distribución promediada que devuelve la multiplicación."></svg>
+<div class="opciones">
+  <label>Dados en secuencia <select id="cat10c-n"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select></label>
+</div>
+<svg id="cat10c-d" role="img" aria-label="Gráfica de barras de la distribución de la suma de los dados."></svg>
+<div class="btns"><button type="button" id="cat10c-tirar">Lanzar 500 veces</button><button type="button" id="cat10c-sem">Otra semilla</button></div>
+<div class="readout texto" id="cat10c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>¿Coincide la suma de tres dados por bind con la convolución?</h3></div><p>Vas a escribir la mónada <span class="math">\mathcal D</span> con diccionarios y fracciones exactas, a calcular la suma de tres dados encadenando <code>bind</code> (la operación <span class="math">p\mathbin{\texttt{&gt;&gt;=}}k=\mu(\mathcal Dk\,p)</span>) y a probar las leyes con 1000 ejemplos al azar. Usa la carpeta <code>categorias</code> del <a href="01-categorias.html">cap. 1</a>, con el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Antes de ejecutar, estima cuántas de las 216 tiradas suman 7.</span></li><li><span>Guarda el programa como <code>distribuciones.py</code> y ejecútalo con <code>python distribuciones.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La mónada de distribuciones finitas con diccionarios. Uso: python distribuciones.py"""</span>
+<span class="ln">import random</span>
+<span class="ln">import sys</span>
+<span class="ln">from fractions import Fraction</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def unidad(x):</span>
+<span class="ln">    """η: toda la probabilidad en x."""</span>
+<span class="ln">    return {x: Fraction(1)}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def bind(p, k):</span>
+<span class="ln">    """Sortea x según p y después sortea según k(x). Es μ después de D(k)."""</span>
+<span class="ln">    q = {}</span>
+<span class="ln">    for x, px in p.items():</span>
+<span class="ln">        for y, py in k(x).items():</span>
+<span class="ln">            q[y] = q.get(y, 0) + px * py</span>
+<span class="ln">    return q</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def mu(P):</span>
+<span class="ln">    """μ: una distribución de distribuciones, dada como lista de pares (peso, p)."""</span>
+<span class="ln">    return bind({i: w for i, (w, _) in enumerate(P)}, lambda i: P[i][1])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def convolucion(p, q):</span>
+<span class="ln">    """Distribución de la suma de dos variables independientes, sin mónada."""</span>
+<span class="ln">    r = {}</span>
+<span class="ln">    for a, pa in p.items():</span>
+<span class="ln">        for b, pb in q.items():</span>
+<span class="ln">            r[a + b] = r.get(a + b, 0) + pa * pb</span>
+<span class="ln">    return r</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def al_azar(azar):</span>
+<span class="ln">    """Una distribución al azar sobre algunos números de 0 a 4."""</span>
+<span class="ln">    xs = azar.sample(range(5), azar.randint(1, 3))</span>
+<span class="ln">    pesos = [azar.randint(1, 5) for _ in xs]</span>
+<span class="ln">    return {x: Fraction(w, sum(pesos)) for x, w in zip(xs, pesos)}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def nucleo(azar):</span>
+<span class="ln">    """Una flecha de Kleisli al azar: a cada número de 0 a 4, una distribución."""</span>
+<span class="ln">    tabla = [al_azar(azar) for _ in range(5)]</span>
+<span class="ln">    return tabla.__getitem__</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    dado = {cara: Fraction(1, 6) for cara in range(1, 7)}</span>
+<span class="ln">    tres = bind(dado, lambda a: bind(dado, lambda b: bind(dado, lambda c: unidad(a + b + c))))</span>
+<span class="ln">    print("suma de tres dados, en partes de 216:")</span>
+<span class="ln">    print(" ", [int(tres[s] * 216) for s in range(3, 19)])</span>
+<span class="ln">    print("P(suma = 10) =", tres[10], "=", float(tres[10]))</span>
+<span class="ln">    print("coincide con la convolución:", tres == convolucion(convolucion(dado, dado), dado))</span>
+<span class="ln"></span>
+<span class="ln">    justa = {"cara": Fraction(1, 2), "sello": Fraction(1, 2)}</span>
+<span class="ln">    cargada = {"cara": Fraction(3, 4), "sello": Fraction(1, 4)}</span>
+<span class="ln">    mezcla = mu([(Fraction(1, 2), justa), (Fraction(1, 2), cargada)])</span>
+<span class="ln">    print("μ de las dos monedas:", {k: str(v) for k, v in mezcla.items()})</span>
+<span class="ln"></span>
+<span class="ln">    azar = random.Random(2026)</span>
+<span class="ln">    fallas = {"izquierda": 0, "derecha": 0, "asociatividad": 0}</span>
+<span class="ln">    for _ in range(1000):</span>
+<span class="ln">        p, f, g = al_azar(azar), nucleo(azar), nucleo(azar)</span>
+<span class="ln">        x = azar.randrange(5)</span>
+<span class="ln">        fallas["izquierda"] += bind(unidad(x), f) != f(x)</span>
+<span class="ln">        fallas["derecha"] += bind(p, unidad) != p</span>
+<span class="ln">        fallas["asociatividad"] += bind(bind(p, f), g) != bind(p, lambda y: bind(f(y), g))</span>
+<span class="ln">    print("leyes en 1000 ensayos, fallas:", fallas)</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 71 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>La salida (con Python 3 en esta máquina) es:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">suma de tres dados, en partes de 216:</span>
+<span class="ln">  [1, 3, 6, 10, 15, 21, 25, 27, 27, 25, 21, 15, 10, 6, 3, 1]</span>
+<span class="ln">P(suma = 10) = 1/8 = 0.125</span>
+<span class="ln">coincide con la convolución: True</span>
+<span class="ln">μ de las dos monedas: {'cara': '5/8', 'sello': '3/8'}</span>
+<span class="ln">leyes en 1000 ensayos, fallas: {'izquierda': 0, 'derecha': 0, 'asociatividad': 0}</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> las leyes no fallan en ningún ensayo (con <code>Fraction</code> no hay redondeos) y el resultado coincide con la convolución: encadenar <code>bind</code> es convolucionar cuando cada paso no depende del resultado anterior. <code>bind</code> permite más, porque <code>k(x)</code> puede depender de <code>x</code>. La suma 7 aparece en 15 de 216 tiradas, y la 10, en 27 (<span class="math">0{,}125</span>).</p></div><div class="prose"><h3>El ultrafiltro</h3><p>Un <b>ultrafiltro</b> (<i>ultrafilter</i>) sobre <span class="math">X</span> es una familia <span class="math">\mathcal U</span> de subconjuntos que no contiene <span class="math">\varnothing</span>, es cerrada bajo intersecciones finitas y superconjuntos, y para cada <span class="math">A\subseteq X</span> contiene a <span class="math">A</span> o a su complemento. Se lee como «una noción coherente de <i>casi todo</i>». Sea <span class="math">\beta X</span> el conjunto de ultrafiltros. Con <span class="math">\beta f(\mathcal U)=\{B:f^{-1}(B)\in\mathcal U\}</span>, <span class="math">\eta(x)=\{A:x\in A\}</span> (el <b>principal</b> en <span class="math">x</span>) y</p><div class="math-display">\begin{gathered}\mu(\mathbb U)=\{A\subseteq X:\ \hat A\in\mathbb U\},\\ \hat A=\{\mathcal U\in\beta X:A\in\mathcal U\},\end{gathered}</div><p>se obtiene la <b>mónada de ultrafiltros</b> (<i>ultrafilter monad</i>); como <span class="math">\beta</span> admite una única estructura de mónada (<a href="https://arxiv.org/abs/1209.3606" target="_blank" rel="noopener">Leinster</a>, corolario 1.8, debido a Börger) y estas <span class="math">\eta</span> y <span class="math">\mu</span> son naturales, cumplen las leyes. Si <span class="math">X</span> es finito, todo ultrafiltro es principal y <span class="math">\beta X\cong X</span>: lo interesante aparece en conjuntos infinitos, donde los no principales existen solo gracias a una forma del <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/12-axioma-de-eleccion.html" target="_blank" rel="noopener">axioma de elección</a>.</p></div></section>
+<section><h2>La categoría de Kleisli: componer flechas con efectos</h2><div class="prose"><p>Una función <span class="math">f:A\to TB</span> devuelve algo envuelto: varias respuestas, una distribución, un posible fallo. No se puede componer directamente con <span class="math">g:B\to TC</span>, porque <span class="math">f</span> entrega un <span class="math">TB</span> y <span class="math">g</span> espera un <span class="math">B</span>. La mónada lo resuelve: aplica <span class="math">g</span> dentro y aplana.</p></div><div class="enunciado enunciado-definicion" id="cat10-kleisli"><p class="enunciado-t"><b>Definición 10.8</b> <span class="nombre">(categoría de Kleisli)</span></p><p>La <b>categoría de Kleisli</b> (<i>Kleisli category</i>) <span class="math">\mathcal C_T</span> tiene los mismos objetos que <span class="math">\mathcal C</span>. Una flecha <span class="math">f:A\rightsquigarrow B</span> de <span class="math">\mathcal C_T</span> es una flecha <span class="math">f:A\to TB</span> de <span class="math">\mathcal C</span>. La identidad de <span class="math">A</span> es <span class="math">\eta_A</span> y la composición de <span class="math">f:A\rightsquigarrow B</span> con <span class="math">g:B\rightsquigarrow C</span> es</p><div class="math-display" id="eq:cat10-kleisli">g\circ_Tf=\mu_C\circ Tg\circ f.\tag{10.5}</div></div><figure class="fig fig-flujo" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 440 210" role="img" aria-label="Composición de Kleisli como cadena: f va de A a TB, Tg va de TB a TTC, mu va de TTC a TC. La flecha inferior, discontinua, es la composición g compuesta en el sentido de T con f.">
+<defs><marker id="cat10-7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat10-7-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<path d="M66.0 60.0 Q96.0 60.0 122.0 60.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-7-ink)"/>
+<text x="96.0" y="51.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">f</text>
+<path d="M190.0 60.0 Q220.0 60.0 250.0 60.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-7-ink)"/>
+<text x="220.0" y="51.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">Tg</text>
+<path d="M318.0 60.0 Q344.0 60.0 370.0 60.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-7-ink)"/>
+<text x="344.0" y="51.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink)">μ<tspan dy=".25em" font-size="88%">C</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M60.2 82.4 Q220.0 230.0 377.6 84.4" style="fill:none;stroke:var(--good);stroke-width:2" stroke-dasharray="6 5" marker-end="url(#cat10-7-good)"/>
+<text x="220.0" y="172.0" class="t" text-anchor="middle" style="font-size:19px;fill:var(--good)">g ∘<tspan dy=".25em" font-size="88%">T</tspan><tspan dy="-.1875em">​</tspan> f</text>
+<circle cx="36" cy="60" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="36.0" y="66.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">A</text>
+<circle cx="156" cy="60" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="156.0" y="66.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">TB</text>
+<circle cx="284" cy="60" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="284.0" y="66.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">TTC</text>
+<circle cx="404" cy="60" r="30" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="404.0" y="66.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">TC</text>
+</svg></div><figcaption><b>La composición de Kleisli en tres pasos.</b> <span class="math">f</span> produce un resultado envuelto en <span class="math">TB</span>, <span class="math">Tg</span> aplica <span class="math">g</span> dentro de la envoltura y <span class="math">\mu_C</span> quita la capa sobrante.</figcaption></figure><div class="enunciado enunciado-teorema" id="cat10-teo-kleisli"><p class="enunciado-t"><b>Teorema 10.9</b> <span class="nombre">(Kleisli es una categoría)</span></p><p><span class="math">\mathcal C_T</span>, con esa composición e identidades, es una categoría.</p></div><details class="demostracion" open><summary>Demostración · <a class="ref" href="#cat10-teo-kleisli">Teorema 10.9</a></summary><p>Sean <span class="math">f:A\to TB</span>, <span class="math">g:B\to TC</span>, <span class="math">k:C\to TD</span>. <b>Identidad derecha:</b> <span class="math">f\circ_T\eta_A=\mu_B\circ Tf\circ\eta_A=\mu_B\circ\eta_{TB}\circ f=f</span>, usando la naturalidad de <span class="math">\eta</span> (<span class="math">Tf\circ\eta_A=\eta_{TB}\circ f</span>) y la unidad. <b>Identidad izquierda:</b> <span class="math">\eta_B\circ_Tf=\mu_B\circ T\eta_B\circ f=f</span>. <b>Asociatividad:</b></p><div class="math-display">\begin{aligned}
+k\circ_T(g\circ_Tf)&amp;=\mu\circ Tk\circ\mu\circ Tg\circ f\\
+&amp;=\mu\circ\mu\circ TTk\circ Tg\circ f\\
+&amp;=\mu\circ T\mu\circ TTk\circ Tg\circ f\\
+&amp;=\mu\circ T(\mu\circ Tk\circ g)\circ f\\
+&amp;=(k\circ_Tg)\circ_Tf.
+\end{aligned}</div><p>Los pasos usan, en orden, que <span class="math">\mu</span> es natural, la asociatividad y que <span class="math">T</span> es funtor (los subíndices de <span class="math">\mu</span> se omiten). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Observa que cada paso usa una sola cosa: una ley de la mónada, la naturalidad o que <span class="math">T</span> es funtor. Lo contrario también vale, con <span class="math">\eta</span> y <span class="math">\mu</span> naturales: si la composición <a class="ref" href="#eq:cat10-kleisli">(10.5)</a> define una categoría, las leyes de la mónada se cumplen (ejercicio 9).</p><p>Las categorías de Kleisli de la galería son categorías conocidas: <span class="math">\mathbf{Set}_{\mathcal P}</span> es <span class="math">\mathbf{Rel}</span>, la de las relaciones del <a href="01-categorias.html">cap. 1</a> (una función <span class="math">A\to\mathcal PB</span> es una relación, y <span class="math">\circ_{\mathcal P}</span> es su composición); <span class="math">\mathbf{Set}_{\operatorname{Opc}}</span> son las funciones parciales; y <span class="math">\mathbf{Set}_{\mathcal D}</span> son los núcleos de Markov (<i>Markov kernels</i>), que entre conjuntos finitos son matrices estocásticas.</p></div><div class="lab" id="10-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Composición de Kleisli: encadena funciones que devuelven listas o distribuciones y mira el resultado aplanado</h3></div><p class="hint">Elige la mónada, tres funciones <span class="math">f</span>, <span class="math">g</span> y <span class="math">k</span> y un número de entrada. El árbol muestra cada nivel antes de aplanar y la lectura da <span class="math">k\circ_T g\circ_T f</span> agrupando de las dos maneras. Al cargar usa listas, con <span class="math">f=g=k(x)=[x,x+1]</span>; con dos pasos desde 1 salen <span class="math">[1,2,2,3]</span>.</p><style>
+[id="10-lab-4"] svg{width:100%;max-width:520px;height:auto;display:block;margin:6px auto}
+</style>
+<div class="opciones">
+  <label>Mónada <select id="cat10d-t"><option value="lista" selected>listas</option><option value="dist">distribuciones</option></select></label>
+  <label>Entrada x <select id="cat10d-x"><option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+  <label>Pasos <select id="cat10d-n"><option value="2" selected>2: g ∘ f</option><option value="3">3: k ∘ g ∘ f</option></select></label>
+  <label>f <select id="cat10d-f"></select></label>
+  <label>g <select id="cat10d-g"></select></label>
+  <label>k <select id="cat10d-k"></select></label>
+</div>
+<svg id="cat10d-cat" role="img" aria-label="Flechas de Kleisli f, g y k entre los objetos A, B, C y D, y su composición en línea discontinua."></svg>
+<svg id="cat10d-arbol" role="img" aria-label="Árbol de los resultados intermedios: la entrada arriba y una fila por cada función aplicada."></svg>
+<div class="readout texto" id="cat10d-out" aria-live="polite"></div></div><div class="prose"><p>En programación, <span class="math">\circ_T</span> es la composición <code>&gt;=&gt;</code> de Haskell (módulo <code>Control.Monad</code>), y <span class="math">x\mathbin{\texttt{&gt;&gt;=}}f</span> es <span class="math">\mu(Tf\,x)</span>. <code>SelectMany</code> de LINQ (<i>Language-Integrated Query</i>, las consultas integradas en C#), <code>flatMap</code> de Scala y de JavaScript y <code>and_then</code> de <code>Option</code> en Rust son la misma operación; el operador <code>?</code> de Rust la escribe en línea recta. Las promesas de JavaScript no son del todo una mónada, porque <code>then</code> aplana siempre: no se puede tener una promesa de una promesa. Cómo se usan las mónadas al programar está en <a href="https://aaramirez.github.io/lenguajes-de-programacion/12-estado-y-efectos.html" target="_blank" rel="noopener">Lenguajes de programación</a>. La programación probabilística usa la mónada <span class="math">\mathcal D</span> (o la de Giry, sobre espacios medibles) como su <code>bind</code>. La biblioteca mathlib de Lean define <code>CategoryTheory.Monad</code>, <code>CategoryTheory.Adjunction.toMonad</code> y <code>CategoryTheory.Kleisli</code>.</p></div></section>
+<section><h2>Álgebras de Eilenberg-Moore: los monoides como álgebras de la mónada lista</h2><div class="prose"><p>Kleisli mira las flechas que <b>producen</b> envolturas. Ahora al revés: ¿qué objetos saben <b>deshacerlas</b>?</p></div><div class="enunciado enunciado-definicion" id="cat10-algebra"><p class="enunciado-t"><b>Definición 10.10</b> <span class="nombre">(álgebra de una mónada)</span></p><p>Una <b><span class="math">T</span>-álgebra</b> o <b>álgebra de Eilenberg-Moore</b> (<i>Eilenberg-Moore algebra</i>) es un par <span class="math">(A,h)</span> con <span class="math">h:TA\to A</span> (la <b>estructura</b>) tal que</p><div class="math-display" id="eq:cat10-alg">h\circ\eta_A=\operatorname{id}_A,\qquad h\circ\mu_A=h\circ Th.\tag{10.6}</div><p>Un <b>morfismo de álgebras</b> <span class="math">f:(A,h)\to(B,k)</span> es una flecha <span class="math">f:A\to B</span> con <span class="math">f\circ h=k\circ Tf</span>. Con ellos se forma la categoría <span class="math">\mathcal C^T</span>.</p></div><div class="prose"><p>La primera ecuación dice que evaluar una envoltura trivial devuelve el contenido; la segunda, que da igual aplanar primero y evaluar, o evaluar cada caja y luego evaluar el resultado. Que <span class="math">\mathcal C^T</span> es una categoría es inmediato: si <span class="math">f</span> y <span class="math">g</span> son morfismos, <span class="math">g\circ f\circ h=g\circ k\circ Tf=l\circ Tg\circ Tf=l\circ T(g\circ f)</span>.</p></div><figure class="fig fig-esquema" id="10-diagrama-8"><div class="lienzo"><svg viewBox="0 0 420 520" role="img" aria-label="Los dos diagramas de una T-álgebra A con estructura h. Triángulo: eta va de A a TA y h vuelve a A, igual que la identidad. Cuadrado: de TTA, por mu o por T h, se llega a TA y con h a A.">
+<defs><marker id="cat10-8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker></defs>
+<path d="M129.0 45.0 Q210.0 45.0 289.0 45.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-8-good)"/>
+<text x="210.0" y="36.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--good)">η<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M320.0 75.0 Q320.0 115.0 320.0 154.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-8-good)"/>
+<text x="338.0" y="120.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">h</text>
+<path d="M117.7 56.3 Q210.0 115.0 300.6 172.7" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-8-good)"/>
+<text x="196.0" y="141.9" class="t" text-anchor="middle" style="font-size:18px;fill:var(--good)">id<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<circle cx="100" cy="45" r="28" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="100.0" y="51.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">A</text>
+<circle cx="320" cy="45" r="28" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="320.0" y="51.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">TA</text>
+<circle cx="320" cy="185" r="28" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="320.0" y="191.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">A</text>
+<text x="210.0" y="240.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">h ∘ η = id</text>
+<path d="M133.0 305.0 Q210.0 305.0 289.0 305.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-8-good)"/>
+<text x="210.0" y="296.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">Th</text>
+<path d="M100.0 338.0 Q100.0 375.0 100.0 414.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-8-good)"/>
+<text x="74.0" y="380.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--good)">μ<tspan dy=".25em" font-size="88%">A</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M320.0 336.0 Q320.0 375.0 320.0 414.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-8-good)"/>
+<text x="338.0" y="380.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">h</text>
+<path d="M131.0 445.0 Q210.0 445.0 289.0 445.0" style="fill:none;stroke:var(--good);stroke-width:2" marker-end="url(#cat10-8-good)"/>
+<text x="210.0" y="464.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">h</text>
+<circle cx="100" cy="305" r="29" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="100.0" y="311.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">TTA</text>
+<circle cx="320" cy="305" r="29" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="320.0" y="311.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">TA</text>
+<circle cx="100" cy="445" r="29" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="100.0" y="451.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">TA</text>
+<circle cx="320" cy="445" r="29" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>
+<text x="320.0" y="451.3" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">A</text>
+<text x="210.0" y="505.0" class="t" text-anchor="middle" style="font-size:18px;fill:var(--ink);font-weight:700">h ∘ μ = h ∘ Th</text>
+</svg></div><figcaption><b>Los dos diagramas de un álgebra.</b> El triángulo dice <span class="math">h\circ\eta=\operatorname{id}</span> y el cuadrado, <span class="math">h\circ\mu=h\circ Th</span>.</figcaption></figure><div class="enunciado enunciado-observacion" id="cat10-gal-monoides"><p class="enunciado-t"><b>Observación 10.11</b> <span class="nombre">(La galería)</span></p><p><b>Los monoides de 3 elementos</b> <span class="math">\{1,a,b\}</span> (entraron en el <a href="01-categorias.html">cap. 1</a>): de las 81 tablas con neutro <span class="math">1</span> fijo, 11 son asociativas, 7 salvo isomorfismo. El laboratorio arranca en <span class="math">\mathbb Z/3</span>: <span class="math">aa=b</span>, <span class="math">ab=ba=1</span>, <span class="math">bb=a</span>.</p></div><div class="lab" id="10-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un monoide como álgebra: elige una operación sobre listas y mira si cumple los diagramas de álgebra de la mónada lista</h3></div><p class="hint">Elige una función <span class="math">h</span> de las listas sobre <span class="math">\{1,a,b\}</span> en <span class="math">\{1,a,b\}</span>: «plegar» con la tabla que tú edites (empezando por el valor de la lista vacía) u otras reglas, como tomar el último elemento. Antes de pulsar «Comprobar», decide si <span class="math">h</span> es un álgebra. La lectura prueba los dos diagramas en todas las listas cortas y muestra el primer contraejemplo. Cada tabla que edites es un intento más.</p><style>
+[id="10-lab-5"] svg{max-width:520px}
+[id="10-lab-5"] table{border-collapse:collapse;margin:6px 0}
+[id="10-lab-5"] td,[id="10-lab-5"] th{border:1px solid var(--line);padding:3px 6px;text-align:center}
+[id="10-lab-5"] td select{width:auto;min-width:3.4em}
+</style>
+<div class="opciones">
+  <label>Regla h <select id="cat10e-h"><option value="plegar" selected>plegar con la tabla</option><option value="primero">el primer elemento</option><option value="ultimo">el último elemento</option><option value="largo">la longitud (módulo 3)</option><option value="maximo">el mayor, con 1 &lt; a &lt; b</option><option value="distintos">plegar quitando antes las repeticiones seguidas</option></select></label>
+  <label>Valor de h en la lista vacía <select id="cat10e-e"><option value="0" selected>1</option><option value="1">a</option><option value="2">b</option></select></label>
+</div>
+<div id="cat10e-tabla"></div>
+<svg id="cat10e-svg" role="img" aria-label="Diagramas de álgebra: la unidad de A a TA seguida de h, y el cuadrado de TTA a A por la multiplicación y por Th."></svg>
+<div class="btns"><button type="button" id="cat10e-ok">Comprobar</button><button type="button" id="cat10e-azar">Otra tabla (semilla)</button><button type="button" id="cat10e-z3">Volver a ℤ/3</button></div>
+<div class="readout texto" id="cat10e-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="cat10-teo-monoides"><p class="enunciado-t"><b>Teorema 10.12</b> <span class="nombre">(las álgebras de la lista son los monoides)</span></p><p>La categoría <span class="math">\mathbf{Set}^{\operatorname{List}}</span> es isomorfa a la categoría <span class="math">\mathbf{Mon}</span> de monoides y homomorfismos.</p></div><details class="demostracion" open><summary>Demostración · <a class="ref" href="#cat10-teo-monoides">Teorema 10.12</a></summary><p><b>De un monoide a un álgebra.</b> Sea <span class="math">(M,\cdot,e)</span> y <span class="math">h[x_1,\dots,x_n]=x_1\cdots x_n</span>, con <span class="math">h[\,]=e</span>. Entonces <span class="math">h[x]=x</span>. Además <span class="math">h(l\mathbin{+\!\!+}m)=h(l)\cdot h(m)</span>, por inducción en la longitud de <span class="math">l</span> usando asociatividad y neutro. Luego <span class="math">h(\mu[l_1,\dots,l_n])=h(l_1)\cdots h(l_n)=h(\operatorname{List}h[l_1,\dots,l_n])</span>.</p><p><b>De un álgebra a un monoide.</b> Sea <span class="math">(A,h)</span>. Define <span class="math">e=h[\,]</span> y <span class="math">x\cdot y=h[x,y]</span>. Por <a class="ref" href="#eq:cat10-alg">(10.6)</a>, <span class="math">h[x]=x</span>. <b>Neutro:</b> <span class="math">e\cdot x=h[h[\,],h[x]]=h(\operatorname{List}h\,[[\,],[x]])=h(\mu[[\,],[x]])=h[x]=x</span>; del otro lado es igual. <b>Asociatividad:</b> <span class="math">(x\cdot y)\cdot z=h[h[x,y],h[z]]=h(\mu[[x,y],[z]])=h[x,y,z]</span>, y <span class="math">x\cdot(y\cdot z)=h[h[x],h[y,z]]=h(\mu[[x],[y,z]])=h[x,y,z]</span>. <b>La estructura es el producto:</b> por inducción, <span class="math">h(x:l)=h(\mu[[x],l])=h[h[x],h(l)]=x\cdot h(l)</span>, con <span class="math">h[\,]=e</span>. Al revés, si se parte de un monoide, <span class="math">h[\,]=e</span> y <span class="math">h[x,y]=xy</span>, así que se recupera el mismo monoide: las dos construcciones son inversas.</p><p><b>Morfismos.</b> Si <span class="math">f</span> es homomorfismo, <span class="math">f(x_1\cdots x_n)=f(x_1)\cdots f(x_n)</span>, que es <span class="math">f\circ h=k\circ\operatorname{List}f</span>. Si <span class="math">f</span> es morfismo de álgebras, aplicando esa igualdad a <span class="math">[\,]</span> da <span class="math">f(e)=e'</span>, y a <span class="math">[x,y]</span> da <span class="math">f(x\cdot y)=f(x)\cdot f(y)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los grupos salen igual, con la mónada <span class="math">T=UF</span> de las palabras del grupo libre.</p></div><div class="enunciado enunciado-proposicion" id="cat10-prop-grupos"><p class="enunciado-t"><b>Proposición 10.13</b> <span class="nombre">(las álgebras de la mónada de palabras son los grupos)</span></p><p>Si <span class="math">(X,h)</span> es un álgebra de <span class="math">T=UF</span>, entonces <span class="math">X</span> es un grupo con <span class="math">x\cdot y=h([x][y])</span> y <span class="math">h</span> evalúa cada palabra en él. Recíprocamente, todo grupo da un álgebra, <span class="math">h=U\varepsilon_G</span>. Los morfismos de álgebras son los homomorfismos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat10-prop-grupos">Proposición 10.13</a></summary><p><span class="math">[x]</span> es la palabra de una letra, así que <span class="math">h[x]=x</span>. Sean <span class="math">u,v</span> palabras y considera la palabra de dos letras <span class="math">[u][v]</span>, cuyas «letras» son las palabras <span class="math">u</span> y <span class="math">v</span>. Entonces <span class="math">\mu([u][v])=u*v</span> (concatenar y reducir) y <span class="math">Th([u][v])=[h(u)][h(v)]</span>. La segunda ley de <a class="ref" href="#eq:cat10-alg">(10.6)</a> da <span class="math">h(u*v)=h(u)\cdot h(v)</span>. Como <span class="math">*</span> es asociativa, <span class="math">(x\cdot y)\cdot z=h([x][y][z])=x\cdot(y\cdot z)</span>. Con <span class="math">e=h(\varnothing)</span>: <span class="math">e\cdot x=h(\varnothing*[x])=x</span> y <span class="math">x\cdot e=x</span>. Y <span class="math">x\cdot h([x]^{-1})=h([x]*[x]^{-1})=h(\varnothing)=e</span>, igual al otro lado. Así <span class="math">X</span> es un grupo y <span class="math">h(u*v)=h(u)h(v)</span> con <span class="math">h[x]=x</span>: <span class="math">h</span> es la evaluación. Para un grupo <span class="math">G</span>, <span class="math">\varepsilon_G</span> es un homomorfismo <span class="math">F(UG)\to G</span>, así que cumple las dos leyes por las identidades triangulares y la naturalidad de <span class="math">\varepsilon</span>. Los morfismos: <span class="math">f\circ h=k\circ Tf</span> sobre <span class="math">[x][y]</span> da <span class="math">f(xy)=f(x)f(y)</span>; y todo homomorfismo conmuta con la evaluación. Por último, de <span class="math">h=U\varepsilon_G</span> se recupera <span class="math">G</span>, porque <span class="math">h([x][y])=xy</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para otras mónadas, las álgebras de <span class="math">\operatorname{Opc}</span> son los conjuntos con un punto marcado (ejercicio 4); las de <span class="math">\mathcal P</span>, los retículos completos por supremos, con <span class="math">h=\sup</span>; las de <span class="math">\mathcal D</span>, los conjuntos convexos abstractos, donde <span class="math">h</span> calcula la media ponderada.</p></div></section>
+<section><h2>Toda mónada viene de una adjunción: Kleisli y Eilenberg-Moore como los extremos</h2><div class="prose"><p>El <a class="ref" href="#cat10-teo-adj">Teorema 10.4</a> tiene un recíproco: cada mónada sale de alguna adjunción, y hay dos construcciones canónicas.</p></div><div class="enunciado enunciado-teorema" id="cat10-teo-em"><p class="enunciado-t"><b>Teorema 10.14</b> <span class="nombre">(adjunción de Eilenberg-Moore)</span></p><p>Sean <span class="math">F^TA=(TA,\mu_A)</span>, <span class="math">F^Tf=Tf</span>, y <span class="math">U^T(A,h)=A</span>. Entonces <span class="math">F^T\dashv U^T</span> y la mónada que genera es <span class="math">(T,\eta,\mu)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat10-teo-em">Teorema 10.14</a></summary><p><span class="math">(TA,\mu_A)</span> es un álgebra: <span class="math">\mu_A\circ\eta_{TA}=\operatorname{id}</span> y <span class="math">\mu_A\circ\mu_{TA}=\mu_A\circ T\mu_A</span> son las leyes de la mónada. <span class="math">Tf</span> es morfismo por la naturalidad de <span class="math">\mu</span>. Para la adjunción hay que dar una biyección natural <span class="math">\mathcal C^T(F^TA,(B,k))\cong\mathcal C(A,B)</span>. A un morfismo <span class="math">\varphi:TA\to B</span> asígnale <span class="math">\varphi\circ\eta_A</span>; a <span class="math">g:A\to B</span>, la flecha <span class="math">k\circ Tg</span>. Esta es morfismo: <span class="math">k\circ Tg\circ\mu_A=k\circ\mu_B\circ TTg=k\circ Tk\circ TTg=k\circ T(k\circ Tg)</span>. Son inversas: <span class="math">k\circ Tg\circ\eta_A=k\circ\eta_B\circ g=g</span>, y para un morfismo <span class="math">\varphi</span>, <span class="math">k\circ T(\varphi\circ\eta_A)=\varphi\circ\mu_A\circ T\eta_A=\varphi</span>. La naturalidad en <span class="math">A</span> y en el álgebra se ve porque ambas asignaciones son composiciones. La unidad es <span class="math">\eta_A</span> (la imagen de <span class="math">\operatorname{id}_{F^TA}</span>), <span class="math">U^TF^T=T</span> y la counidad en <span class="math">F^TA</span> es <span class="math">\mu_A</span>, así que <span class="math">U^T\varepsilon_{F^TA}=\mu_A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="cat10-teo-kl-adj"><p class="enunciado-t"><b>Teorema 10.15</b> <span class="nombre">(adjunción de Kleisli)</span></p><p>Sean <span class="math">F_TA=A</span>, <span class="math">F_Tf=\eta_B\circ f</span>, <span class="math">G_TB=TB</span> y <span class="math">G_Tg=\mu_C\circ Tg</span> (para <span class="math">g:B\to TC</span>). Entonces <span class="math">F_T\dashv G_T</span> y su mónada es <span class="math">(T,\eta,\mu)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat10-teo-kl-adj">Teorema 10.15</a></summary><p><span class="math">F_T</span> es funtor: <span class="math">F_T\operatorname{id}=\eta</span>, y <span class="math">F_Tg\circ_TF_Tf=\mu\circ T(\eta\circ g)\circ\eta\circ f=\mu\circ T\eta\circ Tg\circ\eta\circ f=Tg\circ\eta\circ f=\eta\circ g\circ f=F_T(g\circ f)</span>. <span class="math">G_T</span> es funtor: <span class="math">G_T\eta_B=\mu_B\circ T\eta_B=\operatorname{id}</span>, y <span class="math">G_T(k\circ_Tg)=\mu\circ T(\mu\circ Tk\circ g)=\mu\circ T\mu\circ TTk\circ Tg=\mu\circ\mu\circ TTk\circ Tg=\mu\circ Tk\circ\mu\circ Tg=G_Tk\circ G_Tg</span>. La adjunción es casi gratis: <span class="math">\mathcal C_T(F_TA,B)=\mathcal C(A,TB)=\mathcal C(A,G_TB)</span>, y la biyección, que es la identidad, es natural por la naturalidad de <span class="math">\eta</span>. Luego <span class="math">G_TF_TA=TA</span>, <span class="math">G_TF_Tf=\mu\circ T(\eta\circ f)=Tf</span> y la multiplicación es <span class="math">\mu</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Entre todas las adjunciones <span class="math">F:\mathcal C\rightleftarrows\mathcal D:G</span> que dan la mónada <span class="math">T</span>, hay funtores <span class="math">L:\mathcal C_T\to\mathcal D</span> y <span class="math">K:\mathcal D\to\mathcal C^T</span> que respetan <span class="math">F</span> y <span class="math">G</span>, y son únicos: Kleisli es la <b>inicial</b> y Eilenberg-Moore la <b>terminal</b>. El <b>funtor de comparación</b> (<i>comparison functor</i>) es <span class="math">Kd=(Gd,G\varepsilon_d)</span>: <span class="math">(Gd,G\varepsilon_d)</span> es un álgebra por la identidad triangular y la naturalidad de <span class="math">\varepsilon</span>, y <span class="math">Kg=Gg</span> es morfismo por la naturalidad de <span class="math">\varepsilon</span>; además <span class="math">U^TK=G</span> y <span class="math">KF=F^T</span>. <span class="math">L</span> manda <span class="math">A</span> a <span class="math">FA</span> y <span class="math">g:A\to TB=GFB</span> a su traspuesta <span class="math">\varepsilon_{FB}\circ Fg</span>. La unicidad está en la referencia de Riehl.</p></div><figure class="fig fig-arquitectura" id="10-diagrama-9"><div class="lienzo"><svg data-pulido="1" viewBox="0 0 440 280" role="img" aria-label="Arriba, en una fila, la categoría de Kleisli, una categoría D con una adjunción cualquiera que da T, y la categoría de álgebras de Eilenberg-Moore, unidas por los funtores únicos L y K discontinuos. Abajo la categoría base C, con un par de funtores adjuntos hacia cada una.">
+<defs><marker id="cat10-9-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat10-9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker></defs>
+<path d="M122.0 60.0 Q141.0 60.0 180.0 60.0" style="fill:none;stroke:var(--good);stroke-width:2" stroke-dasharray="6 5" marker-end="url(#cat10-9-good)"/>
+<text x="141.0" y="47.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">∃! L</text>
+<path d="M260.0 60.0 Q299.0 60.0 318.0 60.0" style="fill:none;stroke:var(--good);stroke-width:2" stroke-dasharray="6 5" marker-end="url(#cat10-9-good)"/>
+<text x="299.0" y="47.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--good);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">∃! K</text>
+<path d="M186.5 219.6 Q122.5 156.6 58.5 93.6" style="fill:none;stroke:var(--muted);stroke-width:1.5" marker-end="url(#cat10-9-muted)"/>
+<path d="M65.5 86.4 Q129.5 149.4 193.5 212.4" style="fill:none;stroke:var(--muted);stroke-width:1.5" marker-end="url(#cat10-9-muted)"/>
+<path d="M215.0 216.0 Q215.0 153.0 215.0 90.0" style="fill:none;stroke:var(--muted);stroke-width:1.5" marker-end="url(#cat10-9-muted)"/>
+<path d="M225.0 90.0 Q225.0 153.0 225.0 216.0" style="fill:none;stroke:var(--muted);stroke-width:1.5" marker-end="url(#cat10-9-muted)"/>
+<path d="M246.5 212.4 Q310.5 149.4 374.5 86.4" style="fill:none;stroke:var(--muted);stroke-width:1.5" marker-end="url(#cat10-9-muted)"/>
+<path d="M381.5 93.6 Q317.5 156.6 253.5 219.6" style="fill:none;stroke:var(--muted);stroke-width:1.5" marker-end="url(#cat10-9-muted)"/>
+<text x="114.0" y="171.0" class="t" text-anchor="end" style="font-size:17px;fill:var(--ink)">F<tspan dy=".25em" font-size="88%">T</tspan><tspan dy="-.1875em">​</tspan> ⊣ G<tspan dy=".25em" font-size="88%">T</tspan><tspan dy="-.1875em">​</tspan></text>
+<text x="234.0" y="158.0" class="t" text-anchor="start" style="font-size:17px;fill:var(--ink)">F ⊣ G</text>
+<text x="330.0" y="171.0" class="t" text-anchor="start" style="font-size:17px;fill:var(--ink)">F<tspan dy="-.45em" font-size="88%">T</tspan><tspan dy=".3375em">​</tspan> ⊣ U<tspan dy="-.45em" font-size="88%">T</tspan><tspan dy=".3375em">​</tspan></text>
+<rect x="6.0" y="34.0" width="112.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="62.0" y="55.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">𝒞<tspan dy=".25em" font-size="88%">T</tspan><tspan dy="-.1875em">​</tspan></text>
+<text x="62.0" y="77.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">Kleisli</text>
+<rect x="184.0" y="34.0" width="72.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="220.0" y="67.0" class="t" text-anchor="middle" style="font-size:20px;fill:var(--ink)">𝒟</text>
+<rect x="322.0" y="34.0" width="112.0" height="52.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="378.0" y="55.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">𝒞<tspan dy="-.45em" font-size="88%">T</tspan><tspan dy=".3375em">​</tspan></text>
+<text x="378.0" y="77.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">álgebras</text>
+<rect x="188.0" y="218.0" width="64.0" height="44.0" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="220.0" y="247.3" class="t" text-anchor="middle" style="font-size:21px;fill:var(--ink)">𝒞</text>
+</svg></div><figcaption><b>Los dos extremos.</b> <span class="math">\mathcal C_T</span> a la izquierda, cualquier <span class="math">\mathcal D</span> con adjunción en medio y <span class="math">\mathcal C^T</span> a la derecha, todos sobre <span class="math">\mathcal C</span>. Las flechas discontinuas <span class="math">L</span> y <span class="math">K</span> son las únicas que respetan los funtores.</figcaption></figure><div class="prose"><p>El funtor <span class="math">K_T:\mathcal C_T\to\mathcal C^T</span> que se obtiene con <span class="math">\mathcal D=\mathcal C_T</span> manda <span class="math">A</span> a <span class="math">(TA,\mu_A)</span> y <span class="math">g:A\to TB</span> a <span class="math">\mu_B\circ Tg</span>. Por la biyección del <a class="ref" href="#cat10-teo-em">Teorema 10.14</a>, es <b>fiel y pleno</b>: <span class="math">\mathcal C_T</span> es la categoría de las álgebras <b>libres</b>. Para la lista, los morfismos entre monoides libres son lo mismo que funciones de las letras en listas.</p></div></section>
+<section><h2>Categorías monádicas sobre Set: grupos, anillos y espacios compactos de Hausdorff</h2><div class="enunciado enunciado-definicion" id="cat10-monadico"><p class="enunciado-t"><b>Definición 10.16</b> <span class="nombre">(funtor monádico)</span></p><p>Un funtor <span class="math">G:\mathcal D\to\mathcal C</span> con adjunto izquierdo es <b>monádico</b> (<i>monadic</i>) si el funtor de comparación <span class="math">K:\mathcal D\to\mathcal C^T</span> es una equivalencia (<a href="04-transformaciones-naturales.html">cap. 4</a>).</p></div><div class="prose"><p>Una categoría monádica sobre <span class="math">\mathbf{Set}</span> es, en el fondo, «conjuntos con operaciones sujetas a ecuaciones» (con operaciones quizá infinitarias): todo lo que la estructura es, se sabe evaluando expresiones.</p><div class="tbl"><table><thead><tr><th>Categoría sobre <span class="math">\mathbf{Set}</span></th><th><span class="math">T X</span></th><th>¿Monádica?</th></tr></thead><tbody><tr><td>Monoides</td><td>listas</td><td>sí (probado arriba)</td></tr><tr><td>Grupos</td><td>palabras reducidas</td><td>sí (probado arriba)</td></tr><tr><td>Anillos</td><td>polinomios no conmutativos con coeficientes enteros</td><td>sí</td></tr><tr><td>Compactos de Hausdorff</td><td>ultrafiltros</td><td>sí (Manes)</td></tr><tr><td>Espacios topológicos</td><td><span class="math">X</span></td><td>no</td></tr><tr><td>Cuerpos</td><td>no hay cuerpo libre</td><td>no</td></tr></tbody></table></div><p>Que los anillos son monádicos está en el corolario 5.5.3 del libro de <a href="https://emilyriehl.github.io/files/context.pdf" target="_blank" rel="noopener">Riehl</a>, junto con monoides y grupos. El teorema de <b>Manes</b> dice que las álgebras de la mónada de ultrafiltros son los espacios <b>compactos de Hausdorff</b> (<a href="https://aaramirez.github.io/mate-topologia/08-compacidad.html" target="_blank" rel="noopener">compacidad</a>): la estructura <span class="math">h:\beta X\to X</span> manda cada ultrafiltro a su límite. Que sea única es la condición de Hausdorff y que exista, la compacidad. La demostración está en <a href="https://topology.lmf.cnrs.fr/?p=5575" target="_blank" rel="noopener">Goubault-Larrecq</a>, que deja un paso sobre los morfismos; el corolario 5.5.6 de Riehl prueba que estos espacios son monádicos. Es sorprendente: una categoría de topología resulta ser algebraica.</p><p><span class="math">\mathbf{Top}</span> no lo es. El adjunto izquierdo de <span class="math">U:\mathbf{Top}\to\mathbf{Set}</span> da la topología discreta, así que <span class="math">T=UF=\operatorname{id}</span>, sus álgebras son solo los conjuntos y <span class="math">K=U</span> olvida la topología: no es equivalencia, porque no es pleno (hay funciones entre los conjuntos que no son continuas). El criterio general es el teorema de monadicidad de <b>Beck</b> (<i>Beck's monadicity theorem</i>): <span class="math">G</span> es monádico si y solo si tiene adjunto izquierdo, refleja isomorfismos y <span class="math">\mathcal D</span> tiene, y <span class="math">G</span> conserva, ciertos <b>coecualizadores</b> (<i>coequalizers</i>), los de pares <b><span class="math">G</span>-escindidos</b> (<i><span class="math">G</span>-split</i>). Se enuncia con la referencia de nLab.</p><p>En <span class="math">\mathbf{Top}</span> falla la segunda condición. Toma <span class="math">X=\{0,1\}</span> y la identidad <span class="math">f</span> del espacio discreto en el indiscreto: es continua y <span class="math">Uf</span> es un isomorfismo, pero <span class="math">f</span> no lo es, porque <span class="math">\{0\}</span> es abierto en el discreto y no en el indiscreto y la inversa no es continua. Así <span class="math">U</span> no refleja isomorfismos. En cambio, <span class="math">U^T</span> siempre los refleja (ejercicio 8).</p></div><figure class="fig fig-flujo" id="10-diagrama-10"><div class="lienzo"><svg data-pulido="1" viewBox="0 0 440 420" role="img" aria-label="Diagrama de flujo para decidir si un funtor G es monádico: si no tiene adjunto izquierdo, no lo es; si no refleja isomorfismos, tampoco; si no crea los coecualizadores de pares G-escindidos, tampoco; si cumple todo, es monádico.">
+<defs><marker id="cat10-10-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker><marker id="cat10-10-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<rect x="6.0" y="14.0" width="278.0" height="66.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="145.0" y="42.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">¿G : 𝒟 → 𝒞 tiene</text>
+<text x="145.0" y="64.0" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">adjunto izquierdo?</text>
+<path d="M285.0 47.0 Q301.0 47.0 317.0 47.0" style="fill:none;stroke:var(--warm);stroke-width:2" marker-end="url(#cat10-10-warm)"/>
+<text x="301.0" y="38.0" class="t" text-anchor="middle" style="font-size:15px;fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">no</text>
+<rect x="318.0" y="22.0" width="118.0" height="50.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="377.0" y="52.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink)">no monádico</text>
+<path d="M145.0 81.0 Q145.0 98.0 145.0 115.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-10-ink)"/>
+<text x="131.0" y="103.0" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">sí</text>
+<rect x="6.0" y="116.0" width="278.0" height="66.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="145.0" y="143.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">¿G refleja</text>
+<text x="145.0" y="165.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">isomorfismos?</text>
+<path d="M285.0 149.0 Q301.0 149.0 317.0 149.0" style="fill:none;stroke:var(--warm);stroke-width:2" marker-end="url(#cat10-10-warm)"/>
+<text x="301.0" y="140.0" class="t" text-anchor="middle" style="font-size:15px;fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">no</text>
+<rect x="318.0" y="124.0" width="118.0" height="50.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="377.0" y="154.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink)">no monádico</text>
+<path d="M145.0 183.0 Q145.0 200.0 145.0 217.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-10-ink)"/>
+<text x="131.0" y="205.0" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">sí</text>
+<rect x="6.0" y="218.0" width="278.0" height="66.0" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="145.0" y="245.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">¿𝒟 tiene y G conserva los</text>
+<text x="145.0" y="267.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">coecualizadores G-escindidos?</text>
+<path d="M285.0 251.0 Q301.0 251.0 317.0 251.0" style="fill:none;stroke:var(--warm);stroke-width:2" marker-end="url(#cat10-10-warm)"/>
+<text x="301.0" y="242.0" class="t" text-anchor="middle" style="font-size:15px;fill:var(--warm);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">no</text>
+<rect x="318.0" y="226.0" width="118.0" height="50.0" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="377.0" y="256.6" class="t" text-anchor="middle" style="font-size:16px;fill:var(--ink)">no monádico</text>
+<path d="M145.0 285.0 Q145.0 302.0 145.0 319.0" style="fill:none;stroke:var(--ink);stroke-width:2" marker-end="url(#cat10-10-ink)"/>
+<text x="131.0" y="307.0" class="t" text-anchor="middle" style="font-size:15px;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round">sí</text>
+<rect x="6.0" y="320.0" width="278.0" height="60.0" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="145.0" y="344.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink);font-weight:700">G es monádico (Beck):</text>
+<text x="145.0" y="366.9" class="t" text-anchor="middle" style="font-size:17px;fill:var(--ink)">𝒟 ≃ 𝒞<tspan dy="-.45em" font-size="88%">T</tspan><tspan dy=".3375em">​</tspan></text>
+</svg></div><figcaption><b>¿Es monádico?</b> Si falta el adjunto izquierdo, no. Si <span class="math">G</span> no refleja isomorfismos, tampoco. Si quedan las dos condiciones, falta la de los coecualizadores de Beck.</figcaption></figure><div class="ml"><b>En la práctica</b><p>La idea «una mónada describe una sintaxis y sus álgebras sus interpretaciones» es la base de muchas bibliotecas. En Haskell, <code>Monad</code> está en la biblioteca base; en Scala, Cats define <code>Monad</code> con <code>pure</code> y <code>flatMap</code>; en JavaScript, <code>Array.prototype.flatMap</code> aplana un nivel. En los tres casos las leyes no las comprueba el compilador: las comprueban pruebas, como las del capítulo.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cat10-ej1"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Para <span class="math">\operatorname{Opc}</span>, escribe todos los elementos de <span class="math">\operatorname{Opc}(\operatorname{Opc}(\{p\}))</span> y su imagen por <span class="math">\mu</span>.</p></div><details class="pista"><summary>Pista</summary><p>Hay tres.</p></details><details class="solucion"><summary>Solución</summary><p>«nada» <span class="math">\mapsto</span> «nada»; «algo nada» <span class="math">\mapsto</span> «nada»; «algo (algo <span class="math">p</span>)» <span class="math">\mapsto</span> «algo <span class="math">p</span>».</p></details><div class="ejercicio" id="cat10-ej2"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">k(x)=[x,x+1]</span>, calcula <span class="math">k\circ_{\operatorname{List}}k\circ_{\operatorname{List}}k</span> en <span class="math">1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Aplica <span class="math">k</span> a cada elemento de <span class="math">[1,2,2,3]</span> y concatena.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">[1,2,2,3,2,3,3,4]</span>.</p></details><div class="ejercicio" id="cat10-ej3"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Se sortea: con probabilidad <span class="math">1/3</span>, una moneda justa; con <span class="math">2/3</span>, la cargada con <span class="math">3/4</span> de cara. ¿Qué probabilidad de cara da <span class="math">\mu</span>?</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#eq:cat10-mu-dist">(10.4)</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\tfrac13\cdot\tfrac12+\tfrac23\cdot\tfrac34=\tfrac16+\tfrac12=\tfrac23</span>.</p></details><div class="ejercicio" id="cat10-ej4"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que las álgebras de <span class="math">\operatorname{Opc}</span> son los conjuntos con un punto marcado.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">h(\text{algo }x)</span> queda forzado. ¿Qué queda libre?</p></details><details class="solucion"><summary>Solución</summary><p>La primera ley da <span class="math">h(\text{algo }x)=x</span>, así que solo queda elegir <span class="math">a_0=h(\text{nada})</span>. La segunda ley en «nada» y en «algo nada»: <span class="math">\mu</span> las manda a «nada», que <span class="math">h</span> lleva a <span class="math">a_0</span>; <span class="math">Th</span> manda «nada» a «nada» y «algo nada» a «algo <span class="math">a_0</span>», que <span class="math">h</span> lleva a <span class="math">a_0</span>. En «algo (algo <span class="math">x</span>)» ambos lados dan <span class="math">x</span>. Así toda elección de <span class="math">a_0</span> es un álgebra. Los morfismos son las funciones que conservan el punto.</p></details><div class="ejercicio" id="cat10-ej5"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un orden parcial es una categoría (<a href="01-categorias.html">cap. 1</a>). Demuestra que una mónada sobre él es un <b>operador de clausura</b>: <span class="math">c</span> monótono con <span class="math">x\le c(x)</span> y <span class="math">c(c(x))=c(x)</span>.</p></div><details class="pista"><summary>Pista</summary><p>En una categoría delgada, los diagramas conmutan solos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">T=c</span> es funtor, o sea, monótono. <span class="math">\eta</span> es <span class="math">x\le c(x)</span> y <span class="math">\mu</span> es <span class="math">c(c(x))\le c(x)</span>. Con <span class="math">c</span> monótono aplicado a <span class="math">x\le c(x)</span> sale <span class="math">c(x)\le c(c(x))</span>, luego <span class="math">c(c(x))=c(x)</span>. Las leyes son automáticas porque hay a lo más una flecha entre dos objetos. Es el caso de las conexiones de Galois del <a href="08-adjunciones.html">cap. 8</a>.</p></details><div class="ejercicio" id="cat10-ej6"><p class="enunciado-t"><b>Ejercicio 10.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con la multiplicación impostora <span class="math">\mu'[l_1,\dots,l_n]=l_n\mathbin{+\!\!+}\cdots\mathbin{+\!\!+}l_1</span>, ¿qué ley falla y en qué ejemplo?</p></div><details class="pista"><summary>Pista</summary><p>Prueba los dos triángulos con <span class="math">[1,2]</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\mu'(\eta[1,2])=[1,2]</span>, bien. Pero <span class="math">\mu'(\operatorname{List}\eta\,[1,2])=\mu'[[1],[2]]=[2,1]</span>: falla la unidad derecha. También falla la asociatividad: en <span class="math">[[[a],[b]],[[c]]]</span>, <span class="math">\mu'\circ T\mu'</span> da <span class="math">[c,b,a]</span> y <span class="math">\mu'\circ\mu'T</span> da <span class="math">[b,a,c]</span>.</p></details><div class="ejercicio" id="cat10-ej7"><p class="enunciado-t"><b>Ejercicio 10.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\operatorname{Div}(12)</span>, <span class="math">h(S)=\operatorname{mcm}S</span> (con <span class="math">h(\varnothing)=1</span>) da un álgebra de <span class="math">\mathcal P</span> sobre los divisores. Comprueba la segunda ley en <span class="math">\{\{4,6\},\{2\}\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula los dos caminos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\mu</span> da <span class="math">\{2,4,6\}</span>, con mcm <span class="math">12</span>. <span class="math">Th</span> da <span class="math">\{12,2\}</span>, con mcm <span class="math">12</span>.</p></details><div class="ejercicio" id="cat10-ej8"><p class="enunciado-t"><b>Ejercicio 10.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">U^T:\mathcal C^T\to\mathcal C</span> refleja isomorfismos.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">f</span> es un morfismo de álgebras y es iso en <span class="math">\mathcal C</span>, comprueba que <span class="math">f^{-1}</span> es morfismo.</p></details><details class="solucion"><summary>Solución</summary><p>De <span class="math">f\circ h=k\circ Tf</span>, componiendo con <span class="math">f^{-1}</span> por la izquierda y con <span class="math">Tf^{-1}=(Tf)^{-1}</span> por la derecha: <span class="math">h\circ Tf^{-1}=f^{-1}\circ k</span>. Luego <span class="math">f^{-1}</span> es morfismo y <span class="math">f</span> es iso en <span class="math">\mathcal C^T</span>.</p></details><div class="ejercicio" id="cat10-ej9"><p class="enunciado-t"><b>Ejercicio 10.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sean <span class="math">T</span>, <span class="math">\eta</span>, <span class="math">\mu</span> con <span class="math">\eta,\mu</span> naturales y tales que <a class="ref" href="#eq:cat10-kleisli">(10.5)</a> e <span class="math">\eta</span> forman una categoría. Deduce las leyes de la mónada.</p></div><details class="pista"><summary>Pista</summary><p>Elige flechas de Kleisli que sean identidades de <span class="math">\mathcal C</span>: <span class="math">\operatorname{id}_{TA}:TA\rightsquigarrow A</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">e_A=\operatorname{id}_{TA}:TA\rightsquigarrow A</span>. Entonces <span class="math">\eta_A\circ_Te_A=\mu_A\circ T\eta_A</span>, que por la identidad izquierda es <span class="math">\operatorname{id}_{TA}</span>; y <span class="math">e_A\circ_T\eta_{TA}=\mu_A\circ\eta_{TA}=\operatorname{id}_{TA}</span> por la identidad derecha. Para la asociatividad, compara <span class="math">e_A\circ_T(e_{TA}\circ_T\operatorname{id}_{TTTA})</span> con <span class="math">(e_A\circ_Te_{TA})\circ_T\operatorname{id}_{TTTA}</span>: el primero es <span class="math">\mu_A\circ\mu_{TA}</span> y el segundo, <span class="math">\mu_A\circ T\mu_A</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme a prueba con mónadas</h3></div><div class="code-copia"><pre><code>Dame un endofuntor conocido con una unidad y una multiplicación propuestas, a veces correctas y a veces no. Yo diré si es mónada y, si no, qué ley falla con un contraejemplo. Corrige mi respuesta sin adelantar la tuya.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de las álgebras</h3></div><div class="code-copia"><pre><code>Voy a demostrar con mis palabras que las álgebras de la mónada lista son los monoides. Revisa que construya las dos asignaciones, que pruebe que son inversas y que trate los morfismos. Señala el primer hueco sin completarlo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una mónada <span class="math">(T,\eta,\mu)</span> es un endofuntor con una forma de envolver y una forma de aplanar; toda adjunción da una, y toda mónada sale de una adjunción. Kleisli compone las funciones que producen envolturas y Eilenberg-Moore reúne los objetos que saben evaluarlas. <b>Una mónada es una forma de componer cosas que traen algo más: lo que sobra se aplana con la multiplicación.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué datos forman una mónada?</summary><p>Un endofuntor <span class="math">T</span> y transformaciones naturales <span class="math">\eta:\operatorname{id}\Rightarrow T</span> y <span class="math">\mu:TT\Rightarrow T</span> con asociatividad y unidades.</p></details><details><summary>¿Cuál es <span class="math">\mu</span> para la mónada de una adjunción <span class="math">F\dashv G</span>?</summary><p><span class="math">\mu_A=G\varepsilon_{FA}</span>.</p></details><details><summary>¿Qué es la composición de Kleisli?</summary><p><span class="math">g\circ_Tf=\mu_C\circ Tg\circ f</span>.</p></details><details><summary>¿Qué es un álgebra de la mónada lista?</summary><p>Un monoide: <span class="math">h</span> multiplica todos los elementos.</p></details><details><summary>¿Por qué <span class="math">\mathbf{Top}</span> no es monádica sobre <span class="math">\mathbf{Set}</span>?</summary><p>La mónada del olvido y la topología discreta es la identidad, y sus álgebras son los conjuntos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué son las coálgebras de la comónada <span class="math">FG</span> de una adjunción y cuándo recuperan la categoría de partida?<small>Pista: busca «comonadic functor descent».</small></li><li>¿Cómo se combinan dos mónadas y cuándo no se puede?<small>Pista: busca «distributive laws of monads Beck».</small></li><li>¿Cómo se define con integrales la multiplicación de la mónada de Giry y qué medibilidad hace falta?<small>Pista: busca «Giry monad probability».</small></li><li>¿Qué dice la teoría de Lawvere sobre las mónadas finitarias?<small>Pista: busca «Lawvere theory finitary monad».</small></li><li>¿Cómo entraron las mónadas en la semántica de los programas?<small>Pista: busca «Moggi notions of computation and monads».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://ncatlab.org/nlab/show/monad" target="_blank" rel="noopener">Monad en nLab <small>la definición y sus variantes, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/ultrafilter+monad" target="_blank" rel="noopener">Ultrafilter monad en nLab <small>la mónada de ultrafiltros y el teorema de Manes, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1209.3606" target="_blank" rel="noopener">Codensity and the ultrafilter monad <small>Leinster: por qué los ultrafiltros forman una mónada, en inglés</small></a><a class="vid" href="https://topology.lmf.cnrs.fr/?p=5575" target="_blank" rel="noopener">Ultrafilters and Manes' theorem <small>Jean Goubault-Larrecq: la demostración del teorema de Manes, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/monadicity+theorem" target="_blank" rel="noopener">Monadicity theorem en nLab <small>el teorema de Beck, en inglés</small></a><a class="vid" href="https://emilyriehl.github.io/files/context.pdf" target="_blank" rel="noopener">Category Theory in Context <small>el libro de Emily Riehl, gratis; el capítulo 5 trata mónadas y álgebras, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1612.09375" target="_blank" rel="noopener">Basic Category Theory <small>Tom Leinster, para repasar adjunciones, en inglés</small></a><a class="vid" href="https://doi.org/10.1215/ijm/1256068141" target="_blank" rel="noopener">Adjoint functors and triples <small>el artículo de Eilenberg y Moore de 1965, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Basic.html" target="_blank" rel="noopener">Monads in mathlib <small>la definición formalizada en Lean</small></a><a class="vid" href="https://hackage.haskell.org/package/base/docs/Control-Monad.html" target="_blank" rel="noopener">Control.Monad <small><code>join</code>, <code>&gt;=&gt;</code> y las leyes en Haskell</small></a><a class="vid" href="https://typelevel.org/cats/typeclasses/monad.html" target="_blank" rel="noopener">Monad en Cats <small>la versión en Scala, en inglés</small></a><a class="vid" href="https://bartoszmilewski.com/2016/11/21/monads-programmers-definition/" target="_blank" rel="noopener">Monads: programmer's definition <small>Bartosz Milewski, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*PURO*/
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const ent=(r,n)=>Math.floor(r()*n);
+  const coma=x=>String(Math.round(x*1000)/1000).replace('.',',');
+  const lista={eta:x=>[x],map:(f,v)=>v.map(f),key:(k,v)=>'['+v.map(k).join(',')+']',show:(s,v)=>'['+v.map(s).join(', ')+']',
+    rnd:(r,g)=>Array.from({length:ent(r,3)},()=>g(r))};
+  const opc={eta:x=>({j:x}),map:(f,v)=>v===null?null:{j:f(v.j)},key:(k,v)=>v===null?'N':'J('+k(v.j)+')',show:(s,v)=>v===null?'nada':'algo('+s(v.j)+')',
+    rnd:(r,g)=>r()<0.25?null:{j:g(r)}};
+  const conj=(k,xs)=>{const m=new Map();xs.forEach(x=>m.set(k(x),x));return [...m.keys()].sort().map(c=>m.get(c));};
+  const partes={eta:x=>[x],map:(f,v,k)=>conj(k,v.map(f)),key:(k,v)=>'{'+v.map(k).sort().join(',')+'}',show:(s,v)=>v.length?'{'+v.map(s).join(', ')+'}':'∅',
+    rnd:(r,g,k)=>conj(k,Array.from({length:ent(r,3)},()=>g(r)))};
+  const junta=(k,ps)=>{const m=new Map();ps.forEach(([x,p])=>{const c=k(x);if(m.has(c))m.get(c)[1]+=p;else m.set(c,[x,p]);});return [...m.keys()].sort().map(c=>m.get(c));};
+  const dist={eta:x=>[[x,1]],map:(f,v,k)=>junta(k,v.map(([x,p])=>[f(x),p])),key:(k,v)=>'⟨'+v.map(([x,p])=>k(x)+':'+Math.round(p*1e9)).sort().join(',')+'⟩',
+    show:(s,v)=>'⟨'+v.map(([x,p])=>s(x)+': '+coma(p)).join('; ')+'⟩',
+    rnd:(r,g,k)=>{const n=1+ent(r,2),xs=Array.from({length:n},()=>[g(r),1+ent(r,3)]),t=xs.reduce((a,b)=>a+b[1],0);return junta(k,xs.map(([x,w])=>[x,w/t]));}};
+  const MON={lista,opc,partes,dist};
+  // μ: (clave de los elementos de TX) → función de TTX en TX
+  const MU={
+    lista:{bien:['concatenar (correcta)',k=>v=>v.flat(1)],reves:['concatenar de la última a la primera',k=>v=>v.slice().reverse().flat(1)],primera:['quedarse con la primera lista',k=>v=>v.length?v[0]:[]]},
+    opc:{bien:['juntar los dos «nada» (correcta)',k=>v=>v===null?null:v.j],nada:['devolver siempre «nada»',k=>v=>null]},
+    partes:{bien:['unión (correcta)',k=>v=>conj(k,v.flat(1))],inter:['intersección',k=>v=>v.length?v[0].filter(x=>v.every(s=>s.some(y=>k(y)===k(x)))):[]]},
+    dist:{bien:['promediar con los pesos (correcta)',k=>v=>junta(k,v.flatMap(([d,p])=>d.map(([x,q])=>[x,p*q])))],
+      igual:['promediar sin mirar los pesos',k=>v=>junta(k,v.flatMap(([d])=>d.map(([x,q])=>[x,q/v.length])))],
+      mayor:['quedarse con la distribución más probable',k=>v=>v.reduce((a,b)=>b[1]>a[1]?b:a)[0]]}
+  };
+  // Claves y textos de cada nivel: n = número de capas de T sobre los números
+  function niveles(t){const T=MON[t],key=[x=>'n'+x],show=[x=>String(x)];for(let n=1;n<=3;n++){const k=key[n-1],s=show[n-1];key.push(v=>T.key(k,v));show.push(v=>T.show(s,v));}return {key,show};}
+  function operaciones(t,m){
+    const T=MON[t],{key,show}=niveles(t);
+    const mu=n=>MU[t][m][1](key[n]);             // μ sobre TT(Tⁿ): elementos de nivel n
+    const caminos=W=>{                            // W en TTTX
+      const a=T.map(mu(0),W,key[1]),b=mu(1)(W);
+      return {a,b,x:mu(0)(a),y:mu(0)(b)};
+    };
+    const unidades=v=>{                           // v en TX
+      const e=T.eta(v),f=T.map(x=>T.eta(x),v,key[1]);
+      return {e,f,x:mu(0)(e),y:mu(0)(f)};
+    };
+    return {key,show,caminos,unidades};
+  }
+  function ejemplo(t,nivel,r){
+    const T=MON[t],{key}=niveles(t);
+    const g=n=>r2=>n===0?1+ent(r2,4):T.rnd(r2,g(n-1),key[n-1]);
+    return g(nivel)(r);
+  }
+  function probar(t,m,semilla){
+    const o=operaciones(t,m),r=mulberry32(semilla),f={asoc:0,izq:0,der:0},n=300;
+    for(let i=0;i<n;i++){
+      const c=o.caminos(ejemplo(t,3,r)),u=o.unidades(ejemplo(t,1,r)),v=ejemplo(t,1,mulberry32(semilla+i+1));
+      const w=o.unidades(v),kv=o.key[1](v);
+      if(o.key[1](c.x)!==o.key[1](c.y))f.asoc++;
+      if(o.key[1](w.x)!==kv)f.izq++;
+      if(o.key[1](w.y)!==kv)f.der++;
+    }
+    return {f,n};
+  }
+  /*FIN*/
+  const FIJO={lista:[[[[1],[2,3]],[[4]]],[1,2,3]],opc:[{j:{j:null}},{j:2}],partes:[[[[1,2],[2]],[[3]]],[1,2,3]],
+    dist:[[[[[[[1,1]],0.5],[[[2,1]],0.5]],0.75],[[[[[3,1]],1]],0.25]],[[1,0.5],[2,0.5]]]};
+  let semilla=2026,azar=mulberry32(2026),actual=null;
+  const D=diagramaCat($('#cat10a-svg'),{pre:'cat10a',w:370,h:230,radio:24});
+  function escena(t,d,o){
+    const W=actual[0],v=actual[1],k=o.key[1];let filas;
+    const col=b=>b?'--good':'--warm';
+    if(d==='asoc'){
+      const c=o.caminos(W),ig=k(c.x)===k(c.y);
+      D.objetos=[{id:'3',x:65,y:45,t:'TTTX'},{id:'2a',x:305,y:45,t:'TTX'},{id:'2b',x:65,y:185,t:'TTX'},{id:'1',x:305,y:185,t:'TX'}];
+      D.flechas=[{id:'Tm',a:'3',b:'2a',t:'Tμ'},{id:'mT',a:'3',b:'2b',t:'μT'},{id:'m1',a:'2a',b:'1',t:'μ'},{id:'m2',a:'2b',b:'1',t:'μ'}].map(f=>Object.assign(f,{color:col(ig)}));
+      filas=[['TTTX: tu ejemplo',o.show[3](W)],['arriba: Tμ',o.show[2](c.a)],['arriba: luego μ',o.show[1](c.x)],['abajo: μT',o.show[2](c.b)],['abajo: luego μ',o.show[1](c.y)]];
+    }else{
+      const u=o.unidades(v),a=k(u.x)===k(v),b=k(u.y)===k(v);
+      D.objetos=[{id:'i',x:40,y:45,t:'TX'},{id:'2',x:185,y:45,t:'TTX'},{id:'d',x:330,y:45,t:'TX'},{id:'1',x:185,y:185,t:'TX'}];
+      D.flechas=[{id:'e',a:'i',b:'2',t:'ηT',color:col(a)},{id:'Te',a:'d',b:'2',t:'Tη',color:col(b)},{id:'ida',a:'i',b:'1',t:'id',color:col(a)},{id:'idb',a:'d',b:'1',t:'id',color:col(b)},{id:'m',a:'2',b:'1',t:'μ',color:col(a&&b)}];
+      filas=[['TX: tu ejemplo',o.show[1](v)],['izquierda: ηT',o.show[2](u.e)],['izquierda: luego μ',o.show[1](u.x)],['derecha: Tη',o.show[2](u.f)],['derecha: luego μ',o.show[1](u.y)]];
+    }
+    D.dibujar();
+    $('#cat10a-v').innerHTML=filas.map(([a,b])=>'<span>'+a+'</span><span>'+b+'</span>').join('');
+  }
+  function leer(){
+    const t=$('#cat10a-t').value,m=$('#cat10a-m').value,d=$('#cat10a-d').value,o=operaciones(t,m);
+    escena(t,d,o);
+    const {f,n}=probar(t,m,semilla),bien=f.asoc+f.izq+f.der===0;
+    const lin=(nom,x)=>'<span class="'+(x?'warn':'ok')+'">'+nom+': '+(x?x+' fallas':'sin fallas')+' en '+n+' ejemplos al azar.</span>';
+    $('#cat10a-out').innerHTML='<span class="big">'+(bien?'No se encontró ningún fallo':'Esto no es una mónada')+'</span>'+lin('Asociatividad μ∘Tμ = μ∘μT',f.asoc)+lin('Unidad μ∘ηT = id',f.izq)+lin('Unidad μ∘Tη = id',f.der)+'<span>Semilla '+semilla+'.</span>';
+  }
+  function fijar(){actual=FIJO[$('#cat10a-t').value].slice();}
+  function llenar(){const t=$('#cat10a-t').value;$('#cat10a-m').innerHTML=Object.entries(MU[t]).map(([k,v])=>'<option value="'+k+'">'+v[0]+'</option>').join('');fijar();}
+  $('#cat10a-t').addEventListener('change',()=>{llenar();leer();});
+  $('#cat10a-m').addEventListener('change',leer);$('#cat10a-d').addEventListener('change',leer);
+  $('#cat10a-ej').addEventListener('click',()=>{const t=$('#cat10a-t').value;actual=[ejemplo(t,3,azar),ejemplo(t,1,azar)];leer();});
+  $('#cat10a-sem').addEventListener('click',()=>{semilla++;azar=mulberry32(semilla);const t=$('#cat10a-t').value;actual=[ejemplo(t,3,azar),ejemplo(t,1,azar)];leer();});
+  llenar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*PURO*/
+  // una letra es ±1 (a) o ±2 (b); una palabra de TX, una lista de letras reducida
+  function pasosReducir(w){const pasos=[w.slice()];let v=w.slice();for(;;){let i=0;while(i<v.length-1&&v[i]!==-v[i+1])i++;if(i>=v.length-1)break;v=v.slice(0,i).concat(v.slice(i+2));pasos.push(v);}return pasos;}
+  const reducir=w=>{const p=pasosReducir(w);return p[p.length-1];};
+  const inversa=w=>w.slice().reverse().map(x=>-x);
+  const pegar=W=>W.flatMap(([w,s])=>s>0?w:inversa(w));   // W: lista de [palabra de TX, ±1]
+  const mu=W=>reducir(pegar(W));
+  const eta=x=>[x];
+  function contar(k,n){const L=[];for(let i=1;i<=k;i++)L.push(i,-i);let capa=[[]];const c=[1];for(let l=1;l<=n;l++){capa=capa.flatMap(w=>L.filter(x=>w.length===0||x!==-w[w.length-1]).map(x=>w.concat(x)));c.push(capa.length);}return c;}
+  const txt=w=>w.length?w.map(x=>(Math.abs(x)===1?'a':'b')+(x<0?'⁻¹':'')).join(''):'∅';
+  /*FIN*/
+  let w=[],W=[[[1,2],1],[[-2,1],1]];
+  const D=diagramaCat($('#cat10b-svg'),{pre:'cat10b',w:400,h:180,radio:24});
+  const txtW=V=>V.length?V.map(([u,s])=>'['+txt(u)+']'+(s<0?'⁻¹':'')).join(' '):'∅ (vacía)';
+  const PASOS={
+    letra:{f:['e'],o:['X','T'],t:'η mete la letra en TX; las letras que siguen se multiplican dentro de F(X).'},
+    mas:{f:['e2','m'],o:['T','TT'],t:'η de TX mete la palabra entera en TTX como un solo símbolo; después μ pega y reduce.'},
+    inv:{f:['m'],o:['TT'],t:'El inverso se toma en F(TX), el grupo libre sobre las palabras; después μ pega y reduce.'},
+    mu:{f:['m'],o:['TT','T'],t:'μ lleva la palabra de TTX a TX.'}};
+  let paso='mu';
+  function diagrama(){
+    const P=PASOS[paso],c=id=>P.f.includes(id)?'--accent':'--muted',g=id=>P.f.includes(id)?3.5:1.6;
+    D.objetos=[['X','X',50,135],['T','TX',200,48],['TT','TTX',350,135]].map(([id,t,x,y])=>({id,t,x,y,color:P.o.includes(id)?'--accent':undefined}));
+    D.flechas=[{id:'e',a:'X',b:'T',t:'η'},{id:'e2',a:'T',b:'TT',t:'η de TX',curva:26,sep:20},{id:'m',a:'TT',b:'T',t:'μ = UεF',curva:26,sep:20}]
+      .map(f=>Object.assign(f,{color:c(f.id),grosor:g(f.id)}));
+    D.dibujar();
+  }
+  function leer(){
+    diagrama();
+    const k=+$('#cat10b-x').value;
+    $('#cat10b-w').textContent='Palabra de TX que estás escribiendo: '+txt(w);
+    const cat=pegar(W),p=pasosReducir(cat);
+    let h='<span class="ok">Actúa ahora: '+PASOS[paso].t+'</span><span class="big">μ('+txtW(W)+') = '+txt(p[p.length-1])+'</span>';
+    h+='<span>Palabra de TTX (sus «letras» son palabras): '+txtW(W)+'</span><span>Al evaluar en F(X) se pegan: '+txt(cat)+'</span>';
+    h+=p.length>1?'<span>Cancelaciones: '+p.map(txt).join(' → ')+'</span>':'<span>No hay nada que cancelar.</span>';
+    h+='<span class="ok">Unidad: μ([palabra]) = palabra, porque pegar un solo bloque no cambia nada.</span>';
+    $('#cat10b-out').innerHTML=h;
+    const c=contar(k,4);
+    $('#cat10b-tabla').innerHTML='<table><tr><th>longitud</th>'+c.map((_,i)=>'<th>'+i+'</th>').join('')+'</tr><tr><th>palabras de TX</th>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr></table>';
+  }
+  function letras(){
+    const k=+$('#cat10b-x').value,box=$('#cat10b-letras');box.textContent='';
+    const L=k===1?[1,-1]:[1,-1,2,-2];
+    L.concat([0]).forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x?txt([x]):'borrar';b.addEventListener('click',()=>{paso=x?'letra':'mu';w=x?(w.length<8?reducir(w.concat(x)):w):[];leer();});box.appendChild(b);});
+  }
+  const anadir=s=>{if(W.length<4)W.push([w.slice(),s]);else W=[[w.slice(),s]];w=[];paso=s>0?'mas':'inv';leer();};
+  $('#cat10b-mas').addEventListener('click',()=>anadir(1));
+  $('#cat10b-inv').addEventListener('click',()=>anadir(-1));
+  $('#cat10b-limpia').addEventListener('click',()=>{W=[];paso='mu';leer();});
+  $('#cat10b-x').addEventListener('change',()=>{paso='mu';w=[];W=+$('#cat10b-x').value===1?[[[1,1],1],[[1],-1]]:[[[1,2],1],[[-2,1],1]];letras();leer();});
+  letras();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*PURO*/
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function bind(p,k){const q={};for(const x in p)for(const [y,py] of Object.entries(k(x)))q[y]=(q[y]||0)+p[x]*py;return q;}
+  const dado={1:1/6,2:1/6,3:1/6,4:1/6,5:1/6,6:1/6};
+  function suma(n){let p={0:1};for(let i=0;i<n;i++)p=bind(p,x=>bind(dado,c=>({[+x+ +c]:1})));return p;}
+  const moneda=q=>({cara:q,sello:1-q});
+  const mezcla=(w,q)=>bind({justa:w,cargada:1-w},m=>m==='justa'?moneda(0.5):moneda(q));
+  function tiradas(n,r,veces){const c={};for(let t=0;t<veces;t++){let s=0;for(let i=0;i<n;i++)s+=1+Math.floor(r()*6);c[s]=(c[s]||0)+1;}return c;}
+  /*FIN*/
+  const coma=(x,d)=>String(Math.round(x*10**d)/10**d).replace('.',',');
+  const NS='http://www.w3.org/2000/svg';
+  function el(svg,t,a,txt){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e;}
+  const T=(s,x,y,t,tam,col,b)=>el(s,'text',{x,y,'text-anchor':'middle',style:'font:'+(b?700:500)+' '+Math.max(13,tam||14)+'px var(--f-body);fill:var('+(col||'--ink')+')'},t);
+  let semilla=2026,azar=mulberry32(2026),muestra=null;
+  function monedas(w,q){
+    const s=$('#cat10c-m');s.textContent='';s.setAttribute('viewBox','0 0 400 200');
+    const bloque=(x,p,tit,sub,col)=>{T(s,x+45,18,tit,14,'--ink',true);T(s,x+45,36,sub,12,'--muted');
+      [['cara',p.cara],['sello',p.sello]].forEach(([n,v],i)=>{const bx=x+10+i*42,h=110*v;el(s,'rect',{x:bx,y:170-h,width:30,height:h,style:'fill:var('+col+')'});T(s,bx+15,165-h,coma(v,3),12);T(s,bx+15,188,n,12,'--muted');});};
+    bloque(5,moneda(0.5),'justa','peso '+coma(w,2),'--ink');
+    bloque(115,moneda(q),'cargada','peso '+coma(1-w,2),'--ink');
+    T(s,258,110,'μ →',20,'--accent',true);
+    bloque(290,mezcla(w,q),'resultado','una sola distribución','--accent');
+  }
+  function dados(n){
+    const s=$('#cat10c-d');s.textContent='';s.setAttribute('viewBox','0 0 400 220');
+    const p=suma(n),ks=Object.keys(p).map(Number),m=Math.max(...ks.map(k=>p[k]),...(muestra?Object.values(muestra).map(v=>v/500):[0])),an=390/ks.length;
+    ks.forEach((k,i)=>{const x=5+i*an,h=170*p[k]/m;el(s,'rect',{x:x+1,y:195-h,width:an-2,height:h,style:'fill:var(--accent)'});
+      if(muestra)el(s,'circle',{cx:x+an/2,cy:195-170*(muestra[k]||0)/500,r:Math.min(4,an/3),style:'fill:var(--ink)'});
+      if(ks.length<=16||i%2===0)T(s,x+an/2,212,k,ks.length>16?11:13,'--muted');});
+    el(s,'line',{x1:5,y1:195,x2:395,y2:195,style:'stroke:var(--line)'});
+  }
+  function leer(){
+    const w=+$('#cat10c-w').value,q=+$('#cat10c-q').value,n=+$('#cat10c-n').value;
+    $('#cat10c-wv').textContent=coma(w,2);$('#cat10c-qv').textContent=coma(q,2);
+    monedas(w,q);dados(n);
+    const m=mezcla(w,q),p=suma(n),tot=6**n,s=n===3?10:Math.round(3.5*n);
+    let h='<span class="big">μ: P(cara) = '+coma(w,2)+' · 0,5 + '+coma(1-w,2)+' · '+coma(q,2)+' = '+coma(m.cara,4)+'; P(sello) = '+coma(m.sello,4)+'</span>';
+    h+='<span>Suma de '+n+' dado(s): P(suma = '+s+') = '+Math.round(p[s]*tot)+'/'+tot+' = '+coma(p[s],4)+'. Cada dado añade un paso: se sortea el subtotal, después la cara, y μ junta las ramas.</span>';
+    if(muestra)h+='<span class="ok">500 lanzamientos (puntos), semilla '+semilla+': la suma '+s+' salió '+(muestra[s]||0)+' veces, frecuencia '+coma((muestra[s]||0)/500,3)+'.</span>';
+    $('#cat10c-out').innerHTML=h;
+  }
+  ['#cat10c-w','#cat10c-q'].forEach(i=>$(i).addEventListener('input',leer));
+  $('#cat10c-n').addEventListener('change',()=>{muestra=null;leer();});
+  $('#cat10c-tirar').addEventListener('click',()=>{muestra=tiradas(+$('#cat10c-n').value,azar,500);leer();});
+  $('#cat10c-sem').addEventListener('click',()=>{semilla++;azar=mulberry32(semilla);muestra=tiradas(+$('#cat10c-n').value,azar,500);leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*PURO*/
+  // un valor de TX es una lista de [x, peso]; en la mónada lista el peso es 1 y se conservan las repeticiones
+  const FN={
+    lista:[['[x, x+1]',x=>[[x,1],[x+1,1]]],['[2x, 2x+1]',x=>[[2*x,1],[2*x+1,1]]],['[x] si x es par, [] si no',x=>x%2===0?[[x,1]]:[]],['[x, −x]',x=>[[x,1],[-x,1]]]],
+    dist:[['x o x+1, mitad y mitad',x=>[[x,.5],[x+1,.5]]],['x con ¼, x+2 con ¾',x=>[[x,.25],[x+2,.75]]],['2x seguro',x=>[[2*x,1]]],['x con ½, 0 con ½',x=>[[x,.5],[0,.5]]]]
+  };
+  const eta=x=>[[x,1]];
+  function mu(t,vv){                                   // vv: lista de [valor de TX, peso]
+    const plano=vv.flatMap(([v,p])=>v.map(([x,q])=>[x,p*q]));
+    if(t==='lista')return plano;
+    const m=new Map();plano.forEach(([x,p])=>m.set(x,(m.get(x)||0)+p));return [...m].sort((a,b)=>a[0]-b[0]);
+  }
+  const kl=(t,g,f)=>x=>mu(t,f(x).map(([y,p])=>[g(y),p]));   // g ∘_T f = μ ∘ Tg ∘ f
+  const coma=x=>String(Math.round(x*10000)/10000).replace('.',',').replace('-','−');
+  const show=(t,v)=>t==='lista'?'['+v.map(([x])=>coma(x)).join(', ')+']':'⟨'+v.map(([x,p])=>coma(x)+': '+coma(p)).join('; ')+'⟩';
+  /*FIN*/
+  const D=diagramaCat($('#cat10d-cat'),{pre:'cat10d',w:400,h:170,radio:19});
+  const NS='http://www.w3.org/2000/svg';
+  function arbol(t,fs,x){
+    const s=$('#cat10d-arbol');s.textContent='';
+    const niveles=[[{v:x,p:1,padre:null}]];
+    fs.forEach(f=>{const ant=niveles[niveles.length-1],sig=[];ant.forEach(n=>{f(n.v).forEach(([v,q])=>sig.push({v,p:n.p*q,q,padre:n}));});niveles.push(sig);});
+    const H=56+fs.length*66;s.setAttribute('viewBox','0 0 400 '+H);
+    const el=(tag,a,txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!==undefined)e.textContent=txt;s.appendChild(e);return e;};
+    niveles.forEach((L,i)=>L.forEach((n,j)=>{n.x=400*(j+.5)/L.length;n.y=20+i*66;}));
+    niveles.slice(1).forEach(L=>L.forEach(n=>el('line',{x1:n.padre.x,y1:n.padre.y+14,x2:n.x,y2:n.y-14,style:'stroke:var(--line);stroke-width:1.5'})));
+    niveles.forEach((L,i)=>L.forEach(n=>{
+      el('circle',{cx:n.x,cy:n.y,r:15,style:'fill:var(--card);stroke:var('+(i===fs.length?'--accent':'--muted')+');stroke-width:2'});
+      el('text',{x:n.x,y:n.y+5,'text-anchor':'middle',style:'font:700 15px var(--f-body);fill:var(--ink)'},coma(n.v));
+      if(t==='dist'&&i>0)el('text',{x:n.x,y:n.y+31,'text-anchor':'middle',style:'font:500 14px var(--f-body);fill:var(--muted)'},coma(n.p));
+    }));
+    if(!niveles[niveles.length-1].length)el('text',{x:200,y:H-8,'text-anchor':'middle',style:'font:700 14px var(--f-body);fill:var(--warm)'},'ninguna respuesta');
+  }
+  function llenar(){
+    const t=$('#cat10d-t').value;
+    ['f','g','k'].forEach(n=>{$('#cat10d-'+n).innerHTML=FN[t].map((q,i)=>'<option value="'+i+'">'+q[0]+'</option>').join('');$('#cat10d-'+n).value='0';});
+  }
+  function leer(){
+    const t=$('#cat10d-t').value,x=+$('#cat10d-x').value,n=+$('#cat10d-n').value;
+    const [f,g,k]=['f','g','k'].map(c=>FN[t][+$('#cat10d-'+c).value][1]);
+    $('#cat10d-k').disabled=n===2;
+    const xs=[45,148,252,355];
+    D.objetos=['A','B','C','D'].slice(0,n+1).map((o,i)=>({id:o,x:n===2?60+i*140:xs[i],y:60,t:o}));
+    D.flechas=[{id:'f',a:'A',b:'B',t:'f'},{id:'g',a:'B',b:'C',t:'g'}];
+    if(n===3)D.flechas.push({id:'k',a:'C',b:'D',t:'k'});
+    D.flechas.push({id:'c',a:'A',b:n===2?'C':'D',t:n===2?'g∘f en Kleisli':'k∘g∘f en Kleisli',curva:-90,guion:true,color:'--good'});
+    D.dibujar();
+    arbol(t,n===2?[f,g]:[f,g,k],x);
+    const gf=kl(t,g,f);let h;
+    if(n===2)h='<span class="big">(g ∘<sub>T</sub> f)('+x+') = '+show(t,gf(x))+'</span><span>f('+x+') = '+show(t,f(x))+'; se aplica g a cada respuesta y μ aplana.</span>';
+    else{
+      const a=kl(t,k,gf)(x),b=kl(t,kl(t,k,g),f)(x),ig=show(t,a)===show(t,b);
+      h='<span class="big">k ∘<sub>T</sub> (g ∘<sub>T</sub> f) = '+show(t,a)+'</span><span>(k ∘<sub>T</sub> g) ∘<sub>T</sub> f = '+show(t,b)+'</span><span class="'+(ig?'ok':'warn')+'">'+(ig?'Las dos maneras de agrupar coinciden.':'Las dos agrupaciones difieren.')+'</span>';
+    }
+    h+='<span class="ok">Identidad: η ∘<sub>T</sub> f y f ∘<sub>T</sub> η dan '+show(t,kl(t,eta,f)(x))+' y '+show(t,kl(t,f,eta)(x))+', igual que f('+x+') = '+show(t,f(x))+'.</span>';
+    $('#cat10d-out').innerHTML=h;
+  }
+  $('#cat10d-t').addEventListener('change',()=>{llenar();leer();});
+  ['x','n','f','g','k'].forEach(c=>$('#cat10d-'+c).addEventListener('change',leer));
+  llenar();leer();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*PURO*/
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const N=['1','a','b'];                      // 0, 1, 2
+  const Z3=[[0,1,2],[1,2,0],[2,0,1]];
+  function hacerH(regla,m,e){
+    const plegar=l=>l.reduce((x,y)=>m[x][y],e);
+    if(regla==='plegar')return plegar;
+    if(regla==='primero')return l=>l.length?l[0]:e;
+    if(regla==='ultimo')return l=>l.length?l[l.length-1]:e;
+    if(regla==='largo')return l=>l.length?l.length%3:e;
+    if(regla==='maximo')return l=>l.length?Math.max(...l):e;
+    return l=>plegar(l.filter((x,i)=>i===0||x!==l[i-1]));
+  }
+  function listas(elems,n){let capa=[[]],todas=[[]];for(let i=0;i<n;i++){capa=capa.flatMap(l=>elems.map(x=>l.concat([x])));todas=todas.concat(capa);}return todas;}
+  const CORTAS=listas([0,1,2],2),DOBLES=listas(CORTAS,3).sort((a,b)=>(a.flat().length+a.length)-(b.flat().length+b.length));
+  function comprobar(h){
+    let unidad=null,mult=null,fu=0,fm=0;
+    [0,1,2].forEach(x=>{if(h([x])!==x){fu++;if(unidad===null)unidad=x;}});
+    DOBLES.forEach(L=>{if(h(L.flat())!==h(L.map(h))){fm++;if(!mult)mult=L;}});
+    return {unidad,mult,fu,fm};
+  }
+  function censo(){
+    let algebras=0;const clases=new Set();
+    for(let k=0;k<81;k++){const t=[0,1,2,3].map(i=>Math.floor(k/3**i)%3),m=[[0,1,2],[1,t[0],t[1]],[2,t[2],t[3]]],r=comprobar(hacerH('plegar',m,0));
+      if(!r.fu&&!r.fm){algebras++;const s=[0,2,1],m2=[0,1,2].map(i=>[0,1,2].map(j=>s[m[s[i]][s[j]]]));const a=JSON.stringify(m),b=JSON.stringify(m2);clases.add(a<b?a:b);}}
+    return {algebras,clases:clases.size};
+  }
+  const lt=l=>'['+l.map(x=>N[x]).join(', ')+']';
+  /*FIN*/
+  let m=Z3.map(f=>f.slice()),azar=mulberry32(2026),visto=null,cen=null;
+  const D=diagramaCat($('#cat10e-svg'),{pre:'cat10e',w:400,h:230,radio:22});
+  function tabla(){
+    let h='<table aria-label="Tabla de la operación x·y"><tr><th>x·y</th>'+N.map(n=>'<th>'+n+'</th>').join('')+'</tr>';
+    m.forEach((f,i)=>{h+='<tr><th>'+N[i]+'</th>'+f.map((v,j)=>'<td><select data-i="'+i+'" data-j="'+j+'" aria-label="'+N[i]+' por '+N[j]+'">'+N.map((n,k)=>'<option value="'+k+'"'+(k===v?' selected':'')+'>'+n+'</option>').join('')+'</select></td>').join('')+'</tr>';});
+    $('#cat10e-tabla').innerHTML=h+'</table>';
+    $('#cat10e-tabla').querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{m[+s.dataset.i][+s.dataset.j]=+s.value;visto=null;leer();}));
+  }
+  function leer(){
+    const regla=$('#cat10e-h').value,e=+$('#cat10e-e').value,h=hacerH(regla,m,e);
+    const cu=!visto?'--ink':visto.fu?'--warm':'--good',cm=!visto?'--ink':visto.fm?'--warm':'--good';
+    D.objetos=[{id:'A0',x:45,y:45,t:'A'},{id:'TA',x:200,y:45,t:'TA'},{id:'TTA',x:355,y:45,t:'TTA'},{id:'A',x:200,y:185,t:'A'},{id:'TA2',x:355,y:185,t:'TA'}];
+    D.flechas=[{id:'eta',a:'A0',b:'TA',t:'η',color:cu},{id:'h1',a:'TA',b:'A',t:'h',color:cu===cm?cu:'--ink'},{id:'id',a:'A0',b:'A',t:'id',color:cu},
+      {id:'mu',a:'TTA',b:'TA',t:'μ',color:cm},{id:'Th',a:'TTA',b:'TA2',t:'Th',color:cm},{id:'h2',a:'TA2',b:'A',t:'h',color:cm,ladoTexto:-1}];
+    D.dibujar();
+    const usaTabla=regla==='plegar'||regla==='distintos';
+    let out='<span>Ejemplos de la regla: h([a, a]) = '+N[h([1,1])]+', h([a, b, b]) = '+N[h([1,2,2])]+', h([]) = '+N[h([])]+(usaTabla?'':' (la tabla no interviene)')+'.</span>';
+    if(!visto){
+      cen=cen||censo();
+      out+='<span>Referencia: con 1 como neutro hay 81 tablas; '+cen.algebras+' son asociativas ('+cen.clases+' salvo isomorfismo). Decide si tu h es un álgebra y pulsa «Comprobar».</span>';
+    }else{
+      const ok=!visto.fu&&!visto.fm;
+      out='<span class="big">'+(ok?'(A, h) es un álgebra: A es un monoide':'(A, h) no es un álgebra')+'</span>'+out;
+      out+=visto.fu?'<span class="warn">Unidad h∘η = id: falla. h(['+N[visto.unidad]+']) = '+N[h([visto.unidad])]+'.</span>':'<span class="ok">Unidad h∘η = id: h([x]) = x para 1, a y b.</span>';
+      if(visto.fm){const L=visto.mult;out+='<span class="warn">Multiplicación h∘μ = h∘Th: falla en '+visto.fm+' de '+DOBLES.length+' listas de listas. En ['+L.map(lt).join(', ')+']: aplanando, h('+lt(L.flat())+') = '+N[h(L.flat())]+'; por cajas, h('+lt(L.map(h))+') = '+N[h(L.map(h))]+'.</span>';}
+      else out+='<span class="ok">Multiplicación h∘μ = h∘Th: se cumple en las '+DOBLES.length+' listas de listas probadas.</span>';
+      if(ok)out+='<span>El neutro es h([]) = '+N[h([])]+' y el producto es x·y = h([x, y]).</span>';
+    }
+    $('#cat10e-out').innerHTML=out;
+  }
+  const cambio=()=>{visto=null;leer();};
+  $('#cat10e-h').addEventListener('change',cambio);$('#cat10e-e').addEventListener('change',cambio);
+  $('#cat10e-ok').addEventListener('click',()=>{visto=comprobar(hacerH($('#cat10e-h').value,m,+$('#cat10e-e').value));leer();});
+  $('#cat10e-azar').addEventListener('click',()=>{const r=()=>Math.floor(azar()*3);m=[[0,1,2],[1,r(),r()],[2,r(),r()]];tabla();cambio();});
+  $('#cat10e-z3').addEventListener('click',()=>{m=Z3.map(f=>f.slice());$('#cat10e-h').value='plegar';$('#cat10e-e').value='0';tabla();cambio();});
+  tabla();leer();
+})();
+</script>
+</body>
+</html>

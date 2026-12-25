@@ -1,0 +1,1176 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Límites y colímites · Teoría de categorías · Teoría de categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Categorías, funtores y transformaciones naturales, límites y colímites, el lema de Yoneda, adjunciones, categorías cartesianas cerradas, mónadas, álgebras iniciales y la topología algebraica vista con flechas, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="limites-y-colimites">
+<header class="topbar"><a class="brand" href="index.html">Teoría de <b>categorías</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 13</span><h1>Límites y colímites</h1><p class="lede">Los pares de filas que un JOIN devuelve, dos discos cosidos por su borde que forman una esfera, un número de dígitos infinitos hacia la izquierda y los racionales armados con fracciones son dos construcciones repetidas: recortar lo que es compatible y pegar lo que debe coincidir. Este capítulo las define de una vez para cualquier diagrama, demuestra que con productos y ecualizadores se tienen todos los límites, y muestra qué funtores respetan la construcción y cuáles la rompen.</p><p class="descargas"><a href="06-limites-y-colimites.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="05-productos-y-coproductos.html">producto</a> se definió con una propiedad universal: un objeto con dos flechas hacia los factores, por el que todo otro objeto así pasa de forma única. La misma frase sirve para mucho más. Si en lugar de dos objetos sueltos se dan objetos <b>unidos por flechas</b>, y se pide que las patas hacia ellos respeten esas flechas, aparece el <b>límite</b> (<i>limit</i>). Si se dan vuelta todas las flechas, aparece el <b>colímite</b> (<i>colimit</i>). De esa única definición salen todos los ejemplos del capítulo.</p></div><div class="analogia"><b>Imagínalo así</b><p>Armar una mudanza con condiciones es un límite: se piden todas las combinaciones de camión, chofer y horario que <b>cumplen a la vez</b> cada restricción, y nada más. Coser una pelota es un colímite: se toman piezas sueltas y se declara qué borde de una es el mismo que qué borde de otra. En el primer caso se recorta, en el segundo se pega.</p></div></section>
+<section><h2>Diagramas como funtores y conos sobre un diagrama</h2><div class="prose"><p>Para hablar de «unos objetos unidos por flechas» sin escribirlos uno por uno, se usa una categoría pequeña <span class="math">\mathcal J</span>, la <b>categoría índice</b> (<i>index category</i>), que dibuja la forma, y un funtor que la copia.</p></div><div class="enunciado enunciado-definicion" id="cat06-diagrama"><p class="enunciado-t"><b>Definición 6.1</b> <span class="nombre">(diagrama y cono)</span></p><p>Un <b>diagrama</b> (<i>diagram</i>) de forma <span class="math">\mathcal J</span> en <span class="math">\mathcal C</span> es un funtor <span class="math">D:\mathcal J\to\mathcal C</span> con <span class="math">\mathcal J</span> pequeña. Un <b>cono</b> (<i>cone</i>) sobre <span class="math">D</span> con vértice <span class="math">N</span> es una familia de flechas <span class="math">\nu_j:N\to Dj</span>, una por objeto <span class="math">j</span> de <span class="math">\mathcal J</span>, tal que para toda flecha <span class="math">u:i\to j</span></p><div class="math-display" id="eq:cat06-cono">Du\circ\nu_i=\nu_j .\tag{6.1}</div><p>Un <b>cocono</b> (<i>cocone</i>) con vértice <span class="math">N</span> es una familia <span class="math">\kappa_j:Dj\to N</span> con <span class="math">\kappa_j\circ Du=\kappa_i</span>.</p></div><div class="prose"><p>Las flechas <span class="math">\nu_j</span> son las <b>patas</b> (<i>legs</i>) del cono. No hace falta comprobar <a class="ref" href="#eq:cat06-cono">(6.1)</a> en todas las flechas: si vale para <span class="math">u</span> y para <span class="math">v</span> componibles, vale para <span class="math">v\circ u</span>, porque <span class="math">D(v\circ u)\circ\nu_i=Dv\circ Du\circ\nu_i=Dv\circ\nu_j=\nu_k</span>. Basta con las flechas que generan <span class="math">\mathcal J</span>, así que un diagrama se puede dibujar como un grafo, con la <a href="01-categorias.html">categoría libre</a> de sus caminos como <span class="math">\mathcal J</span>.</p></div><div class="enunciado enunciado-definicion" id="cat06-limite"><p class="enunciado-t"><b>Definición 6.2</b> <span class="nombre">(límite y colímite)</span></p><p>Un <b>límite</b> de <span class="math">D</span> es un cono <span class="math">(L,\pi_j)</span> tal que para todo cono <span class="math">(N,\nu_j)</span> existe una única flecha <span class="math">h:N\to L</span> con <span class="math">\pi_j\circ h=\nu_j</span> para todo <span class="math">j</span>. Un <b>colímite</b> es un cocono <span class="math">(C,\iota_j)</span> tal que para todo cocono <span class="math">(N,\kappa_j)</span> existe una única <span class="math">h:C\to N</span> con <span class="math">h\circ\iota_j=\kappa_j</span>. Se escriben <span class="math">\lim D</span> y <span class="math">\operatorname{colim}D</span>.</p></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 400 470" role="img" aria-label="Arriba, la categoría índice J con tres objetos i, j, k y dos flechas u y v. El funtor D la copia abajo, en la categoría C, como tres objetos D i, D j, D k con las flechas D u y D v. Un cono con vértice N tiene una pata hacia cada objeto del diagrama; el límite L es el cono por el que todo otro pasa por una única flecha punteada de N a L.">
+<defs><marker id="cat06-1accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="cat06-1good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat06-1ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="cat06-1muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="60.0" y="6.0" width="280.0" height="92.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="92.0" y="22.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">índice J</text>
+<text x="120.0" y="40.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">i</text>
+<text x="200.0" y="80.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">k</text>
+<text x="280.0" y="40.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">j</text>
+<path d="M130.7 45.4 Q160.0 60.0 189.3 74.6" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-1ink)"/>
+<text x="154.6" y="70.7" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">u</text>
+<path d="M269.3 45.4 Q240.0 60.0 210.7 74.6" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-1ink)"/>
+<text x="245.4" y="70.7" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">v</text>
+<path d="M200.0 102.0 Q200.0 118.0 200.0 134.0" style="fill:none;stroke:var(--accent);stroke-width:1.7" marker-end="url(#cat06-1accent)"/>
+<text x="186.0" y="118.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">D</text>
+<text x="360.0" y="125.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">en C</text>
+<text x="40.0" y="185.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">N</text>
+<text x="225.0" y="185.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">L</text>
+<text x="80.0" y="345.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">D i</text>
+<text x="200.0" y="440.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">D k</text>
+<text x="355.0" y="345.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">D j</text>
+<path d="M94.1 356.2 Q140.0 392.5 185.9 428.8" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-1ink)"/>
+<text x="112.0" y="407.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">D u</text>
+<path d="M339.7 354.4 Q277.5 392.5 215.3 430.6" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-1ink)"/>
+<text x="298.0" y="407.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">D v</text>
+<path d="M214.3 196.9 Q152.5 265.0 93.4 330.2" style="fill:none;stroke:var(--good);stroke-width:1.7" marker-end="url(#cat06-1good)"/>
+<path d="M43.9 200.5 Q60.0 265.0 75.1 325.6" style="fill:none;stroke:var(--muted);stroke-width:1.7" marker-end="url(#cat06-1muted)"/>
+<path d="M235.1 197.4 Q290.0 265.0 342.4 329.5" style="fill:none;stroke:var(--good);stroke-width:1.7" marker-end="url(#cat06-1good)"/>
+<path d="M54.3 192.2 Q197.5 265.0 337.2 335.9" style="fill:none;stroke:var(--muted);stroke-width:1.7" marker-end="url(#cat06-1muted)"/>
+<path d="M223.4 200.9 Q212.5 312.5 202.0 420.1" style="fill:none;stroke:var(--good);stroke-width:1.7" marker-end="url(#cat06-1good)"/>
+<path d="M48.5 198.6 Q120.0 312.5 189.4 423.1" style="fill:none;stroke:var(--muted);stroke-width:1.7" marker-end="url(#cat06-1muted)"/>
+<path d="M58.0 185.0 Q132.5 185.0 207.0 185.0" style="fill:none;stroke:var(--good);stroke-width:1.7;stroke-dasharray:6 5" marker-end="url(#cat06-1good)"/>
+<text x="132.5" y="172.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">∃!</text>
+<text x="40.0" y="160.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">otro cono</text>
+<text x="290.0" y="160.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">patas del límite</text>
+</svg></div><figcaption><b>Un diagrama y sus conos.</b> Arriba, la forma <span class="math">\mathcal J</span>; el funtor <span class="math">D</span> la copia abajo, en <span class="math">\mathcal C</span>. Las patas del límite <span class="math">L</span> están en verde; todo otro cono, con vértice <span class="math">N</span>, pasa por <span class="math">L</span> mediante la única flecha punteada <span class="math">N\to L</span>.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat06-unicidad"><p class="enunciado-t"><b>Proposición 6.3</b> <span class="nombre">(el límite es único salvo un único isomorfismo)</span></p><p>Si <span class="math">(L,\pi_j)</span> y <span class="math">(L',\pi'_j)</span> son límites de <span class="math">D</span>, hay un único isomorfismo <span class="math">\varphi:L'\to L</span> con <span class="math">\pi_j\circ\varphi=\pi'_j</span> para todo <span class="math">j</span>. Lo mismo vale para colímites.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-unicidad">Proposición 6.3</a></summary><p>Como <span class="math">(L,\pi_j)</span> es límite, hay una única <span class="math">\varphi:L'\to L</span> con <span class="math">\pi_j\circ\varphi=\pi'_j</span>. Como <span class="math">L'</span> también lo es, hay una única <span class="math">\psi:L\to L'</span> con <span class="math">\pi'_j\circ\psi=\pi_j</span>. Entonces <span class="math">\varphi\circ\psi:L\to L</span> cumple <span class="math">\pi_j\circ(\varphi\circ\psi)=\pi'_j\circ\psi=\pi_j</span>, igual que <span class="math">\operatorname{id}_L</span>. La unicidad de la flecha del cono <span class="math">(L,\pi_j)</span> a sí mismo da <span class="math">\varphi\circ\psi=\operatorname{id}_L</span>, y del mismo modo <span class="math">\psi\circ\varphi=\operatorname{id}_{L'}</span>. Para colímites es el enunciado dual, en <span class="math">\mathcal C^{op}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos flechas <span class="math">h,h'</span> hacia un límite con <span class="math">\pi_j\circ h=\pi_j\circ h'</span> para todo <span class="math">j</span> son iguales, porque son la flecha del mismo cono.</p></div></section>
+<section><h2>Ecualizadores y coecualizadores: el núcleo y el cociente</h2><div class="prose"><p>El diagrama más chico que no es un producto tiene dos flechas <b>paralelas</b> (<i>parallel</i>) <span class="math">f,g:X\rightrightarrows Y</span>. Un cono sobre él es una flecha <span class="math">h:N\to X</span> con <span class="math">f\circ h=g\circ h</span> (la pata hacia <span class="math">Y</span> es <span class="math">f\circ h</span>).</p></div><div class="enunciado enunciado-definicion" id="cat06-ecualizador"><p class="enunciado-t"><b>Definición 6.4</b> <span class="nombre">(ecualizador y coecualizador)</span></p><p>El <b>ecualizador</b> (<i>equalizer</i>) de <span class="math">f,g:X\to Y</span> es una flecha <span class="math">e:E\to X</span> con <span class="math">f\circ e=g\circ e</span> y universal: todo <span class="math">h:N\to X</span> con <span class="math">f\circ h=g\circ h</span> se escribe <span class="math">h=e\circ\bar h</span> con <span class="math">\bar h</span> única. El <b>coecualizador</b> (<i>coequalizer</i>) es una flecha <span class="math">q:Y\to Q</span> con <span class="math">q\circ f=q\circ g</span> y universal: todo <span class="math">h:Y\to Z</span> con <span class="math">h\circ f=h\circ g</span> se escribe <span class="math">h=\bar h\circ q</span> con <span class="math">\bar h</span> única.</p></div><div class="enunciado enunciado-proposicion" id="cat06-mono-epi"><p class="enunciado-t"><b>Proposición 6.5</b> <span class="nombre">(ecualizadores son monos, coecualizadores son epis)</span></p><p>Todo ecualizador es un <a href="02-morfismos-y-dualidad.html">monomorfismo</a> y todo coecualizador es un epimorfismo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-mono-epi">Proposición 6.5</a></summary><p>Sea <span class="math">e:E\to X</span> el ecualizador de <span class="math">f,g</span> y <span class="math">a,b:N\to E</span> con <span class="math">e\circ a=e\circ b</span>. La flecha <span class="math">h=e\circ a</span> cumple <span class="math">f\circ h=f\circ e\circ a=g\circ e\circ a=g\circ h</span>, así que se escribe de forma única como <span class="math">e\circ\bar h</span>. Tanto <span class="math">a</span> como <span class="math">b</span> sirven de <span class="math">\bar h</span>, luego <span class="math">a=b</span>. El caso de los coecualizadores es el dual. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 400 410" role="img" aria-label="Arriba, el ecualizador: E se incluye en X y allí las dos funciones f y g dan lo mismo; todo h con f ∘ h igual a g ∘ h pasa de forma única por E. Abajo, el coecualizador: Y pasa al cociente Q que identifica f de x con g de x, y todo h con h ∘ f igual a h ∘ g pasa de forma única por Q.">
+<defs><marker id="cat06-2accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="cat06-2good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat06-2ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="8.0" y="16.0" class="t t-b" text-anchor="start" dominant-baseline="central" style="font-size:15px;font-weight:700;">Ecualizador: recortar</text>
+<text x="40.0" y="70.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">E</text>
+<text x="200.0" y="70.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">X</text>
+<text x="360.0" y="70.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Y</text>
+<text x="40.0" y="170.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">T</text>
+<path d="M58.0 70.0 Q120.0 70.0 182.0 70.0" style="fill:none;stroke:var(--good);stroke-width:1.7" marker-end="url(#cat06-2good)"/>
+<text x="120.0" y="57.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">e</text>
+<path d="M216.9 63.7 Q280.0 40.0 343.1 63.7" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-2ink)"/>
+<text x="280.0" y="42.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f</text>
+<path d="M216.9 76.3 Q280.0 100.0 343.1 76.3" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-2ink)"/>
+<text x="280.0" y="98.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">g</text>
+<path d="M55.3 160.5 Q120.0 120.0 184.7 79.5" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-2ink)"/>
+<text x="127.4" y="131.9" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">h</text>
+<path d="M40.0 152.0 Q40.0 120.0 40.0 88.0" style="fill:none;stroke:var(--good);stroke-width:1.7;stroke-dasharray:6 5" marker-end="url(#cat06-2good)"/>
+<text x="56.0" y="120.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">∃!</text>
+<text x="270.0" y="155.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">E = {x : f(x) = g(x)}</text>
+<text x="8.0" y="214.0" class="t t-b" text-anchor="start" dominant-baseline="central" style="font-size:15px;font-weight:700;">Coecualizador: pegar</text>
+<text x="40.0" y="280.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">X</text>
+<text x="200.0" y="280.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Y</text>
+<text x="360.0" y="280.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Q</text>
+<text x="360.0" y="375.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Z</text>
+<path d="M56.9 273.7 Q120.0 250.0 183.1 273.7" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-2ink)"/>
+<text x="120.0" y="252.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f</text>
+<path d="M56.9 286.3 Q120.0 310.0 183.1 286.3" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-2ink)"/>
+<text x="120.0" y="308.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">g</text>
+<path d="M218.0 280.0 Q280.0 280.0 342.0 280.0" style="fill:none;stroke:var(--accent);stroke-width:1.7" marker-end="url(#cat06-2accent)"/>
+<text x="280.0" y="267.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">q</text>
+<path d="M215.5 289.2 Q280.0 327.5 344.5 365.8" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-2ink)"/>
+<text x="272.9" y="339.5" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">h</text>
+<path d="M360.0 298.0 Q360.0 327.5 360.0 357.0" style="fill:none;stroke:var(--good);stroke-width:1.7;stroke-dasharray:6 5" marker-end="url(#cat06-2good)"/>
+<text x="344.0" y="327.5" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">∃!</text>
+<text x="130.0" y="370.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">Q = Y / (f(x) ∼ g(x))</text>
+</svg></div><figcaption><b>Recortar y pegar.</b> Arriba, el ecualizador <span class="math">E</span> es la parte de <span class="math">X</span> donde <span class="math">f</span> y <span class="math">g</span> coinciden. Abajo, el coecualizador <span class="math">Q</span> es <span class="math">Y</span> con <span class="math">f(x)</span> y <span class="math">g(x)</span> identificados. En los dos, la flecha punteada es la única que completa el triángulo.</figcaption></figure><div class="prose"><p><b>En conjuntos</b>, el ecualizador es <span class="math">E=\{x\in X: f(x)=g(x)\}</span> con la inclusión: un <span class="math">h</span> con <span class="math">f\circ h=g\circ h</span> toma sus valores en <span class="math">E</span>, y <span class="math">\bar h</span> es el mismo <span class="math">h</span> con codominio recortado. <b>En grupos</b>, ese conjunto es un subgrupo y el mismo argumento vale con homomorfismos. <b>En espacios</b>, es el subconjunto con la <a href="https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html" target="_blank" rel="noopener">topología de subespacio</a>, que hace continua a <span class="math">\bar h</span>. El caso especial <span class="math">g=1</span>, el homomorfismo trivial, es el <b>núcleo</b> (<i>kernel</i>): <span class="math">\ker f=\operatorname{eq}(f,1)</span>.</p><p><b>El coecualizador pide más trabajo</b>, porque los pares <span class="math">(f(x),g(x))</span> no forman una relación de equivalencia. En <span class="math">\mathbf{Set}</span> se toma la menor equivalencia <span class="math">\sim</span> de <span class="math">Y</span> que los contiene (cerrarla por reflexividad, simetría y transitividad, ver <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/06-relaciones-de-equivalencia.html" target="_blank" rel="noopener">relaciones de equivalencia</a>) y <span class="math">Q=Y/{\sim}</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat06-coeq-set"><p class="enunciado-t"><b>Proposición 6.6</b> <span class="nombre">(el coecualizador en conjuntos, grupos y espacios)</span></p><p>En <span class="math">\mathbf{Set}</span>, <span class="math">q:Y\to Y/{\sim}</span> es el coecualizador. En <span class="math">\mathbf{Grp}</span>, es el cociente <span class="math">H/N</span> por el menor subgrupo normal <span class="math">N</span> de <span class="math">H=Y</span> que contiene todos los <span class="math">f(x)g(x)^{-1}</span>. En <span class="math">\mathbf{Top}</span>, es <span class="math">Y/{\sim}</span> con la topología cociente.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-coeq-set">Proposición 6.6</a></summary><p><b>Conjuntos.</b> <span class="math">q\circ f=q\circ g</span> por construcción. Si <span class="math">h\circ f=h\circ g</span>, la relación <span class="math">y\approx y'\iff h(y)=h(y')</span> es una equivalencia que contiene los pares <span class="math">(f(x),g(x))</span>, luego contiene <span class="math">\sim</span>. Así <span class="math">h</span> es constante en cada clase y define <span class="math">\bar h[y]=h(y)</span>, la única con <span class="math">\bar h\circ q=h</span> porque <span class="math">q</span> es sobreyectiva.</p><p><b>Grupos.</b> <span class="math">q\circ f=q\circ g</span> porque <span class="math">f(x)g(x)^{-1}\in N=\ker q</span>. Si <span class="math">h\circ f=h\circ g</span>, cada <span class="math">f(x)g(x)^{-1}</span> está en <span class="math">\ker h</span>, que es <a href="https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html" target="_blank" rel="noopener">normal</a>, luego <span class="math">N\subseteq\ker h</span> y <span class="math">h</span> factoriza de forma única por <span class="math">H/N</span>.</p><p><b>Espacios.</b> Como en conjuntos se obtiene una única <span class="math">\bar h</span>; es continua porque, para <span class="math">U</span> abierto de <span class="math">Z</span>, <span class="math">q^{-1}(\bar h^{-1}U)=h^{-1}U</span> es abierto, que es la definición de la topología cociente. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El <b>conúcleo</b> (<i>cokernel</i>) <span class="math">\operatorname{coeq}(f,1)</span> de <span class="math">f:G\to H</span> es <span class="math">H/N</span> con <span class="math">N</span> el subgrupo normal generado por la imagen (que por sí sola no tiene por qué ser normal): si <span class="math">G=\mathbb Z/2</span> entra en <span class="math">S_3</span> como una transposición, <span class="math">N=S_3</span>.</p></div><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El coecualizador: dos funciones paralelas y el cociente que identifica sus imágenes, con las clases coloreadas</h3></div><p class="hint">Define <span class="math">f</span> y <span class="math">g</span> de tres a cinco elementos y mira las clases en que se parte <span class="math">Y</span>. Toca los puntos de <span class="math">Y</span> para elegir una función <span class="math">h</span> de <span class="math">Y</span> en <span class="math">\{0,1\}</span>: la lectura dice si <span class="math">h\circ f=h\circ g</span> y, en ese caso, la única <span class="math">\bar h</span> sobre el cociente. Arranca con <span class="math">f=(1,2,4)</span> y <span class="math">g=(2,3,5)</span>, cuyas clases son <span class="math">\{1,2,3\}</span> y <span class="math">\{4,5\}</span>.</p><style>
+[id="06-lab-1"] .cat6a-fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+[id="06-lab-1"] .cat6a-fs label{display:flex;align-items:center;justify-content:space-between;gap:6px;font:600 .82rem var(--f-display)}
+[id="06-lab-1"] .cat6a-fs select{width:auto}
+[id="06-lab-1"] svg{width:100%;height:auto;display:block;max-width:480px;margin:auto}
+[id="06-lab-1"] .cat6a-y{cursor:pointer}
+</style>
+<div class="cat6a-fs" id="cat6a-fs"></div>
+<div class="btns">
+  <button type="button" id="cat6a-gal">Las funciones de partida</button>
+  <button type="button" id="cat6a-azar">Otra semilla</button>
+</div>
+<svg id="cat6a-svg" viewBox="0 0 340 340" role="img" aria-label="A la izquierda, el conjunto X de tres elementos; en el centro, el conjunto Y de cinco, con dos funciones f y g de X en Y dibujadas como flechas; a la derecha, el cociente Q, con un punto por cada clase de Y. Los elementos de una misma clase comparten color y letra. Tocar un elemento de Y cambia el valor 0 o 1 de una función h sobre Y."></svg>
+<p class="hint">Cambia f y g con las listas. Toca los puntos de Y para definir una función h: Y → {0, 1} y mira cuándo pasa por Q.</p>
+<div class="readout texto" id="cat6a-out" aria-live="polite"></div></div></section>
+<section><h2>Productos fibrados y sumas amalgamadas: la intersección, la preimagen y el pegado de espacios</h2><div class="enunciado enunciado-definicion" id="cat06-fibrado"><p class="enunciado-t"><b>Definición 6.7</b> <span class="nombre">(producto fibrado y suma amalgamada)</span></p><p>El <b>producto fibrado</b> (<i>pullback</i>) de <span class="math">X\xrightarrow{f}Z\xleftarrow{g}Y</span> es el límite de ese diagrama: un objeto <span class="math">P</span> con <span class="math">p:P\to X</span>, <span class="math">q:P\to Y</span>, <span class="math">f\circ p=g\circ q</span>, universal. La <b>suma amalgamada</b> o pegado (<i>pushout</i>) de <span class="math">X\xleftarrow{f}C\xrightarrow{g}Y</span> es el colímite dual, y se escribe <span class="math">X\sqcup_CY</span>.</p></div><div class="prose"><p>En <span class="math">\mathbf{Set}</span> el producto fibrado es el conjunto de pares que coinciden en el destino:</p><div class="math-display" id="eq:cat06-fibrado">\begin{gathered}
+X\times_Z Y=\\
+\{(x,y): f(x)=g(y)\} .
+\end{gathered}\tag{6.2}</div></div><details class="demostracion"><summary>Demostración</summary><p>Las proyecciones cumplen <span class="math">f\circ p=g\circ q</span>. Un cono <span class="math">(a:N\to X,\ b:N\to Y)</span> con <span class="math">f\circ a=g\circ b</span> da <span class="math">n\mapsto(a(n),b(n))</span>, que cae en el conjunto de <a class="ref" href="#eq:cat06-fibrado">(6.2)</a> y es la única flecha que compone con <span class="math">p</span> y <span class="math">q</span> a <span class="math">a</span> y <span class="math">b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbf{Grp}</span> es el mismo conjunto, subgrupo de <span class="math">X\times Y</span>; en <span class="math">\mathbf{Top}</span>, el subespacio de <span class="math">X\times Y</span>. Dos casos tienen nombre propio. Si <span class="math">g</span> es la inclusión de un subconjunto <span class="math">S\subseteq Z</span>, el producto fibrado es la <b>preimagen</b> (<i>preimage</i>) <span class="math">f^{-1}(S)</span>. Si <span class="math">f</span> y <span class="math">g</span> son inclusiones de <span class="math">S</span> y <span class="math">T</span>, es la <b>intersección</b> (<i>intersection</i>) <span class="math">S\cap T</span>.</p></div><div class="enunciado enunciado-ejemplo" id="cat06-ej-paridad"><p class="enunciado-t"><b>Ejemplo 6.8</b> <span class="nombre">(pares que coinciden)</span></p><p>Sea <span class="math">f:\{1,2,3,4\}\to\{0,1\}</span> la paridad (<span class="math">f(1)=f(3)=1</span>) y <span class="math">g:\{a,b,c\}\to\{0,1\}</span> con <span class="math">g(a)=0</span>, <span class="math">g(b)=g(c)=1</span>. El producto fibrado son los <span class="math">6</span> pares <span class="math">(1,b)</span>, <span class="math">(1,c)</span>, <span class="math">(2,a)</span>, <span class="math">(3,b)</span>, <span class="math">(3,c)</span> y <span class="math">(4,a)</span>.</p></div><div class="prose"><p>Eso es un <code>JOIN</code> por igualdad de <b>SQL</b> (<i>Structured Query Language</i>, lenguaje de consulta estructurado): la tabla <span class="math">X</span> con su columna <span class="math">f</span>, la tabla <span class="math">Y</span> con <span class="math">g</span>, y la condición <code>ON X.f = Y.g</code>.</p></div><figure class="fig fig-comparacion" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 400 400" role="img" aria-label="Arriba, el cuadrado del producto fibrado: P con las proyecciones p hacia X y q hacia Y, y f y g hacia Z. Abajo, la rejilla de los doce pares de X por Y; los seis pares con f de x igual a g de y están marcados: (1,b), (1,c), (2,a), (3,b), (3,c) y (4,a).">
+<defs><marker id="cat06-3ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="110.0" y="28.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">P</text>
+<text x="290.0" y="28.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">X</text>
+<text x="110.0" y="130.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Y</text>
+<text x="290.0" y="130.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Z</text>
+<path d="M128.0 28.0 Q200.0 28.0 272.0 28.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-3ink)"/>
+<text x="200.0" y="15.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">p</text>
+<path d="M110.0 46.0 Q110.0 79.0 110.0 112.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-3ink)"/>
+<text x="97.0" y="79.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">q</text>
+<path d="M290.0 46.0 Q290.0 79.0 290.0 112.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-3ink)"/>
+<text x="303.0" y="79.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f</text>
+<path d="M128.0 130.0 Q200.0 130.0 272.0 130.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-3ink)"/>
+<text x="200.0" y="143.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">g</text>
+<path d="M130 58 L148 58 L148 40" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<text x="200.0" y="82.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f ∘ p = g ∘ q</text>
+<text x="119.0" y="170.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">x = 1</text>
+<text x="119.0" y="188.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f = 1</text>
+<text x="191.0" y="170.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">x = 2</text>
+<text x="191.0" y="188.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f = 0</text>
+<text x="263.0" y="170.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">x = 3</text>
+<text x="263.0" y="188.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f = 1</text>
+<text x="335.0" y="170.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">x = 4</text>
+<text x="335.0" y="188.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f = 0</text>
+<text x="40.0" y="220.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">y = a</text>
+<text x="40.0" y="237.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">g = 0</text>
+<rect x="87.0" y="206.0" width="64.0" height="45.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="119.0" y="229.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--muted);">·</text>
+<rect x="159.0" y="206.0" width="64.0" height="45.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="191.0" y="229.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">(2, a)</text>
+<rect x="231.0" y="206.0" width="64.0" height="45.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="263.0" y="229.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--muted);">·</text>
+<rect x="303.0" y="206.0" width="64.0" height="45.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="335.0" y="229.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">(4, a)</text>
+<text x="40.0" y="270.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">y = b</text>
+<text x="40.0" y="287.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">g = 1</text>
+<rect x="87.0" y="256.0" width="64.0" height="45.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="119.0" y="279.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">(1, b)</text>
+<rect x="159.0" y="256.0" width="64.0" height="45.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="191.0" y="279.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--muted);">·</text>
+<rect x="231.0" y="256.0" width="64.0" height="45.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="263.0" y="279.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">(3, b)</text>
+<rect x="303.0" y="256.0" width="64.0" height="45.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="335.0" y="279.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--muted);">·</text>
+<text x="40.0" y="320.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">y = c</text>
+<text x="40.0" y="337.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">g = 1</text>
+<rect x="87.0" y="306.0" width="64.0" height="45.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="119.0" y="329.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">(1, c)</text>
+<rect x="159.0" y="306.0" width="64.0" height="45.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="191.0" y="329.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--muted);">·</text>
+<rect x="231.0" y="306.0" width="64.0" height="45.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="263.0" y="329.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">(3, c)</text>
+<rect x="303.0" y="306.0" width="64.0" height="45.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="335.0" y="329.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--muted);">·</text>
+<text x="200.0" y="370.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">P tiene 6 elementos: el límite</text>
+<text x="200.0" y="388.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">de X → Z ← Y en conjuntos</text>
+</svg></div><figcaption><b>El producto fibrado como tabla.</b> Abajo, los doce pares de <span class="math">X\times Y</span>; los seis marcados son los que cumplen <span class="math">f(x)=g(y)</span>.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat06-mono-fibrado"><p class="enunciado-t"><b>Proposición 6.9</b> <span class="nombre">(el producto fibrado de un mono es un mono)</span></p><p>Si <span class="math">g:Y\to Z</span> es mono y <span class="math">P</span> es el producto fibrado de <span class="math">f</span> y <span class="math">g</span>, entonces <span class="math">p:P\to X</span> es mono.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-mono-fibrado">Proposición 6.9</a></summary><p>Sean <span class="math">a,b:N\to P</span> con <span class="math">p\circ a=p\circ b</span>. Entonces <span class="math">g\circ q\circ a=f\circ p\circ a=f\circ p\circ b=g\circ q\circ b</span>, y como <span class="math">g</span> es mono, <span class="math">q\circ a=q\circ b</span>. Las dos flechas tienen las mismas componentes <span class="math">p</span> y <span class="math">q</span>, así que <span class="math">a=b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El lema siguiente permite pegar cuadrados.</p></div><div class="enunciado enunciado-teorema" id="cat06-pegado"><p class="enunciado-t"><b>Teorema 6.10</b> <span class="nombre">(pegado de productos fibrados)</span></p><p>En dos cuadrados conmutativos adyacentes, con arriba <span class="math">A\xrightarrow{f}B\xrightarrow{g}C</span>, abajo <span class="math">D\xrightarrow{h}E\xrightarrow{k}F</span> y verticales <span class="math">a,b,c</span>, suponga que el derecho es un producto fibrado. Entonces el izquierdo es un producto fibrado si y solo si el rectángulo completo (de lados <span class="math">g\circ f</span>, <span class="math">a</span>, <span class="math">c</span>, <span class="math">k\circ h</span>) lo es.</p></div><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 400 280" role="img" aria-label="Dos cuadrados pegados en horizontal: A, B, C arriba y D, E, F abajo, con f, g horizontales arriba, h, k abajo y a, b, c verticales. Si el cuadrado de la derecha es un producto fibrado, el de la izquierda lo es si y solo si el rectángulo completo lo es.">
+<defs><marker id="cat06-4good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat06-4ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="60.0" y="70.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">A</text>
+<text x="205.0" y="70.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">B</text>
+<text x="362.0" y="70.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">C</text>
+<text x="60.0" y="200.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">D</text>
+<text x="205.0" y="200.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">E</text>
+<text x="362.0" y="200.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">F</text>
+<text x="16.0" y="20.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--accent);font-weight:700;">T</text>
+<path d="M78.0 70.0 Q132.5 70.0 187.0 70.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-4ink)"/>
+<text x="132.5" y="57.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f</text>
+<path d="M223.0 70.0 Q283.5 70.0 344.0 70.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-4ink)"/>
+<text x="283.5" y="57.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">g</text>
+<path d="M78.0 200.0 Q132.5 200.0 187.0 200.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-4ink)"/>
+<text x="132.5" y="213.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">h</text>
+<path d="M223.0 200.0 Q283.5 200.0 344.0 200.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-4ink)"/>
+<text x="283.5" y="213.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">k</text>
+<path d="M60.0 88.0 Q60.0 135.0 60.0 182.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-4ink)"/>
+<text x="47.0" y="135.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">a</text>
+<path d="M205.0 88.0 Q205.0 135.0 205.0 182.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-4ink)"/>
+<text x="192.0" y="135.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">b</text>
+<path d="M362.0 88.0 Q362.0 135.0 362.0 182.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-4ink)"/>
+<text x="375.0" y="135.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">c</text>
+<path d="M23.9 29.0 Q38.0 45.0 50.8 59.5" style="fill:none;stroke:var(--good);stroke-width:1.7;stroke-dasharray:6 5" marker-end="url(#cat06-4good)"/>
+<text x="48.5" y="35.8" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">∃!</text>
+<text x="125.0" y="135.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">cuadrado 1</text>
+<text x="292.0" y="126.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">cuadrado 2:</text>
+<text x="292.0" y="144.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">fibrado</text>
+<text x="200.0" y="242.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">1 es fibrado ⇔ el rectángulo</text>
+<text x="200.0" y="262.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">1 + 2 es fibrado</text>
+</svg></div><figcaption><b>El lema de pegado.</b> Si el cuadrado 2 es fibrado, comprobar el cuadrado 1 es lo mismo que comprobar el rectángulo completo.</figcaption></figure><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-pegado">Teorema 6.10</a></summary><p>(⇒) Sean <span class="math">x:T\to C</span> y <span class="math">y:T\to D</span> con <span class="math">c\circ x=k\circ h\circ y</span>. Como el derecho es fibrado, el cono <span class="math">(x,h\circ y)</span> da un único <span class="math">z:T\to B</span> con <span class="math">g\circ z=x</span> y <span class="math">b\circ z=h\circ y</span>. Como el izquierdo es fibrado, el cono <span class="math">(z,y)</span> (pues <span class="math">b\circ z=h\circ y</span>) da un único <span class="math">w:T\to A</span> con <span class="math">f\circ w=z</span> y <span class="math">a\circ w=y</span>. Entonces <span class="math">g\circ f\circ w=x</span>. Si <span class="math">w'</span> también cumple <span class="math">g\circ f\circ w'=x</span> y <span class="math">a\circ w'=y</span>, entonces <span class="math">g\circ(f\circ w')=x</span> y <span class="math">b\circ(f\circ w')=h\circ a\circ w'=h\circ y</span>, así que <span class="math">f\circ w'=z</span> por la unicidad en el derecho; luego <span class="math">w'=w</span> por la del izquierdo.</p><p>(⇐) Sean <span class="math">z:T\to B</span> y <span class="math">y:T\to D</span> con <span class="math">b\circ z=h\circ y</span>. Entonces <span class="math">c\circ g\circ z=k\circ b\circ z=k\circ h\circ y</span>, y el rectángulo da un único <span class="math">w</span> con <span class="math">g\circ f\circ w=g\circ z</span> y <span class="math">a\circ w=y</span>. Falta <span class="math">f\circ w=z</span>: las dos tienen <span class="math">g\circ(f\circ w)=g\circ z</span> y <span class="math">b\circ(f\circ w)=h\circ a\circ w=h\circ y=b\circ z</span>, y el derecho, fibrado, dice que hay una sola flecha con esas componentes. Si <span class="math">w'</span> cumple <span class="math">f\circ w'=z</span> y <span class="math">a\circ w'=y</span>, entonces <span class="math">g\circ f\circ w'=g\circ z</span>, y la unicidad del rectángulo da <span class="math">w'=w</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p><b>La suma amalgamada</b> pega. En <span class="math">\mathbf{Set}</span> es <span class="math">X\sqcup Y</span> con <span class="math">f(c)</span> identificado con <span class="math">g(c)</span> para cada <span class="math">c\in C</span>: es el coecualizador de las dos flechas <span class="math">C\rightrightarrows X\sqcup Y</span>, y por la <a class="ref" href="#cat06-coeq-set">Proposición 6.6</a> tiene la propiedad universal. En <span class="math">\mathbf{Top}</span> es ese cociente con la topología cociente, y en <span class="math">\mathbf{Grp}</span> es el <b>producto libre amalgamado</b> (<i>amalgamated free product</i>) <span class="math">(X*Y)/N</span>, con <span class="math">N</span> el normal generado por los <span class="math">f(c)g(c)^{-1}</span>. Si <span class="math">C</span> es el grupo trivial queda el coproducto.</p></div><div class="enunciado enunciado-observacion" id="cat06-gal-z2z3"><p class="enunciado-t"><b>Observación 6.11</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\mathbb Z/2*\mathbb Z/3</span></b> (entra en el <a href="05-productos-y-coproductos.html">cap. 5</a>): el producto libre de los dos cíclicos, con palabras reducidas en <span class="math">a</span> y <span class="math">b,b^2</span>. Es el pegado de <span class="math">\mathbb Z/2\leftarrow1\to\mathbb Z/3</span>.</p></div><div class="enunciado enunciado-teorema" id="cat06-circulo"><p class="enunciado-t"><b>Teorema 6.12</b> <span class="nombre">(la circunferencia es un pegado de dos intervalos)</span></p><p>Sean <span class="math">I_1,I_2</span> dos copias de <span class="math">[0,1]</span> y <span class="math">C=\{0,1\}</span> con las dos inclusiones de los extremos. Entonces <span class="math">I_1\sqcup_CI_2\cong S^1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-circulo">Teorema 6.12</a></summary><p>Sean <span class="math">u(t)=(\cos\pi t,\sin\pi t)</span> en <span class="math">I_1</span> y <span class="math">v(t)=(\cos\pi t,-\sin\pi t)</span> en <span class="math">I_2</span>. Coinciden en <span class="math">t=0</span> y <span class="math">t=1</span>, así que por la propiedad universal dan una continua <span class="math">\varphi:I_1\sqcup_CI_2\to S^1</span>. Es sobreyectiva (arco superior e inferior) e inyectiva, porque los dos arcos solo comparten sus extremos, que ya están identificados. La suma es <a href="https://aaramirez.github.io/mate-topologia/08-compacidad.html" target="_blank" rel="noopener">compacta</a> (imagen continua de <span class="math">I_1\sqcup I_2</span>) y <span class="math">S^1</span> es <a href="https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html" target="_blank" rel="noopener">de Hausdorff</a>; una biyección continua de un compacto a un Hausdorff es un homeomorfismo. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dos discos pegados por su borde dan una esfera con el mismo argumento, mandando un disco al hemisferio norte y otro al sur. Una advertencia: el pegado no respeta las deformaciones. Si en <span class="math">D^2\leftarrow S^1\to D^2</span> se cambia cada disco, <b>contraíble</b> (<i>contractible</i>: se puede encoger de forma continua hasta un punto), por un punto, la suma de <span class="math">\ast\leftarrow S^1\to\ast</span> es un solo punto, no una esfera.</p></div><figure class="fig fig-esquema" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 400 330" role="img" aria-label="Dos sumas amalgamadas en espacios topológicos. A la izquierda, dos intervalos con sus extremos identificados forman una circunferencia: arriba los dos intervalos separados y abajo el resultado, con los dos puntos comunes marcados. A la derecha, dos discos identificados por su borde forman una esfera, hemisferio norte y hemisferio sur.">
+<defs><marker id="cat06-5ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="100.0" y="16.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">C = dos puntos</text>
+<path d="M30 55 L170 55" style="fill:none;stroke:var(--accent);stroke-width:5"/>
+<path d="M30 105 L170 105" style="fill:none;stroke:var(--good);stroke-width:5"/>
+<circle cx="30.0" cy="55.0" r="6" style="fill:var(--warm)"/>
+<circle cx="30.0" cy="105.0" r="6" style="fill:var(--warm)"/>
+<path d="M30 63 L30 97" style="fill:none;stroke:var(--warm);stroke-width:1.4;stroke-dasharray:6 5"/>
+<circle cx="170.0" cy="55.0" r="6" style="fill:var(--warm)"/>
+<circle cx="170.0" cy="105.0" r="6" style="fill:var(--warm)"/>
+<path d="M170 63 L170 97" style="fill:none;stroke:var(--warm);stroke-width:1.4;stroke-dasharray:6 5"/>
+<path d="M100.0 122.0 Q100.0 142.0 100.0 162.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-5ink)"/>
+<text x="72.0" y="142.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">pegar</text>
+<path d="M32 240 A68 64 0 0 1 168 240" style="fill:none;stroke:var(--accent);stroke-width:5"/>
+<path d="M32 240 A68 64 0 0 0 168 240" style="fill:none;stroke:var(--good);stroke-width:5"/>
+<circle cx="32.0" cy="240.0" r="7" style="fill:var(--warm)"/>
+<circle cx="168.0" cy="240.0" r="7" style="fill:var(--warm)"/>
+<text x="100.0" y="240.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">S<tspan dy="-.45em" font-size="75%">1</tspan><tspan dy=".3375em">​</tspan></text>
+<text x="290.0" y="16.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">C = circunferencia</text>
+<path d="M225 55 a65 19 0 1 0 130 0 a65 19 0 1 0 -130 0" style="fill:none;stroke:var(--warm);stroke-width:3"/>
+<text x="290.0" y="55.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--accent);font-weight:700;">A</text>
+<path d="M225 105 a65 19 0 1 0 130 0 a65 19 0 1 0 -130 0" style="fill:none;stroke:var(--warm);stroke-width:3"/>
+<text x="290.0" y="105.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">B</text>
+<path d="M290.0 132.0 Q290.0 148.0 290.0 164.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-5ink)"/>
+<text x="262.0" y="148.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">pegar</text>
+<path d="M225 242 A65 62 0 0 1 355 242" style="fill:none;stroke:var(--accent);stroke-width:3.5"/>
+<path d="M225 242 A65 62 0 0 0 355 242" style="fill:none;stroke:var(--good);stroke-width:3.5"/>
+<path d="M225 242 a65 15 0 0 0 130 0" style="fill:none;stroke:var(--warm);stroke-width:3"/>
+<path d="M225 242 a65 15 0 0 1 130 0" style="fill:none;stroke:var(--warm);stroke-width:2;stroke-dasharray:6 5"/>
+<text x="290.0" y="205.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--accent);font-weight:700;">A</text>
+<text x="290.0" y="281.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">B</text>
+<text x="378.0" y="242.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">S<tspan dy="-.45em" font-size="75%">2</tspan><tspan dy=".3375em">​</tspan></text>
+</svg></div><figcaption><b>Dos pegados.</b> Con <span class="math">C</span> dos puntos, dos intervalos cierran una circunferencia; con <span class="math">C</span> una circunferencia, dos discos cierran una esfera.</figcaption></figure><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El pegado de espacios: elige dos espacios y una parte común y mira la suma amalgamada</h3></div><p class="hint">Elige qué se pega y arrastra el deslizador de la unión disjunta al espacio pegado. Las líneas punteadas unen los puntos que se vuelven uno. La lectura lleva la <b>característica de Euler</b> (<i>Euler characteristic</i>: en una figura armada con celdas, vértices menos aristas más caras, y así alternando) <span class="math">\chi(A)+\chi(B)-\chi(C)</span>, que para piezas pegadas así, <b>complejos celulares</b> (<i>cell complexes</i>, espacios armados pegando discos de distintas dimensiones), da la del resultado: <span class="math">0</span> para la circunferencia y <span class="math">2</span> para la esfera.</p><style>
+[id="06-lab-2"] svg{width:100%;height:auto;display:block;max-width:480px;margin:auto}
+</style>
+<div class="opciones">
+  <label>Qué pegar (A ← C → B)
+    <select id="cat6b-caso">
+      <option value="circulo" selected>dos intervalos por sus dos extremos</option>
+      <option value="intervalo">dos intervalos por un extremo</option>
+      <option value="lazo">un intervalo y un punto, por los dos extremos</option>
+      <option value="esfera">dos discos por su borde</option>
+      <option value="borde">un disco y un punto, por todo el borde</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Pegado: <output id="cat6b-t-o"></output><input id="cat6b-t" type="range" min="0" max="100" step="1" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="cat6b-anim">Animar el pegado</button></div>
+<svg id="cat6b-svg" viewBox="60 0 360 320" role="img" aria-label="Dos espacios, A en azul y B en verde, con la parte común C marcada en naranja. Al mover el deslizador, las dos copias de C se acercan hasta coincidir y los espacios se deforman en la suma amalgamada."></svg>
+<p class="hint">Las líneas punteadas unen los puntos que la suma amalgamada vuelve uno solo. Mueve el deslizador de 0 (unión disjunta) a 100 (pegado).</p>
+<div class="readout texto" id="cat6b-out" aria-live="polite"></div></div><div class="prose"><p>Los dos límites y los dos colímites, en los cuatro mundos:</p></div><figure class="fig fig-comparacion" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 400 600" role="img" aria-label="Los cuatro mundos, en cuatro bloques. Ecualizador: en conjuntos el subconjunto donde f y g coinciden; en grupos ese subgrupo; en espacios ese subconjunto con la topología de subespacio; en tipos no hay una manera general de formarlo sin tipos dependientes. Coecualizador: cociente por la menor equivalencia; cociente por el subgrupo normal generado; topología cociente; tipos cociente en algunos lenguajes. Producto fibrado: pares compatibles; subgrupo del producto; subespacio del producto; par más prueba. Suma amalgamada: unión disjunta pegada; producto libre amalgamado; pegado de espacios; no hay forma general.">
+<defs></defs>
+<text x="200.0" y="14.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Ecualizador</text>
+<rect x="4.0" y="29.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="100.0" y="42.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);font-weight:700;">conjuntos</text>
+<text x="100.0" y="60.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">{x : f x = g x}</text>
+<rect x="204.0" y="29.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="300.0" y="42.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);font-weight:700;">grupos</text>
+<text x="300.0" y="60.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">ese subgrupo</text>
+<rect x="4.0" y="91.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="100.0" y="104.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--warm);font-weight:700;">espacios</text>
+<text x="100.0" y="122.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">ese subconjunto,</text>
+<text x="100.0" y="137.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">como subespacio</text>
+<rect x="204.0" y="91.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="300.0" y="104.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:700;">tipos</text>
+<text x="300.0" y="122.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">sin tipos dependientes,</text>
+<text x="300.0" y="137.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">no en general</text>
+<text x="200.0" y="164.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Coecualizador</text>
+<rect x="4.0" y="179.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="100.0" y="192.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);font-weight:700;">conjuntos</text>
+<text x="100.0" y="210.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">Y módulo</text>
+<text x="100.0" y="225.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f(x) ∼ g(x)</text>
+<rect x="204.0" y="179.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="300.0" y="192.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);font-weight:700;">grupos</text>
+<text x="300.0" y="210.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">cociente por el</text>
+<text x="300.0" y="225.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">normal generado</text>
+<rect x="4.0" y="241.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="100.0" y="254.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--warm);font-weight:700;">espacios</text>
+<text x="100.0" y="272.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">ese cociente,</text>
+<text x="100.0" y="287.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">topología cociente</text>
+<rect x="204.0" y="241.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="300.0" y="254.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:700;">tipos</text>
+<text x="300.0" y="272.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">tipos cociente solo</text>
+<text x="300.0" y="287.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">en algunos lenguajes</text>
+<text x="200.0" y="314.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Producto fibrado</text>
+<rect x="4.0" y="329.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="100.0" y="342.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);font-weight:700;">conjuntos</text>
+<text x="100.0" y="360.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">pares (x, y) con</text>
+<text x="100.0" y="375.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">f x = g y</text>
+<rect x="204.0" y="329.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="300.0" y="342.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);font-weight:700;">grupos</text>
+<text x="300.0" y="360.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">subgrupo de</text>
+<text x="300.0" y="375.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">G × H</text>
+<rect x="4.0" y="391.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="100.0" y="404.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--warm);font-weight:700;">espacios</text>
+<text x="100.0" y="422.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">subespacio de</text>
+<text x="100.0" y="437.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">X × Y</text>
+<rect x="204.0" y="391.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="300.0" y="404.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:700;">tipos</text>
+<text x="300.0" y="422.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">par con prueba</text>
+<text x="300.0" y="437.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">(en Lean)</text>
+<text x="200.0" y="464.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Suma amalgamada</text>
+<rect x="4.0" y="479.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="100.0" y="492.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);font-weight:700;">conjuntos</text>
+<text x="100.0" y="510.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">X ⊔ Y pegado</text>
+<text x="100.0" y="525.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">en las imágenes</text>
+<rect x="204.0" y="479.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="300.0" y="492.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);font-weight:700;">grupos</text>
+<text x="300.0" y="510.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">producto libre</text>
+<text x="300.0" y="525.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">amalgamado</text>
+<rect x="4.0" y="541.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="100.0" y="554.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--warm);font-weight:700;">espacios</text>
+<text x="100.0" y="572.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">pegado de</text>
+<text x="100.0" y="587.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">espacios</text>
+<rect x="204.0" y="541.0" width="192.0" height="58.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="300.0" y="554.0" class="t t-s t-b" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;font-weight:700;">tipos</text>
+<text x="300.0" y="572.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">sin forma</text>
+<text x="300.0" y="587.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">general</text>
+</svg></div><figcaption><b>Los cuatro mundos.</b> En <span class="math">\mathbf{Tip}</span>, los tipos con funciones totales del <a href="01-categorias.html">cap. 1</a>, el ecualizador pediría un tipo «los <span class="math">x</span> con <span class="math">f(x)=g(x)</span>» y los coecualizadores un tipo cociente. Lenguajes con tipos dependientes, como Lean, tienen <code>Subtype</code> y <code>Quot</code>; en un lenguaje como Haskell no hay una manera general de escribirlos.</figcaption></figure></section>
+<section><h2>El límite y el colímite en general</h2><div class="prose"><p>Cambiando la forma de <span class="math">\mathcal J</span> se obtienen todas las construcciones anteriores y más.</p></div><figure class="fig fig-mapa" id="06-diagrama-7"><div class="lienzo"><svg viewBox="0 0 400 420" role="img" aria-label="Tabla de formas del índice J con el nombre de su límite y de su colímite: sin objetos, terminal e inicial; dos objetos sin flechas, producto y coproducto; dos flechas paralelas, ecualizador y coecualizador; dos flechas que llegan, producto fibrado y en el colímite el objeto de llegada; dos flechas que salen, el objeto de salida y suma amalgamada; una cadena infinita, límite inverso y límite directo.">
+<defs><marker id="cat06-7ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="62.0" y="14.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">forma de J</text>
+<text x="196.0" y="14.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">límite</text>
+<text x="330.0" y="14.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">colímite</text>
+<rect x="4.0" y="27.0" width="392.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="62.0" y="75.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">vacía</text>
+<text x="62.0" y="48.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">∅</text>
+<text x="196.0" y="58.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">terminal 1</text>
+<text x="330.0" y="58.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">inicial 0</text>
+<rect x="4.0" y="93.0" width="392.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="62.0" y="141.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">dos puntos</text>
+<circle cx="40.0" cy="114.0" r="4" style="fill:var(--ink)"/>
+<circle cx="84.0" cy="114.0" r="4" style="fill:var(--ink)"/>
+<text x="196.0" y="124.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">producto</text>
+<text x="330.0" y="124.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">coproducto</text>
+<rect x="4.0" y="159.0" width="392.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="62.0" y="207.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">paralelas</text>
+<circle cx="30.0" cy="180.0" r="4" style="fill:var(--ink)"/>
+<circle cx="94.0" cy="180.0" r="4" style="fill:var(--ink)"/>
+<path d="M36.6 177.7 Q62.0 169.0 87.4 177.7" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-7ink)"/>
+<path d="M36.6 182.3 Q62.0 191.0 87.4 182.3" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-7ink)"/>
+<text x="196.0" y="190.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">ecualizador</text>
+<text x="330.0" y="190.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">coecualizador</text>
+<rect x="4.0" y="225.0" width="392.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="62.0" y="273.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">llegan</text>
+<circle cx="28.0" cy="246.0" r="4" style="fill:var(--ink)"/>
+<circle cx="62.0" cy="246.0" r="4" style="fill:var(--ink)"/>
+<circle cx="96.0" cy="246.0" r="4" style="fill:var(--ink)"/>
+<path d="M34.0 246.0 Q45.0 246.0 56.0 246.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-7ink)"/>
+<path d="M90.0 246.0 Q79.0 246.0 68.0 246.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-7ink)"/>
+<text x="196.0" y="248.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">producto</text>
+<text x="196.0" y="264.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">fibrado</text>
+<text x="330.0" y="248.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">el objeto</text>
+<text x="330.0" y="264.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">de llegada</text>
+<rect x="4.0" y="291.0" width="392.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="62.0" y="339.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">salen</text>
+<circle cx="28.0" cy="312.0" r="4" style="fill:var(--ink)"/>
+<circle cx="62.0" cy="312.0" r="4" style="fill:var(--ink)"/>
+<circle cx="96.0" cy="312.0" r="4" style="fill:var(--ink)"/>
+<path d="M56.0 312.0 Q45.0 312.0 34.0 312.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-7ink)"/>
+<path d="M68.0 312.0 Q79.0 312.0 90.0 312.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-7ink)"/>
+<text x="196.0" y="314.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">el objeto</text>
+<text x="196.0" y="330.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">de salida</text>
+<text x="330.0" y="314.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">suma</text>
+<text x="330.0" y="330.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">amalgamada</text>
+<rect x="4.0" y="357.0" width="392.0" height="62.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="62.0" y="405.0" class="t t-s t-m" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">cadena infinita</text>
+<circle cx="18.0" cy="378.0" r="4" style="fill:var(--ink)"/>
+<circle cx="48.0" cy="378.0" r="4" style="fill:var(--ink)"/>
+<circle cx="78.0" cy="378.0" r="4" style="fill:var(--ink)"/>
+<path d="M24.0 378.0 Q33.0 378.0 42.0 378.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-7ink)"/>
+<path d="M54.0 378.0 Q63.0 378.0 72.0 378.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-7ink)"/>
+<text x="106.0" y="378.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">…</text>
+<text x="196.0" y="380.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">límite inverso</text>
+<text x="196.0" y="396.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">(cadena ← )</text>
+<text x="330.0" y="380.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">límite directo</text>
+<text x="330.0" y="396.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--accent);">(cadena → )</text>
+</svg></div><figcaption><b>La forma decide el nombre.</b> El límite y el colímite de cada forma. En la forma «llegan», el colímite es el propio objeto de llegada; en «salen», el límite es el objeto de salida.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat06-inicial"><p class="enunciado-t"><b>Proposición 6.13</b> <span class="nombre">(cuando la forma tiene un extremo)</span></p><p>Si <span class="math">\mathcal J</span> tiene un objeto inicial <span class="math">i_0</span>, entonces <span class="math">\lim D\cong Di_0</span>. Si tiene un objeto terminal <span class="math">t</span>, entonces <span class="math">\operatorname{colim}D\cong Dt</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-inicial">Proposición 6.13</a></summary><p>Sea <span class="math">u_j:i_0\to j</span> la única flecha. Las <span class="math">Du_j</span> forman un cono con vértice <span class="math">Di_0</span>. Todo cono <span class="math">(N,\nu_j)</span> cumple <span class="math">\nu_j=Du_j\circ\nu_{i_0}</span>, así que <span class="math">h=\nu_{i_0}</span> es la flecha buscada; y es única porque <span class="math">\pi_{i_0}=Du_{i_0}=\operatorname{id}</span>. El segundo enunciado es el dual. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="cat06-gal-div"><p class="enunciado-t"><b>Observación 6.14</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\operatorname{Div}(12)</span></b> (entra en el <a href="01-categorias.html">cap. 1</a>) tiene una flecha <span class="math">a\to b</span> si <span class="math">a\mid b</span>. En un orden, los diagramas conmutan solos y un cono es una cota inferior: <b>el límite es el ínfimo</b> de los objetos (aquí, el máximo común divisor) y el colímite es el supremo (el mínimo común múltiplo). El producto fibrado de <span class="math">4\to12\leftarrow 6</span> es <span class="math">2</span>, igual que el producto <span class="math">4\times 6</span>.</p></div><div class="enunciado enunciado-observacion" id="cat06-gal-bg"><p class="enunciado-t"><b>Observación 6.15</b> <span class="nombre">(La galería)</span></p><p><b>El grupo como categoría <span class="math">\mathbf BG</span></b> (entra en el <a href="01-categorias.html">cap. 1</a>). Un funtor <span class="math">X:\mathbf BG\to\mathbf{Set}</span> es un conjunto con una <a href="https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html" target="_blank" rel="noopener">acción</a> de <span class="math">G</span>. Un cono con vértice <span class="math">N</span> es una función <span class="math">\nu:N\to X</span> con <span class="math">g\cdot\nu(n)=\nu(n)</span>, así que <span class="math">\lim X</span> son los <b>puntos fijos</b> (<i>fixed points</i>). Un cocono es una función constante en las órbitas, así que <span class="math">\operatorname{colim}X</span> es el <b>conjunto de órbitas</b> (<i>orbits</i>). Para <span class="math">S_3</span> actuando en <span class="math">\{1,2,3\}</span>: ningún punto fijo y una sola órbita.</p></div><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El constructor de diagramas: dibuja un diagrama en Set con conjuntos pequeños y mira su límite y su colímite calculados</h3></div><p class="hint">Elige la forma, el tamaño de cada conjunto y el valor de cada función; arrastra los objetos. La lectura da las familias compatibles (el límite) y las clases de la unión disjunta (el colímite). Arranca con el producto fibrado de la paridad del ejemplo de arriba.</p><style>
+[id="06-lab-3"] .cat6c-ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+[id="06-lab-3"] .cat6c-ed fieldset{border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:grid;gap:4px;min-width:0}
+[id="06-lab-3"] .cat6c-ed legend{font:700 .82rem var(--f-display)}
+[id="06-lab-3"] .cat6c-ed label{display:flex;justify-content:space-between;gap:6px;align-items:center;font:500 .86rem var(--f-mono)}
+[id="06-lab-3"] .cat6c-ed select{width:auto}
+</style>
+<div class="opciones">
+  <label>Forma del diagrama
+    <select id="cat6c-forma">
+      <option value="discreto">dos objetos sin flechas</option>
+      <option value="paralelas">dos flechas paralelas X ⇉ Y</option>
+      <option value="cospan" selected>dos flechas que llegan: X → Z ← Y</option>
+      <option value="span">dos flechas que salen: X ← Z → Y</option>
+      <option value="cadena">una cadena X → Y → Z</option>
+      <option value="lazo">una flecha de X en sí mismo</option>
+    </select></label>
+</div>
+<div class="btns"><button type="button" id="cat6c-azar">Otra semilla</button><button type="button" id="cat6c-gal">Valores de partida</button></div>
+<svg id="cat6c-svg" role="img" aria-label="Diagrama de la forma elegida: los objetos son conjuntos, las flechas funciones. Un objeto marcado lím, con flechas punteadas verdes hacia cada objeto, es el límite; un objeto marcado colím, con flechas punteadas azules desde cada objeto, es el colímite. Los objetos se pueden arrastrar."></svg>
+<div class="cat6c-ed" id="cat6c-ed"></div>
+<div class="readout texto" id="cat6c-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Límites y colímites de diagramas finitos de conjuntos como familias compatibles y clases</h3></div><p>Vas a calcular el límite de un diagrama como el subconjunto del producto de las familias compatibles, y el colímite como la unión disjunta con lo identificado. Usa la carpeta <code>categorias</code> del <a href="01-categorias.html">cap. 1</a>, con <code>catfin.py</code> y el entorno activado.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>limites.py</code> y ejecútalo con <code>python limites.py</code>. La forma <span class="math">\mathcal J</span> es una categoría de <code>catfin.py</code>; el diagrama son los diccionarios <code>X</code> (conjuntos) y <code>D</code> (funciones).</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Límites y colímites de diagramas finitos de conjuntos. Usa catfin.py (capítulo 1)."""</span>
+<span class="ln">import sys</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln">from catfin import Categoria</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf8")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def flechas_propias(J):</span>
+<span class="ln">    return [u for u in J.flechas if not u.startswith("id_")]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def limite(J, X, D):</span>
+<span class="ln">    """Familias (x_j) compatibles: D[u](x_i) == x_j para cada flecha u: i → j."""</span>
+<span class="ln">    res = []</span>
+<span class="ln">    for fam in product(*(X[j] for j in J.objetos)):</span>
+<span class="ln">        x = dict(zip(J.objetos, fam))</span>
+<span class="ln">        if all(D[u][x[J.dom(u)]] == x[J.cod(u)] for u in flechas_propias(J)):</span>
+<span class="ln">            res.append(x)</span>
+<span class="ln">    return res</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def colimite(J, X, D):</span>
+<span class="ln">    """Clases de la unión disjunta: se pega (i, x) con (j, D[u](x))."""</span>
+<span class="ln">    padre = {(j, x): (j, x) for j in J.objetos for x in X[j]}</span>
+<span class="ln"></span>
+<span class="ln">    def raiz(a):</span>
+<span class="ln">        while padre[a] != a:</span>
+<span class="ln">            a = padre[a]</span>
+<span class="ln">        return a</span>
+<span class="ln"></span>
+<span class="ln">    for u in flechas_propias(J):</span>
+<span class="ln">        for x in X[J.dom(u)]:</span>
+<span class="ln">            padre[raiz((J.dom(u), x))] = raiz((J.cod(u), D[u][x]))</span>
+<span class="ln">    clases = {}</span>
+<span class="ln">    for a in padre:</span>
+<span class="ln">        clases.setdefault(raiz(a), []).append(a)</span>
+<span class="ln">    return list(clases.values())</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln"># Producto fibrado: el diagrama X → Z ← Y</span>
+<span class="ln">cospan = Categoria("XYZ", {"f": ("X", "Z"), "g": ("Y", "Z")}, {})</span>
+<span class="ln">X = {"X": [1, 2, 3, 4], "Y": ["a", "b", "c"], "Z": [0, 1]}</span>
+<span class="ln">D = {"f": {1: 1, 2: 0, 3: 1, 4: 0}, "g": {"a": 0, "b": 1, "c": 1}}</span>
+<span class="ln">L = limite(cospan, X, D)</span>
+<span class="ln">pares = [(x["X"], x["Y"]) for x in L]</span>
+<span class="ln">print("producto fibrado:", pares)</span>
+<span class="ln">directo = [(x, y) for x in X["X"] for y in X["Y"] if D["f"][x] == D["g"][y]]</span>
+<span class="ln">print("es el conjunto de pares con f(x) = g(y):", pares == directo)</span>
+<span class="ln">print("colímite del mismo diagrama:", len(colimite(cospan, X, D)), "clases (tantas como Z)")</span>
+<span class="ln"></span>
+<span class="ln"># Ecualizador y coecualizador: dos flechas paralelas</span>
+<span class="ln">par = Categoria("XY", {"f": ("X", "Y"), "g": ("X", "Y")}, {})</span>
+<span class="ln">X2 = {"X": [1, 2, 3], "Y": [1, 2, 3, 4, 5]}</span>
+<span class="ln">D2 = {"f": {1: 1, 2: 2, 3: 4}, "g": {1: 2, 2: 3, 3: 5}}</span>
+<span class="ln">D3 = {"f": D2["f"], "g": {1: 1, 2: 3, 3: 4}}</span>
+<span class="ln">print("ecualizador de f y g′ = (1, 3, 4):", [x["X"] for x in limite(par, X2, D3)])</span>
+<span class="ln">clases = colimite(par, X2, D2)</span>
+<span class="ln">print("coecualizador:", sorted(sorted(y for o, y in c if o == "Y") for c in clases))</span>
+<span class="ln"></span>
+<span class="ln"># Límite inverso finito: Z/5 ← Z/25 ← Z/125 con las reducciones</span>
+<span class="ln">cadena = Categoria([1, 2, 3], {"r21": (2, 1), "r32": (3, 2), "r31": (3, 1)},</span>
+<span class="ln">                   {("r21", "r32"): "r31"})</span>
+<span class="ln">Xp = {k: list(range(5 ** k)) for k in (1, 2, 3)}</span>
+<span class="ln">Dp = {"r21": {a: a % 5 for a in Xp[2]}, "r32": {a: a % 25 for a in Xp[3]},</span>
+<span class="ln">      "r31": {a: a % 5 for a in Xp[3]}}</span>
+<span class="ln">hilos = limite(cadena, Xp, Dp)</span>
+<span class="ln">print("límite de la torre hasta 5^3:", len(hilos), "hilos")</span>
+<span class="ln">raiz = [(h[1], h[2], h[3]) for h in hilos if (h[3] ** 2 + 1) % 125 == 0]</span>
+<span class="ln">print("hilos con x² = −1:", raiz)</span>
+<span class="ln"></span>
+<span class="ln"># Hom(T, -) conserva el límite: contar flechas desde T = {1, 2}</span>
+<span class="ln">T = [1, 2]</span>
+<span class="ln">desde_T = list(product(L, repeat=len(T)))</span>
+<span class="ln">compatibles = [(a, b, c) for a in product(X["X"], repeat=2) for b in product(X["Y"], repeat=2)</span>
+<span class="ln">               for c in product(X["Z"], repeat=2)</span>
+<span class="ln">               if all(D["f"][a[t]] == c[t] and D["g"][b[t]] == c[t] for t in range(2))]</span>
+<span class="ln">print("|Hom(T, lim D)| =", len(desde_T), "; |lim Hom(T, D)| =", len(compatibles))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 79 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>La salida en esta máquina:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">producto fibrado: [(1, 'b'), (1, 'c'), (2, 'a'), (3, 'b'), (3, 'c'), (4, 'a')]</span>
+<span class="ln">es el conjunto de pares con f(x) = g(y): True</span>
+<span class="ln">colímite del mismo diagrama: 2 clases (tantas como Z)</span>
+<span class="ln">ecualizador de f y g′ = (1, 3, 4): [1, 3]</span>
+<span class="ln">coecualizador: [[1, 2, 3], [4, 5]]</span>
+<span class="ln">límite de la torre hasta 5^3: 125 hilos</span>
+<span class="ln">hilos con x² = −1: [(2, 7, 57), (3, 18, 68)]</span>
+<span class="ln">|Hom(T, lim D)| = 36 ; |lim Hom(T, D)| = 36</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el producto fibrado de dos funciones a un mismo conjunto es exactamente el conjunto de pares que coinciden en el destino; la torre finita tiene tantos hilos como elementos su último nivel (<span class="math">125</span>), porque los otros se obtienen reduciendo, y la <a class="ref" href="#cat06-inicial">Proposición 6.13</a> lo explica.</p></div></section>
+<section><h2>Teorema: con productos y ecualizadores hay todos los límites, con demostración</h2><div class="prose"><p>La idea es siempre la misma: tomar todo el producto y <b>recortar</b> con un ecualizador las familias que respetan las flechas.</p></div><div class="enunciado enunciado-teorema" id="cat06-existencia"><p class="enunciado-t"><b>Teorema 6.16</b> <span class="nombre">(límites a partir de productos y ecualizadores)</span></p><p>Sea <span class="math">\mathcal C</span> una categoría con ecualizadores y con productos de familias indexadas por <span class="math">\operatorname{Ob}\mathcal J</span> y por <span class="math">\operatorname{Mor}\mathcal J</span>. Entonces todo diagrama <span class="math">D:\mathcal J\to\mathcal C</span> tiene límite.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-existencia">Teorema 6.16</a></summary><p>Sean</p><div class="math-display">\begin{gathered}
+P=\prod_{j\in\operatorname{Ob}\mathcal J}Dj,\\
+Q=\prod_{u:i\to j}Dj ,
+\end{gathered}</div><p>con proyecciones <span class="math">\pi_j</span> de <span class="math">P</span> y <span class="math">\rho_u</span> de <span class="math">Q</span>. Las flechas <span class="math">s,t:P\rightrightarrows Q</span> se definen por sus componentes:</p><div class="math-display" id="eq:cat06-st">\begin{gathered}
+\rho_u\circ s=\pi_j,\\
+\rho_u\circ t=Du\circ\pi_i\\
+(u:i\to j).
+\end{gathered}\tag{6.3}</div><p>Sea <span class="math">e:E\to P</span> el ecualizador de <span class="math">s</span> y <span class="math">t</span>, y <span class="math">\lambda_j=\pi_j\circ e</span>.</p><p><b>Las <span class="math">\lambda_j</span> forman un cono.</b> Para <span class="math">u:i\to j</span>: <span class="math">Du\circ\lambda_i=Du\circ\pi_i\circ e=\rho_u\circ t\circ e=\rho_u\circ s\circ e=\pi_j\circ e=\lambda_j</span>.</p><p><b>Es universal.</b> Sea <span class="math">(N,\nu_j)</span> un cono y <span class="math">n=\langle\nu_j\rangle:N\to P</span> la flecha del producto. Para cada <span class="math">u</span>, <span class="math">\rho_u\circ s\circ n=\pi_j\circ n=\nu_j</span> y <span class="math">\rho_u\circ t\circ n=Du\circ\pi_i\circ n=Du\circ\nu_i</span>; por <a class="ref" href="#eq:cat06-cono">(6.1)</a> son iguales. Como las <span class="math">\rho_u</span> determinan las flechas a <span class="math">Q</span>, <span class="math">s\circ n=t\circ n</span>, y la propiedad del ecualizador da <span class="math">h:N\to E</span> única con <span class="math">e\circ h=n</span>, es decir <span class="math">\lambda_j\circ h=\nu_j</span>. Si <span class="math">h'</span> también cumple <span class="math">\lambda_j\circ h'=\nu_j</span>, entonces <span class="math">\pi_j\circ(e\circ h')=\pi_j\circ n</span> para todo <span class="math">j</span>, luego <span class="math">e\circ h'=n</span> y <span class="math">h'=h</span> porque <span class="math">e</span> es mono (<a class="ref" href="#cat06-mono-epi">Proposición 6.5</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="06-diagrama-8"><div class="lienzo"><svg viewBox="0 0 400 560" role="img" aria-label="Diagrama de flujo para construir el límite de un diagrama finito: comprobar que hay los productos y el ecualizador; formar P, el producto de los objetos; formar Q, el producto de los codominios de las flechas; definir s con las proyecciones y t aplicando cada flecha a la proyección de su dominio; tomar el ecualizador E de s y t; las patas son la proyección compuesta con la inclusión. Si falta un producto o un ecualizador, este método no sirve.">
+<defs><marker id="cat06-8ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="60.0" y="4.0" width="220.0" height="36.0" rx="8" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="170.0" y="22.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">Diagrama D : J → C</text>
+<path d="M170.0 40.0 Q170.0 48.0 170.0 56.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-8ink)"/>
+<path d="M170 56 L292 116 L170 176 L48 116 Z" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="170.0" y="99.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">¿Tiene C los productos</text>
+<text x="170.0" y="116.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">sobre Ob J y Mor J</text>
+<text x="170.0" y="133.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">y ecualizadores?</text>
+<path d="M292.0 116.0 Q307.0 116.0 322.0 116.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-8ink)"/>
+<text x="307.0" y="103.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--warm);">no</text>
+<rect x="324.0" y="93.0" width="72.0" height="46.0" rx="8" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="360.0" y="108.5" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--warm);">no</text>
+<text x="360.0" y="123.5" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--warm);">aplica</text>
+<path d="M170.0 176.0 Q170.0 188.0 170.0 200.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-8ink)"/>
+<text x="188.0" y="188.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">sí</text>
+<rect x="10.0" y="201.0" width="320.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="170.0" y="219.5" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">P = ∏ D j : un factor por objeto j</text>
+<text x="170.0" y="234.5" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">con proyecciones π<tspan dy=".25em" font-size="75%">j</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M170.0 253.0 Q170.0 263.0 170.0 273.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-8ink)"/>
+<rect x="10.0" y="273.0" width="320.0" height="52.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="170.0" y="291.5" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">Q = ∏ D j : un factor por flecha u : i → j</text>
+<text x="170.0" y="306.5" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">con proyecciones ρ<tspan dy=".25em" font-size="75%">u</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M170.0 325.0 Q170.0 335.0 170.0 345.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-8ink)"/>
+<rect x="10.0" y="346.0" width="320.0" height="72.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="170.0" y="367.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">s, t : P ⇉ Q, por componentes:</text>
+<text x="170.0" y="382.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">ρ<tspan dy=".25em" font-size="75%">u</tspan><tspan dy="-.1875em">​</tspan> ∘ s = π<tspan dy=".25em" font-size="75%">j</tspan><tspan dy="-.1875em">​</tspan></text>
+<text x="170.0" y="397.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">ρ<tspan dy=".25em" font-size="75%">u</tspan><tspan dy="-.1875em">​</tspan> ∘ t = D u ∘ π<tspan dy=".25em" font-size="75%">i</tspan><tspan dy="-.1875em">​</tspan></text>
+<path d="M170.0 418.0 Q170.0 429.0 170.0 440.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-8ink)"/>
+<rect x="10.0" y="441.0" width="320.0" height="42.0" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="170.0" y="462.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">e : E → P, ecualizador de s y t</text>
+<path d="M170.0 483.0 Q170.0 494.0 170.0 505.0" style="fill:none;stroke:var(--ink);stroke-width:1.7" marker-end="url(#cat06-8ink)"/>
+<rect x="10.0" y="506.0" width="320.0" height="44.0" rx="8" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="170.0" y="528.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">El cono límite es (E, π<tspan dy=".25em" font-size="75%">j</tspan><tspan dy="-.1875em">​</tspan> ∘ e)</text>
+</svg></div><figcaption><b>Construir un límite.</b> Los pasos del teorema, en orden, con la condición que hay que comprobar al principio.</figcaption></figure><div class="enunciado enunciado-corolario" id="cat06-finitos"><p class="enunciado-t"><b>Corolario 6.17</b> <span class="nombre">(límites finitos)</span></p><p>Una categoría tiene todos los límites finitos si tiene objeto terminal, productos binarios y ecualizadores; también si tiene objeto terminal y productos fibrados.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-finitos">Corolario 6.17</a></summary><p>Con terminal y productos binarios se forman por inducción todos los productos finitos (<span class="math">n=0</span> es el terminal), y para <span class="math">\mathcal J</span> finita basta el teorema. Con terminal <span class="math">1</span> y productos fibrados, <span class="math">X\times Y</span> es el producto fibrado de <span class="math">X\to1\leftarrow Y</span>. El ecualizador de <span class="math">f,g:X\to Y</span> es el producto fibrado de <span class="math">\langle f,g\rangle:X\to Y\times Y</span> y la diagonal <span class="math">\Delta:Y\to Y\times Y</span>: un cono es un par <span class="math">n:N\to X</span>, <span class="math">m:N\to Y</span> con <span class="math">\langle f,g\rangle\circ n=\Delta\circ m</span>, es decir <span class="math">f\circ n=m=g\circ n</span>, que es una flecha <span class="math">n</span> que iguala <span class="math">f</span> y <span class="math">g</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Dicho al revés: <span class="math">\mathbf{Set}</span>, <span class="math">\mathbf{Grp}</span> y <span class="math">\mathbf{Top}</span> tienen productos y ecualizadores de cualquier tamaño pequeño, así que tienen <b>todos los límites pequeños</b>. Son categorías <b>completas</b> (<i>complete</i>). El dual del teorema (coproductos y coecualizadores dan colímites) las hace también <b>cocompletas</b> (<i>cocomplete</i>): uniones disjuntas y cocientes en conjuntos, productos libres y cocientes en grupos, sumas y topología cociente en espacios. En mathlib, la biblioteca de Lean, el teorema es <code>has_limits_of_hasEqualizers_and_products</code>.</p></div><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El límite con productos y ecualizadores: sigue la demostración sobre un diagrama concreto y mira el subconjunto que se recorta</h3></div><p class="hint">Avanza por los cuatro pasos. En el diagrama puedes ver la familia elegida en cada objeto y, desde el paso 3, qué flechas cumple. Arranca con el producto fibrado: <span class="math">4\cdot3\cdot2=24</span> familias de las que quedan <span class="math">6</span>.</p><style>
+[id="06-lab-4"] .cat6d-ch{display:flex;flex-wrap:wrap;gap:4px}
+[id="06-lab-4"] .cat6d-ch button{font:600 .78rem var(--f-mono);padding:4px 6px}
+[id="06-lab-4"] .cat6d-ch button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--accent)}
+[id="06-lab-4"] .cat6d-ch button.si{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+[id="06-lab-4"] .cat6d-ch button.no{border-color:var(--warm);color:var(--warm);opacity:.6}
+[id="06-lab-4"] .cat6d-ch button[aria-pressed="true"]{background:var(--accent);color:var(--card);opacity:1}
+</style>
+<div class="opciones">
+  <label>Diagrama
+    <select id="cat6d-diag">
+      <option value="cospan" selected>producto fibrado: paridad y g</option>
+      <option value="par">ecualizador de f y g</option>
+      <option value="flecha">una sola flecha f: X → Y</option>
+    </select></label>
+</div>
+<div class="btns" role="group" aria-label="Paso de la demostración">
+  <button type="button" data-paso="1" aria-pressed="true">1. El producto de los objetos</button>
+  <button type="button" data-paso="2" aria-pressed="false">2. El producto sobre las flechas</button>
+  <button type="button" data-paso="3" aria-pressed="false">3. Las dos flechas s y t</button>
+  <button type="button" data-paso="4" aria-pressed="false">4. Recortar el ecualizador</button>
+</div>
+<svg id="cat6d-svg" role="img" aria-label="El diagrama elegido, con la componente de la familia seleccionada escrita en cada objeto. Desde el paso 3, cada flecha aparece en verde si la familia la cumple y en naranja si no."></svg>
+<div class="cat6d-ch" id="cat6d-ch" role="group" aria-label="Familias del producto"></div>
+<div class="readout texto" id="cat6d-out" aria-live="polite"></div></div></section>
+<section><h2>Límites dirigidos e inversos: los enteros p-ádicos como límite y Q como colímite</h2><div class="prose"><p>Un <b>conjunto dirigido</b> (<i>directed set</i>) es un conjunto ordenado no vacío en el que dos elementos cualesquiera tienen una cota superior, como los naturales, o los enteros positivos con la divisibilidad. Sobre él se arman dos clases de diagramas, y sus nombres se cruzan:</p><div class="tbl"><table><thead><tr><th>Flechas</th><th>Nombre del libro clásico</th><th>Qué es en categorías</th></tr></thead><tbody><tr><td><span class="math">X_i\to X_j</span> si <span class="math">i\le j</span></td><td>límite directo, inductivo o <b>dirigido</b> (<i>direct limit</i>)</td><td>un <b>colímite</b></td></tr><tr><td><span class="math">X_j\to X_i</span> si <span class="math">i\le j</span></td><td>límite <b>inverso</b> o proyectivo (<i>inverse limit</i>)</td><td>un <b>límite</b></td></tr></tbody></table></div><p>Cuidado: «límite dirigido» suele nombrar un <b>colímite</b>, y «límite inverso», un límite.</p><h3>Los enteros p-ádicos</h3><p>Fije un primo <span class="math">p</span>. Las reducciones <span class="math">\mathbb Z/p^{k+1}\to\mathbb Z/p^k</span> forman una torre <span class="math">\dots\to\mathbb Z/p^3\to\mathbb Z/p^2\to\mathbb Z/p</span>.</p></div><div class="enunciado enunciado-definicion" id="cat06-padico"><p class="enunciado-t"><b>Definición 6.18</b> <span class="nombre">(enteros p-ádicos)</span></p><p>El anillo de los <b>enteros <span class="math">p</span>-ádicos</b> (<i>p-adic integers</i>) es <span class="math">\mathbb Z_p=\lim_k\mathbb Z/p^k</span>. Un elemento es un <b>hilo</b> (<i>thread</i>) <span class="math">(x_1,x_2,\dots)</span> con <span class="math">x_k\in\mathbb Z/p^k</span> y <span class="math">x_{k+1}\equiv x_k\pmod{p^k}</span>.</p></div><div class="prose"><p>Por el teorema de existencia, en conjuntos es el conjunto de hilos; las operaciones componente a componente lo hacen un anillo, y con ellas es el límite en <span class="math">\mathbf{Ring}</span>, porque la flecha que sale de un cono es un homomorfismo. Los enteros entran: <span class="math">n\mapsto(n\bmod p^k)_k</span> es inyectiva, pues un <span class="math">n\ne0</span> no es divisible por todas las potencias de <span class="math">p</span>. El número <span class="math">-1</span> en <span class="math">\mathbb Z_2</span> es <span class="math">(1,3,7,15,31,63,\dots)</span>: todos los dígitos binarios en <span class="math">1</span>. Cada hilo es una sucesión de dígitos <span class="math">d_i\in\{0,\dots,p-1\}</span> con <span class="math">x_k=\sum_{i&lt;k}d_ip^i</span>, así que <span class="math">\mathbb Z_p</span> es <b>no numerable</b> (<i>uncountable</i>).</p></div><figure class="fig fig-esquema" id="06-diagrama-9"><div class="lienzo"><svg viewBox="0 0 400 340" role="img" aria-label="La torre de Z módulo 2, Z módulo 4 y Z módulo 8 como un árbol: cada nodo de un nivel tiene dos hijos en el siguiente, los que se reducen a él. El hilo 1, 3, 7 está resaltado en verde; si se continúa da 15, 31, 63 y representa al número −1 como entero 2-ádico.">
+<defs></defs>
+<path d="M133.5 76 L88.5 119" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M133.5 76 L178.5 119" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M313.5 76 L268.5 119" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M313.5 76 L358.5 119" style="fill:none;stroke:var(--good);stroke-width:3"/>
+<path d="M88.5 151 L66 194" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M88.5 151 L111 194" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M178.5 151 L156 194" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M178.5 151 L201 194" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M268.5 151 L246 194" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M268.5 151 L291 194" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M358.5 151 L336 194" style="fill:none;stroke:var(--line);stroke-width:1.4"/>
+<path d="M358.5 151 L381 194" style="fill:none;stroke:var(--good);stroke-width:3"/>
+<text x="2.0" y="60.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">mod 2<tspan dy="-.45em" font-size="75%">1</tspan><tspan dy=".3375em">​</tspan></text>
+<rect x="116.5" y="44.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="133.5" y="60.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">0</text>
+<rect x="296.5" y="44.0" width="34.0" height="32.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="313.5" y="60.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">1</text>
+<text x="2.0" y="135.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">mod 2<tspan dy="-.45em" font-size="75%">2</tspan><tspan dy=".3375em">​</tspan></text>
+<rect x="71.5" y="119.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="88.5" y="135.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">0</text>
+<rect x="161.5" y="119.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="178.5" y="135.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">2</text>
+<rect x="251.5" y="119.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="268.5" y="135.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">1</text>
+<rect x="341.5" y="119.0" width="34.0" height="32.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="358.5" y="135.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">3</text>
+<text x="2.0" y="210.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">mod 2<tspan dy="-.45em" font-size="75%">3</tspan><tspan dy=".3375em">​</tspan></text>
+<rect x="49.0" y="194.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="66.0" y="210.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">0</text>
+<rect x="94.0" y="194.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="111.0" y="210.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">4</text>
+<rect x="139.0" y="194.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="156.0" y="210.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">2</text>
+<rect x="184.0" y="194.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="201.0" y="210.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">6</text>
+<rect x="229.0" y="194.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="246.0" y="210.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">1</text>
+<rect x="274.0" y="194.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="291.0" y="210.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">5</text>
+<rect x="319.0" y="194.0" width="34.0" height="32.0" rx="8" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="336.0" y="210.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;">3</text>
+<rect x="364.0" y="194.0" width="34.0" height="32.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/>
+<text x="381.0" y="210.0" class="t" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">7</text>
+<text x="200.0" y="18.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">cada número se reduce al de arriba</text>
+<text x="200.0" y="260.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">hilo 1 → 3 → 7 → 15 → 31 → 63 → …</text>
+<text x="200.0" y="280.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;fill:var(--good);">es el entero 2-ádico −1 = …111111</text>
+<text x="200.0" y="308.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">Z<tspan dy=".25em" font-size="75%">2</tspan><tspan dy="-.1875em">​</tspan>: todos los caminos infinitos</text>
+<text x="200.0" y="326.0" class="t t-s" text-anchor="middle" dominant-baseline="central" style="font-size:13.5px;">hacia abajo</text>
+</svg></div><figcaption><b>La torre 2-ádica.</b> Cada nodo tiene dos hijos, los que se reducen a él. Un entero 2-ádico es un camino infinito que baja; el de <span class="math">-1</span> está resaltado.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat06-inverso"><p class="enunciado-t"><b>Proposición 6.19</b> <span class="nombre">(quién tiene inverso)</span></p><p>Un <span class="math">a\in\mathbb Z_p</span> es invertible si y solo si <span class="math">a_1\ne0</span> en <span class="math">\mathbb Z/p</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-inverso">Proposición 6.19</a></summary><p>Si <span class="math">ab=1</span>, entonces <span class="math">a_1b_1=1</span> y <span class="math">a_1\ne0</span>. Al revés, si <span class="math">a_1\ne0</span>, cada <span class="math">a_k</span> es primo con <span class="math">p</span> y tiene un inverso <span class="math">b_k</span> en <span class="math">\mathbb Z/p^k</span>. Reducir <span class="math">a_{k+1}b_{k+1}=1</span> módulo <span class="math">p^k</span> da un inverso de <span class="math">a_k</span>, que es único: <span class="math">b_{k+1}</span> se reduce a <span class="math">b_k</span>. El hilo <span class="math">b</span> es el inverso. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">p=5</span>, el <span class="math">3</span> es invertible y <span class="math">1/3</span> es un entero <span class="math">5</span>-ádico: <span class="math">(2,17,42,417,1042,10417,\dots)</span>. También hay raíces de ecuaciones que <span class="math">\mathbb Q</span> no tiene.</p></div><div class="enunciado enunciado-teorema" id="cat06-hensel"><p class="enunciado-t"><b>Teorema 6.20</b> <span class="nombre">(levantar una raíz cuadrada)</span></p><p>Sea <span class="math">p</span> un primo impar, <span class="math">c\in\mathbb Z</span> no divisible por <span class="math">p</span> y <span class="math">x_1</span> con <span class="math">x_1^2\equiv c\pmod p</span>. Hay un único <span class="math">x\in\mathbb Z_p</span> con <span class="math">x^2=c</span> y primera componente <span class="math">x_1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-hensel">Teorema 6.20</a></summary><p>Supongamos construido <span class="math">x_k</span> con <span class="math">x_k^2\equiv c\pmod{p^k}</span>, único entre los que se reducen a <span class="math">x_1</span>. Los levantamientos son <span class="math">x_k+tp^k</span> con <span class="math">t\in\mathbb Z/p</span>, y</p><div class="math-display">\begin{gathered}
+(x_k+tp^k)^2\equiv\\
+x_k^2+2x_ktp^k\pmod{p^{k+1}},
+\end{gathered}</div><p>porque <span class="math">p^{2k}</span> es divisible por <span class="math">p^{k+1}</span>. Escribiendo <span class="math">x_k^2=c+mp^k</span>, la condición es <span class="math">m+2x_kt\equiv0\pmod p</span>. Como <span class="math">p</span> es impar y <span class="math">x_k\equiv x_1\not\equiv0</span>, el número <span class="math">2x_k</span> es invertible y hay un <span class="math">t</span> y solo uno. El hilo resultante está en <span class="math">\mathbb Z_p</span> y su cuadrado es <span class="math">c</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">p=5</span> y <span class="math">c=-1</span>, desde <span class="math">x_1=2</span> salen <span class="math">2,7,57,182,2057,14557</span>: hay en <span class="math">\mathbb Z_5</span> un número cuyo cuadrado es <span class="math">-1</span>. Con <span class="math">p=7</span> y <span class="math">c=2</span>, desde <span class="math">3</span>: <span class="math">3,10,108,2166,4567,38181</span>. El teorema es el caso más simple del <b>lema de Hensel</b> (<i>Hensel's lemma</i>).</p></div><div class="lab" id="06-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Los p-ádicos como límite: elige p y mira la torre Z/p, Z/p², Z/p³ y un entero p-ádico como hilo que la recorre</h3></div><p class="hint">Elige el primo y qué número buscar, o toca las casillas para armar un hilo dígito a dígito. Cada fila muestra los <span class="math">p</span> elementos que se reducen al elegido de arriba. Arranca con la raíz de <span class="math">-1</span> en <span class="math">\mathbb Z_5</span>.</p><style>
+[id="06-lab-5"] svg{width:100%;height:auto;display:block;max-width:480px;margin:auto}
+[id="06-lab-5"] .cat6e-c{cursor:pointer}
+</style>
+<div class="opciones">
+  <label>Primo p
+    <select id="cat6e-p"><option>2</option><option>3</option><option selected>5</option><option>7</option></select></label>
+  <label>Qué número buscar
+    <select id="cat6e-q">
+      <option value="m1">x + 1 = 0 (el número −1)</option>
+      <option value="tercio">3x − 1 = 0 (el número 1/3)</option>
+      <option value="raizm1" selected>x² + 1 = 0 (raíz de −1)</option>
+      <option value="raiz2">x² − 2 = 0 (raíz de 2)</option>
+      <option value="libre">hilo libre: elige cada dígito</option>
+    </select></label>
+  <label>Primer paso
+    <select id="cat6e-r"></select></label>
+</div>
+<div class="ctls"><label class="ctl">Niveles de la torre: <output id="cat6e-n-o"></output><input id="cat6e-n" type="range" min="1" max="6" step="1" value="6"></label></div>
+<div class="btns"><button type="button" id="cat6e-azar">Otra semilla (hilo al azar)</button></div>
+<svg id="cat6e-svg" role="img" aria-label="La torre de anillos Z módulo p, p al cuadrado y siguientes. Cada fila muestra los p elementos del nivel que se reducen al elegido del nivel anterior; el elegido está resaltado y unido con una línea al de arriba: esa línea de elecciones es el hilo, un entero p-ádico."></svg>
+<div class="readout texto" id="cat6e-out" aria-live="polite"></div></div><div class="prose"><h3>Q como colímite</h3><p>Para cada <span class="math">n\ge1</span> sea <span class="math">\frac1n\mathbb Z=\{a/n:a\in\mathbb Z\}\subset\mathbb Q</span>. Si <span class="math">n\mid m</span>, hay una inclusión <span class="math">\frac1n\mathbb Z\hookrightarrow\frac1m\mathbb Z</span>. El índice (los positivos con la divisibilidad) es dirigido: <span class="math">n</span> y <span class="math">m</span> tienen la cota <span class="math">nm</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat06-q"><p class="enunciado-t"><b>Proposición 6.21</b> <span class="nombre">(los racionales son un colímite)</span></p><p><span class="math">\mathbb Q=\operatorname{colim}_n\frac1n\mathbb Z</span> en la categoría <span class="math">\mathbf{Ab}</span> de grupos abelianos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-q">Proposición 6.21</a></summary><p>Sean <span class="math">\varphi_n:\frac1n\mathbb Z\to H</span> homomorfismos compatibles con las inclusiones. Se define <span class="math">\varphi(a/n)=\varphi_n(a/n)</span>. Está bien definida: si <span class="math">a/n=b/m</span>, las dos fracciones están en <span class="math">\frac1{nm}\mathbb Z</span> y por compatibilidad <span class="math">\varphi_n(a/n)=\varphi_{nm}(a/n)=\varphi_{nm}(b/m)=\varphi_m(b/m)</span>. Es un homomorfismo porque dos racionales están juntos en algún <span class="math">\frac1N\mathbb Z</span> y allí <span class="math">\varphi=\varphi_N</span>. Y es la única, porque todo racional está en algún <span class="math">\frac1n\mathbb Z</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Las mismas piezas con otras flechas dan otra cosa: con las inclusiones <span class="math">\mathbb Z/p\to\mathbb Z/p^2\to\cdots</span> (multiplicar por <span class="math">p</span>) el colímite es el <b>grupo de Prüfer</b> (<i>Prüfer group</i>) <span class="math">\mathbb Z(p^\infty)</span>; con las reducciones, el límite es <span class="math">\mathbb Z_p</span>. El <a href="https://aaramirez.github.io/mate-algebra/07-cuerpo-de-fracciones.html" target="_blank" rel="noopener">cuerpo de fracciones</a> da otra propiedad universal de <span class="math">\mathbb Q</span>.</p></div></section>
+<section><h2>Los funtores hom conservan límites; qué funtores conmutan con qué</h2><div class="enunciado enunciado-teorema" id="cat06-hom"><p class="enunciado-t"><b>Teorema 6.22</b> <span class="nombre">(Hom(A, −) conserva límites)</span></p><p>Si <span class="math">(L,\pi_j)</span> es un límite de <span class="math">D:\mathcal J\to\mathcal C</span> (localmente pequeña), entonces <span class="math">\operatorname{Hom}(A,L)</span> con las funciones <span class="math">h\mapsto\pi_j\circ h</span> es el límite de <span class="math">\operatorname{Hom}(A,D-):\mathcal J\to\mathbf{Set}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-hom">Teorema 6.22</a></summary><p>El límite en conjuntos son las familias compatibles: <span class="math">(\nu_j\in\operatorname{Hom}(A,Dj))</span> con <span class="math">Du\circ\nu_i=\nu_j</span>, que son exactamente los conos con vértice <span class="math">A</span>. Por la propiedad universal de <span class="math">L</span>, cada uno es <span class="math">(\pi_j\circ h)_j</span> para un único <span class="math">h:A\to L</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por dualidad, <span class="math">\operatorname{Hom}(-,B)</span> convierte colímites en límites: <span class="math">\operatorname{Hom}(\operatorname{colim}D,B)\cong\lim\operatorname{Hom}(D-,B)</span>. En cambio, un funtor hom <b>no</b> conserva colímites: <span class="math">\operatorname{Hom}(2,1+1)</span> tiene <span class="math">4</span> elementos y <span class="math">\operatorname{Hom}(2,1)+\operatorname{Hom}(2,1)</span> tiene <span class="math">2</span>.</p></div><div class="enunciado enunciado-observacion" id="cat06-gal-grupos"><p class="enunciado-t"><b>Observación 6.23</b> <span class="nombre">(La galería)</span></p><p><b>Los grupos pequeños</b> (entran en el <a href="03-funtores.html">cap. 3</a>). Como <span class="math">V_4=\mathbb Z/2\times\mathbb Z/2</span>, el teorema dice que <span class="math">|\operatorname{Hom}(G,V_4)|=|\operatorname{Hom}(G,\mathbb Z/2)|^2</span>: para <span class="math">G=\mathbb Z/2,\mathbb Z/3,\mathbb Z/4,\mathbb Z/6,V_4,S_3</span>, los conteos <span class="math">2,1,2,2,4,2</span> se elevan a <span class="math">4,1,4,4,16,4</span>. Y como <span class="math">\mathbb Z/6\cong\mathbb Z/2\times\mathbb Z/3</span>, <span class="math">|\operatorname{Hom}(V_4,\mathbb Z/6)|=4\cdot1=4</span>.</p></div><div class="prose"><p><b>Límites con límites.</b> Se puede calcular un límite de dos variables una variable a la vez.</p></div><div class="enunciado enunciado-proposicion" id="cat06-fubini"><p class="enunciado-t"><b>Proposición 6.24</b> <span class="nombre">(los límites conmutan entre sí)</span></p><p>Sea <span class="math">D:\mathcal I\times\mathcal J\to\mathcal C</span> y suponga que existen los límites en cada variable: <span class="math">\lim_jD(i,j)</span> para cada <span class="math">i</span> y <span class="math">\lim_iD(i,j)</span> para cada <span class="math">j</span>. Si existe uno de <span class="math">\lim_i\lim_jD(i,j)</span>, <span class="math">\lim_j\lim_iD(i,j)</span> o <span class="math">\lim_{\mathcal I\times\mathcal J}D</span>, existen los tres y son isomorfos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-fubini">Proposición 6.24</a></summary><p>Sea <span class="math">L_i=\lim_jD(i,j)</span>, un funtor de <span class="math">i</span> por la propiedad universal. Un cono sobre <span class="math">D</span> en <span class="math">\mathcal I\times\mathcal J</span> con vértice <span class="math">N</span> es, para cada <span class="math">i</span>, un cono sobre <span class="math">D(i,-)</span>, o sea una flecha <span class="math">\nu_i:N\to L_i</span>, y la compatibilidad en la variable <span class="math">i</span> dice que las <span class="math">\nu_i</span> forman un cono sobre <span class="math">i\mapsto L_i</span>. Las dos clases de conos se corresponden una a una, luego sus límites son el mismo objeto. El mismo argumento, con las variables cambiadas y los límites <span class="math">\lim_iD(i,j)</span>, da el otro orden. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p><b>Colímites con límites.</b> En general no conmutan: <span class="math">(A+B)\times(C+D)</span> tiene cuatro bloques y <span class="math">(A\times C)+(B\times D)</span> solo dos. Pero los <b>colímites dirigidos</b> sí conmutan con los límites finitos en conjuntos.</p></div><div class="enunciado enunciado-teorema" id="cat06-dirigido"><p class="enunciado-t"><b>Teorema 6.25</b> <span class="nombre">(colímites dirigidos y límites finitos en conjuntos)</span></p><p>Sea <span class="math">I</span> dirigido y <span class="math">\mathcal J</span> finita. Para diagramas <span class="math">X_i(j)</span> en <span class="math">\mathbf{Set}</span>, funtoriales en <span class="math">i\in I</span> y en <span class="math">j\in\mathcal J</span>, la flecha natural <span class="math">\operatorname{colim}_i\lim_{\mathcal J}X_i\to\lim_{\mathcal J}\operatorname{colim}_iX_i</span> es biyectiva.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat06-dirigido">Teorema 6.25</a></summary><p>En <span class="math">\operatorname{colim}_iY_i</span>, <span class="math">(i,y)\sim(i',y')</span> significa que en algún <span class="math">k\ge i,i'</span> sus imágenes coinciden; la dirección de <span class="math">I</span> da la transitividad. Por el <a class="ref" href="#cat06-finitos">Corolario 6.17</a> basta comprobarlo para el terminal, productos binarios y ecualizadores, porque la construcción del teorema de existencia es natural.</p><p><b>Terminal:</b> con todos los <span class="math">Y_i</span> de un punto, todos se identifican (<span class="math">I</span> no es vacío) y queda un punto.</p><p><b>Productos:</b> <span class="math">[i,(x,y)]\mapsto([i,x],[i,y])</span> es sobreyectiva, porque <span class="math">[i,x]</span> y <span class="math">[j,y]</span> se llevan a un <span class="math">k</span> común. Es inyectiva, porque si <span class="math">[i,x]=[j,x']</span> y <span class="math">[i,y]=[j,y']</span>, hay <span class="math">k_1</span> y <span class="math">k_2</span> donde coinciden y una cota de ambos donde coinciden las parejas.</p><p><b>Ecualizadores:</b> sea <span class="math">E_i=\operatorname{eq}(f_i,g_i)\subseteq X_i</span>. La flecha <span class="math">\operatorname{colim}E_i\to\operatorname{colim}X_i</span> es inyectiva (la igualdad en <span class="math">X_k</span> es igualdad en <span class="math">E_k</span>) y su imagen iguala <span class="math">f</span> y <span class="math">g</span>. Y si <span class="math">f[i,x]=g[i,x]</span> en el colímite, en algún <span class="math">k</span> las imágenes coinciden, así que la imagen de <span class="math">x</span> en <span class="math">X_k</span> está en <span class="math">E_k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El teorema vale igual en grupos y anillos, donde estos colímites y límites se calculan sobre los conjuntos de base. Con límites infinitos falla: si <span class="math">X_n=\{1,\dots,n\}</span>, el colímite de los productos numerables <span class="math">X_n^{\mathbb N}</span> son las sucesiones <b>acotadas</b> de naturales, mientras que <span class="math">(\operatorname{colim}X_n)^{\mathbb N}</span> son todas. Por otra parte, los <a href="08-adjunciones.html">adjuntos derechos</a>, como el olvidadizo <span class="math">U:\mathbf{Grp}\to\mathbf{Set}</span>, conservan todos los límites, y <span class="math">\operatorname{Hom}(A,-)</span> es la base del <a href="07-lema-de-yoneda.html">lema de Yoneda</a>.</p></div><figure class="fig fig-comparacion" id="06-diagrama-10"><div class="lienzo"><svg viewBox="0 0 400 430" role="img" aria-label="Tabla de qué conmuta con qué. Sí: límites con límites; colímites con colímites; en conjuntos, colímites dirigidos con límites finitos; Hom(A, −) con límites; Hom(−, B) convierte colímites en límites. No en general: coproducto con producto; Hom(A, −) con coproductos; colímites dirigidos con productos infinitos.">
+<defs></defs>
+<text x="200.0" y="14.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;font-weight:700;">Qué conmuta con qué</text>
+<rect x="4.0" y="30.0" width="392.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="24.0" y="52.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">sí</text>
+<text x="46.0" y="43.0" class="t t-s" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">límites con límites</text>
+<text x="46.0" y="62.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">si existen en cada variable</text>
+<rect x="4.0" y="79.0" width="392.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="24.0" y="101.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">sí</text>
+<text x="46.0" y="92.0" class="t t-s" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">colímites con colímites</text>
+<text x="46.0" y="111.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">si existen en cada variable</text>
+<rect x="4.0" y="128.0" width="392.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="24.0" y="150.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">sí</text>
+<text x="46.0" y="141.0" class="t t-s" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">colímites dirigidos con límites finitos</text>
+<text x="46.0" y="160.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">en conjuntos, grupos, anillos</text>
+<rect x="4.0" y="177.0" width="392.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="24.0" y="199.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">sí</text>
+<text x="46.0" y="190.0" class="t t-s" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">Hom(A, −) con límites</text>
+<text x="46.0" y="209.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">en categorías localmente pequeñas</text>
+<rect x="4.0" y="226.0" width="392.0" height="44.0" rx="8" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1"/>
+<text x="24.0" y="248.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--good);font-weight:700;">sí</text>
+<text x="46.0" y="239.0" class="t t-s" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">Hom(−, B): colímites en límites</text>
+<text x="46.0" y="258.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">el dual</text>
+<rect x="4.0" y="275.0" width="392.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="24.0" y="297.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--warm);font-weight:700;">no</text>
+<text x="46.0" y="288.0" class="t t-s" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">coproducto con producto</text>
+<text x="46.0" y="307.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">(A + B) × (C + D): 4 bloques, no 2</text>
+<rect x="4.0" y="324.0" width="392.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="24.0" y="346.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--warm);font-weight:700;">no</text>
+<text x="46.0" y="337.0" class="t t-s" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">Hom(A, −) con coproductos</text>
+<text x="46.0" y="356.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">4 flechas 2 → 1 + 1, contra 1 + 1 = 2</text>
+<rect x="4.0" y="373.0" width="392.0" height="44.0" rx="8" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1"/>
+<text x="24.0" y="395.0" class="t t-b" text-anchor="middle" dominant-baseline="central" style="font-size:15px;fill:var(--warm);font-weight:700;">no</text>
+<text x="46.0" y="386.0" class="t t-s" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">colímite dirigido con producto infinito</text>
+<text x="46.0" y="405.0" class="t t-s t-m" text-anchor="start" dominant-baseline="central" style="font-size:13.5px;">sucesiones acotadas ≠ todas</text>
+</svg></div><figcaption><b>Qué conmuta con qué.</b> En verde lo que siempre conmuta; en naranja los contraejemplos.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Las construcciones que ya se usan.</b> El <code>JOIN</code> por igualdad de una base de datos relacional es un producto fibrado, con dos matices: SQL trabaja con <b>multiconjuntos</b> (<i>multisets</i>, con filas repetidas) y una clave <code>NULL</code> no iguala a ninguna, ni a otra <code>NULL</code>. <b>CQL</b> (<i>Categorical Query Language</i>, lenguaje de consultas categórico) migra e integra datos entre esquemas tratando la base de datos entera (una instancia) como un funtor, en el que cada tabla es la imagen de un objeto del esquema. Catlab.jl, de AlgebraicJulia, calcula productos fibrados y sumas amalgamadas de conjuntos finitos y de grafos, y con ellas reescribe redes. Y el pegado de complejos celulares, que es una suma amalgamada, es como se construyen en <a href="12-topologia-algebraica.html">topología algebraica</a> los espacios cuyos grupos se calculan con van Kampen.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cat06-ejr-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Sean <span class="math">f:\{1,2,3\}\to\{x,y\}</span> con <span class="math">f(1)=f(2)=x</span>, <span class="math">f(3)=y</span>, y <span class="math">g:\{x,y\}\to\{x,y\}</span> la identidad. Calcula el producto fibrado. ¿Qué es <span class="math">p</span>?</p></div><details class="pista"><summary>Pista</summary><p>Para cada <span class="math">x\in\{1,2,3\}</span>, cuenta los <span class="math">y</span> con <span class="math">g(y)=f(x)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los pares son <span class="math">(1,x),(2,x),(3,y)</span>: tres. Como <span class="math">g</span> es la identidad, <span class="math">p</span> es una biyección, con inversa <span class="math">a\mapsto(a,f(a))</span>: el producto fibrado de una flecha con una identidad es el dominio.</p></details><div class="ejercicio" id="cat06-ejr-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En <span class="math">\operatorname{Div}(12)</span>, calcula el producto fibrado de <span class="math">4\to12\leftarrow 6</span> y la suma amalgamada de <span class="math">4\leftarrow 2\to 6</span>. ¿Qué es el ecualizador de dos flechas paralelas?</p></div><details class="pista"><summary>Pista</summary><p>En un orden, el límite es un ínfimo y entre dos objetos hay a lo sumo una flecha.</p></details><details class="solucion"><summary>Solución</summary><p>El fibrado es <span class="math">\operatorname{mcd}(4,6)=2</span> y el pegado es <span class="math">\operatorname{mcm}(4,6)=12</span>. Dos flechas paralelas en un orden son iguales, así que su ecualizador es la identidad del dominio.</p></details><div class="ejercicio" id="cat06-ejr-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que una flecha <span class="math">m:X\to Y</span> es mono si y solo si el cuadrado con <span class="math">p=q=\operatorname{id}_X</span> y los dos lados inferiores iguales a <span class="math">m</span> es un producto fibrado.</p></div><details class="pista"><summary>Pista</summary><p>Un cono sobre <span class="math">X\xrightarrow{m}Y\xleftarrow{m}X</span> es un par <span class="math">a,b</span> con <span class="math">m\circ a=m\circ b</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El cuadrado es fibrado si y solo si todo par <span class="math">a,b:N\to X</span> con <span class="math">m\circ a=m\circ b</span> se escribe <span class="math">a=\operatorname{id}\circ h</span> y <span class="math">b=\operatorname{id}\circ h</span> con un único <span class="math">h</span>, es decir <span class="math">a=b=h</span>. Eso equivale a que <span class="math">m\circ a=m\circ b</span> implique <span class="math">a=b</span>, o sea a que <span class="math">m</span> sea mono.</p></details><div class="ejercicio" id="cat06-ejr-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un ecualizador que además es epi es un isomorfismo. Demuéstralo.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">e</span> es epi y <span class="math">f\circ e=g\circ e</span>, ¿qué relación hay entre <span class="math">f</span> y <span class="math">g</span>?</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">e</span> es epi y <span class="math">f\circ e=g\circ e</span>, luego <span class="math">f=g</span>. Entonces <span class="math">\operatorname{id}_X</span> también cumple <span class="math">f\circ\operatorname{id}=g\circ\operatorname{id}</span> y factoriza: <span class="math">\operatorname{id}_X=e\circ\bar h</span>. Así <span class="math">e</span> es una retracción y, por ser mono, <span class="math">e\circ\bar h\circ e=e</span> da <span class="math">\bar h\circ e=\operatorname{id}_E</span>. Es un isomorfismo.</p></details><div class="ejercicio" id="cat06-ejr-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathbf{Grp}</span>, calcula el coecualizador de <span class="math">f,g:\mathbb Z/3\to S_3</span> con <span class="math">f</span> la inclusión de <span class="math">A_3</span> y <span class="math">g</span> el homomorfismo trivial. ¿Y si <span class="math">f:\mathbb Z/2\to S_3</span> manda el generador a una transposición y <span class="math">g:\mathbb Z/2\to S_3</span> es trivial?</p></div><details class="pista"><summary>Pista</summary><p>El coecualizador con <span class="math">g</span> trivial es el cociente por el normal generado por la imagen de <span class="math">f</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A_3</span> es normal en <span class="math">S_3</span>, así que el cociente es <span class="math">S_3/A_3\cong\mathbb Z/2</span>. Para una transposición, sus conjugadas generan todo <span class="math">S_3</span>, así que el normal generado es <span class="math">S_3</span> y el cociente es el grupo trivial.</p></details><div class="ejercicio" id="cat06-ejr-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula a mano los tres primeros términos del hilo de <span class="math">\sqrt2</span> en <span class="math">\mathbb Z_7</span> que empieza en <span class="math">3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Con <span class="math">x_k^2=2+m\,7^k</span>, resuelve <span class="math">m+2x_kt\equiv0\pmod 7</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x_1=3</span>: <span class="math">9=2+1\cdot7</span>, <span class="math">1+6t\equiv0</span> da <span class="math">t=1</span> y <span class="math">x_2=3+7=10</span>. <span class="math">100=2+2\cdot49</span>, <span class="math">2+20t\equiv0</span>, o sea <span class="math">2+6t\equiv0</span>, da <span class="math">t=2</span> y <span class="math">x_3=10+2\cdot49=108</span>.</p></details><div class="ejercicio" id="cat06-ejr-7"><p class="enunciado-t"><b>Ejercicio 6.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que el colímite de un diagrama <span class="math">D:\mathcal J\to\mathbf{Set}</span> es <span class="math">\bigsqcup_jDj</span> cocientado por la menor equivalencia con <span class="math">(i,x)\sim(j,Du\,x)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Es el dual del teorema de existencia: coecualizador de dos flechas entre coproductos.</p></details><details class="solucion"><summary>Solución</summary><p>Un cocono con vértice <span class="math">N</span> es una función <span class="math">\kappa</span> sobre <span class="math">\bigsqcup Dj</span> con <span class="math">\kappa(j,Du\,x)=\kappa(i,x)</span>, es decir, constante en las parejas generadoras y por tanto en las clases de la menor equivalencia. Entonces factoriza de forma única por el cociente, que además es él mismo un cocono con <span class="math">\iota_j(x)=[j,x]</span>.</p></details><div class="ejercicio" id="cat06-ejr-8"><p class="enunciado-t"><b>Ejercicio 6.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">X</span> un conjunto con acción de <span class="math">G</span>. Explica por qué <span class="math">\operatorname{Hom}(\operatorname{colim}X,B)\cong\lim\operatorname{Hom}(X,B)</span> dice que las funciones <span class="math">X/G\to B</span> son las funciones <span class="math">X\to B</span> invariantes.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\operatorname{Hom}(X,B)</span> es un funtor de <span class="math">\mathbf BG^{op}</span>: sus puntos fijos son las funciones <span class="math">h</span> con <span class="math">h(g\cdot x)=h(x)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El colímite de <span class="math">X</span> es <span class="math">X/G</span> (conjunto de órbitas). El funtor <span class="math">\operatorname{Hom}(X,B)</span> lleva la acción <span class="math">h\mapsto h\circ g</span>, y su límite son sus puntos fijos, las <span class="math">h</span> invariantes. La igualdad del teorema es la biyección entre funciones sobre las órbitas y funciones invariantes.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme a prueba con límites</h3></div><div class="code-copia"><pre><code>Dame un diagrama finito de conjuntos (forma, conjuntos y funciones). Yo calcularé su límite como familias compatibles y su colímite como clases. Corrige cada paso y, cuando me equivoque, dime qué flecha no respeta mi familia sin darme la respuesta completa.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración universal</h3></div><div class="code-copia"><pre><code>Te voy a pasar una demostración de que cierto objeto es un producto fibrado o una suma amalgamada. Comprueba que construí las patas, que conmutan, que la flecha única existe, y que demostré la unicidad. Señala el primer hueco sin completarlo.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un límite es el cono universal y un colímite es el cocono universal; cambiando la forma se obtienen ecualizadores, productos fibrados, coproductos, hilos <span class="math">p</span>-ádicos y <span class="math">\mathbb Q</span>. Con productos y ecualizadores están todos los límites, y con sus duales, todos los colímites. <b>Todo lo que se construye «con lo que es compatible» es un límite y todo lo que se construye «pegando» es un colímite.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué condición cumple un cono sobre un diagrama?</summary><p>Para cada <span class="math">u:i\to j</span>, <span class="math">Du\circ\nu_i=\nu_j</span>.</p></details><details><summary>¿Qué es en conjuntos el producto fibrado de <span class="math">f:X\to Z</span> y <span class="math">g:Y\to Z</span>?</summary><p>Los pares <span class="math">(x,y)</span> con <span class="math">f(x)=g(y)</span>.</p></details><details><summary>¿Qué se necesita para tener todos los límites pequeños?</summary><p>Productos pequeños y ecualizadores.</p></details><details><summary>¿Cuál es el colímite de dos flechas que llegan a un mismo objeto <span class="math">Z</span>?</summary><p><span class="math">Z</span>, que es terminal en la forma.</p></details><details><summary>¿«Límite dirigido» es un límite o un colímite?</summary><p>Suele ser un colímite; el límite es el «inverso».</p></details><details><summary>¿Por qué <span class="math">\operatorname{Hom}(A,-)</span> conserva límites?</summary><p>Porque una familia compatible de flechas <span class="math">A\to Dj</span> es un cono con vértice <span class="math">A</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una categoría filtrante y por qué generaliza a un conjunto dirigido?<small>Pista: busca «filtered category definition».</small></li><li>¿Qué es un límite homotópico y por qué repara que el pegado no respete deformaciones?<small>Pista: busca «homotopy pushout».</small></li><li>¿Cómo se define el anillo de enteros profinitos <span class="math">\hat{\mathbb Z}</span> y qué relación tiene con los <span class="math">\mathbb Z_p</span>?<small>Pista: busca «profinite integers product of p-adic».</small></li><li>¿Qué devuelve un <code>LEFT JOIN</code> y por qué no es un producto fibrado?<small>Pista: busca «outer join relational algebra».</small></li><li>¿Qué es un límite ponderado y para qué hace falta en categorías enriquecidas?<small>Pista: busca «weighted limit enriched category».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Limit_%28category_theory%29" target="_blank" rel="noopener">Limit (category theory) <small>conos, límites y colímites con ejemplos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Pullback_%28category_theory%29" target="_blank" rel="noopener">Pullback <small>el producto fibrado y el lema de pegado, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Pushout_%28category_theory%29" target="_blank" rel="noopener">Pushout <small>la suma amalgamada en conjuntos, grupos y espacios, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/P-adic_number" target="_blank" rel="noopener">p-adic number <small>la construcción y las propiedades de los números p-ádicos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Hensel%27s_lemma" target="_blank" rel="noopener">Hensel's lemma <small>levantar raíces de módulo p a módulo p elevado a k, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/commutativity+of+limits+and+colimits" target="_blank" rel="noopener">Commutativity of limits and colimits <small>cuándo conmutan, en el nLab, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1612.09375" target="_blank" rel="noopener">Basic Category Theory, de Tom Leinster <small>libro completo de acceso libre; el capítulo 5 trata los límites, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Limits/Constructions/LimitsOfProductsAndEqualizers.html" target="_blank" rel="noopener">Límites a partir de productos y ecualizadores en mathlib <small>el teorema de este capítulo formalizado en Lean, en inglés</small></a><a class="vid" href="https://categoricaldata.net/" target="_blank" rel="noopener">CQL <small>consultas y migración de datos basadas en teoría de categorías, en inglés</small></a><a class="vid" href="https://algebraicjulia.github.io/Catlab.jl/stable/" target="_blank" rel="noopener">Catlab.jl <small>categorías aplicadas en Julia, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok}=window.Lab;
+  /*NUCLEO*/
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  // coecualizador de f,g: {1..m} → {1..n}: clases de la menor equivalencia con f(x) ~ g(x)
+  function coeq(n,f,g){
+    const p=Array.from({length:n+1},(_,i)=>i);
+    const r=x=>{while(p[x]!==x)x=p[x];return x;};
+    f.forEach((v,i)=>{p[r(v)]=r(g[i]);});
+    const d=new Map();for(let y=1;y<=n;y++){const k=r(y);if(!d.has(k))d.set(k,[]);d.get(k).push(y);}
+    return [...d.values()];
+  }
+  // h: lista de 0/1 sobre Y; devuelve los x con h(f x) ≠ h(g x)
+  const fallos=(h,f,g)=>f.map((v,i)=>h[v-1]!==h[g[i]-1]?i+1:0).filter(Boolean);
+  /*FIN*/
+  const M=3,N=5,F0=[1,2,4],G0=[2,3,5],H0=[0,0,0,1,1];
+  let f=F0.slice(),g=G0.slice(),h=H0.slice(),sem=2026,rng=mulberry32(sem);
+  const NS='http://www.w3.org/2000/svg',svg=$('#cat6a-svg');
+  const el=(n,at,p)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);(p||svg).appendChild(e);return e;};
+  const tx=(t,x,y,c,s,p)=>{const e=el('text',{x,y,'text-anchor':'middle','dominant-baseline':'central'},p);e.style.cssText=`font:700 ${s||16}px var(--f-body);fill:var(${c||'--ink'});pointer-events:none`;e.textContent=t;return e;};
+  const COL=['--accent','--good','--warm','--muted','--ink'],LET='KLMNP';
+  const fs=$('#cat6a-fs');
+  [['f',0],['g',1]].forEach(([nom,k])=>{for(let x=0;x<M;x++){const l=document.createElement('label');l.textContent=nom+'('+(x+1)+') =';const s=document.createElement('select');s.id='cat6a-'+nom+x;for(let y=1;y<=N;y++){const o=document.createElement('option');o.value=y;o.textContent=y;s.appendChild(o);}l.appendChild(s);fs.appendChild(l);
+    s.addEventListener('change',()=>{(k?g:f)[x]=+s.value;dibujar();});}});
+  function sync(){for(let x=0;x<M;x++){$('#cat6a-f'+x).value=f[x];$('#cat6a-g'+x).value=g[x];}}
+  const xy=y=>[166,48+(y-1)*63],xx=x=>[34,80+(x-1)*94];
+  function flecha(a,b,c,dash,off){
+    const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),nx=dy/L*off,ny=-dx/L*off;
+    const m=[(a[0]+b[0])/2+nx,(a[1]+b[1])/2+ny];
+    const u=[m[0]-a[0],m[1]-a[1]],lu=Math.hypot(...u),v=[b[0]-m[0],b[1]-m[1]],lv=Math.hypot(...v);
+    el('path',{d:`M${a[0]+u[0]/lu*17},${a[1]+u[1]/lu*17} Q${m} ${b[0]-v[0]/lv*20},${b[1]-v[1]/lv*20}`,'marker-end':`url(#cat6a-m${c.slice(2)})`,style:`fill:none;stroke:var(${c});stroke-width:2${dash?';stroke-dasharray:6 4':''}`});
+  }
+  function dibujar(){
+    sync();svg.textContent='';
+    const defs=el('defs',{});
+    ['--accent','--ink','--muted'].forEach(c=>{const m=el('marker',{id:'cat6a-m'+c.slice(2),viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:10,markerHeight:10,markerUnits:'userSpaceOnUse',orient:'auto'},defs);el('path',{d:'M0 0L10 5L0 10z',style:`fill:var(${c})`},m);});
+    const clases=coeq(N,f,g),cl=[];clases.forEach((c,i)=>c.forEach(y=>cl[y]=i));
+    tx('X',34,14);tx('Y',166,12);tx('Q = Y/∼',298,14);
+    for(let x=1;x<=M;x++){flecha(xx(x),xy(f[x-1]),'--accent',false,14);flecha(xx(x),xy(g[x-1]),'--ink',true,-14);}
+    const qy=i=>174+(i-(clases.length-1)/2)*58;
+    for(let y=1;y<=N;y++)flecha([214,xy(y)[1]+4],[298,qy(cl[y])],'--muted',false,0);
+    for(let x=1;x<=M;x++){const [a,b]=xx(x);el('circle',{cx:a,cy:b,r:16,style:'fill:var(--card);stroke:var(--line);stroke-width:2'});tx(x,a,b);}
+    for(let y=1;y<=N;y++){const [a,b]=xy(y),c=COL[cl[y]];
+      const gr=el('g',{class:'cat6a-y',tabindex:0,role:'button','aria-label':'elemento '+y+' de Y, h vale '+h[y-1]});
+      el('circle',{cx:a,cy:b,r:19,style:`fill:var(--card);stroke:var(${c});stroke-width:4`},gr);tx(y,a,b,c,16,gr);
+      el('rect',{x:a+18,y:b-30,width:40,height:20,rx:4,style:'fill:var(--paper);stroke:var(--line)'},gr);tx('h='+h[y-1],a+38,b-20,'--ink',14,gr);
+      const cambia=()=>{h[y-1]^=1;dibujar();svg.querySelectorAll('.cat6a-y')[y-1].focus();};
+      gr.addEventListener('click',cambia);gr.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();cambia();}});}
+    clases.forEach((c,i)=>{el('circle',{cx:298,cy:qy(i),r:19,style:`fill:var(--card);stroke:var(${COL[i]});stroke-width:4`});tx(LET[i],298,qy(i),COL[i],16);});
+    const mal=fallos(h,f,g);
+    let s=`<span class="big">${clases.length} ${clases.length===1?'clase':'clases'}: ${clases.map((c,i)=>LET[i]+' = {'+c.join(', ')+'}').join(' · ')}</span>`;
+    s+=`<span>Cada x obliga a f(x) ∼ g(x): ${f.map((v,i)=>v+' ∼ '+g[i]).join(', ')}. El resto sale por transitividad.</span>`;
+    if(mal.length)s+=`<span class="warn">h∘f ≠ h∘g en x = ${mal.join(', ')}: h distingue dos elementos de una misma clase y no pasa por Q.</span>`;
+    else s+=`<span class="ok">h∘f = h∘g: hay una única h̄: Q → {0, 1} con h = h̄∘q, con h̄ = ${clases.map((c,i)=>LET[i]+' ↦ '+h[c[0]-1]).join(', ')}.</span>`;
+    s+=`<span>Funciones h: Y → {0, 1} que igualan f y g: 2<sup>${clases.length}</sup> = ${Math.pow(2,clases.length)} de ${Math.pow(2,N)}.</span>`;
+    $('#cat6a-out').innerHTML=s;
+  }
+  $('#cat6a-gal').addEventListener('click',()=>{f=F0.slice();g=G0.slice();h=H0.slice();dibujar();});
+  $('#cat6a-azar').addEventListener('click',()=>{sem++;rng=mulberry32(sem);const r=()=>1+Math.floor(rng()*N);f=f.map(r);g=g.map(r);h=h.map(()=>Math.floor(rng()*2));dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const NS='http://www.w3.org/2000/svg',svg=$('#cat6b-svg');
+  const el=(n,at)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);svg.appendChild(e);return e;};
+  const tx=(t,x,y,c)=>{const e=el('text',{x,y,'text-anchor':'middle'});e.style.cssText=`font:700 15px var(--f-body);fill:var(${c||'--ink'});paint-order:stroke;stroke:var(--card);stroke-width:4px`;e.textContent=t;};
+  const linea=(pts,c,w,dash)=>el('path',{d:'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'),style:`fill:none;stroke:var(${c});stroke-width:${w};stroke-linejoin:round;stroke-linecap:round${dash?';stroke-dasharray:4 5':''}`});
+  const punto=(p,c,r)=>el('circle',{cx:p[0].toFixed(1),cy:p[1].toFixed(1),r:r||6,style:`fill:var(${c})`});
+  /*NUCLEO*/
+  // χ de cada pieza: intervalo 1, punto 1, dos puntos 2, circunferencia 0, disco 1
+  const CASOS={
+    circulo:{A:'intervalo',B:'intervalo',C:'dos puntos',chi:[1,1,2],res:'una circunferencia S¹'},
+    intervalo:{A:'intervalo',B:'intervalo',C:'un punto',chi:[1,1,1],res:'un intervalo más largo'},
+    lazo:{A:'intervalo',B:'punto',C:'dos puntos',chi:[1,1,2],res:'una circunferencia S¹'},
+    esfera:{A:'disco',B:'disco',C:'circunferencia S¹',chi:[1,1,0],res:'una esfera S²'},
+    borde:{A:'disco',B:'punto',C:'circunferencia S¹',chi:[1,1,0],res:'una esfera S²'}};
+  const chiPegado=k=>{const [a,b,c]=CASOS[k].chi;return a+b-c;};
+  const mez=(p,q,t)=>[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];
+  // posiciones de A(s) y B(s), s en [0,1], separadas (t=0) y pegadas (t=1)
+  function curvas(k,t){
+    const N=60,S=Array.from({length:N+1},(_,i)=>i/N);
+    if(k==='circulo')return {A:S.map(s=>mez([100+280*s,70],[240-100*Math.cos(Math.PI*s),160-100*Math.sin(Math.PI*s)],t)),
+      B:S.map(s=>mez([100+280*s,250],[240-100*Math.cos(Math.PI*s),160+100*Math.sin(Math.PI*s)],t))};
+    if(k==='intervalo')return {A:S.map(s=>mez([70+160*s,90],[80+160*s,160],t)),B:S.map(s=>mez([250+160*s,230],[240+160*s,160],t))};
+    return {A:S.map(s=>mez([90+300*s,80],[240-100*Math.sin(2*Math.PI*s),170-100*Math.cos(2*Math.PI*s)],t)),
+      B:S.map(()=>mez([240,260],[240,70],t))};
+  }
+  /*FIN*/
+  const R=105,K=0.32;
+  // anillo de radio r (0 a 1) del disco; hemi = 1 arriba, −1 abajo
+  function anillo(hemi,r,t,caso){
+    return Array.from({length:49},(_,i)=>{const a=i/48*2*Math.PI;
+      const plano=[240+R*r*Math.cos(a),(hemi>0?75:245)+R*K*r*Math.sin(a)];
+      const fi=(caso==='borde'?Math.PI:Math.PI/2)*r;
+      const bola=[240+R*Math.sin(fi)*Math.cos(a),160-hemi*R*Math.cos(fi)+R*K*Math.sin(fi)*Math.sin(a)];
+      return mez(plano,bola,t);});
+  }
+  function dibujar(){
+    const k=$('#cat6b-caso').value,t=+$('#cat6b-t').value/100,c=CASOS[k];
+    $('#cat6b-t-o').textContent=Math.round(t*100)+' %';
+    svg.textContent='';
+    if(k==='esfera'||k==='borde'){
+      const hs=k==='esfera'?[[1,'--accent','A'],[-1,'--good','B']]:[[1,'--accent','A']];
+      hs.forEach(([h,col,nom])=>{
+        for(let j=1;j<=5;j++)linea(anillo(h,j/6,t,k),col,1.2);
+        const borde=anillo(h,1,t,k);
+        for(let m=0;m<8;m++)linea(Array.from({length:13},(_,i)=>anillo(h,i/12,t,k)[m*6]),col,0.9);
+        linea(borde,'--warm',3.5);
+        tx(nom,k==='borde'?90:110,h>0?70:260,col);
+      });
+      if(k==='esfera'){for(let m=0;m<8;m++){const a=anillo(1,1,t,k)[m*6],b=anillo(-1,1,t,k)[m*6];if(t<0.98)linea([a,b],'--warm',1,true);}}
+      else{const p=mez([240,270],[240,160+R],t);for(let m=0;m<8;m++){const a=anillo(1,1,t,k)[m*6];if(t<0.98)linea([a,p],'--warm',1,true);}punto(p,'--good',7);tx('B',270,Math.min(p[1]+18,300),'--good');}
+    }else{
+      const {A,B}=curvas(k,t),n=A.length-1;
+      linea(A,'--accent',5);if(k!=='lazo')linea(B,'--good',5);
+      const pares=k==='circulo'?[[A[0],B[0]],[A[n],B[n]]]:k==='intervalo'?[[A[n],B[0]]]:[[A[0],B[0]],[A[n],B[0]]];
+      pares.forEach(([a,b])=>{if(t<0.98)linea([a,b],'--warm',1.5,true);});
+      pares.forEach(([a,b])=>{punto(a,'--warm');punto(b,'--warm');});
+      if(k==='lazo'&&t<0.9)punto(B[0],'--good',8);
+      tx('A',A[n>>1][0],A[n>>1][1]-14,'--accent');tx('B',k==='lazo'?B[0][0]+22:B[n>>1][0],k==='lazo'?B[0][1]+5:B[n>>1][1]+26,'--good');
+    }
+    tx(t<1?'A ⊔ B, con C dos veces':'suma amalgamada de A y B sobre C',240,312,'--muted');
+    const [a,b,cc]=c.chi;
+    let s=`<span>A = ${c.A}, B = ${c.B}, C = ${c.C}.</span>`;
+    s+=`<span class="big">Suma amalgamada: ${c.res}</span>`;
+    s+=`<span>Una función continua que sale de la suma es un par u: A → Z, v: B → Z que coinciden sobre C.</span>`;
+    s+=`<span>Característica de Euler: χ(A) + χ(B) − χ(C) = ${a} + ${b} − ${cc} = <b>${chiPegado(k)}</b>.</span>`;
+    $('#cat6b-out').innerHTML=s;
+  }
+  let raf=0;
+  $('#cat6b-anim').addEventListener('click',()=>{cancelAnimationFrame(raf);const r=$('#cat6b-t');
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){r.value=100;dibujar();return;}
+    let t0=null;const paso=ts=>{if(t0===null)t0=ts;const v=Math.min(100,(ts-t0)/22);r.value=v;dibujar();if(v<100)raf=requestAnimationFrame(paso);};raf=requestAnimationFrame(paso);});
+  $('#cat6b-t').addEventListener('input',()=>{cancelAnimationFrame(raf);dibujar();});
+  $('#cat6b-caso').addEventListener('change',()=>{cancelAnimationFrame(raf);$('#cat6b-t').value=0;dibujar();});
+  dibujar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+// Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  /*NUCLEO*/
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  // objs: ids; n[id]: tamaño; fl: [{a,b,m:[índices]}]. Límite: familias compatibles
+  function limite(objs,n,fl){
+    let fam=[{}];
+    objs.forEach(o=>{fam=fam.flatMap(x=>Array.from({length:n[o]},(_,i)=>Object.assign({},x,{[o]:i})));});
+    return fam.filter(x=>fl.every(u=>u.m[x[u.a]]===x[u.b]));
+  }
+  function colimite(objs,n,fl){
+    const p={};objs.forEach(o=>{for(let i=0;i<n[o];i++)p[o+':'+i]=o+':'+i;});
+    const r=k=>{while(p[k]!==k)k=p[k];return k;};
+    fl.forEach(u=>{for(let i=0;i<n[u.a];i++)p[r(u.a+':'+i)]=r(u.b+':'+u.m[i]);});
+    const d={};for(const k in p){const c=r(k);(d[c]=d[c]||[]).push(k);}
+    return Object.values(d);
+  }
+  /*FIN*/
+  const NOMBRES={X:['1','2','3','4'],Y:['a','b','c','d'],Z:['0','1','2','3']};
+  const FORMAS={
+    discreto:{objs:['X','Y'],n:{X:3,Y:2},fl:[]},
+    paralelas:{objs:['X','Y'],n:{X:3,Y:4},fl:[['f','X','Y',[0,1,3]],['g','X','Y',[0,2,3]]]},
+    cospan:{objs:['X','Y','Z'],n:{X:4,Y:3,Z:2},fl:[['f','X','Z',[1,0,1,0]],['g','Y','Z',[0,1,1]]]},
+    span:{objs:['X','Y','Z'],n:{X:3,Y:3,Z:2},fl:[['f','Z','X',[0,1]],['g','Z','Y',[0,1]]]},
+    cadena:{objs:['X','Y','Z'],n:{X:4,Y:3,Z:2},fl:[['f','X','Y',[0,0,1,2]],['g','Y','Z',[0,1,1]]]},
+    lazo:{objs:['X'],n:{X:4},fl:[['f','X','X',[0,2,1,0]]]}};
+  const POS={discreto:{X:[70,155],Y:[230,155]},paralelas:{X:[60,155],Y:[240,155]},cospan:{X:[40,85],Y:[260,85],Z:[150,195]},
+    span:{Z:[150,115],X:[40,225],Y:[260,225]},cadena:{X:[40,155],Y:[150,155],Z:[260,155]},lazo:{X:[150,160]}};
+  let k,n,fl,pos,sem=2026;
+  const D=diagramaCat($('#cat6c-svg'),{pre:'cat6c',w:300,h:310,radio:24,onMover:(id,x,y)=>{pos[id]=[x,y];ubicar();}});
+  function cargar(){
+    k=$('#cat6c-forma').value;const F=FORMAS[k];n=Object.assign({},F.n);
+    fl=F.fl.map(([nom,a,b,m])=>({nom,a,b,m:m.slice()}));
+    pos={};for(const o in POS[k])pos[o]=POS[k][o].slice();
+    pos.L=[150,28];pos.C=[150,282];
+    editor();dibujar();
+  }
+  function ubicar(){D.objetos.forEach(o=>{pos[o.id]=[o.x,o.y];});}
+  function dibujar(){
+    const objs=FORMAS[k].objs;
+    D.objetos=objs.map(o=>({id:o,x:pos[o][0],y:pos[o][1],t:o+' ('+n[o]+')'}));
+    D.objetos.push({id:'L',x:pos.L[0],y:pos.L[1],t:'lím',color:'--good'},{id:'C',x:pos.C[0],y:pos.C[1],t:'colím',color:'--accent'});
+    const par=k==='paralelas';
+    D.flechas=fl.map((u,i)=>({id:u.nom,a:u.a,b:u.b,t:u.nom,curva:par?(i?-34:34):0,lado:-90}));
+    objs.forEach(o=>{D.flechas.push({id:'L'+o,a:'L',b:o,color:'--good',guion:true,grosor:1.5});D.flechas.push({id:o+'C',a:o,b:'C',color:'--accent',guion:true,grosor:1.5});});
+    D.dibujar();leer();
+  }
+  const nom=(o,i)=>NOMBRES[o][i];
+  function leer(){
+    const objs=FORMAS[k].objs,L=limite(objs,n,fl),C=colimite(objs,n,fl);
+    const fam=x=>'('+objs.map(o=>nom(o,x[o])).join(', ')+')';
+    let s=`<span class="big">lím: ${L.length} ${L.length===1?'elemento':'elementos'} · colím: ${C.length} ${C.length===1?'elemento':'elementos'}</span>`;
+    s+=`<span class="ok">Límite, familias compatibles (${objs.join(', ')}): ${L.length?L.slice(0,20).map(fam).join(' ')+(L.length>20?' …':''):'ninguna: el límite es vacío'}</span>`;
+    s+=`<span>Colímite, clases de la unión disjunta: ${C.map(c=>'{'+c.map(e=>{const [o,i]=e.split(':');return o+':'+nom(o,+i);}).join(', ')+'}').join(' ')}</span>`;
+    const total=objs.reduce((a,o)=>a*n[o],1),suma=objs.reduce((a,o)=>a+n[o],0);
+    s+=`<span>El producto de todos los objetos tiene ${total} familias; la unión disjunta, ${suma} elementos.</span>`;
+    $('#cat6c-out').innerHTML=s;
+  }
+  function sel(valor,opciones,etiqueta,alCambiar){
+    const l=document.createElement('label');l.textContent=etiqueta;const s=document.createElement('select');
+    opciones.forEach((t,i)=>{const o=document.createElement('option');o.value=i;o.textContent=t;s.appendChild(o);});
+    s.value=valor;s.setAttribute('aria-label',etiqueta);s.addEventListener('change',()=>alCambiar(+s.value));l.appendChild(s);return l;
+  }
+  function editor(){
+    const cont=$('#cat6c-ed');cont.textContent='';
+    const caja=t=>{const f=document.createElement('fieldset'),g=document.createElement('legend');g.textContent=t;f.appendChild(g);cont.appendChild(f);return f;};
+    const tam=caja('Tamaño de cada conjunto');
+    FORMAS[k].objs.forEach(o=>tam.appendChild(sel(n[o]-1,['1','2','3','4'],'elementos de '+o,i=>{n[o]=i+1;
+      fl.forEach(u=>{u.m=Array.from({length:n[u.a]},(_,j)=>Math.min(u.m[j]||0,n[u.b]-1));});editor();dibujar();})));
+    fl.forEach(u=>{const c=caja(u.nom+': '+u.a+' → '+u.b);for(let j=0;j<n[u.a];j++)c.appendChild(sel(u.m[j],NOMBRES[u.b].slice(0,n[u.b]),u.nom+'('+nom(u.a,j)+') =',v=>{u.m[j]=v;dibujar();}));});
+  }
+  $('#cat6c-forma').addEventListener('change',cargar);
+  $('#cat6c-gal').addEventListener('click',cargar);
+  $('#cat6c-azar').addEventListener('click',()=>{sem++;const r=mulberry32(sem);fl.forEach(u=>{u.m=Array.from({length:n[u.a]},()=>Math.floor(r()*n[u.b]));});editor();dibujar();});
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+// Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  /*NUCLEO*/
+  const DIAGRAMAS={
+    cospan:{objs:['X','Y','Z'],el:{X:['1','2','3','4'],Y:['a','b','c'],Z:['0','1']},fl:[{n:'f',a:'X',b:'Z',m:['1','0','1','0']},{n:'g',a:'Y',b:'Z',m:['0','1','1']}],pos:{X:[45,60],Y:[255,60],Z:[150,175]}},
+    par:{objs:['X','Y'],el:{X:['1','2','3'],Y:['1','2','3','4','5']},fl:[{n:'f',a:'X',b:'Y',m:['1','2','4']},{n:'g',a:'X',b:'Y',m:['1','3','4']}],pos:{X:[55,110],Y:[245,110]}},
+    flecha:{objs:['X','Y'],el:{X:['1','2','3'],Y:['a','b']},fl:[{n:'f',a:'X',b:'Y',m:['a','b','b']}],pos:{X:[55,110],Y:[245,110]}}};
+  function producto(d){let fam=[[]];d.objs.forEach(o=>{fam=fam.flatMap(x=>d.el[o].map(e=>x.concat(e)));});return fam;}
+  const comp=(d,x,o)=>x[d.objs.indexOf(o)];
+  // s(x)_u = x_cod(u); t(x)_u = D u (x_dom(u))
+  const sdex=(d,x)=>d.fl.map(u=>comp(d,x,u.b));
+  const tdex=(d,x)=>d.fl.map(u=>u.m[d.el[u.a].indexOf(comp(d,x,u.a))]);
+  const igualador=d=>producto(d).filter(x=>sdex(d,x).join()===tdex(d,x).join());
+  /*FIN*/
+  let paso=1,sel=0,d;
+  const D=diagramaCat($('#cat6d-svg'),{pre:'cat6d',w:300,h:220,radio:26,onMover:(id,x,y)=>{d.pos[id]=[x,y];}});
+  const par=a=>'('+a.join(', ')+')';
+  function cargar(){const b=DIAGRAMAS[$('#cat6d-diag').value];d=Object.assign({},b,{pos:JSON.parse(JSON.stringify(b.pos))});
+    const fam=producto(d);sel=0;pintar(fam);}
+  function pintar(fam){
+    fam=fam||producto(d);const x=fam[sel],s=sdex(d,x),t=tdex(d,x);
+    D.objetos=d.objs.map(o=>({id:o,x:d.pos[o][0],y:d.pos[o][1],t:o+' = '+comp(d,x,o)}));
+    D.flechas=d.fl.map((u,i)=>({id:u.n,a:u.a,b:u.b,t:u.n,curva:d.fl.length===2&&u.a===d.fl[1-i].a&&u.b===d.fl[1-i].b?(i?-34:34):0,color:paso<3?'--ink':(s[i]===t[i]?'--good':'--warm')}));
+    D.dibujar();
+    const ch=$('#cat6d-ch');ch.textContent='';
+    fam.forEach((y,i)=>{const b=document.createElement('button');b.type='button';b.textContent=par(y);b.setAttribute('aria-pressed',i===sel);
+      if(paso===4)b.className=sdex(d,y).join()===tdex(d,y).join()?'si':'no';
+      b.addEventListener('click',()=>{sel=i;pintar(fam);$('#cat6d-ch').children[i].focus();});ch.appendChild(b);});
+    const prod=d.objs.map(o=>d.el[o].length).join(' · '),flc=d.fl.map(u=>d.el[u.b].length).join(' · ');
+    let h=`<span class="big">P = ${d.objs.join(' × ')}: ${prod} = ${fam.length} familias. Elegida: ${par(x)}</span>`;
+    if(paso>=2)h+=`<span>Q = producto de los codominios de las flechas (${d.fl.map(u=>u.b).join(' × ')}): ${flc} = ${d.fl.reduce((a,u)=>a*d.el[u.b].length,1)} elementos.</span>`;
+    if(paso>=3){h+=`<span>s${par(x)} = ${par(s)}: la componente del codominio de cada flecha.</span><span>t${par(x)} = ${par(t)}: la flecha aplicada a la componente de su dominio.</span>`;
+      h+=s.join()===t.join()?'<span class="ok">s = t: la familia es compatible y está en el límite.</span>':`<span class="warn">s ≠ t: falla ${d.fl.filter((u,i)=>s[i]!==t[i]).map(u=>u.n).join(' y ')}.</span>`;}
+    if(paso===4){const E=igualador(d);h+=`<span class="big">lím = ecualizador de s y t: ${E.length} de ${fam.length} familias: ${E.map(par).join(' ')}</span>`;}
+    $('#cat6d-out').innerHTML=h;
+  }
+  document.querySelectorAll('[id="06-lab-4"] [data-paso]').forEach(b=>b.addEventListener('click',()=>{paso=+b.dataset.paso;document.querySelectorAll('[id="06-lab-4"] [data-paso]').forEach(c=>c.setAttribute('aria-pressed',c===b));pintar();}));
+  $('#cat6d-diag').addEventListener('change',cargar);
+  cargar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const ECU={m1:x=>x+1,tercio:x=>3*x-1,raizm1:x=>x*x+1,raiz2:x=>x*x-2};
+  const mod=(a,m)=>((a%m)+m)%m;
+  const primeros=(p,q)=>{const r=[];for(let x=0;x<p;x++)if(mod(ECU[q](x),p)===0)r.push(x);return r;};
+  // levanta x módulo p^(k−1) a módulo p^k; para hasta donde haya solución
+  function hilo(p,q,x1,n){
+    const h=[x1];
+    for(let k=2;k<=n;k++){const m=p**k,paso=p**(k-1);let y=null;for(let j=0;j<p;j++){const c=h[h.length-1]+j*paso;if(mod(ECU[q](c),m)===0){y=c;break;}}if(y===null)break;h.push(y);}
+    return h;
+  }
+  const digitos=(h,p)=>h.map((x,i)=>Math.floor((x-(i?h[i-1]:0))/p**i));
+  /*FIN*/
+  const NS='http://www.w3.org/2000/svg',svg=$('#cat6e-svg');
+  const el=(n,at,pa)=>{const e=document.createElementNS(NS,n);for(const k in at)e.setAttribute(k,at[k]);(pa||svg).appendChild(e);return e;};
+  let libre=[2,1,2,1,3,0],sem=2026;
+  function opciones(){
+    const p=+$('#cat6e-p').value,q=$('#cat6e-q').value,s=$('#cat6e-r');s.textContent='';
+    (q==='libre'?[]:primeros(p,q)).forEach(x=>{const o=document.createElement('option');o.value=x;o.textContent='x ≡ '+x+' mod '+p;s.appendChild(o);});
+    s.disabled=!s.options.length;
+  }
+  const actual=()=>{const p=+$('#cat6e-p').value,q=$('#cat6e-q').value,n=+$('#cat6e-n').value,s=$('#cat6e-r');
+    if(q==='libre'){const h=[];let x=0;for(let i=0;i<n;i++){x+=(libre[i]%p)*p**i;h.push(x);}return {p,q,n,h};}
+    return {p,q,n,h:s.options.length?hilo(p,q,+s.value,n):[]};};
+  function dibujar(){
+    const {p,q,n,h}=actual();$('#cat6e-n-o').textContent=n;
+    const W=340,alto=60,cw=(W-4)/p;svg.textContent='';
+    svg.setAttribute('viewBox',`0 0 ${W} ${n*alto+4}`);
+    let ant=null;
+    for(let k=1;k<=n;k++){
+      const y=(k-1)*alto+20,base=k===1?0:h[k-2];
+      if(base===undefined){const m=el('text',{x:W/2,y:y+19,'text-anchor':'middle'});m.style.cssText='font:600 13px var(--f-body);fill:var(--warm)';m.textContent=k===h.length+1?'no hay ningún elemento que sirva':'';break;}
+      let elegido=null;
+      for(let j=0;j<p;j++){
+        const v=base+j*p**(k-1),x=2+j*cw,on=h[k-1]===v;
+        const g=el('g',{class:'cat6e-c',tabindex:0,role:'button','aria-label':'nivel '+k+', elemento '+v+(on?', elegido':'')});
+        el('rect',{x:x+1,y,width:cw-2,height:28,rx:5,style:`fill:var(${on?'--accent':'--card'});stroke:var(${on?'--accent':'--line'});stroke-width:1.5`},g);
+        const tv=el('text',{x:x+cw/2,y:y+15,'text-anchor':'middle','dominant-baseline':'central'},g);tv.style.cssText=`font:600 ${cw<60?12:14}px var(--f-mono);fill:var(${on?'--card':'--ink'})`;tv.textContent=v;
+        const elige=()=>{if(q!=='libre'){libre=digitos(h,p).concat([0,0,0,0,0,0]).slice(0,6);$('#cat6e-q').value='libre';opciones();}libre[k-1]=j;dibujar();const c=svg.querySelectorAll('.cat6e-c')[(k-1)*p+j];if(c)c.focus();};
+        g.addEventListener('click',elige);g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();elige();}});
+        if(on)elegido=[x+cw/2,y];
+      }
+      if(elegido&&ant)el('path',{d:`M${ant[0]} ${ant[1]+28} L${elegido[0]} ${elegido[1]}`,style:'stroke:var(--accent);stroke-width:2.5;fill:none'});
+      ant=elegido;
+      const t=el('text',{x:3,y:y-6});t.style.cssText='paint-order:stroke;stroke:var(--card);stroke-width:5px;font:700 13px var(--f-body);fill:var(--muted)';t.textContent='mod '+p;const sp=el('tspan',{dy:'-.45em','font-size':'75%'},t);sp.textContent=k;
+    }
+    let s='';
+    if(!h.length){s=`<span class="warn">${q==='libre'?'':'La ecuación no tiene solución módulo '+p+': no hay primer peldaño y el número no existe en los enteros '+p+'-ádicos.'}</span>`;}
+    else{
+      const dg=digitos(h,p),m=p**h.length,x=h[h.length-1];
+      s+=`<span class="big">Hilo: ${h.join(' → ')}</span>`;
+      s+=`<span>Cada término reducido da el anterior: ${h.length>1?h.slice(1).map((v,i)=>v+' mod '+p+(i?'<sup>'+(i+1)+'</sup>':'')+' = '+h[i]).slice(0,3).join(', ')+(h.length>4?' …':''):'solo hay un nivel'}.</span>`;
+      s+=`<span>Dígitos en base ${p}, de la derecha a la izquierda: …${dg.slice().reverse().join(' ')} (x = ${dg.map((d,i)=>d+'·'+p+'<sup>'+i+'</sup>').join(' + ')}).</span>`;
+      if(q!=='libre'){
+        const res=mod(ECU[q](x),m);
+        s+=h.length<n?`<span class="warn">El hilo se corta en el nivel ${h.length}: módulo ${p}<sup>${h.length+1}</sup> no hay solución que reduzca a ${x}.</span>`:`<span class="ok">Comprobación: la ecuación evaluada en ${x} es ≡ ${res} módulo ${p}<sup>${h.length}</sup> = ${m}.</span>`;
+      }else s+='<span>Cualquier sucesión de dígitos es un entero p-ádico: el límite no pide nada más que la compatibilidad.</span>';
+    }
+    $('#cat6e-out').innerHTML=s;
+  }
+  $('#cat6e-p').addEventListener('change',()=>{opciones();dibujar();});
+  $('#cat6e-q').addEventListener('change',()=>{opciones();dibujar();});
+  $('#cat6e-r').addEventListener('change',dibujar);
+  $('#cat6e-n').addEventListener('input',dibujar);
+  $('#cat6e-azar').addEventListener('click',()=>{sem++;const r=mulberry32(sem),p=+$('#cat6e-p').value;libre=Array.from({length:6},()=>Math.floor(r()*p));$('#cat6e-q').value='libre';opciones();dibujar();});
+  opciones();dibujar();
+})();
+</script>
+</body>
+</html>

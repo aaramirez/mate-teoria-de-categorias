@@ -1,0 +1,1105 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El lema de Yoneda · Teoría de categorías · Teoría de categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Categorías, funtores y transformaciones naturales, límites y colímites, el lema de Yoneda, adjunciones, categorías cartesianas cerradas, mónadas, álgebras iniciales y la topología algebraica vista con flechas, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="lema-de-yoneda">
+<header class="topbar"><a class="brand" href="index.html">Teoría de <b>categorías</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 13</span><h1>Funtores representables y el lema de Yoneda</h1><p class="lede">Un objeto se conoce por las flechas que llegan a él. Este capítulo lo vuelve teorema: las transformaciones naturales que salen de un funtor Hom(A, −) hacia un funtor F son exactamente los elementos de F(A). La demostración cabe en media página y sus consecuencias ocupan buena parte de la matemática: la inmersión de Yoneda, el teorema de Cayley, las propiedades universales como representabilidad y las codificaciones con funciones de los lenguajes de programación.</p><p class="descargas"><a href="07-lema-de-yoneda.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En el <a href="03-funtores.html">cap. 3</a> cada objeto <span class="math">A</span> de una categoría dio dos funtores a <span class="math">\mathbf{Set}</span>: <span class="math">\operatorname{Hom}(A,-)</span>, que mira hacia fuera, y <span class="math">\operatorname{Hom}(-,A)</span>, que mira hacia <span class="math">A</span>. Este capítulo pregunta qué se pierde y qué se conserva al cambiar un objeto por lo que se ve de él. La respuesta es que no se pierde nada, y lo dice el <b>lema de Yoneda</b> (<i>Yoneda lemma</i>). En todo el capítulo las categorías son <b>localmente pequeñas</b> (<i>locally small</i>: entre dos objetos las flechas forman un conjunto; <a href="01-categorias.html">cap. 1</a>) y las transformaciones naturales son las del <a href="04-transformaciones-naturales.html">cap. 4</a>.</p></div></section>
+<section><h2>Funtores representables y elementos universales</h2><div class="analogia"><b>Imagínalo así</b><p>Para saber quién es una persona de un barrio puedes pedirle el documento, o puedes preguntar a cada vecino cómo se relaciona con ella: quién la llama, quién le lleva el pan, por dónde se llega a su casa. Si dos «personas» reciben exactamente las mismas respuestas, y las respuestas encajan entre sí del mismo modo, son la misma. Un funtor representable es una colección de respuestas que alguien concreto explica por completo.</p></div><div class="enunciado enunciado-definicion" id="cat07-representable"><p class="enunciado-t"><b>Definición 7.1</b> <span class="nombre">(funtor representable)</span></p><p>Un funtor <span class="math">F:\mathcal C\to\mathbf{Set}</span> es <b>representable</b> (<i>representable functor</i>) si hay un objeto <span class="math">A</span> y un isomorfismo natural <span class="math">F\cong\operatorname{Hom}(A,-)</span>; se dice que <span class="math">A</span> <b>representa</b> a <span class="math">F</span>. Un funtor contravariante <span class="math">G:\mathcal C^{op}\to\mathbf{Set}</span> es representable si <span class="math">G\cong\operatorname{Hom}(-,A)</span> para algún <span class="math">A</span>.</p></div><div class="prose"><p>La definición pide un isomorfismo natural, que son muchas biyecciones a la vez. Hay una forma de decirlo con un solo elemento.</p></div><div class="enunciado enunciado-definicion" id="cat07-universal"><p class="enunciado-t"><b>Definición 7.2</b> <span class="nombre">(elemento universal)</span></p><p>Sea <span class="math">F:\mathcal C\to\mathbf{Set}</span>. Un <b>elemento universal</b> (<i>universal element</i>) de <span class="math">F</span> es un par <span class="math">(A,u)</span> con <span class="math">u\in F(A)</span> tal que para todo objeto <span class="math">B</span> y todo <span class="math">y\in F(B)</span> existe <b>una única</b> flecha <span class="math">f:A\to B</span> con <span class="math">F(f)(u)=y</span>. Para <span class="math">G:\mathcal C^{op}\to\mathbf{Set}</span> se pide una única <span class="math">f:B\to A</span> con <span class="math">G(f)(u)=y</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat07-rep-universal"><p class="enunciado-t"><b>Proposición 7.3</b> <span class="nombre">(representar es tener un elemento universal)</span></p><p><span class="math">F:\mathcal C\to\mathbf{Set}</span> es representado por <span class="math">A</span> si y solo si hay un elemento universal <span class="math">(A,u)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-rep-universal">Proposición 7.3</a></summary><p>(⇒) Sea <span class="math">\tau:\operatorname{Hom}(A,-)\Rightarrow F</span> un isomorfismo natural y <span class="math">u=\tau_A(\operatorname{id}_A)</span>. Para <span class="math">f:A\to B</span>, el cuadrado de naturalidad de <span class="math">\tau</span> en <span class="math">f</span>, aplicado a <span class="math">\operatorname{id}_A</span>, dice <span class="math">\tau_B(f\circ\operatorname{id}_A)=F(f)(\tau_A(\operatorname{id}_A))</span>, es decir, <span class="math">\tau_B(f)=F(f)(u)</span>. Como <span class="math">\tau_B</span> es biyección, cada <span class="math">y\in F(B)</span> es <span class="math">F(f)(u)</span> para una sola <span class="math">f</span>: <span class="math">(A,u)</span> es universal.</p><p>(⇐) Dado <span class="math">(A,u)</span> universal, se define <span class="math">\alpha_B:\operatorname{Hom}(A,B)\to F(B)</span> por <span class="math">\alpha_B(f)=F(f)(u)</span>. Cada <span class="math">\alpha_B</span> es biyección, por la universalidad. Es natural: para <span class="math">m:B\to C</span>, <span class="math">\alpha_C(m\circ f)=F(m\circ f)(u)=F(m)(F(f)(u))=F(m)(\alpha_B(f))</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="cat07-unico"><p class="enunciado-t"><b>Proposición 7.4</b> <span class="nombre">(el representante es único salvo único isomorfismo)</span></p><p>Si <span class="math">(A,u)</span> y <span class="math">(A',u')</span> son elementos universales de <span class="math">F</span>, hay un único isomorfismo <span class="math">\varphi:A\to A'</span> con <span class="math">F(\varphi)(u)=u'</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-unico">Proposición 7.4</a></summary><p>Por universalidad de <span class="math">u</span> hay una única <span class="math">\varphi:A\to A'</span> con <span class="math">F(\varphi)(u)=u'</span>, y por la de <span class="math">u'</span> una única <span class="math">\psi:A'\to A</span> con <span class="math">F(\psi)(u')=u</span>. Entonces <span class="math">F(\psi\circ\varphi)(u)=F(\psi)(u')=u=F(\operatorname{id}_A)(u)</span>, y la unicidad de la universalidad da <span class="math">\psi\circ\varphi=\operatorname{id}_A</span>. Igual, <span class="math">\varphi\circ\psi=\operatorname{id}_{A'}</span>. La unicidad de <span class="math">\varphi</span> ya estaba. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 400 290" role="img" aria-label="Elemento universal: un objeto A con su elemento u de F(A); para cada objeto B y cada elemento y de F(B) hay una única flecha f de A a B con F(f)(u) igual a y. Las flechas de A a B y los elementos de F(B) se emparejan.">
+<defs><marker id="cat07-1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="cat07-1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat07-1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="30" width="118" height="62" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="67.0" y="56.1" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--ink)">A</text>
+<text x="67.0" y="77.1" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:500;fill:var(--ink)">u ∈ F(A)</text>
+<rect x="274" y="30" width="118" height="62" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="333.0" y="56.1" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--ink)">B</text>
+<text x="333.0" y="77.1" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:500;fill:var(--ink)">y ∈ F(B)</text>
+<path d="M132 61 L268 61" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-1-good)" stroke-dasharray="6 5"/>
+<text x="200" y="45" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--good)">∃! f</text>
+<text x="200" y="85" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--good)">F(f)(u) = y</text>
+<rect x="8" y="160" width="140" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="78.0" y="188.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Hom(A, B)</text>
+<rect x="252" y="160" width="140" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="322.0" y="188.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">F(B)</text>
+<path d="M154 183 L246 183" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-1-good)" marker-start="url(#cat07-1-good)"/>
+<text x="200" y="171" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--good)">biyección</text>
+<text x="78" y="238" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">f</text>
+<text x="322" y="238" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">F(f)(u)</text>
+<path d="M100 234 L284 234" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat07-1-muted)"/>
+<text x="78" y="268" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="322" y="268" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">u</text>
+<path d="M100 264 L284 264" style="fill:none;stroke:var(--accent);stroke-width:1.8" marker-end="url(#cat07-1-accent)"/>
+</svg></div><figcaption><b>Elemento universal.</b> Arriba, el objeto <span class="math">A</span> con su elemento <span class="math">u\in F(A)</span> y un objeto <span class="math">B</span> con <span class="math">y\in F(B)</span>; la única flecha <span class="math">f:A\to B</span>, con guiones, cumple <span class="math">F(f)(u)=y</span>. Abajo, la misma frase como biyección: las flechas <span class="math">A\to B</span> y los elementos de <span class="math">F(B)</span> se emparejan, <span class="math">f\leftrightarrow F(f)(u)</span>, y la identidad de <span class="math">A</span> corresponde a <span class="math">u</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="cat07-ej-div"><p class="enunciado-t"><b>Ejemplo 7.5</b> <span class="nombre">(un funtor sobre los divisores de 12)</span></p><p>En <span class="math">\operatorname{Div}(12)</span> (hay flecha <span class="math">a\to b</span> si <span class="math">a\mid b</span>) define <span class="math">F(d)=\{\bullet\}</span> si <span class="math">4\mid d</span> y <span class="math">F(d)=\varnothing</span> si no. Si <span class="math">a\mid b</span> y <span class="math">4\mid a</span>, entonces <span class="math">4\mid b</span>, así que hay función <span class="math">F(a)\to F(b)</span> y <span class="math">F</span> es funtor. El par <span class="math">(4,\bullet)</span> es universal: <span class="math">F(d)</span> tiene un elemento exactamente cuando hay una (única) flecha <span class="math">4\to d</span>. Así <span class="math">F\cong\operatorname{Hom}(4,-)</span>. En cambio, con <span class="math">F'(d)=\{\bullet\}</span> si <span class="math">4\mid d</span> o <span class="math">6\mid d</span> no hay representante: tendría que ser un <span class="math">a</span> con <span class="math">F'(a)\neq\varnothing</span> que divida a todos los demás de ese tipo, y <span class="math">4</span> y <span class="math">6</span> no se dividen entre sí.</p></div><div class="enunciado enunciado-observacion" id="cat07-gal-div"><p class="enunciado-t"><b>Observación 7.6</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\operatorname{Div}(12)</span></b> (entra en el <a href="01-categorias.html">cap. 1</a>): los divisores <span class="math">1,2,3,4,6,12</span> con una flecha <span class="math">a\to b</span> cuando <span class="math">a\mid b</span>. Un orden es una categoría donde cada <span class="math">\operatorname{Hom}</span> tiene a lo más un elemento.</p></div></section>
+<section><h2>El lema de Yoneda: Nat(Hom(A, −), F) ≅ F(A), con demostración completa</h2><div class="prose"><p>La proposición anterior usó solo una mitad de una idea más fuerte: una transformación natural que sale de <span class="math">\operatorname{Hom}(A,-)</span>, sea o no un isomorfismo, está decidida por lo que hace con la identidad.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una fotocopiadora de sellos que solo sabe «copiar fielmente» queda decidida por el primer sello que le das: todos los demás son copias. Aquí el primer sello es <span class="math">\operatorname{id}_A</span> y «copiar fielmente» es la naturalidad.</p></div><div class="prose"><p>Escribe <span class="math">\operatorname{Nat}(P,Q)</span> para el conjunto de transformaciones naturales <span class="math">P\Rightarrow Q</span>.</p></div><div class="enunciado enunciado-teorema" id="cat07-yoneda"><p class="enunciado-t"><b>Teorema 7.7</b> <span class="nombre">(lema de Yoneda)</span></p><p>Sean <span class="math">\mathcal C</span> localmente pequeña, <span class="math">A</span> un objeto y <span class="math">F:\mathcal C\to\mathbf{Set}</span> un funtor. La función</p><div class="math-display" id="eq:cat07-phi">\begin{gathered}\Phi:\operatorname{Nat}(\operatorname{Hom}(A,-),F)\\ \to F(A),\\ \Phi(\alpha)=\alpha_A(\operatorname{id}_A),\end{gathered}\tag{7.1}</div><p>es una biyección, natural en <span class="math">A</span> y en <span class="math">F</span>. Su inversa <span class="math">\Psi</span> envía <span class="math">x\in F(A)</span> a la transformación <span class="math">\alpha^x</span> con</p><div class="math-display" id="eq:cat07-psi">\alpha^x_B(f)=F(f)(x).\tag{7.2}</div><p>para cada <span class="math">f:A\to B</span>.</p></div><div class="prose"><p>La idea: un <span class="math">\alpha</span> natural no tiene libertad. Para calcular <span class="math">\alpha_B(f)</span>, escribe <span class="math">f=f\circ\operatorname{id}_A</span> y empuja la identidad a través del cuadrado de naturalidad.</p></div><figure class="fig fig-esquema" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 400 340" role="img" aria-label="Cuadrado de naturalidad que demuestra el lema de Yoneda. Arriba, la función componer con f va de Hom(A,A) a Hom(A,B) y manda la identidad a f. Abajo, F(f) va de F(A) a F(B) y manda x a F(f)(x). Las verticales son alfa en A y alfa en B. Como conmuta, alfa en B de f es F(f)(x).">
+<defs><marker id="cat07-2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="8" y="30" width="150" height="56" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="83.0" y="53.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Hom(A, A)</text>
+<text x="83.0" y="73.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<rect x="242" y="30" width="150" height="56" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="317.0" y="53.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Hom(A, B)</text>
+<text x="317.0" y="73.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">f</text>
+<rect x="8" y="210" width="150" height="56" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="83.0" y="233.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">F(A)</text>
+<text x="83.0" y="253.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">x = α<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan>(id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan>)</text>
+<rect x="242" y="210" width="150" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="317.0" y="233.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">F(B)</text>
+<text x="317.0" y="253.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">F(f)(x) = α<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan>(f)</text>
+<path d="M164 58 L236 58" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-2-ink)"/>
+<text x="200" y="46" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">f ∘ −</text>
+<path d="M164 238 L236 238" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-2-ink)"/>
+<text x="200" y="260" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">F(f)</text>
+<path d="M83 92 L83 204" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-2-ink)"/>
+<text x="62" y="153" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:500;fill:var(--ink)">α<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<path d="M317 92 L317 204" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-2-ink)"/>
+<text x="342" y="153" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:500;fill:var(--ink)">α<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="200" y="153" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">conmuta</text>
+<text x="200" y="300" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">por tanto α<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan>(f) = F(f)(x):</text>
+<text x="200" y="323" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">α queda decidida por x</text>
+</svg></div><figcaption><b>El cuadrado que demuestra el lema.</b> Arriba, <span class="math">\operatorname{Hom}(A,A)</span> y <span class="math">\operatorname{Hom}(A,B)</span> unidos por «componer con <span class="math">f</span>»; abajo, <span class="math">F(A)</span> y <span class="math">F(B)</span> unidos por <span class="math">F(f)</span>; las verticales son <span class="math">\alpha_A</span> y <span class="math">\alpha_B</span>. Persiguiendo <span class="math">\operatorname{id}_A</span> por los dos caminos: por arriba se llega a <span class="math">f</span> y luego a <span class="math">\alpha_B(f)</span>; por abajo, a <span class="math">\alpha_A(\operatorname{id}_A)=x</span> y luego a <span class="math">F(f)(x)</span>. Como el cuadrado conmuta, <span class="math">\alpha_B(f)=F(f)(x)</span>.</figcaption></figure><details class="demostracion" open><summary>Demostración · <a class="ref" href="#cat07-yoneda">Teorema 7.7</a></summary><p><b>1. <span class="math">\Psi(x)=\alpha^x</span> es natural.</b> Para <span class="math">m:B\to C</span> hay que ver que <span class="math">\alpha^x_C\circ\operatorname{Hom}(A,m)=F(m)\circ\alpha^x_B</span>. Sea <span class="math">f\in\operatorname{Hom}(A,B)</span>. A la izquierda, <span class="math">\alpha^x_C(m\circ f)=F(m\circ f)(x)</span>. A la derecha, <span class="math">F(m)(\alpha^x_B(f))=F(m)(F(f)(x))</span>. Son iguales porque <span class="math">F</span> conserva la composición.</p><p><b>2. <span class="math">\Phi\circ\Psi=\operatorname{id}</span>.</b> <span class="math">\Phi(\alpha^x)=\alpha^x_A(\operatorname{id}_A)=F(\operatorname{id}_A)(x)=x</span>, porque <span class="math">F</span> conserva identidades.</p><p><b>3. <span class="math">\Psi\circ\Phi=\operatorname{id}</span>.</b> Sea <span class="math">\alpha</span> natural y <span class="math">x=\alpha_A(\operatorname{id}_A)</span>. Para <span class="math">f:A\to B</span>, la naturalidad de <span class="math">\alpha</span> en <span class="math">f</span> evaluada en <span class="math">\operatorname{id}_A</span> da</p><div class="math-display" id="eq:cat07-clave">\begin{aligned}&amp;\alpha_B(f)\\&amp;=\alpha_B(f\circ\operatorname{id}_A)\\&amp;=F(f)(\alpha_A(\operatorname{id}_A))\\&amp;=F(f)(x)\\&amp;=\alpha^x_B(f).\end{aligned}\tag{7.3}</div><p>Vale para todo <span class="math">B</span> y toda <span class="math">f</span>, así que <span class="math">\alpha=\alpha^x</span>.</p><p><b>4. Tamaño.</b> <span class="math">\operatorname{Nat}(\operatorname{Hom}(A,-),F)</span> se define como familias indexadas por todos los objetos, que en principio podrían no formar un conjunto. Los pasos 1 a 3 lo ponen en biyección con <span class="math">F(A)</span>, que sí lo es. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 400 464" role="img" aria-label="Flujo de la demostración del lema de Yoneda en seis pasos: definir alfa a partir de x; ver que es natural; recuperar x al evaluar en la identidad; partir de una alfa natural cualquiera; concluir que coincide con la construida desde x; y comprobar la naturalidad de la biyección.">
+<defs><marker id="cat07-3-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="8" y="4" width="384" height="56" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200" y="27" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Elige x ∈ F(A): α<tspan dy="-.45em" font-size="72%">x</tspan><tspan dy=".32em">​</tspan><tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan>(f) = F(f)(x)</text>
+<text x="200" y="49" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">se usa: F en las flechas</text>
+<path d="M200 62 L200 82" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-3-ink)"/>
+<rect x="8" y="84" width="384" height="56" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200" y="107" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">α<tspan dy="-.45em" font-size="72%">x</tspan><tspan dy=".32em">​</tspan> es natural</text>
+<text x="200" y="129" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">F(m∘f) = F(m)∘F(f)</text>
+<path d="M200 142 L200 162" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-3-ink)"/>
+<rect x="8" y="164" width="384" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="200" y="187" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Φ(α<tspan dy="-.45em" font-size="72%">x</tspan><tspan dy=".32em">​</tspan>) = α<tspan dy="-.45em" font-size="72%">x</tspan><tspan dy=".32em">​</tspan><tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan>(id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan>) = x</text>
+<text x="200" y="209" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">F(id) = id</text>
+<path d="M200 222 L200 242" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-3-ink)"/>
+<rect x="8" y="244" width="384" height="56" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200" y="267" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Toma α natural, x = α<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan>(id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan>)</text>
+<text x="200" y="289" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">naturalidad en f, en id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<path d="M200 302 L200 322" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-3-ink)"/>
+<rect x="8" y="324" width="384" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="200" y="347" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">α<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan>(f) = F(f)(x), luego α = α<tspan dy="-.45em" font-size="72%">x</tspan><tspan dy=".32em">​</tspan></text>
+<text x="200" y="369" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">Ψ ∘ Φ = id</text>
+<path d="M200 382 L200 402" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-3-ink)"/>
+<rect x="8" y="404" width="384" height="56" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200" y="427" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Φ es natural en A y en F</text>
+<text x="200" y="449" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">los dos cuadrados</text>
+</svg></div><figcaption><b>Cómo se demuestra Yoneda, paso a paso.</b> Flujo de seis pasos: elegir <span class="math">x\in F(A)</span> y definir <span class="math">\alpha^x_B(f)=F(f)(x)</span>; comprobar que es natural; evaluar en la identidad para ver que se recupera <span class="math">x</span>; partir de un <span class="math">\alpha</span> cualquiera y usar la naturalidad en <span class="math">f</span> sobre <span class="math">\operatorname{id}_A</span> para ver que <span class="math">\alpha=\alpha^{x}</span>; y comprobar la naturalidad de la biyección en <span class="math">A</span> y en <span class="math">F</span>. Bajo cada paso, qué propiedad usa.</figcaption></figure><div class="prose"><p>«Natural en <span class="math">A</span> y en <span class="math">F</span>» quiere decir que la biyección no depende de elecciones: conmuta con cualquier cambio de objeto y de funtor.</p></div><div class="enunciado enunciado-teorema" id="cat07-natural"><p class="enunciado-t"><b>Teorema 7.8</b> <span class="nombre">(la biyección es natural)</span></p><p>Sean <span class="math">a:A\to A'</span> una flecha y <span class="math">\theta:F\Rightarrow G</span> una transformación natural. Si <span class="math">a^*:\operatorname{Hom}(A',-)\Rightarrow\operatorname{Hom}(A,-)</span> es <span class="math">k\mapsto k\circ a</span>, entonces</p><div class="math-display" id="eq:cat07-nat">\begin{aligned}&amp;\Phi_{A'}(\alpha\circ a^*)\\&amp;\quad=F(a)\big(\Phi_A(\alpha)\big),\\&amp;\Phi_G(\theta\circ\alpha)\\&amp;\quad=\theta_A\big(\Phi_F(\alpha)\big).\end{aligned}\tag{7.4}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-natural">Teorema 7.8</a></summary><p><span class="math">a^*</span> es natural porque componer por delante y por detrás conmuta: <span class="math">(m\circ k)\circ a=m\circ(k\circ a)</span>. <b>En <span class="math">A</span>:</b> <span class="math">\Phi_{A'}(\alpha\circ a^*)=\alpha_{A'}(\operatorname{id}_{A'}\circ a)=\alpha_{A'}(a)</span>, y por <a class="ref" href="#eq:cat07-clave">(7.3)</a> esto es <span class="math">F(a)(\Phi_A(\alpha))</span>. <b>En <span class="math">F</span>:</b> <span class="math">\Phi_G(\theta\circ\alpha)=(\theta\circ\alpha)_A(\operatorname{id}_A)=\theta_A(\alpha_A(\operatorname{id}_A))=\theta_A(\Phi_F(\alpha))</span>. Como <span class="math">\Phi</span> es biyección, los dos cuadrados conmutan también para <span class="math">\Psi</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 400 456" role="img" aria-label="Dos cuadrados conmutativos. Arriba, al cambiar de objeto con una flecha a de A a A prima: precomponer con a estrella va de Nat(Hom(A,menos),F) a Nat(Hom(A prima,menos),F) y abajo F(a) va de F(A) a F(A prima). Abajo, al cambiar de funtor con theta: componer con theta arriba y theta en A abajo. Las verticales son la biyección Phi.">
+<defs><marker id="cat07-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat07-4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<text x="200" y="18" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">en A, con a : A → A′</text>
+<text x="200" y="44" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">α ↦ α ∘ a<tspan dy="-.45em" font-size="72%">*</tspan><tspan dy=".32em">​</tspan></text>
+<rect x="4" y="54" width="168" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="88.0" y="80.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">Nat(Hom(A,−), F)</text>
+<rect x="228" y="54" width="168" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="312.0" y="80.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">Nat(Hom(A′,−), F)</text>
+<rect x="4" y="166" width="168" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="88.0" y="193.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">F(A)</text>
+<rect x="228" y="166" width="168" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="312.0" y="193.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">F(A′)</text>
+<path d="M176 76 L224 76" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-4-ink)"/>
+<path d="M176 188 L224 188" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-4-ink)"/>
+<text x="200" y="178" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">F(a)</text>
+<path d="M88 102 L88 162" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-4-good)"/>
+<text x="68" y="138" text-anchor="middle" style="font-family:var(--f-body);font-size:17px;font-weight:700;fill:var(--good)">Φ</text>
+<path d="M312 102 L312 162" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-4-good)"/>
+<text x="334" y="138" text-anchor="middle" style="font-family:var(--f-body);font-size:17px;font-weight:700;fill:var(--good)">Φ</text>
+<text x="200" y="138" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--good)">conmuta</text>
+<text x="200" y="250" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">en F, con θ : F ⇒ G</text>
+<text x="200" y="276" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">α ↦ θ ∘ α</text>
+<rect x="4" y="286" width="168" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="88.0" y="312.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">Nat(Hom(A,−), F)</text>
+<rect x="228" y="286" width="168" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="312.0" y="312.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">Nat(Hom(A,−), G)</text>
+<rect x="4" y="398" width="168" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="88.0" y="425.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">F(A)</text>
+<rect x="228" y="398" width="168" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="312.0" y="425.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">G(A)</text>
+<path d="M176 308 L224 308" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-4-ink)"/>
+<path d="M176 420 L224 420" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-4-ink)"/>
+<text x="200" y="410" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">θ<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<path d="M88 334 L88 394" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-4-good)"/>
+<text x="68" y="370" text-anchor="middle" style="font-family:var(--f-body);font-size:17px;font-weight:700;fill:var(--good)">Φ</text>
+<path d="M312 334 L312 394" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-4-good)"/>
+<text x="334" y="370" text-anchor="middle" style="font-family:var(--f-body);font-size:17px;font-weight:700;fill:var(--good)">Φ</text>
+<text x="200" y="370" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--good)">conmuta</text>
+</svg></div><figcaption><b>Las dos naturalidades.</b> Arriba, cambiar de objeto con <span class="math">a:A\to A'</span>: arriba van <span class="math">\operatorname{Nat}(\operatorname{Hom}(A,-),F)</span> y <span class="math">\operatorname{Nat}(\operatorname{Hom}(A',-),F)</span>, unidos por «precomponer con <span class="math">a^*</span>»; abajo, <span class="math">F(A)</span> y <span class="math">F(A')</span> unidos por <span class="math">F(a)</span>. Abajo, cambiar de funtor con <span class="math">\theta:F\Rightarrow G</span>: arriba, «componer con <span class="math">\theta</span>»; abajo, <span class="math">\theta_A</span>. En los dos, las verticales son <span class="math">\Phi</span> y los cuadrados conmutan.</figcaption></figure><div class="enunciado enunciado-observacion" id="cat07-gal-prueba"><p class="enunciado-t"><b>Observación 7.9</b> <span class="nombre">(La galería)</span></p><p><b>El triángulo <span class="math">\mathcal T</span></b> (entra en el <a href="01-categorias.html">cap. 1</a>): objetos <span class="math">A,B,C</span> con <span class="math">f:A\to B</span>, <span class="math">g:B\to C</span> y <span class="math">h=g\circ f</span>. <b>El funtor de prueba</b> <span class="math">F:\mathcal T\to\mathbf{Set}</span> (entra aquí): <span class="math">F(A)=\{1,2\}</span>, <span class="math">F(B)=\{p,q,r\}</span>, <span class="math">F(C)=\{u,v\}</span>, con <span class="math">Ff:1\mapsto p,\;2\mapsto q</span> y <span class="math">Fg:p\mapsto u,\;q\mapsto u,\;r\mapsto v</span>. Por lo tanto <span class="math">Fh</span> manda <span class="math">1</span> y <span class="math">2</span> a <span class="math">u</span>.</p></div><div class="enunciado enunciado-ejemplo" id="cat07-ej-prueba"><p class="enunciado-t"><b>Ejemplo 7.10</b> <span class="nombre">(contar en el triángulo)</span></p><p>En <span class="math">\mathcal T</span>, <span class="math">\operatorname{Hom}(A,A)=\{\operatorname{id}_A\}</span>, <span class="math">\operatorname{Hom}(A,B)=\{f\}</span> y <span class="math">\operatorname{Hom}(A,C)=\{h\}</span>. Con <span class="math">x=1\in F(A)</span> la transformación <span class="math">\alpha^1</span> es <span class="math">\alpha_A(\operatorname{id}_A)=1</span>, <span class="math">\alpha_B(f)=p</span>, <span class="math">\alpha_C(h)=u</span>. Hay <span class="math">2=\lvert F(A)\rvert</span> transformaciones, una por cada <span class="math">x</span>. Con <span class="math">X=B</span> hay <span class="math">3</span> y con <span class="math">X=C</span> hay <span class="math">2</span>. Las tres cifras salen de probar todas las familias posibles, una a una, sin usar el teorema.</p></div><figure class="fig fig-comparacion" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 400 372" role="img" aria-label="Las transformaciones naturales del funtor de prueba. Con X igual a A hay dos, con x igual a 1 y 2: en id A, f y h valen 1, p, u y 2, q, u. Con X igual a B hay tres, x igual a p, q, r: en id B y g valen p u, q u, r v. Con X igual a C hay dos, u y v.">
+<defs></defs>
+<text x="20" y="22" text-anchor="start" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">X = A  (|F(A)| = 2)</text>
+<rect x="20" y="32" width="274" height="110" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="72" y="52" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">k</text>
+<text x="165" y="52" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">x = 1</text>
+<text x="247" y="52" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">x = 2</text>
+<text x="72" y="78" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="165" y="78" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">1</text>
+<text x="247" y="78" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">2</text>
+<text x="72" y="104" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">f</text>
+<text x="165" y="104" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">p</text>
+<text x="247" y="104" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">q</text>
+<text x="72" y="130" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">h</text>
+<text x="165" y="130" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">u</text>
+<text x="247" y="130" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">u</text>
+<text x="20" y="172" text-anchor="start" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">X = B  (|F(B)| = 3)</text>
+<rect x="20" y="182" width="356" height="84" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="72" y="202" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">k</text>
+<text x="165" y="202" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">x = p</text>
+<text x="247" y="202" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">x = q</text>
+<text x="329" y="202" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">x = r</text>
+<text x="72" y="228" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="165" y="228" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">p</text>
+<text x="247" y="228" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">q</text>
+<text x="329" y="228" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">r</text>
+<text x="72" y="254" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">g</text>
+<text x="165" y="254" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">u</text>
+<text x="247" y="254" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">u</text>
+<text x="329" y="254" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">v</text>
+<text x="20" y="296" text-anchor="start" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">X = C  (|F(C)| = 2)</text>
+<rect x="20" y="306" width="274" height="58" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="72" y="326" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">k</text>
+<text x="165" y="326" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">x = u</text>
+<text x="247" y="326" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">x = v</text>
+<text x="72" y="352" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">C</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="165" y="352" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">u</text>
+<text x="247" y="352" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">v</text>
+</svg></div><figcaption><b>Todas las transformaciones del funtor de prueba.</b> Tres tablas, una por cada objeto de partida <span class="math">X=A,B,C</span>. Cada columna es un elemento <span class="math">x\in F(X)</span> y sus filas dan los valores de <span class="math">\alpha^x</span> en cada flecha que sale de <span class="math">X</span>: con <span class="math">X=A</span> hay 2 columnas, con <span class="math">X=B</span> hay 3 y con <span class="math">X=C</span> hay 2. La primera fila, la identidad, repite <span class="math">x</span>: es la biyección del lema.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Yoneda en una categoría finita: elige el funtor y un elemento, y mira la única transformación natural que genera</h3></div><p class="hint">Elige el funtor (arranca en el de prueba de la galería), el objeto <span class="math">X</span> y un elemento <span class="math">x\in F(X)</span>. La lectura da las componentes forzadas y cuenta, probando todas las familias, cuántas transformaciones <span class="math">\operatorname{Hom}(X,-)\Rightarrow F</span> hay. Cambia a mano cualquier valor de la tabla: la naturalidad se rompe, las flechas que no conmutan se pintan, y el botón «Forzar desde <span class="math">x</span>» repara. Prueba a cambiar la fila de la identidad y repara después: estás eligiendo otro elemento.</p><style>
+[id="07-lab-1"] .cat7a-tbl select{font:inherit;padding:2px 4px}
+[id="07-lab-1"] .cat7a-mal{color:var(--warm);font-weight:700}
+[id="07-lab-1"] .cat7a-scroll{overflow-x:auto}
+</style>
+<div class="opciones">
+  <label>Funtor <select id="cat7a-f">
+    <option value="prueba" selected>de prueba (triángulo)</option>
+    <option value="otro">G (triángulo)</option>
+    <option value="cte">constante {•, ∘} (triángulo)</option>
+    <option value="hom">Hom(A, −) (triángulo)</option>
+    <option value="giro">ℤ/3 girando 3 puntos (B ℤ/3)</option>
+  </select></label>
+  <label>Objeto X <select id="cat7a-x"></select></label>
+</div>
+<div class="btns" id="cat7a-els" role="group" aria-label="Elemento x de F(X)"></div>
+<svg id="cat7a-svg" role="group" aria-label="La categoría con el conjunto F de cada objeto; las flechas donde falla la naturalidad se pintan de otro color. Los objetos se arrastran."></svg>
+<div class="cat7a-scroll"><table class="tbl cat7a-tbl" id="cat7a-tabla"></table></div>
+<div class="btns"><button type="button" id="cat7a-forzar">Forzar desde x</button></div>
+<div class="readout texto" id="cat7a-out" aria-live="polite"></div></div><div class="enunciado enunciado-corolario" id="cat07-contra"><p class="enunciado-t"><b>Corolario 7.11</b> <span class="nombre">(la forma contravariante)</span></p><p>Para <span class="math">G:\mathcal C^{op}\to\mathbf{Set}</span> y un objeto <span class="math">A</span> hay una biyección natural <span class="math">\operatorname{Nat}(\operatorname{Hom}(-,A),G)\cong G(A)</span>, <span class="math">\alpha\mapsto\alpha_A(\operatorname{id}_A)</span>, con inversa <span class="math">x\mapsto\alpha^x</span>, donde <span class="math">\alpha^x_B(f)=G(f)(x)</span> para <span class="math">f:B\to A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-contra">Corolario 7.11</a></summary><p>En <span class="math">\mathcal C^{op}</span> las flechas <span class="math">A\to B</span> son las flechas <span class="math">B\to A</span> de <span class="math">\mathcal C</span>, así que <span class="math">\operatorname{Hom}_{\mathcal C^{op}}(A,-)=\operatorname{Hom}_{\mathcal C}(-,A)</span>. Aplica el <a class="ref" href="#cat07-yoneda">Teorema 7.7</a> a <span class="math">\mathcal C^{op}</span> y al funtor <span class="math">G</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details></section>
+<section><h2>La inmersión de Yoneda es plena y fiel</h2><div class="prose"><p>Cada objeto <span class="math">A</span> da un funtor <span class="math">\operatorname{Hom}(-,A)</span>, y cada flecha <span class="math">m:A\to B</span> da una transformación natural <span class="math">m_*:\operatorname{Hom}(-,A)\Rightarrow\operatorname{Hom}(-,B)</span>, con <span class="math">m_{*,X}(k)=m\circ k</span>. Así se forma la <b>inmersión de Yoneda</b> (<i>Yoneda embedding</i>)</p><div class="math-display" id="eq:cat07-inmersion">\begin{gathered}y:\mathcal C\to[\mathcal C^{op},\mathbf{Set}],\\ y(A)=\operatorname{Hom}(-,A),\\ y(m)=m_*.\end{gathered}\tag{7.5}</div><p>Es covariante: <span class="math">y(n\circ m)=y(n)\circ y(m)</span>. Con <span class="math">\mathcal C</span> pequeña, <span class="math">[\mathcal C^{op},\mathbf{Set}]</span> es localmente pequeña; con <span class="math">\mathcal C</span> grande, lo que sigue se lee objeto por objeto. La otra versión, <span class="math">A\mapsto\operatorname{Hom}(A,-)</span>, es <b>contravariante</b>: <span class="math">\mathcal C^{op}\to[\mathcal C,\mathbf{Set}]</span>.</p></div><div class="enunciado enunciado-teorema" id="cat07-plena"><p class="enunciado-t"><b>Teorema 7.12</b> <span class="nombre">(plena y fiel)</span></p><p>Para todos los objetos <span class="math">A,B</span>, la función <span class="math">m\mapsto y(m)</span> de <span class="math">\operatorname{Hom}(A,B)</span> a <span class="math">\operatorname{Nat}(y(A),y(B))</span> es biyectiva: <span class="math">y</span> es <b>plena</b> (<i>full</i>: toda flecha entre imágenes viene de una de <span class="math">\mathcal C</span>) y <b>fiel</b> (<i>faithful</i>: flechas distintas tienen imágenes distintas), en el sentido del <a href="03-funtores.html">cap. 3</a>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-plena">Teorema 7.12</a></summary><p>Aplica el <a class="ref" href="#cat07-contra">Corolario 7.11</a> con <span class="math">G=\operatorname{Hom}(-,B)</span>: <span class="math">\operatorname{Nat}(y(A),y(B))\cong\operatorname{Hom}(A,B)</span>. La inversa manda <span class="math">m\in\operatorname{Hom}(A,B)</span> a la transformación con componentes <span class="math">\alpha_X(k)=G(k)(m)=m\circ k</span>, que es exactamente <span class="math">y(m)_X</span>. Luego <span class="math">m\mapsto y(m)</span> es esa biyección. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="cat07-iso"><p class="enunciado-t"><b>Corolario 7.13</b> <span class="nombre">(objetos con las mismas vistas son isomorfos)</span></p><p>Si <span class="math">\operatorname{Hom}(-,A)\cong\operatorname{Hom}(-,B)</span> como funtores, entonces <span class="math">A\cong B</span>. Si además <span class="math">\tau</span> es el isomorfismo, <span class="math">\tau_A(\operatorname{id}_A):A\to B</span> es el isomorfismo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-iso">Corolario 7.13</a></summary><p>Sea <span class="math">\tau</span> con inversa <span class="math">\sigma</span>. Por plenitud, <span class="math">\tau=y(m)</span> y <span class="math">\sigma=y(n)</span> con <span class="math">m:A\to B</span> y <span class="math">n:B\to A</span>. Entonces <span class="math">y(n\circ m)=\sigma\circ\tau=y(\operatorname{id}_A)</span>, y la fidelidad da <span class="math">n\circ m=\operatorname{id}_A</span>; igual <span class="math">m\circ n=\operatorname{id}_B</span>. Además <span class="math">m=m\circ\operatorname{id}_A=y(m)_A(\operatorname{id}_A)=\tau_A(\operatorname{id}_A)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-mapa" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 400 300" role="img" aria-label="La inmersión de Yoneda: a la izquierda la categoría C con dos objetos A y B y una flecha m; a la derecha la categoría de funtores de C opuesta a Set, mucho mayor, con los puntos y de A y y de B, la flecha componer con m entre ellos y otros funtores que no vienen de ningún objeto de C.">
+<defs><marker id="cat07-6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat07-6-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="6" y="36" width="100" height="220" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="56" y="24" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--accent)">C</text>
+<rect x="21" y="58" width="70" height="40" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="56.0" y="83.6" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--ink)">A</text>
+<rect x="21" y="192" width="70" height="40" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="56.0" y="217.6" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--ink)">B</text>
+<path d="M56 104 L56 186" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-6-ink)"/>
+<text x="38" y="150" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:500;fill:var(--ink)">m</text>
+<rect x="170" y="36" width="224" height="220" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="282" y="24" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--ink)">[C<tspan dy="-.45em" font-size="72%">op</tspan><tspan dy=".32em">​</tspan>, Set]</text>
+<rect x="182" y="58" width="100" height="40" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="232.0" y="83.6" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--ink)">y(A)</text>
+<rect x="182" y="192" width="100" height="40" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="232.0" y="217.6" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--ink)">y(B)</text>
+<path d="M216 104 L216 186" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat07-6-ink)"/>
+<text x="252" y="150" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">m ∘ −</text>
+<circle cx="340" cy="82" r="5" style="fill:var(--muted)"/>
+<text x="340" y="70" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">P</text>
+<circle cx="355" cy="150" r="5" style="fill:var(--muted)"/>
+<text x="355" y="138" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">Q</text>
+<circle cx="342" cy="222" r="5" style="fill:var(--muted)"/>
+<text x="342" y="210" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">1 + y(A)</text>
+<path d="M112 78 L176 78" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-6-good)" stroke-dasharray="6 5"/>
+<path d="M112 212 L176 212" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-6-good)" stroke-dasharray="6 5"/>
+<text x="140" y="66" text-anchor="middle" style="font-family:var(--f-body);font-size:17px;font-weight:700;fill:var(--good)">y</text>
+<text x="200" y="284" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--good)">y es plena y fiel</text>
+</svg></div><figcaption><b>La inmersión.</b> A la izquierda, <span class="math">\mathcal C</span> con dos objetos <span class="math">A,B</span> y una flecha <span class="math">m</span>. A la derecha, el mundo de los funtores <span class="math">\mathcal C^{op}\to\mathbf{Set}</span>, mucho mayor, donde <span class="math">y(A)</span> y <span class="math">y(B)</span> son dos puntos y <span class="math">y(m)=m\circ-</span> la flecha entre ellos. Los funtores representables forman una copia exacta de <span class="math">\mathcal C</span>; los demás objetos de ese mundo (los demás funtores) no vienen de ningún objeto de <span class="math">\mathcal C</span>.</figcaption></figure></section>
+<section><h2>Corolario: el teorema de Cayley de grupos, visto como Yoneda (Cayley está en Álgebra abstracta)</h2><div class="enunciado enunciado-observacion" id="cat07-gal-bg"><p class="enunciado-t"><b>Observación 7.14</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\mathbf BG</span></b> (entra en el <a href="01-categorias.html">cap. 1</a>): un grupo <span class="math">G</span> visto como categoría con un solo objeto <span class="math">\ast</span> y una flecha por elemento, con composición el producto: <span class="math">\operatorname{Hom}(\ast,\ast)=G</span>. <b>Los monoides de 3 elementos</b> <span class="math">\{1,a,b\}</span> (también del cap. 1) son lo mismo sin inversos: 11 tablas asociativas, 7 salvo isomorfismo.</p></div><div class="prose"><p>El <a href="https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.html" target="_blank" rel="noopener">teorema de Cayley</a> dice que todo grupo es un grupo de permutaciones. Aquí sale como un caso de la inmersión.</p></div><div class="enunciado enunciado-teorema" id="cat07-cayley"><p class="enunciado-t"><b>Teorema 7.15</b> <span class="nombre">(Cayley, desde Yoneda)</span></p><p>Sea <span class="math">G</span> un grupo y <span class="math">\lambda_g:G\to G</span>, <span class="math">\lambda_g(k)=gk</span>. Entonces <span class="math">g\mapsto\lambda_g</span> es un homomorfismo <b>inyectivo</b> de <span class="math">G</span> en el grupo de permutaciones de <span class="math">G</span>, y su imagen son exactamente las permutaciones <span class="math">\sigma</span> tales que <span class="math">\sigma(kh)=\sigma(k)h</span> para todos <span class="math">k,h</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-cayley">Teorema 7.15</a></summary><p>La inmersión <span class="math">y:\mathbf BG\to[(\mathbf BG)^{op},\mathbf{Set}]</span> tiene un solo objeto en el origen. <span class="math">y(\ast)=\operatorname{Hom}(-,\ast)</span> es el conjunto <span class="math">G</span>, donde una flecha <span class="math">h</span> actúa por <span class="math">k\mapsto k\circ h</span> (producto <b>a la derecha</b>). <span class="math">y(g)=g\circ-=\lambda_g</span>. Ser natural es <span class="math">\lambda_g(kh)=\lambda_g(k)h</span>: la asociatividad. Como <span class="math">y</span> es funtor, <span class="math">\lambda_{gg'}=\lambda_g\circ\lambda_{g'}</span> y <span class="math">\lambda_1=\operatorname{id}</span>; en particular <span class="math">\lambda_g\circ\lambda_{g^{-1}}=\operatorname{id}</span>, así que cada <span class="math">\lambda_g</span> es permutación. Por el <a class="ref" href="#cat07-plena">Teorema 7.12</a>, <span class="math">g\mapsto\lambda_g</span> es biyección de <span class="math">G</span> sobre las transformaciones naturales <span class="math">y(\ast)\Rightarrow y(\ast)</span>, es decir, las funciones <span class="math">\sigma</span> con <span class="math">\sigma(kh)=\sigma(k)h</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p><b>Cuida el lado.</b> El funtor covariante <span class="math">\operatorname{Hom}(\ast,-):\mathbf BG\to\mathbf{Set}</span> manda <span class="math">g</span> a <span class="math">k\mapsto g\circ k</span>: es la <b>acción regular izquierda</b> (<i>left regular action</i>) de <a href="https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html" target="_blank" rel="noopener">Álgebra abstracta</a>. Sus transformaciones naturales, por <a class="ref" href="#eq:cat07-psi">(7.2)</a>, son <span class="math">\alpha^x(k)=k\circ x</span>: las traslaciones <b>por la derecha</b>, y se componen al revés, <span class="math">\alpha^x\circ\alpha^y=\alpha^{y\circ x}</span>. La contravariancia de <span class="math">A\mapsto\operatorname{Hom}(A,-)</span> es eso mismo. Con un monoide <span class="math">M</span> todo vale salvo que las <span class="math">\lambda_g</span> no tienen por qué ser permutaciones: <span class="math">M</span> se incrusta en las funciones <span class="math">M\to M</span>.</p></div><figure class="fig fig-esquema" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 400 468" role="img" aria-label="Cayley con Z/3. Tabla de sumar módulo 3 y, para cada g igual a 0, 1 y 2, la función k hacia g más k dibujada entre tres puntos: la identidad, el giro 0 a 1, 1 a 2, 2 a 0, y el giro contrario. De las 27 funciones de tres puntos en sí mismos solo tres conmutan con todas las sumas a la derecha.">
+<defs><marker id="cat07-7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="200" y="20" text-anchor="middle" style="font-family:var(--f-body);font-size:16px;font-weight:700;fill:var(--accent)">g + k</text>
+<text x="166" y="46" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--muted)">0</text>
+<text x="132" y="78" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--muted)">0</text>
+<rect x="150" y="58" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="166" y="77" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<rect x="184" y="58" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200" y="77" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<rect x="218" y="58" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="234" y="77" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<text x="200" y="46" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--muted)">1</text>
+<text x="132" y="108" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--muted)">1</text>
+<rect x="150" y="88" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="166" y="107" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<rect x="184" y="88" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200" y="107" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<rect x="218" y="88" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="234" y="107" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<text x="234" y="46" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--muted)">2</text>
+<text x="132" y="138" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--muted)">2</text>
+<rect x="150" y="118" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="166" y="137" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<rect x="184" y="118" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200" y="137" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<rect x="218" y="118" width="32" height="28" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="234" y="137" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<text x="70" y="180" text-anchor="middle" style="font-family:var(--f-body);font-size:17px;font-weight:700;fill:var(--accent)">λ<tspan dy=".25em" font-size="72%">0</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="30" y="213" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<text x="110" y="213" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<path d="M42 208 L98 208" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<text x="30" y="255" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<text x="110" y="255" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<path d="M42 250 L98 250" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<text x="30" y="297" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<text x="110" y="297" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<path d="M42 292 L98 292" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<text x="200" y="180" text-anchor="middle" style="font-family:var(--f-body);font-size:17px;font-weight:700;fill:var(--accent)">λ<tspan dy=".25em" font-size="72%">1</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="160" y="213" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<text x="240" y="213" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<path d="M172 208 L228 250" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<text x="160" y="255" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<text x="240" y="255" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<path d="M172 250 L228 292" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<text x="160" y="297" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<text x="240" y="297" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<path d="M172 292 L228 208" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<text x="330" y="180" text-anchor="middle" style="font-family:var(--f-body);font-size:17px;font-weight:700;fill:var(--accent)">λ<tspan dy=".25em" font-size="72%">2</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="290" y="213" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<text x="370" y="213" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">0</text>
+<path d="M302 208 L358 292" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<text x="290" y="255" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<text x="370" y="255" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">1</text>
+<path d="M302 250 L358 208" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<text x="290" y="297" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<text x="370" y="297" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">2</text>
+<path d="M302 292 L358 250" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-7-good)"/>
+<rect x="8" y="326" width="384" height="56" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="200.0" y="349.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">naturalidad: σ(k + h) = σ(k) + h</text>
+<text x="200.0" y="369.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">para todos k, h</text>
+<rect x="8" y="396" width="384" height="64" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="200.0" y="413.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">de 27 funciones 3 → 3</text>
+<text x="200.0" y="432.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">la cumplen exactamente 3:</text>
+<text x="200.0" y="451.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">λ<tspan dy=".25em" font-size="72%">0</tspan><tspan dy="-.18em">​</tspan>, λ<tspan dy=".25em" font-size="72%">1</tspan><tspan dy="-.18em">​</tspan>, λ<tspan dy=".25em" font-size="72%">2</tspan><tspan dy="-.18em">​</tspan></text>
+</svg></div><figcaption><b>Cayley con <span class="math">\mathbb Z/3</span>.</b> Arriba, la tabla de la operación; debajo, la columna de cada elemento <span class="math">g</span> dibujada como una función <span class="math">k\mapsto g+k</span> con flechas entre tres puntos: la identidad, un giro y el giro contrario. Debajo, la condición de naturalidad <span class="math">\sigma(k+h)=\sigma(k)+h</span>: de las 27 funciones de tres puntos en sí mismos la cumplen exactamente 3.</figcaption></figure><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cayley con Yoneda: elige un grupo pequeño y un elemento, y mira la permutación que le toca</h3></div><p class="hint">Elige <span class="math">G</span> entre <span class="math">\mathbb Z/2</span>, <span class="math">\mathbb Z/3</span>, <span class="math">\mathbb Z/4</span>, <span class="math">\mathbb Z/6</span>, <span class="math">V_4</span> y <span class="math">S_3</span> y toca un elemento <span class="math">g</span>: se ve su fila en la tabla y la permutación <span class="math">k\mapsto g\circ k</span>. La lectura comprueba la naturalidad <span class="math">\sigma(k\circ h)=\sigma(k)\circ h</span> en todos los pares y cuenta cuántas permutaciones de las posibles la cumplen. Cambia a «producto por la derecha», <span class="math">k\mapsto k\circ g</span>, y prueba en <span class="math">S_3</span>: ¿para qué <span class="math">g</span> sigue siendo natural?</p><style>
+[id="07-lab-2"] .cat7b-scroll{overflow-x:auto}
+[id="07-lab-2"] table.cat7b-t{margin:0 auto;border-collapse:collapse;font-size:.85rem}
+[id="07-lab-2"] .cat7b-t td,[id="07-lab-2"] .cat7b-t th{border:1px solid var(--line);padding:3px 6px;text-align:center;min-width:1.8em}
+[id="07-lab-2"] .cat7b-on{background:var(--accent-soft);font-weight:700}
+[id="07-lab-2"] svg{display:block;width:100%;max-width:420px;height:auto;margin:auto}
+</style>
+<div class="opciones">
+  <label>Grupo <select id="cat7b-g"><option value="Z2">ℤ/2</option><option value="Z3" selected>ℤ/3</option><option value="Z4">ℤ/4</option><option value="Z6">ℤ/6</option><option value="V4">V₄</option><option value="S3">S₃</option></select></label>
+  <label>Lado <select id="cat7b-l"><option value="izq" selected>k ↦ g∘k (izquierda)</option><option value="der">k ↦ k∘g (derecha)</option></select></label>
+</div>
+<div class="btns" id="cat7b-els" role="group" aria-label="Elemento g"></div>
+<div class="cat7b-scroll"><table class="cat7b-t" id="cat7b-tabla"></table></div>
+<p class="hint">Fila r y columna c: el producto r∘c.</p>
+<svg id="cat7b-svg" viewBox="0 0 360 260" role="img" aria-label="La permutación dibujada como flechas de cada elemento k, a la izquierda, a su imagen, a la derecha."></svg>
+<div class="readout texto" id="cat7b-out" aria-live="polite"></div></div></section>
+<section><h2>Determinar un objeto por sus elementos generalizados</h2><div class="prose"><p>Una flecha <span class="math">X\to A</span> se llama <b>elemento generalizado</b> (<i>generalized element</i>) de <span class="math">A</span> con etapa <span class="math">X</span> (<a href="02-morfismos-y-dualidad.html">cap. 2</a>). El funtor <span class="math">\operatorname{Hom}(-,A)</span> es la colección de todos ellos, con lo que les pasa al cambiar de etapa. El corolario anterior dice: <b>los elementos generalizados, con sus cambios de etapa, determinan <span class="math">A</span></b>. En <span class="math">\mathbf{Set}</span> basta una sola etapa, el terminal <span class="math">1</span>, porque <span class="math">\operatorname{Hom}(1,A)\cong A</span> y la cantidad de elementos decide un conjunto salvo isomorfismo. En otros mundos una sola etapa puede no bastar: en <span class="math">\mathbf{Grp}</span> el terminal es el grupo trivial y solo tiene una flecha hacia cualquier grupo, así que no distingue nada.</p></div><div class="enunciado enunciado-teorema" id="cat07-elementos"><p class="enunciado-t"><b>Teorema 7.16</b> <span class="nombre">(los elementos generalizados determinan el objeto)</span></p><p>Si hay biyecciones <span class="math">\tau_X:\operatorname{Hom}(X,A)\to\operatorname{Hom}(X,B)</span> para todo <span class="math">X</span>, <b>naturales en <span class="math">X</span></b> (es decir, <span class="math">\tau_{X'}(k\circ m)=\tau_X(k)\circ m</span> para <span class="math">m:X'\to X</span>), entonces <span class="math">A\cong B</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-elementos">Teorema 7.16</a></summary><p>Las <span class="math">\tau_X</span> forman un isomorfismo natural <span class="math">\operatorname{Hom}(-,A)\cong\operatorname{Hom}(-,B)</span>. Aplica el <a class="ref" href="#cat07-iso">Corolario 7.13</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La palabra «naturales» no se puede quitar, y el laboratorio es la mejor manera de ver por qué.</p></div><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La vista desde los demás: reconstruye un objeto oculto solo con los conjuntos Hom(−, A)</h3></div><p class="hint">La categoría está dibujada, pero uno de sus objetos está oculto. Para cada objeto <span class="math">X</span> se ven los elementos de <span class="math">\operatorname{Hom}(X,?)</span> con nombres anónimos, y para cada flecha <span class="math">m:X'\to X</span> la función «precomponer con <span class="math">m</span>». Busca un objeto <span class="math">X</span> y un elemento de su conjunto que sea universal: que cada elemento de cada otro conjunto salga de él por una sola flecha. Ese <span class="math">X</span> es el objeto oculto. Cambia de categoría y prueba la de los gemelos.</p><style>
+[id="07-lab-3"] .cat7c-fila{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+[id="07-lab-3"] .cat7c-fila button{min-width:2.6em}
+[id="07-lab-3"] .cat7c-acc{font-family:var(--f-mono);font-size:.82rem;line-height:1.7;overflow-wrap:anywhere}
+</style>
+<div class="opciones">
+  <label>Categoría <select id="cat7c-c"><option value="tri" selected>triángulo</option><option value="div">Div(12)</option><option value="gem">gemelos</option><option value="iso">con dos objetos isomorfos</option></select></label>
+</div>
+<div class="btns"><button type="button" id="cat7c-otro">Otro objeto oculto</button><button type="button" id="cat7c-rev">Revelar</button></div>
+<svg id="cat7c-svg" role="group" aria-label="La categoría: objetos y flechas. Uno de los objetos es el oculto, sin marcar. Los objetos se arrastran."></svg>
+<p class="hint">Elige un elemento t del conjunto Hom(X, ?) de algún objeto X: el laboratorio comprueba si es universal.</p>
+<div id="cat7c-sets"></div>
+<div class="cat7c-acc" id="cat7c-acc"></div>
+<div class="readout texto" id="cat7c-out" aria-live="polite"></div></div><div class="enunciado enunciado-ejemplo" id="cat07-ej-gemelos"><p class="enunciado-t"><b>Ejemplo 7.17</b> <span class="nombre">(gemelos que no son el mismo)</span></p><p>Sea la categoría con dos objetos <span class="math">A,B</span> donde cada <span class="math">\operatorname{Hom}</span> tiene <b>dos</b> flechas: <span class="math">\operatorname{id}_A,z_A</span> en <span class="math">\operatorname{Hom}(A,A)</span>; <span class="math">\operatorname{id}_B,z_B</span> en <span class="math">\operatorname{Hom}(B,B)</span>; <span class="math">u,z_u</span> de <span class="math">A</span> a <span class="math">B</span>; <span class="math">v,z_v</span> de <span class="math">B</span> a <span class="math">A</span>. Todo compuesto de dos flechas distintas de las identidades es la flecha <span class="math">z</span> de sus extremos; así <span class="math">v\circ u=z_A</span> y <span class="math">u\circ v=z_B</span>. Es una categoría (la práctica lo comprueba) y <span class="math">\lvert\operatorname{Hom}(X,A)\rvert=\lvert\operatorname{Hom}(X,B)\rvert=2</span> para todo <span class="math">X</span>. Pero <span class="math">A\not\cong B</span>: ningún par de flechas compone la identidad. Las biyecciones existen; <b>naturales</b>, ninguna, porque <span class="math">\operatorname{id}_A</span> es universal en <span class="math">\operatorname{Hom}(-,A)</span> y ningún elemento de <span class="math">\operatorname{Hom}(A,B)</span> lo es en <span class="math">\operatorname{Hom}(-,B)</span>.</p></div><figure class="fig fig-comparacion" id="07-diagrama-8"><div class="lienzo"><svg viewBox="0 0 400 434" role="img" aria-label="Los gemelos: en cada etapa X hay dos elementos tanto en Hom(X,A) como en Hom(X,B), así que los números coinciden. Pero al precomponer, la identidad de A es universal en la tabla de A y la de B lo es en la de B, cada una en su objeto; no hay biyecciones naturales entre las dos.">
+<defs></defs>
+<text x="99" y="20" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">lo que se ve de A:</text>
+<text x="99" y="40" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">Hom(X, A)</text>
+<rect x="4" y="52" width="190" height="104" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="34" y="89" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">X = A</text>
+<rect x="64" y="69" width="58" height="32" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="93.0" y="90.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<rect x="128" y="69" width="58" height="32" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="157.0" y="90.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">z<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="34" y="133" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">X = B</text>
+<rect x="64" y="113" width="58" height="32" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="93.0" y="134.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">v</text>
+<rect x="128" y="113" width="58" height="32" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="157.0" y="134.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">z<tspan dy=".25em" font-size="72%">v</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="301" y="20" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">lo que se ve de B:</text>
+<text x="301" y="40" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--accent)">Hom(X, B)</text>
+<rect x="206" y="52" width="190" height="104" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="236" y="89" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">X = A</text>
+<rect x="266" y="69" width="58" height="32" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="295.0" y="90.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">u</text>
+<rect x="330" y="69" width="58" height="32" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="359.0" y="90.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">z<tspan dy=".25em" font-size="72%">u</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="236" y="133" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">X = B</text>
+<rect x="266" y="113" width="58" height="32" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="295.0" y="134.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan></text>
+<rect x="330" y="113" width="58" height="32" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="359.0" y="134.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">z<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan></text>
+<rect x="4" y="170" width="190" height="118" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="99.0" y="195.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">precomponer:</text>
+<text x="99.0" y="214.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan> ∘ v = v</text>
+<text x="99.0" y="233.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">v ∘ u = z<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="99.0" y="252.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan> es universal</text>
+<text x="99.0" y="271.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">(etapa A)</text>
+<rect x="206" y="170" width="190" height="118" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="301.0" y="195.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">precomponer:</text>
+<text x="301.0" y="214.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan> ∘ u = u</text>
+<text x="301.0" y="233.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">u ∘ v = z<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="301.0" y="252.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">id<tspan dy=".25em" font-size="72%">B</tspan><tspan dy="-.18em">​</tspan> es universal</text>
+<text x="301.0" y="271.9" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">(etapa B)</text>
+<rect x="4" y="302" width="392" height="52" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="200.0" y="323.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">|Hom(X, A)| = |Hom(X, B)| = 2</text>
+<text x="200.0" y="343.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">en cada etapa X</text>
+<rect x="4" y="368" width="392" height="58" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="200.0" y="392.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">ningún par f : A → B, g : B → A</text>
+<text x="200.0" y="412.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">compone las dos identidades: A ≇ B</text>
+</svg></div><figcaption><b>Los gemelos.</b> Dos tablas, una para lo que se ve de <span class="math">A</span> y otra para lo que se ve de <span class="math">B</span>: en cada etapa <span class="math">X</span> hay dos elementos, así que los números coinciden. Las acciones de precomponer no: en la de <span class="math">A</span> la identidad de <span class="math">A</span> llega a todo por una sola flecha; en la de <span class="math">B</span>, lo mismo ocurre con la identidad de <span class="math">B</span>, en el otro objeto. Contar no basta; hay que mirar cómo se mueven los elementos.</figcaption></figure></section>
+<section><h2>Propiedades universales como representabilidad</h2><div class="prose"><p>Una <b>propiedad universal</b> (<a href="05-productos-y-coproductos.html">cap. 5</a>) es la afirmación de que cierto funtor es representable. Para el producto, sea <span class="math">G(X)=\operatorname{Hom}(X,A)\times\operatorname{Hom}(X,B)</span>, un funtor contravariante.</p></div><div class="enunciado enunciado-proposicion" id="cat07-producto"><p class="enunciado-t"><b>Proposición 7.18</b> <span class="nombre">(el producto es un representante)</span></p><p><span class="math">P</span> con <span class="math">\pi_1:P\to A</span>, <span class="math">\pi_2:P\to B</span> es un producto de <span class="math">A</span> y <span class="math">B</span> si y solo si <span class="math">(P,(\pi_1,\pi_2))</span> es un elemento universal de <span class="math">G</span>; en ese caso <span class="math">\operatorname{Hom}(X,P)\cong\operatorname{Hom}(X,A)\times\operatorname{Hom}(X,B)</span>, natural en <span class="math">X</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-producto">Proposición 7.18</a></summary><p>Universalidad de <span class="math">(\pi_1,\pi_2)</span> dice: para todo <span class="math">X</span> y todo <span class="math">(f,g)\in G(X)</span> hay una única <span class="math">h:X\to P</span> con <span class="math">G(h)(\pi_1,\pi_2)=(\pi_1\circ h,\pi_2\circ h)=(f,g)</span>. Eso es, palabra por palabra, la propiedad del producto. El isomorfismo es la <a class="ref" href="#cat07-rep-universal">Proposición 7.3</a> en su versión contravariante. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>De aquí sale la unicidad del producto sin trabajo: es la <a class="ref" href="#cat07-unico">Proposición 7.4</a>. El mismo molde sirve para lo demás:</p><div class="tbl"><table><thead><tr><th>Construcción</th><th>Funtor que representa</th><th>Elemento universal</th></tr></thead><tbody><tr><td>terminal <span class="math">1</span></td><td><span class="math">X\mapsto\{\bullet\}</span>, contravariante</td><td><span class="math">\bullet</span></td></tr><tr><td>producto <span class="math">A\times B</span></td><td><span class="math">X\mapsto\operatorname{Hom}(X,A)\times\operatorname{Hom}(X,B)</span></td><td>las proyecciones</td></tr><tr><td>coproducto <span class="math">A+B</span></td><td><span class="math">X\mapsto\operatorname{Hom}(A,X)\times\operatorname{Hom}(B,X)</span>, covariante</td><td>las inclusiones</td></tr><tr><td>ecualizador de <span class="math">f,g:A\to B</span></td><td><span class="math">X\mapsto\{k:X\to A\mid f\circ k=g\circ k\}</span></td><td>la flecha <span class="math">e</span></td></tr></tbody></table></div><p>Los límites y colímites en general (<a href="06-limites-y-colimites.html">cap. 6</a>) son representantes de funtores de conos.</p></div><div class="enunciado enunciado-observacion" id="cat07-gal-funtores"><p class="enunciado-t"><b>Observación 7.19</b> <span class="nombre">(La galería)</span></p><p><b>Los funtores a <span class="math">\mathbf{Set}</span></b> (entran en el <a href="03-funtores.html">cap. 3</a>): partes <span class="math">\mathcal P</span> (covariante, imagen directa) y <span class="math">\mathcal P^{op}</span> (contravariante, preimagen), el «opcional» <span class="math">\operatorname{Opc}(X)=1+X</span> y la lista. Junto a ellos, el olvidadizo <span class="math">U:\mathbf{Grp}\to\mathbf{Set}</span>, que deja el conjunto de elementos.</p></div><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Representable o no: elige un funtor, apuesta por un objeto que lo represente y comprueba</h3></div><p class="hint">El laboratorio propone funtores (partes, olvidadizos, constantes y otros). Elige un candidato de la lista, o «ninguno», y pulsa «Comprobar»: la lectura compara, objeto de prueba por objeto de prueba, <span class="math">\lvert\operatorname{Hom}(\text{candidato},X)\rvert</span> con <span class="math">\lvert F(X)\rvert</span> (contravariante: al revés). Que los números coincidan no prueba nada por sí solo; si aciertas, la lectura da el elemento universal. Si fallas, muestra dónde se separan.</p><style>
+[id="07-lab-4"] .cat7d-scroll{overflow-x:auto}
+[id="07-lab-4"] .cat7d-t td,[id="07-lab-4"] .cat7d-t th{padding:3px 8px;text-align:center}
+</style>
+<div class="opciones">
+  <label>Funtor F <select id="cat7d-f"></select></label>
+  <label>Candidato <select id="cat7d-r"></select></label>
+</div>
+<div class="btns"><button type="button" id="cat7d-ok">Comprobar</button></div>
+<div class="cat7d-scroll" id="cat7d-tabla"></div>
+<div class="readout texto" id="cat7d-out" aria-live="polite"></div></div><div class="prose"><p>Para <b>descartar</b> la representabilidad conviene una prueba que no tantee objetos: un funtor representable <span class="math">\operatorname{Hom}(A,-)</span> conserva límites (<a href="06-limites-y-colimites.html">cap. 6</a>), en particular manda el terminal a un conjunto de un elemento y los productos a productos. Si <span class="math">F</span> no lo hace, no es representable.</p></div><figure class="fig fig-comparacion" id="07-diagrama-9"><div class="lienzo"><svg viewBox="0 0 400 368" role="img" aria-label="Qué objeto representa cada funtor en los cuatro mundos. Un elemento: un punto en Set, el grupo Z en Grp, un punto en Top y el tipo unidad en Tip. Dos elementos: un conjunto de dos, el grupo libre en dos letras, dos puntos discretos y Bool. Subobjetos: en Set partes por el conjunto de 0 y 1; en Grp no hay clasificador; en Top abiertos por Sierpiński; en Tip predicados por Bool.">
+<defs></defs>
+<rect x="52" y="6" width="108" height="52" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="106.0" y="27.4" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">un elemento</text>
+<text x="106.0" y="46.4" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">X ↦ X</text>
+<rect x="164" y="6" width="108" height="52" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="218.0" y="27.4" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">dos elementos</text>
+<text x="218.0" y="46.4" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">X ↦ X × X</text>
+<rect x="276" y="6" width="122" height="52" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="337.0" y="27.4" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">subobjetos</text>
+<text x="337.0" y="46.4" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">(contravariante)</text>
+<rect x="4" y="68" width="42" height="56" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="25.0" y="101.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Set</text>
+<rect x="52" y="68" width="108" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="106.0" y="101.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">{•}</text>
+<rect x="164" y="68" width="108" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="218.0" y="101.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">2 = {0, 1}</text>
+<rect x="276" y="68" width="122" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="337.0" y="91.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">{0, 1}</text>
+<text x="337.0" y="111.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">(partes)</text>
+<rect x="4" y="134" width="42" height="56" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="25.0" y="167.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Grp</text>
+<rect x="52" y="134" width="108" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="106.0" y="167.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">ℤ</text>
+<rect x="164" y="134" width="108" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="218.0" y="157.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">F<tspan dy=".25em" font-size="72%">2</tspan><tspan dy="-.18em">​</tspan>, libre</text>
+<text x="218.0" y="177.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">en a, b</text>
+<rect x="276" y="134" width="122" height="56" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="337.0" y="167.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">no hay</text>
+<rect x="4" y="200" width="42" height="56" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="25.0" y="233.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Top</text>
+<rect x="52" y="200" width="108" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="106.0" y="233.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">un punto</text>
+<rect x="164" y="200" width="108" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="218.0" y="223.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">2 puntos</text>
+<text x="218.0" y="243.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">discretos</text>
+<rect x="276" y="200" width="122" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="337.0" y="223.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Sierpiński</text>
+<text x="337.0" y="243.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">(abiertos)</text>
+<rect x="4" y="266" width="42" height="56" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="25.0" y="299.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Tip</text>
+<rect x="52" y="266" width="108" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="106.0" y="299.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">()</text>
+<rect x="164" y="266" width="108" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="218.0" y="299.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Bool</text>
+<rect x="276" y="266" width="122" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="337.0" y="289.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">Bool</text>
+<text x="337.0" y="309.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">(predicados)</text>
+<text x="200" y="348" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--muted)">cada casilla representa al funtor de su columna</text>
+</svg></div><figcaption><b>Los cuatro mundos.</b> Tabla con una fila por mundo (Set, Grp, Top y Tip) y tres columnas. Columna «un elemento» (el olvidadizo): lo representan el conjunto de un punto, <span class="math">\mathbb Z</span>, el espacio de un punto y el tipo unidad. Columna «dos elementos» (<span class="math">X\mapsto X\times X</span>): un conjunto de 2, el grupo libre en dos letras, dos puntos discretos y <code>Bool</code>. Columna «subconjuntos que se pueden clasificar» (contravariante): partes, representado por <span class="math">\{0,1\}</span>; en Grp no hay, porque la preimagen del neutro es siempre un núcleo; en Top los abiertos, representados por el espacio de Sierpiński; en Tip los predicados, por <code>Bool</code>.</figcaption></figure><div class="prose"><p>Las cuentas de la tabla salen de la <a class="ref" href="#cat07-rep-universal">Proposición 7.3</a>: en <span class="math">\mathbf{Grp}</span>, elegir un elemento <span class="math">g\in G</span> es elegir el homomorfismo <span class="math">\mathbb Z\to G</span>, <span class="math">n\mapsto g^n</span>, y el elemento universal es <span class="math">1\in\mathbb Z</span>; dos elementos son un homomorfismo del grupo libre <span class="math">F_2</span> (sin relaciones entre las dos letras). En <span class="math">\mathbf{Top}</span>, el <b>espacio de Sierpiński</b> (<i>Sierpiński space</i>) <span class="math">S=\{0,1\}</span> con abiertos <span class="math">\varnothing,\{1\},S</span> cumple que <span class="math">f:X\to S</span> es continua si y solo si <span class="math">f^{-1}(1)</span> es abierto, así que <span class="math">\operatorname{Hom}(X,S)</span> son los abiertos de <span class="math">X</span>, y el elemento universal es <span class="math">\{1\}</span>. En <span class="math">\mathbf{Grp}</span>, si hubiera un clasificador de subgrupos <span class="math">\Omega</span> con punto <span class="math">1\to\Omega</span> (que en <span class="math">\mathbf{Grp}</span> es el homomorfismo trivial), la preimagen de ese punto por <span class="math">\chi:G\to\Omega</span> sería <span class="math">\ker\chi</span>, siempre un subgrupo normal, y <span class="math">S_3</span> tiene subgrupos que no lo son. El clasificador en otras categorías es el tema del <a href="09-cartesianas-cerradas-y-topos.html">cap. 9</a>.</p></div></section>
+<section><h2>Yoneda en programación: la codificación de Church y las continuaciones</h2><div class="prose"><p>En <span class="math">\mathbf{Tip}</span> (tipos y funciones totales y puras) el funtor identidad es <code>id</code>, y <span class="math">\operatorname{Hom}(A,-)</span> manda <span class="math">R</span> al tipo de funciones <span class="math">A\to R</span>. Una transformación natural <span class="math">\operatorname{Hom}(A,-)\Rightarrow\operatorname{Id}</span> es una función genérica <span class="math">h:\forall R.\,(A\to R)\to R</span>. Yoneda dice que hay tantas como elementos de <span class="math">A</span>.</p></div><div class="enunciado enunciado-teorema" id="cat07-church"><p class="enunciado-t"><b>Teorema 7.20</b> <span class="nombre">(∀R. (A → R) → R es A)</span></p><p>Las familias <span class="math">h_R:\operatorname{Hom}(A,R)\to R</span> (en <span class="math">\mathbf{Set}</span>, una por cada conjunto <span class="math">R</span>) naturales en <span class="math">R</span> son exactamente las <span class="math">h_R(k)=k(a)</span>, con <span class="math">a\in A</span>; así <span class="math">\operatorname{Nat}(\operatorname{Hom}(A,-),\operatorname{Id})\cong A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat07-church">Teorema 7.20</a></summary><p>Es el <a class="ref" href="#cat07-yoneda">Teorema 7.7</a> con <span class="math">F=\operatorname{Id}</span>: <span class="math">x\in F(A)=A</span> y <span class="math">\alpha^x_R(k)=F(k)(x)=k(x)</span>. La naturalidad en <span class="math">R</span> se lee <span class="math">g(h_R(k))=h_{R'}(g\circ k)</span>, y la inversa es <span class="math">h\mapsto h_A(\operatorname{id}_A)</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En los lenguajes reales, «natural» se consigue con <b>polimorfismo paramétrico</b> (<i>parametric polymorphism</i>, una función genérica que trata el tipo como una caja cerrada; <a href="https://aaramirez.github.io/lenguajes-de-programacion/10-polimorfismo-e-inferencia.html" target="_blank" rel="noopener">Lenguajes de programación</a>): para funciones totales y paramétricas, el teorema de parametricidad de Reynolds, popularizado por Wadler en <a href="https://people.mpi-sws.org/~dreyer/tor/papers/wadler.pdf" target="_blank" rel="noopener">«Theorems for free!»</a>, da la naturalidad sin demostrarla caso por caso (<a href="11-categorias-y-programacion.html">cap. 11</a>).</p><p>Con dos ideas más salen las <b>codificaciones de Church</b> (<i>Church encodings</i>; las del <a href="https://aaramirez.github.io/lenguajes-de-programacion/06-calculo-lambda.html" target="_blank" rel="noopener">cálculo lambda</a>, sin tipos allí): un dato es la función que dice qué hacer con él.</p><ul><li><b>Par.</b> <span class="math">\operatorname{Hom}(A\times B,R)\cong\operatorname{Hom}(A,\operatorname{Hom}(B,R))</span> (currificar, <a href="09-cartesianas-cerradas-y-topos.html">cap. 9</a>). Luego <span class="math">\forall R.\,(A\to B\to R)\to R\cong A\times B</span>, y el par <span class="math">(a,b)</span> es <span class="math">\lambda s.\,s\,a\,b</span>.</li><li><b>Booleanos.</b> <span class="math">2=\{\text{sí},\text{no}\}</span> y <span class="math">\operatorname{Hom}(2,R)\cong R\times R</span>. Luego <span class="math">\forall R.\,R\to R\to R\cong 2</span>: solo dos funciones genéricas de ese tipo, <span class="math">\lambda t\,f.\,t</span> y <span class="math">\lambda t\,f.\,f</span>.</li></ul><p>La función <span class="math">\mathrm{hacia}(a)=\lambda k.\,k(a)</span> se lee también como <b>paso de continuaciones</b> (<i>continuation-passing style</i>, CPS): en vez de devolver <span class="math">a</span>, se entrega a la <b>continuación</b> (<i>continuation</i>) <span class="math">k</span> que dice qué hacer después (<a href="https://aaramirez.github.io/lenguajes-de-programacion/13-continuaciones-y-concurrencia.html" target="_blank" rel="noopener">continuaciones</a>). Y <span class="math">\mathrm{desde}(h)=h(\operatorname{id})</span> saca el valor. En Haskell el tipo <span class="math">\forall r.\,(a\to r)\to r</span> se escribe así (compilado y ejecutado en <a href="https://play.haskell.org/" target="_blank" rel="noopener">play.haskell.org</a>; imprime <code>7</code>, <code>"7"</code> y <code>[7,7,7]</code>):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">{-# LANGUAGE RankNTypes #-}</span>
+<span class="ln">newtype Cps a = Cps { correr :: forall r. (a -&gt; r) -&gt; r }</span>
+<span class="ln"></span>
+<span class="ln">hacia :: a -&gt; Cps a</span>
+<span class="ln">hacia a = Cps (\k -&gt; k a)</span>
+<span class="ln"></span>
+<span class="ln">desde :: Cps a -&gt; a</span>
+<span class="ln">desde h = correr h id</span>
+<span class="ln"></span>
+<span class="ln">main :: IO ()</span>
+<span class="ln">main = do</span>
+<span class="ln">  print (desde (hacia 7))</span>
+<span class="ln">  print (correr (hacia (desde (hacia 7))) show)</span>
+<span class="ln">  print (correr (hacia 7) (\n -&gt; replicate 3 n))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><figure class="fig fig-flujo" id="07-diagrama-10"><div class="lienzo"><svg viewBox="0 0 400 296" role="img" aria-label="Ida y vuelta entre un valor a de A y una función genérica h. Hacia: h es la función que recibe k y devuelve k de a. Desde: h aplicada a la identidad. Desde de hacia de a siempre es a; hacia de desde de h es h solo si h es natural, es decir, paramétrica.">
+<defs><marker id="cat07-10-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="6" y="40" width="98" height="60" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="55.0" y="65.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">a ∈ A</text>
+<text x="55.0" y="85.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">un valor</text>
+<rect x="228" y="40" width="168" height="60" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="312.0" y="65.4" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--ink)">h : ∀R. (A→R) → R</text>
+<text x="312.0" y="84.4" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:500;fill:var(--ink)">función genérica</text>
+<path d="M108 55 Q166.0 25.0 224 55" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-10-good)"/>
+<text x="166" y="24" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--good)">hacia(a) = λk. k(a)</text>
+<path d="M224 85 Q166.0 115.0 108 85" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat07-10-good)"/>
+<text x="166" y="124" text-anchor="middle" style="font-family:var(--f-body);font-size:14px;font-weight:700;fill:var(--good)">desde(h) = h(id)</text>
+<rect x="6" y="142" width="390" height="56" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.4"/>
+<text x="201.0" y="165.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">desde(hacia(a)) = id(a) = a</text>
+<text x="201.0" y="185.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">siempre</text>
+<rect x="6" y="210" width="390" height="78" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.4"/>
+<text x="201.0" y="234.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:700;fill:var(--ink)">hacia(desde(h)) = h</text>
+<text x="201.0" y="254.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">solo si h es natural (paramétrica);</text>
+<text x="201.0" y="274.25" text-anchor="middle" style="font-family:var(--f-body);font-size:15px;font-weight:500;fill:var(--ink)">en Python nada obliga a que lo sea</text>
+</svg></div><figcaption><b>Ida y vuelta.</b> A la izquierda un valor <span class="math">a\in A</span>; a la derecha una función genérica <span class="math">h</span>. La flecha de arriba es «hacia»: <span class="math">h=\lambda k.\,k(a)</span>. La de abajo, «desde»: <span class="math">h(\operatorname{id})</span>. Debajo, las dos identidades: <span class="math">\mathrm{desde}(\mathrm{hacia}(a))=a</span> siempre, y <span class="math">\mathrm{hacia}(\mathrm{desde}(h))=h</span> <b>solo si <span class="math">h</span> es natural</b> en <span class="math">R</span>; en Python nada lo obliga.</figcaption></figure><div class="lab" id="07-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Church en el navegador: pares, booleanos y por qué ∀R. (A → R) → R equivale a A</h3></div><p class="hint">Primero arma un booleano o un par como función y aplícale un selector. Luego elige el tamaño de <span class="math">A</span> y de <span class="math">R</span>: el laboratorio cuenta las funciones <span class="math">(A\to R)\to R</span> y cuántas de ellas conmutan con todas las funciones <span class="math">R\to R</span>. Antes de mirar, predice si coincide siempre con <span class="math">\lvert A\rvert</span>.</p><style>
+[id="07-lab-5"] pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0}
+[id="07-lab-5"] .cat7e-scroll{overflow-x:auto}
+[id="07-lab-5"] .cat7e-t td,[id="07-lab-5"] .cat7e-t th{padding:2px 7px;text-align:center}
+</style>
+<h4>1. Un dato es la función que lo usa</h4>
+<div class="opciones">
+  <label>Dato <select id="cat7e-d"><option value="v" selected>booleano verdadero</option><option value="f">booleano falso</option><option value="par">par (3, 8)</option></select></label>
+  <label>Selector <select id="cat7e-s"></select></label>
+</div>
+<div class="readout texto" id="cat7e-o1" aria-live="polite"></div>
+<h4>2. ¿Cuántas funciones (A → R) → R hay, y cuántas son naturales?</h4>
+<div class="opciones">
+  <label>|A| <select id="cat7e-a"><option>2</option><option selected>3</option></select></label>
+  <label>|R| <select id="cat7e-r"><option selected>2</option><option>3</option></select></label>
+  <label>Mi predicción <select id="cat7e-p"><option value="">elige…</option><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>9</option></select></label>
+</div>
+<div class="btns"><button type="button" id="cat7e-ok">Contar</button></div>
+<div class="cat7e-scroll" id="cat7e-tabla"></div>
+<div class="readout texto" id="cat7e-o2" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Yoneda a mano: la categoría finita, los gemelos y el viaje de ida y vuelta</h3></div><p>Vas a correr <code>yoneda.py</code>, que reutiliza <code>catfin.py</code>. Ya tienes la carpeta <code>categorias</code> del <a href="01-categorias.html">cap. 1</a>; actívala y guarda el programa dentro.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>yoneda.py</code> y ejecútalo con <code>python yoneda.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Yoneda en una categoría finita y en Python. Uso: python yoneda.py (junto a catfin.py)."""</span>
+<span class="ln">import random</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln">from catfin import Categoria, triangulo, verificar</span>
+<span class="ln"></span>
+<span class="ln">azar = random.Random(2026)</span>
+<span class="ln"></span>
+<span class="ln"># 1. El funtor de prueba F: T -&gt; Set</span>
+<span class="ln">T = triangulo()</span>
+<span class="ln">F_obj = {"A": [1, 2], "B": ["p", "q", "r"], "C": ["u", "v"]}</span>
+<span class="ln">F_fl = {"f": {1: "p", 2: "q"}, "g": {"p": "u", "q": "u", "r": "v"}}</span>
+<span class="ln">F_fl["h"] = {x: F_fl["g"][F_fl["f"][x]] for x in F_obj["A"]}</span>
+<span class="ln">for o in T.objetos:</span>
+<span class="ln">    F_fl[f"id_{o}"] = {x: x for x in F_obj[o]}</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def naturales(X):</span>
+<span class="ln">    """Todas las transformaciones Hom(X,-) =&gt; F, probando cada familia de valores."""</span>
+<span class="ln">    claves = [(Y, k) for Y in T.objetos for k in T.hom(X, Y)]</span>
+<span class="ln">    for valores in product(*[F_obj[Y] for Y, _ in claves]):</span>
+<span class="ln">        a = dict(zip(claves, valores))</span>
+<span class="ln">        if all(F_fl[m][a[T.dom(m), k]] == a[T.cod(m), T.comp[m, k]]</span>
+<span class="ln">               for m in T.flechas for k in T.hom(X, T.dom(m))):</span>
+<span class="ln">            yield a</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">for X in T.objetos:</span>
+<span class="ln">    halladas = list(naturales(X))</span>
+<span class="ln">    imagenes = [a[X, f"id_{X}"] for a in halladas]</span>
+<span class="ln">    forzadas = all(v == F_fl[k][a[X, f"id_{X}"]] for a in halladas for (Y, k), v in a.items())</span>
+<span class="ln">    print(f"X={X}: {len(halladas)} naturales, alfa(id) = {imagenes}, |F(X)| = {len(F_obj[X])}, forzadas: {forzadas}")</span>
+<span class="ln"></span>
+<span class="ln"># 2. Dos objetos que cada sonda cuenta igual y que no son isomorfos</span>
+<span class="ln">def gemelos():</span>
+<span class="ln">    fl = {"zA": ("A", "A"), "zB": ("B", "B"), "u": ("A", "B"), "zu": ("A", "B"),</span>
+<span class="ln">          "v": ("B", "A"), "zv": ("B", "A")}</span>
+<span class="ln">    base = {"id_A": ("A", "A"), "id_B": ("B", "B"), **fl}</span>
+<span class="ln">    ceros = {("A", "A"): "zA", ("B", "B"): "zB", ("A", "B"): "zu", ("B", "A"): "zv"}</span>
+<span class="ln">    comp = {}</span>
+<span class="ln">    for g, (b, c) in base.items():</span>
+<span class="ln">        for f, (a, bb) in base.items():</span>
+<span class="ln">            if bb != b:</span>
+<span class="ln">                continue</span>
+<span class="ln">            if g.startswith("id_"):</span>
+<span class="ln">                comp[g, f] = f</span>
+<span class="ln">            elif f.startswith("id_"):</span>
+<span class="ln">                comp[g, f] = g</span>
+<span class="ln">            else:</span>
+<span class="ln">                comp[g, f] = ceros[a, c]</span>
+<span class="ln">    return Categoria("AB", fl, comp)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">G = gemelos()</span>
+<span class="ln">print("gemelos, fallos:", verificar(G))</span>
+<span class="ln">for X in "AB":</span>
+<span class="ln">    print(f"  |Hom({X},A)| = {len(G.hom(X, 'A'))}, |Hom({X},B)| = {len(G.hom(X, 'B'))}")</span>
+<span class="ln">isos = [(f, g) for f in G.hom("A", "B") for g in G.hom("B", "A")</span>
+<span class="ln">        if G.comp[g, f] == "id_A" and G.comp[f, g] == "id_B"]</span>
+<span class="ln">print("  isomorfismos entre A y B:", isos)</span>
+<span class="ln"></span>
+<span class="ln"># 3. Yoneda con el funtor identidad: A &lt;-&gt; (para todo R) (A -&gt; R) -&gt; R</span>
+<span class="ln">def hacia(a):</span>
+<span class="ln">    return lambda k: k(a)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def desde(h):</span>
+<span class="ln">    return h(lambda x: x)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">pruebas = [lambda n: n + 1, lambda n: str(n), lambda n: [n] * 3, lambda n: n % 7 == 0]</span>
+<span class="ln">datos = [azar.randrange(1000) for _ in range(200)]</span>
+<span class="ln">print("desde(hacia(a)) == a:", all(desde(hacia(a)) == a for a in datos))</span>
+<span class="ln">print("hacia(desde(hacia(a)))(k) == hacia(a)(k):",</span>
+<span class="ln">      all(hacia(desde(hacia(a)))(k) == hacia(a)(k) for a in datos for k in pruebas))</span>
+<span class="ln"></span>
+<span class="ln"># 4. Python no obliga a que h sea paramétrica: estas h rompen la vuelta</span>
+<span class="ln">tramposas = {</span>
+<span class="ln">    "ignora k": lambda k: 42,</span>
+<span class="ln">    "retoca el resultado": lambda k: k(5) + 1 if isinstance(k(5), int) else k(5),</span>
+<span class="ln">    "mira el tipo": lambda k: k(5) if isinstance(k(5), int) else k(0),</span>
+<span class="ln">}</span>
+<span class="ln">for nombre, h in tramposas.items():</span>
+<span class="ln">    k = str</span>
+<span class="ln">    print(f"{nombre}: h(str) = {h(k)!r}, hacia(desde(h))(str) = {hacia(desde(h))(k)!r}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 85 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>La salida, en esta máquina:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">X=A: 2 naturales, alfa(id) = [1, 2], |F(X)| = 2, forzadas: True</span>
+<span class="ln">X=B: 3 naturales, alfa(id) = ['p', 'q', 'r'], |F(X)| = 3, forzadas: True</span>
+<span class="ln">X=C: 2 naturales, alfa(id) = ['u', 'v'], |F(X)| = 2, forzadas: True</span>
+<span class="ln">gemelos, fallos: []</span>
+<span class="ln">  |Hom(A,A)| = 2, |Hom(A,B)| = 2</span>
+<span class="ln">  |Hom(B,A)| = 2, |Hom(B,B)| = 2</span>
+<span class="ln">  isomorfismos entre A y B: []</span>
+<span class="ln">desde(hacia(a)) == a: True</span>
+<span class="ln">hacia(desde(hacia(a)))(k) == hacia(a)(k): True</span>
+<span class="ln">ignora k: h(str) = 42, hacia(desde(h))(str) = '42'</span>
+<span class="ln">retoca el resultado: h(str) = '5', hacia(desde(h))(str) = '6'</span>
+<span class="ln">mira el tipo: h(str) = '0', hacia(desde(h))(str) = '5'</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia el valor de <span class="math">Fg</span> en <code>q</code> de <code>u</code> a <code>v</code> y vuelve a correr: sigue habiendo una transformación por cada elemento, con otros valores.</span></li></ol><p><b>Qué observar:</b> las dos primeras comprobaciones de la ida y vuelta son el lema de Yoneda para la identidad. Las tres últimas líneas son el reverso: en Python <b>nada obliga a que <code>h</code> sea paramétrica</b>. Puede ignorar <code>k</code>, retocar lo que <code>k</code> devuelve o mirar el tipo del resultado, y entonces <code>hacia(desde(h))</code> no es <code>h</code>. La vuelta vale solo para las <code>h</code> que sí son paramétricas; las que no lo son no son transformaciones naturales, así que el lema no habla de ellas.</p></div><div class="ml"><b>En la práctica</b><p><b>Yoneda en herramientas reales.</b> En Haskell, el paquete <code>kan-extensions</code> trae <a href="https://hackage.haskell.org/package/kan-extensions/docs/Data-Functor-Yoneda.html" target="_blank" rel="noopener"><code>Data.Functor.Yoneda</code></a>: guardar un valor de un funtor como <code>forall b. (a -&gt; b) -&gt; f b</code> hace que muchos <code>fmap</code> seguidos se vuelvan una sola composición de funciones. En Lean, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Yoneda.html" target="_blank" rel="noopener">mathlib</a> tiene <code>CategoryTheory.yoneda</code>, <code>CategoryTheory.yonedaEquiv</code>, <code>CategoryTheory.coyonedaEquiv</code> y <code>CategoryTheory.Functor.IsRepresentable</code>. El paso de continuaciones es una representación intermedia clásica en compiladores (Appel, <i>Compiling with Continuations</i>), y el patrón «visitante» de la programación orientada a objetos es la codificación de Church de un tipo suma.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cat07-ej1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En <span class="math">\operatorname{Div}(12)</span>, sea <span class="math">F(d)=\{\bullet\}</span> si <span class="math">6\mid d</span> y <span class="math">\varnothing</span> si no. ¿Qué objeto lo representa? Sea <span class="math">G(d)=\{\bullet\}</span> si <span class="math">d\mid 4</span> y <span class="math">d\mid 6</span>, contravariante. ¿Y a <span class="math">G</span>?</p></div><details class="pista"><summary>Pista</summary><p>Busca el menor <span class="math">d</span> con <span class="math">F(d)\ne\varnothing</span> y el mayor con <span class="math">G(d)\ne\varnothing</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">F</span> lo representa <span class="math">6</span>: <span class="math">F(d)</span> tiene un punto exactamente cuando <span class="math">6\mid d</span>, que es cuando hay flecha <span class="math">6\to d</span>. <span class="math">G(d)</span> es no vacío cuando <span class="math">d\mid\gcd(4,6)=2</span>, así que <span class="math">G\cong\operatorname{Hom}(-,2)</span>. Es el producto de <span class="math">4</span> y <span class="math">6</span> en este orden parcial.</p></details><div class="ejercicio" id="cat07-ej2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con el funtor de prueba, escribe <span class="math">\alpha^q:\operatorname{Hom}(B,-)\Rightarrow F</span> y comprueba la naturalidad en <span class="math">g</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\operatorname{Hom}(B,A)</span> es vacío.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\alpha_B(\operatorname{id}_B)=q</span>, <span class="math">\alpha_C(g)=Fg(q)=u</span>, y <span class="math">\alpha_A</span> es la función vacía. Naturalidad en <span class="math">g</span>: por un camino <span class="math">\alpha_C(g\circ\operatorname{id}_B)=u</span>; por el otro <span class="math">Fg(\alpha_B(\operatorname{id}_B))=Fg(q)=u</span>.</p></details><div class="ejercicio" id="cat07-ej3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que un funtor representable <span class="math">\operatorname{Hom}(A,-)</span> manda el terminal a un conjunto de un elemento, y deduce que ni el funtor constante <span class="math">2</span> ni el de partes covariante <span class="math">\mathcal P</span> en <span class="math">\mathbf{Set}</span> son representables.</p></div><details class="pista"><summary>Pista</summary><p>¿Cuántas flechas van de <span class="math">A</span> a <span class="math">1</span>? ¿Cuántos subconjuntos tiene un conjunto de un punto?</p></details><details class="solucion"><summary>Solución</summary><p>Por definición de terminal hay una sola flecha <span class="math">A\to 1</span>, así que <span class="math">\lvert\operatorname{Hom}(A,1)\rvert=1</span>. El constante vale <span class="math">2</span> en <span class="math">1</span>, y <span class="math">\mathcal P(1)</span> tiene <span class="math">2</span> elementos (<span class="math">\varnothing</span> y <span class="math">1</span>). Como un isomorfismo natural daría biyecciones en cada objeto, ninguno es representable.</p></details><div class="ejercicio" id="cat07-ej4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">F(X)=X\times X</span> en <span class="math">\mathbf{Set}</span> es representado por <span class="math">2=\{0,1\}</span> y da el elemento universal.</p></div><details class="pista"><summary>Pista</summary><p>Una función <span class="math">2\to X</span> es un par de elementos.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">u=(0,1)\in 2\times2</span>. Dado <span class="math">(x,y)\in X\times X</span>, hay una sola <span class="math">f:2\to X</span> con <span class="math">(f(0),f(1))=(x,y)</span>. Entonces <span class="math">(2,u)</span> es universal y <span class="math">F\cong\operatorname{Hom}(2,-)</span> por la <a class="ref" href="#cat07-rep-universal">Proposición 7.3</a>.</p></details><div class="ejercicio" id="cat07-ej5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">G</span> un grupo y <span class="math">X</span> un conjunto con una acción izquierda (un funtor <span class="math">\mathbf BG\to\mathbf{Set}</span>). Describe las transformaciones naturales de la acción regular izquierda en <span class="math">X</span>. ¿Cuántas hay si <span class="math">G=\mathbb Z/3</span> gira <span class="math">3</span> puntos? ¿Y si <span class="math">X</span> es un punto?</p></div><details class="pista"><summary>Pista</summary><p>Es el <a class="ref" href="#cat07-yoneda">Teorema 7.7</a> con <span class="math">A=\ast</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Nat}(\operatorname{Hom}(\ast,-),X)\cong X</span>: cada <span class="math">x\in X</span> da <span class="math">\alpha^x(g)=g\cdot x</span>, la función «órbita de <span class="math">x</span>», y toda función equivariante <span class="math">G\to X</span> es de esa forma. Con <span class="math">3</span> puntos hay <span class="math">3</span>; con un punto, <span class="math">1</span>.</p></details><div class="ejercicio" id="cat07-ej6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">m:A\to B</span> es mono si y solo si <span class="math">y(m)_X</span> es inyectiva para todo <span class="math">X</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe qué hace <span class="math">y(m)_X</span> con una flecha.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">y(m)_X(k)=m\circ k</span>. Que sea inyectiva para todo <span class="math">X</span> es: <span class="math">m\circ k=m\circ k'\Rightarrow k=k'</span> para todas las <span class="math">k,k':X\to A</span>, que es la definición de mono (<a href="02-morfismos-y-dualidad.html">cap. 2</a>).</p></details><div class="ejercicio" id="cat07-ej7"><p class="enunciado-t"><b>Ejercicio 7.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Rehaz con el lema de Yoneda el <a class="ref" href="04-transformaciones-naturales.html#cat04-ejr-4">Ejercicio 4.4</a> del <a href="04-transformaciones-naturales.html">cap. 4</a>: la única transformación natural <span class="math">\operatorname{Id}_{\mathbf{Set}}\Rightarrow\operatorname{Id}_{\mathbf{Set}}</span> es la identidad.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\operatorname{Id}\cong\operatorname{Hom}(1,-)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los elementos de <span class="math">X</span> son las funciones <span class="math">1\to X</span>, naturalmente: <span class="math">\operatorname{Id}\cong\operatorname{Hom}(1,-)</span>. Por Yoneda, <span class="math">\operatorname{Nat}(\operatorname{Hom}(1,-),\operatorname{Id})\cong\operatorname{Id}(1)=1</span>. Como la identidad es natural, es la única. En Tip: la única función genérica <code>a -&gt; a</code> total y pura es <code>id</code>.</p></details><div class="ejercicio" id="cat07-ej8"><p class="enunciado-t"><b>Ejercicio 7.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>¿Cuántas familias naturales <span class="math">\forall R.\,R\to R\to R\to R</span> hay en <span class="math">\mathbf{Set}</span>? Escríbelas.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\operatorname{Hom}(3,R)\cong R\times R\times R</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Currificando, son <span class="math">\operatorname{Nat}(\operatorname{Hom}(3,-),\operatorname{Id})\cong\operatorname{Id}(3)</span>, así que hay <span class="math">3</span>: las tres proyecciones <span class="math">\lambda a\,b\,c.\,a</span>, <span class="math">\lambda a\,b\,c.\,b</span> y <span class="math">\lambda a\,b\,c.\,c</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme a prueba con funtores representables</h3></div><div class="code-copia"><pre><code>Dame un funtor de una categoría conocida a Set (covariante o contravariante), uno por vez. Yo diré si es representable; si digo que sí, daré el objeto y el elemento universal, y si digo que no, daré la razón (por ejemplo, que no conserva el terminal). Corrige cada paso y no me des la respuesta antes de que conteste.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de Yoneda</h3></div><div class="code-copia"><pre><code>Te voy a escribir la demostración del lema de Yoneda con mis palabras. Revisa que defina las dos asignaciones, que pruebe que la segunda es natural, que las dos composiciones sean la identidad y que la naturalidad en el objeto y en el funtor esté justificada. Señala el primer hueco sin completarlo por mí.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>El lema de Yoneda convierte transformaciones naturales en elementos: <span class="math">\operatorname{Nat}(\operatorname{Hom}(A,-),F)\cong F(A)</span>, y la biyección es evaluar en la identidad. De ahí salen la inmersión plena y fiel, el teorema de Cayley, la unicidad de todo lo que se define por una propiedad universal y la equivalencia entre un dato y la función genérica que lo consume. <b>Un objeto queda determinado por cómo lo ven todos los demás: las flechas hacia él lo describen por completo.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué es un elemento universal de <span class="math">F</span>?</summary><p>Un par <span class="math">(A,u)</span> con <span class="math">u\in F(A)</span> tal que todo <span class="math">y\in F(B)</span> es <span class="math">F(f)(u)</span> para una única <span class="math">f:A\to B</span>.</p></details><details><summary>¿Cuál es la inversa de <span class="math">\alpha\mapsto\alpha_A(\operatorname{id}_A)</span>?</summary><p><span class="math">x\mapsto\alpha^x</span>, con <span class="math">\alpha^x_B(f)=F(f)(x)</span>.</p></details><details><summary>¿La inmersión <span class="math">A\mapsto\operatorname{Hom}(-,A)</span> es covariante o contravariante?</summary><p>Covariante; <span class="math">A\mapsto\operatorname{Hom}(A,-)</span> es contravariante.</p></details><details><summary>¿Por qué no basta que <span class="math">\lvert\operatorname{Hom}(X,A)\rvert=\lvert\operatorname{Hom}(X,B)\rvert</span> para todo <span class="math">X</span>?</summary><p>Porque las biyecciones tienen que ser naturales en <span class="math">X</span>; en los gemelos los números coinciden y los objetos no son isomorfos.</p></details><details><summary>¿Cuántas funciones genéricas totales y puras tiene el tipo <code>∀R. R → R → R</code>?</summary><p>Dos, como los booleanos.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice el teorema de Lovász sobre contar homomorfismos entre grafos finitos?<small>Pista: busca «Lovász homomorphism counts isomorphism».</small></li><li>¿Quién fue Nobuo Yoneda y en qué conversación con Mac Lane se hizo famoso el lema?<small>Pista: busca «Yoneda Mac Lane Gare du Nord».</small></li><li>¿Qué es la categoría de elementos de un funtor y cómo dice «representable» con ella?<small>Pista: busca «category of elements initial object representable».</small></li><li>¿Qué quiere decir que la inmersión de Yoneda es densa, y por qué todo prehaz es un colímite de representables?<small>Pista: busca «density theorem presheaf colimit of representables».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://ncatlab.org/nlab/show/Yoneda+lemma" target="_blank" rel="noopener">Yoneda lemma en nLab <small>el enunciado, las variantes enriquecidas y las consecuencias, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Yoneda_lemma" target="_blank" rel="noopener">Yoneda lemma en Wikipedia <small>la demostración y Cayley, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Representable_functor" target="_blank" rel="noopener">Representable functor <small>elementos universales y ejemplos, en inglés</small></a><a class="vid" href="https://emilyriehl.github.io/files/context.pdf" target="_blank" rel="noopener">Category Theory in Context <small>el libro de Emily Riehl, gratis; el capítulo 2 es Yoneda, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1612.09375" target="_blank" rel="noopener">Basic Category Theory <small>el libro de Tom Leinster; el capítulo 4 trata representables y Yoneda, en inglés</small></a><a class="vid" href="https://bartoszmilewski.com/2015/09/01/the-yoneda-lemma/" target="_blank" rel="noopener">The Yoneda lemma <small>el lema contado para programadores por Bartosz Milewski, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Church_encoding" target="_blank" rel="noopener">Church encoding <small>números, booleanos y pares como funciones, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  function categoria(objs,flechas,comp){
+    const fl={};objs.forEach(o=>fl['id_'+o]=[o,o]);Object.assign(fl,flechas);
+    const C={};for(const g in fl)for(const f in fl){if(fl[g][0]!==fl[f][1])continue;
+      C[g+'|'+f]=f.startsWith('id_')?g:g.startsWith('id_')?f:comp[g+'|'+f];}
+    return {objs,fl,comp:C,hom:(a,b)=>Object.keys(fl).filter(n=>fl[n][0]===a&&fl[n][1]===b)};
+  }
+  const TRI=categoria(['A','B','C'],{f:['A','B'],g:['B','C'],h:['A','C']},{'g|f':'h'});
+  const BZ3=categoria(['∗'],{s:['∗','∗'],t:['∗','∗']},{'s|s':'t','t|t':'s','s|t':'id_∗','t|s':'id_∗'});
+  function funtor(cat,obj,ar){
+    const m=Object.assign({},ar);
+    cat.objs.forEach(o=>{m['id_'+o]={};obj[o].forEach(x=>m['id_'+o][x]=x);});
+    return {cat,obj,ar:m};
+  }
+  const tri=(a,b,c,f,g)=>{const h={};a.forEach(x=>h[x]=g[f[x]]);return funtor(TRI,{A:a,B:b,C:c},{f,g,h});};
+  const FUN={
+    prueba:tri(['1','2'],['p','q','r'],['u','v'],{1:'p',2:'q'},{p:'u',q:'u',r:'v'}),
+    otro:tri(['a'],['x','y'],['m','n','o'],{a:'x'},{x:'m',y:'n'}),
+    cte:tri(['•','∘'],['•','∘'],['•','∘'],{'•':'•','∘':'∘'},{'•':'•','∘':'∘'}),
+    hom:tri(['id_A'],['f'],['h'],{id_A:'f'},{f:'h'}),
+    giro:funtor(BZ3,{'∗':['1','2','3']},{s:{1:'2',2:'3',3:'1'},t:{1:'3',2:'1',3:'2'}})
+  };
+  const claves=(F,X)=>{const r=[];F.cat.objs.forEach(Y=>F.cat.hom(X,Y).forEach(k=>r.push([Y,k])));return r;};
+  const forzar=(F,X,x)=>{const a={};claves(F,X).forEach(([Y,k])=>a[k]=F.ar[k][x]);return a;};
+  function fallos(F,X,a){
+    const r=[];
+    for(const m in F.cat.fl){const [Y,Z]=F.cat.fl[m];
+      F.cat.hom(X,Y).forEach(k=>{const mk=F.cat.comp[m+'|'+k];if(F.ar[m][a[k]]!==a[mk])r.push({m,k,mk,izq:F.ar[m][a[k]],der:a[mk]});});}
+    return r;
+  }
+  function contar(F,X){
+    const cl=claves(F,X);let n=0;const a={};
+    (function rec(i){if(i===cl.length){if(!fallos(F,X,a).length)n++;return;}
+      F.obj[cl[i][0]].forEach(v=>{a[cl[i][1]]=v;rec(i+1);});})(0);
+    return n;
+  }
+  /*FIN*/
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  const D=diagramaCat($('#cat7a-svg'),{pre:'cat7a',w:440,h:300});
+  const pos={tri:[{id:'A',x:70,y:215},{id:'B',x:220,y:80},{id:'C',x:370,y:215}],giro:[{id:'∗',x:220,y:185}]};
+  let F,X,x,a,forma='';
+  const nombre=k=>k.startsWith('id_')?'id<sub>'+k.slice(3)+'</sub>':k;
+  const nom=k=>k==='s'?'g':k==='t'?'g²':k;
+  const extra=()=>{
+    const svg=$('#cat7a-svg'),NS='http://www.w3.org/2000/svg';
+    D.objetos.forEach(o=>{const t=document.createElementNS(NS,'text');
+      const arriba=o.id==='B';t.setAttribute('x',o.x);t.setAttribute('y',arriba?o.y-34:o.y+38);t.setAttribute('text-anchor','middle');
+      t.style.cssText='font:600 15px var(--f-body);fill:var(--muted)';t.textContent='F('+o.id+') = {'+F.obj[o.id].map(v=>v.replace('id_A','idA')).join(', ')+'}';svg.appendChild(t);});
+  };
+  const base=D.dibujar;D.dibujar=()=>{base();extra();};
+  function montar(){
+    const clave=$('#cat7a-f').value;F=FUN[clave];
+    const f=F.cat===BZ3?'giro':'tri';
+    if(f!==forma){forma=f;D.objetos=pos[f].map(o=>({...o}));$('#cat7a-x').innerHTML=F.cat.objs.map(o=>'<option>'+o+'</option>').join('');}
+    X=$('#cat7a-x').value;x=F.obj[X][0];a=forzar(F,X,x);pintar();
+  }
+  function botones(){
+    const c=$('#cat7a-els');c.innerHTML='';
+    F.obj[X].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent='x = '+v.replace('id_A','idA');b.setAttribute('aria-pressed',v===x);
+      b.addEventListener('click',()=>{x=v;a=forzar(F,X,x);pintar();const n=[...$('#cat7a-els').children][F.obj[X].indexOf(v)];n&&n.focus();});c.appendChild(b);});
+  }
+  function pintar(){
+    botones();
+    const mal=fallos(F,X,a),malas=new Set(mal.map(e=>e.m));
+    const col=m=>malas.has(m)?'--warm':'--ink';
+    D.flechas=Object.keys(F.cat.fl).filter(m=>!m.startsWith('id_')).map(m=>({id:m,a:F.cat.fl[m][0],b:F.cat.fl[m][1],t:nom(m),color:col(m),grosor:malas.has(m)?3:2,
+      lado:m==='s'?215:m==='t'?325:undefined,curva:m==='h'?-30:0}));
+    D.dibujar();
+    const t=$('#cat7a-tabla');
+    t.innerHTML='<tr><th>k : X → Y</th><th>α<sub>Y</sub>(k) ∈ F(Y)</th><th>F(k)(x)</th></tr>'+claves(F,X).map(([Y,k])=>
+      '<tr><td>'+nombre(nom(k))+' : '+X+' → '+Y+'</td><td><select data-k="'+k+'" aria-label="valor de alfa en '+nom(k)+'">'+F.obj[Y].map(v=>'<option value="'+v+'"'+(a[k]===v?' selected':'')+'>'+v.replace('id_A','idA')+'</option>').join('')+'</select></td><td class="'+(a[k]!==F.ar[k][x]?'cat7a-mal':'')+'">'+F.ar[k][x].replace('id_A','idA')+'</td></tr>').join('');
+    t.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{const k=s.dataset.k;a[k]=s.value;pintar();const n=t.querySelector('select[data-k="'+k+'"]');n&&n.focus();}));
+    const n=contar(F,X),idk='id_'+X;
+    let h='<span class="big">|Nat(Hom('+X+', −), F)| = '+n+' · |F('+X+')| = '+F.obj[X].length+'</span>';
+    if(!mal.length){
+      h+='<span class="ok">Tu familia es natural: es α<sup>y</sup> con y = α<sub>'+X+'</sub>(id) = '+a[idk].replace('id_A','idA')+(a[idk]===x?' = x, la elegida.':', un elemento distinto de x.')+'</span>';
+    }else{
+      const e=mal[0];
+      h+='<span class="warn">No es natural. '+(mal.length>1?'Fallan ':'Falla ')+mal.length+(mal.length>1?' cuadrados':' cuadrado')+'; el primero: con la flecha '+nom(e.m)+' y k = '+nom(e.k).replace('id_','id ')+', F('+nom(e.m)+')(α(k)) = '+e.izq.replace('id_A','idA')+' pero α('+nom(e.m)+'∘k) = '+e.der.replace('id_A','idA')+'.</span>';
+    }
+    h+='<span>El número de naturales se obtuvo probando todas las familias, una a una.</span>';
+    $('#cat7a-out').innerHTML=h;
+  }
+  $('#cat7a-f').addEventListener('change',montar);
+  $('#cat7a-x').addEventListener('change',()=>{X=$('#cat7a-x').value;x=F.obj[X][0];a=forzar(F,X,x);pintar();});
+  // «Forzar» toma como x lo que diga la fila de la identidad, así editarla elige otro elemento
+  $('#cat7a-forzar').addEventListener('click',()=>{x=a['id_'+X];a=forzar(F,X,x);pintar();});
+  montar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  function grupo(clave){
+    let n,mul,nombres;
+    if(clave[0]==='Z'){n=+clave.slice(1);mul=(a,b)=>(a+b)%n;nombres=[...Array(n).keys()].map(String);}
+    else if(clave==='V4'){n=4;mul=(a,b)=>a^b;nombres=['e','a','b','c'];}
+    else{const P=[[0,1,2],[1,0,2],[2,1,0],[0,2,1],[1,2,0],[2,0,1]];n=6;
+      mul=(a,b)=>{const r=[0,1,2].map(i=>P[a][P[b][i]]).join();return P.findIndex(p=>p.join()===r);};
+      nombres=['e','(12)','(13)','(23)','(123)','(132)'];}
+    const T=[...Array(n)].map((_,a)=>[...Array(n)].map((_,b)=>mul(a,b)));
+    return {n,T,nombres};
+  }
+  const perm=(G,g,lado)=>[...Array(G.n)].map((_,k)=>lado==='izq'?G.T[g][k]:G.T[k][g]);
+  function fallo(G,s){for(let k=0;k<G.n;k++)for(let h=0;h<G.n;h++)if(s[G.T[k][h]]!==G.T[s[k]][h])return [k,h];return null;}
+  function naturales(G){
+    let total=0,nat=0;const s=[],usado=[];
+    (function rec(i){if(i===G.n){total++;if(!fallo(G,s))nat++;return;}
+      for(let v=0;v<G.n;v++)if(!usado[v]){usado[v]=true;s[i]=v;rec(i+1);usado[v]=false;}})(0);
+    return {total,nat};
+  }
+  /*FIN*/
+  let g=1;
+  function pintar(){
+    const G=grupo($('#cat7b-g').value),lado=$('#cat7b-l').value,N=G.nombres;
+    if(g>=G.n)g=1;
+    const bs=$('#cat7b-els');const conFoco=bs.contains(document.activeElement);bs.innerHTML='';
+    N.forEach((nm,i)=>{const b=document.createElement('button');b.type='button';b.textContent='g = '+nm;b.setAttribute('aria-pressed',i===g);
+      b.addEventListener('click',()=>{g=i;pintar();});bs.appendChild(b);});
+    if(conFoco)bs.children[g].focus();
+    const s=perm(G,g,lado);
+    $('#cat7b-tabla').innerHTML='<tr><th>∘</th>'+N.map((c,j)=>'<th class="'+(lado==='der'&&j===g?'cat7b-on':'')+'">'+c+'</th>').join('')+'</tr>'+
+      G.T.map((fila,r)=>'<tr><th class="'+(lado==='izq'&&r===g?'cat7b-on':'')+'">'+N[r]+'</th>'+fila.map((v,c)=>'<td class="'+((lado==='izq'&&r===g)||(lado==='der'&&c===g)?'cat7b-on':'')+'">'+N[v]+'</td>').join('')+'</tr>').join('');
+    const H=260,paso=(H-40)/G.n,y=i=>30+paso*(i+.5);
+    let h='<defs><marker id="cat7b-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>';
+    const tx=(x,yy,t,extra)=>'<text x="'+x+'" y="'+yy+'" text-anchor="middle" dominant-baseline="central" style="font:600 14px var(--f-body);fill:var(--ink)'+(extra||'')+'">'+t+'</text>';
+    h+=tx(70,14,'k')+tx(290,14,'σ(k)');
+    for(let i=0;i<G.n;i++){h+=tx(70,y(i),N[i])+tx(290,y(i),N[i])+'<path d="M95 '+y(i)+'L262 '+y(s[i])+'" style="stroke:var(--accent);stroke-width:2;fill:none" marker-end="url(#cat7b-m)"/>';}
+    $('#cat7b-svg').innerHTML=h;
+    const f=fallo(G,s),c=naturales(G);
+    let out='<span class="big">σ = ('+s.map(v=>N[v]).join(', ')+')</span>';
+    out+=f?'<span class="warn">No es natural: con k = '+N[f[0]]+' y h = '+N[f[1]]+', σ(k∘h) = '+N[s[G.T[f[0]][f[1]]]]+' pero σ(k)∘h = '+N[G.T[s[f[0]]][f[1]]]+'.</span>'
+      :'<span class="ok">Natural: σ(k∘h) = σ(k)∘h en los '+(G.n*G.n)+' pares (k, h). Es la flecha y(g) de la inmersión.</span>';
+    out+='<span>De las '+c.total+' permutaciones de '+G.n+' elementos, cumplen la condición '+c.nat+': tantas como elementos tiene el grupo.</span>';
+    $('#cat7b-out').innerHTML=out;
+  }
+  $('#cat7b-g').addEventListener('change',()=>{g=1;pintar();});
+  $('#cat7b-l').addEventListener('change',pintar);
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  function categoria(objs,flechas,comp){
+    const fl={};objs.forEach(o=>fl['id'+o]=[o,o]);Object.assign(fl,flechas);
+    const C={};for(const g in fl)for(const f in fl){if(fl[g][0]!==fl[f][1])continue;
+      C[g+'|'+f]=/^id/.test(f)?g:/^id/.test(g)?f:comp(g,f,fl);}
+    return {objs,fl,comp:C,hom:(a,b)=>Object.keys(fl).filter(n=>fl[n][0]===a&&fl[n][1]===b)};
+  }
+  function orden(){
+    const d=['1','2','3','4','6','12'],fl={},nm=(a,b)=>a===b?'id'+a:a+'→'+b;
+    d.forEach(a=>d.forEach(b=>{if(a!==b&&+b%+a===0)fl[nm(a,b)]=[a,b];}));
+    return categoria(d,fl,(g,f,F)=>nm(F[f][0],F[g][1]));
+  }
+  const cats={
+    tri:()=>categoria(['A','B','C'],{f:['A','B'],g:['B','C'],h:['A','C']},()=>'h'),
+    div:orden,
+    gem:()=>categoria(['A','B'],{zA:['A','A'],zB:['B','B'],u:['A','B'],zu:['A','B'],v:['B','A'],zv:['B','A']},
+      (g,f,F)=>({AA:'zA',BB:'zB',AB:'zu',BA:'zv'})[F[f][0]+F[g][1]]),
+    iso:()=>categoria(['P','Q','R'],{i:['P','Q'],j:['Q','P'],r:['R','P'],s:['R','Q']},
+      (g,f)=>({'j|i':'idP','i|j':'idQ','i|r':'s','j|s':'r'})[g+'|'+f])
+  };
+  // t = flecha k: X→A (elemento de Hom(X,A)). Devuelve null si es universal, o el primer fallo.
+  function universal(C,A,X,t){
+    for(const Y of C.objs)for(const s of C.hom(Y,A)){
+      const n=C.hom(Y,X).filter(m=>C.comp[t+'|'+m]===s).length;
+      if(n!==1)return {Y,s,n};
+    }
+    return null;
+  }
+  /*FIN*/
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  const POS={tri:{A:[70,220],B:[220,60],C:[370,220]},gem:{A:[120,150],B:[320,150]},iso:{P:[100,90],Q:[340,90],R:[220,230]},
+    div:{1:[220,270],2:[140,190],3:[300,190],4:[70,100],6:[230,100],12:[150,30]}};
+  const D=diagramaCat($('#cat7c-svg'),{pre:'cat7c',w:440,h:300,radio:17});
+  const az=mulberry32(2026);
+  let C,clave,oculto,nombres,eleg=null,visto=false;
+  const baraja=v=>{for(let i=v.length-1;i>0;i--){const j=Math.floor(az()*(i+1));[v[i],v[j]]=[v[j],v[i]];}return v;};
+  function nuevo(){
+    clave=$('#cat7c-c').value;C=cats[clave]();
+    let o=oculto;while(o===oculto||!C.objs.includes(o))o=C.objs[Math.floor(az()*C.objs.length)];
+    oculto=o;eleg=null;visto=false;
+    const todos=[];C.objs.forEach(X=>C.hom(X,oculto).forEach(k=>todos.push(k)));
+    const num=baraja(todos.map((_,i)=>i+1));nombres={};todos.forEach((k,i)=>nombres[k]='t'+num[i]);
+    D.objetos=C.objs.map(o=>({id:o,x:POS[clave][o][0],y:POS[clave][o][1]}));
+    D.flechas=[];
+    const paso={zA:{lado:150},zB:{lado:30},u:{curva:28,t:'u'},zu:{curva:66,t:'zu'},v:{curva:28,t:'v'},zv:{curva:66,t:'zv'},i:{curva:24},j:{curva:24}};
+    for(const n in C.fl){const [a,b]=C.fl[n];if(/^id/.test(n))continue;
+      if(clave==='div'){if(![['1','2'],['1','3'],['2','4'],['2','6'],['3','6'],['4','12'],['6','12']].some(p=>p[0]===a&&p[1]===b))continue;D.flechas.push({id:n,a,b,t:''});}
+      else D.flechas.push(Object.assign({id:n,a,b,t:n},paso[n]||{},clave==='tri'&&n==='h'?{curva:-34}:{}));}
+    D.dibujar();pintar();
+  }
+  const corto=m=>m;
+  function pintar(){
+    const sets=$('#cat7c-sets'),foco=sets.contains(document.activeElement)?document.activeElement.dataset.k:null;
+    sets.innerHTML='';
+    C.objs.forEach(X=>{const d=document.createElement('div');d.className='cat7c-fila btns';
+      const l=document.createElement('b');l.textContent='Hom('+X+', ?) =';d.appendChild(l);
+      const el=C.hom(X,oculto).slice().sort((a,b)=>+nombres[a].slice(1)-+nombres[b].slice(1));
+      if(!el.length){const s=document.createElement('span');s.textContent='∅';d.appendChild(s);}
+      el.forEach(k=>{const b=document.createElement('button');b.type='button';b.textContent=nombres[k];b.dataset.k=k;b.setAttribute('aria-pressed',eleg&&eleg.t===k);
+        b.addEventListener('click',()=>{eleg={X,t:k};pintar();});d.appendChild(b);});
+      sets.appendChild(d);});
+    if(foco){const b=[...sets.querySelectorAll('button')].find(x=>x.dataset.k===foco);b&&b.focus();}
+    const lineas=[];
+    for(const m in C.fl){if(/^id/.test(m))continue;const [Y,X]=C.fl[m];const el=C.hom(X,oculto);
+      if(!el.length)continue;
+      lineas.push('<div>'+corto(m)+' : '+Y+' → '+X+' &nbsp; precomponer: '+el.map(k=>nombres[k]+' ↦ '+nombres[C.comp[k+'|'+m]]).join(', ')+'</div>');}
+    $('#cat7c-acc').innerHTML=lineas.join('')||'<div>No hay flechas que actúen.</div>';
+    let h;
+    if(!eleg)h='<span class="big">Sin elegir todavía</span><span>Elige un elemento de algún conjunto.</span>';
+    else{
+      const f=universal(C,oculto,eleg.X,eleg.t),t=nombres[eleg.t];
+      if(!f){
+        const exacto=eleg.X===oculto;
+        h='<span class="big ok">'+t+' ∈ Hom('+eleg.X+', ?) es universal</span><span class="ok">Cada elemento de cada conjunto sale de '+t+' por una sola flecha: Hom(−, ?) ≅ Hom(−, '+eleg.X+'), y el objeto oculto es '+eleg.X+(clave==='iso'?' o uno isomorfo a él':'')+'.</span>';
+        if(!exacto&&visto)h+='<span>El oculto era '+oculto+', isomorfo a '+eleg.X+'.</span>';
+      }else{
+        h='<span class="big warn">'+t+' no es universal</span><span class="warn">En la etapa '+f.Y+', el elemento '+nombres[f.s]+' se obtiene de '+t+' con '+f.n+(f.n===1?' flecha':' flechas')+' '+f.Y+' → '+eleg.X+' (hace falta exactamente una).</span>';
+      }
+    }
+    if(visto)h+='<span>Objeto oculto: '+oculto+'.</span>';
+    $('#cat7c-out').innerHTML=h;
+  }
+  $('#cat7c-c').addEventListener('change',nuevo);
+  $('#cat7c-otro').addEventListener('click',nuevo);
+  $('#cat7c-rev').addEventListener('click',()=>{visto=true;pintar();});
+  nuevo();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  const ciclo=n=>({n,m:(a,b)=>(a+b)%n,e:0});
+  const S3=(()=>{const P=[[0,1,2],[1,0,2],[2,1,0],[0,2,1],[1,2,0],[2,0,1]];return {n:6,e:0,m:(a,b)=>{const r=[0,1,2].map(i=>P[a][P[b][i]]).join();return P.findIndex(p=>p.join()===r);}};})();
+  const GRUPOS={'1':ciclo(1),'ℤ/2':ciclo(2),'ℤ/3':ciclo(3),'ℤ/4':ciclo(4),'V₄':{n:4,m:(a,b)=>a^b,e:0},'S₃':S3};
+  const elem=H=>[...Array(H.n).keys()];
+  const orden=(H,k)=>elem(H).filter(x=>{let y=H.e;for(let i=0;i<k;i++)y=H.m(y,x);return y===H.e;}).length;
+  const conmutan=H=>elem(H).reduce((s,a)=>s+elem(H).filter(b=>H.m(a,b)===H.m(b,a)).length,0);
+  // |Hom(candidato, H)| en grupos
+  const HG={'el grupo trivial':H=>1,'ℤ/2':H=>orden(H,2),'ℤ/3':H=>orden(H,3),'ℤ':H=>H.n,'ℤ × ℤ':H=>conmutan(H),'el grupo libre F₂':H=>H.n*H.n};
+  const SETS={'∅':0,'un conjunto de 1':1,'un conjunto de 2':2,'un conjunto de 3':3};
+  const F={
+    'Partes, por preimagen (Set, contravariante)':{m:'set',contra:true,v:n=>2**n,sol:'un conjunto de 2',u:'El elemento universal es {1} ⊆ {0, 1}: S ⊆ X es f⁻¹(1) para una única f : X → {0, 1}.'},
+    'Partes, por imagen (Set, covariante)':{m:'set',v:n=>2**n,sol:null,u:'Ningún objeto: F(1) tiene 2 elementos, pero un Hom(A, −) manda el terminal a un conjunto de 1.'},
+    'X × X (Set)':{m:'set',v:n=>n*n,sol:'un conjunto de 2',u:'El elemento universal es (0, 1): cada par (x, y) es la imagen de (0, 1) por una única f : 2 → X.'},
+    'Constante 1 (Set)':{m:'set',v:n=>1,sol:'∅',u:'El conjunto vacío es inicial: hay una sola función ∅ → X. El elemento universal es el único punto.'},
+    'Constante 2 (Set)':{m:'set',v:n=>2,sol:null,u:'Ningún objeto: F(1) tiene 2 elementos, y un representable manda el terminal a 1.'},
+    'Opcional X ↦ 1 + X (Set)':{m:'set',v:n=>1+n,sol:null,u:'Ningún objeto: F(1) tiene 2 elementos, y un representable manda el terminal a 1.'},
+    'Olvidadizo U (Grp)':{m:'grp',v:H=>H.n,sol:'ℤ',u:'El elemento universal es 1 ∈ ℤ: cada g ∈ G es la imagen de 1 por un único ℤ → G.'},
+    'U × U (Grp)':{m:'grp',v:H=>H.n*H.n,sol:'el grupo libre F₂',u:'El elemento universal es el par (a, b) de letras: dos elementos cualesquiera fijan un homomorfismo F₂ → G.'},
+    'Elementos con g² = 1 (Grp)':{m:'grp',v:H=>orden(H,2),sol:'ℤ/2',u:'El elemento universal es el generador de ℤ/2.'},
+    'Pares (g, h) que conmutan (Grp)':{m:'grp',v:H=>conmutan(H),sol:'ℤ × ℤ',u:'El elemento universal es ((1, 0), (0, 1)).'}
+  };
+  function probar(nom,cand){
+    const f=F[nom];
+    if(f.m==='grp')return Object.keys(GRUPOS).map(k=>({x:k,h:HG[cand](GRUPOS[k]),f:f.v(GRUPOS[k])}));
+    const r=SETS[cand];
+    return [0,1,2,3].map(n=>({x:'conjunto de '+n,h:f.contra?r**n:n**r,f:f.v(n)}));
+  }
+  /*FIN*/
+  const sel=$('#cat7d-f'),cand=$('#cat7d-r'),out=$('#cat7d-out'),tab=$('#cat7d-tabla');
+  sel.innerHTML=Object.keys(F).map(k=>'<option>'+k+'</option>').join('');
+  function cambia(){
+    const g=F[sel.value].m==='grp';
+    cand.innerHTML='<option value="">elige…</option>'+Object.keys(g?HG:SETS).map(k=>'<option>'+k+'</option>').join('')+'<option>ninguno</option>';
+    tab.innerHTML='';out.innerHTML='<span class="big">Haz tu apuesta</span><span>Elige el objeto que representaría a F, o «ninguno», y pulsa «Comprobar».</span>';
+  }
+  function comprobar(){
+    const n=sel.value,c=cand.value,f=F[n];
+    if(!c){out.innerHTML='<span class="warn">Falta elegir un candidato.</span>';return;}
+    if(c==='ninguno'){
+      tab.innerHTML='';
+      out.innerHTML=f.sol===null?'<span class="big ok">Correcto: no es representable</span><span>'+f.u+'</span>'
+        :'<span class="big warn">Sí hay representante</span><span>Sigue probando candidatos.</span>';
+      return;
+    }
+    const filas=probar(n,c),mal=filas.find(r=>r.h!==r.f);
+    const flecha=f.contra?'|Hom(X, candidato)|':'|Hom(candidato, X)|';
+    tab.innerHTML='<table class="tbl cat7d-t"><tr><th>X</th><th>'+flecha+'</th><th>|F(X)|</th></tr>'+filas.map(r=>'<tr><td>'+r.x+'</td><td>'+r.h+'</td><td>'+r.f+(r.h===r.f?' ✓':' ✗')+'</td></tr>').join('')+'</table>';
+    if(c===f.sol)out.innerHTML='<span class="big ok">Representa a F: '+c+'</span><span>'+f.u+'</span>';
+    else if(mal)out.innerHTML='<span class="big warn">No representa a F</span><span>Con X = '+mal.x+': '+flecha+' = '+mal.h+' pero |F(X)| = '+mal.f+'. Con un solo objeto de prueba que no coincida basta para descartarlo.</span>';
+    else out.innerHTML='<span class="big warn">Los números coinciden en estas pruebas, pero no basta</span><span>Falta un elemento universal.</span>';
+  }
+  sel.addEventListener('change',cambia);
+  cand.addEventListener('change',()=>{tab.innerHTML='';out.innerHTML='<span>Pulsa «Comprobar».</span>';});
+  $('#cat7d-ok').addEventListener('click',comprobar);
+  cambia();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  const verdadero=t=>f=>t, falso=t=>f=>f, par=a=>b=>s=>s(a)(b);
+  const tuplas=(n,l)=>l===0?[[]]:tuplas(n,l-1).flatMap(t=>[...Array(n).keys()].map(v=>t.concat(v)));
+  // h : R^A → R que conmutan con toda f : R → R, es decir h(f∘k) = f(h(k))
+  function naturales(a,r){
+    const ks=tuplas(r,a),fs=tuplas(r,r),res=[];
+    const poner=(h,k,v)=>{const m=new Map(h),cola=[[k,v]];
+      while(cola.length){const [q,w]=cola.pop(),id=q.join('');
+        if(m.has(id)){if(m.get(id)!==w)return null;continue;}
+        m.set(id,w);for(const f of fs)cola.push([q.map(x=>f[x]),f[w]]);}
+      return m;};
+    (function rec(h){
+      const libres=ks.filter(k=>!h.has(k.join('')));
+      if(!libres.length){res.push(h);return;}
+      const k=libres.reduce((p,q)=>new Set(q).size>new Set(p).size?q:p);
+      for(let v=0;v<r;v++){const m=poner(h,k,v);if(m)rec(m);}
+    })(new Map());
+    return {ks,res};
+  }
+  const puntos=(ks,h,a)=>[...Array(a).keys()].filter(i=>ks.every(k=>h.get(k.join(''))===k[i]));
+  /*FIN*/
+  const d=$('#cat7e-d'),s=$('#cat7e-s');
+  function datos(){
+    const par_=d.value==='par';
+    s.innerHTML=par_?'<option value="p">primera</option><option value="s">segunda</option><option value="m">sumar</option>':'<option value="t">si … entonces "sí", si no "no"</option><option value="n">negar</option>';
+    aplicar();
+  }
+  function aplicar(){
+    const v=s.value;let out;
+    if(d.value==='par'){
+      const p=par(3)(8);
+      const sel={p:x=>y=>x,s:x=>y=>y,m:x=>y=>x+y}[v];
+      const txt={p:'λx y. x',s:'λx y. y',m:'λx y. x + y'}[v];
+      out='<pre>par = λs. s 3 8\npar ('+txt+') = ('+txt+') 3 8 = '+p(sel)+'</pre><span>El par no guarda casillas: guarda qué hacer con sus dos partes. Tipo: ∀R. (ℕ → ℕ → R) → R.</span>';
+    }else{
+      const b=d.value==='v'?verdadero:falso,nb=d.value==='v'?'λt f. t':'λt f. f';
+      if(v==='t')out='<pre>b = '+nb+'\nb "sí" "no" = '+b('sí')('no')+'</pre><span>El booleano es la elección entre dos casos. Tipo: ∀R. R → R → R.</span>';
+      else{const nu=t=>f=>b(f)(t);out='<pre>no b = λt f. b f t\n(no b) "sí" "no" = '+nu('sí')('no')+'</pre><span>Negar es intercambiar los dos casos.</span>';}
+    }
+    $('#cat7e-o1').innerHTML=out;
+  }
+  const letras='abc';
+  function limpiar(){$('#cat7e-tabla').innerHTML='';$('#cat7e-o2').innerHTML='<span class="big">Predice antes de contar</span><span>¿Cuántas funciones naturales habrá? Luego pulsa «Contar».</span>';}
+  function contar(){
+    const a=+$('#cat7e-a').value,r=+$('#cat7e-r').value,p=$('#cat7e-p').value;
+    const {ks,res}=naturales(a,r);
+    const total=Math.pow(r,Math.pow(r,a));
+    const ev=res.filter(h=>puntos(ks,h,a).length).length;
+    const cab=ks.length<=9?'<table class="tbl cat7e-t"><tr><th>k : A → R</th>'+res.map((h,i)=>'<th>h'+(i+1)+'</th>').join('')+'</tr>'+
+      ks.map(k=>'<tr><td>('+k.join(', ')+')</td>'+res.map(h=>'<td>'+h.get(k.join(''))+'</td>').join('')+'</tr>').join('')+
+      '<tr><th>h(k) = k(a)</th>'+res.map(h=>{const q=puntos(ks,h,a);return '<th>'+(q.length?'a = '+letras[q[0]]:'no')+'</th>';}).join('')+'</tr></table>':'<p>La tabla tiene '+ks.length+' filas y '+res.length+' columnas: cada columna es h(k) = k(a) para un a.</p>';
+    $('#cat7e-tabla').innerHTML=cab;
+    let h='<span class="big">'+res.length+' naturales respecto de R → R, de '+total.toLocaleString('es')+' funciones</span>';
+    if(p)h+=+p===res.length?'<span class="ok">Acertaste la cuenta.</span>':'<span class="warn">Predijiste '+p+'; salieron '+res.length+'.</span>';
+    h+=res.length===a?'<span class="ok">Coincide con |A| = '+a+': todas son «evaluar en un punto», h(k) = k(a).</span>'
+      :'<span class="warn">Son más que |A| = '+a+': solo '+ev+' son de la forma k(a). Las otras (por ejemplo, el voto de la mayoría de k(a), k(b), k(c)) conmutan con las funciones de R en R, pero no se pueden extender a todos los conjuntos R. Con |R| ≥ |A| desaparecen, y Yoneda pide naturalidad en todo R.</span>';
+    $('#cat7e-o2').innerHTML=h;
+  }
+  d.addEventListener('change',datos);s.addEventListener('change',aplicar);
+  ['#cat7e-a','#cat7e-r','#cat7e-p'].forEach(i=>$(i).addEventListener('change',limpiar));
+  $('#cat7e-ok').addEventListener('click',contar);
+  datos();limpiar();
+})();
+</script>
+</body>
+</html>

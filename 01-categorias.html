@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Categorías · Teoría de categorías · Teoría de categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Categorías, funtores y transformaciones naturales, límites y colímites, el lema de Yoneda, adjunciones, categorías cartesianas cerradas, mónadas, álgebras iniciales y la topología algebraica vista con flechas, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="categorias">
+<header class="topbar"><a class="brand" href="index.html">Teoría de <b>categorías</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 13</span><h1>Categorías: objetos, flechas y composición</h1><p class="lede">Las funciones entre conjuntos, los homomorfismos entre grupos, las funciones continuas entre espacios y las funciones de un programa tienen algo en común: se encadenan una tras otra, el encadenamiento no depende de cómo se agrupa y cada objeto tiene una flecha que no hace nada. Una categoría es exactamente eso, sin mirar qué hay dentro de los objetos. Este capítulo da la definición, construye el catálogo de ejemplos que recorrerá el curso (las grandes, las pequeñas, las de relaciones, matrices y caminos), enseña a fabricar categorías nuevas y termina con la pregunta del tamaño.</p><p class="descargas"><a href="01-categorias.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>En <a href="https://aaramirez.github.io/mate-algebra/03-homomorfismos.html" target="_blank" rel="noopener">Álgebra abstracta</a> compusiste homomorfismos; en <a href="https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html" target="_blank" rel="noopener">Topología</a>, funciones continuas; en un programa, funciones con tipos. En los tres sitios la composición de dos flechas vuelve a ser una flecha, da igual cómo agrupes tres y hay una que no hace nada. La teoría de categorías toma esas tres reglas como axiomas y ve qué se puede demostrar usando <b>solo</b> las flechas. El premio: un teorema demostrado una vez vale en todos los mundos donde se cumplan las reglas.</p></div></section>
+<section><h2>Eilenberg y Mac Lane (1945): una teoría inventada para hablar de lo natural</h2><div class="analogia"><b>Imagínalo así</b><p>Un mapa de metro no dice de qué está hecha cada estación: dice qué estaciones se conectan y cómo se encadenan los tramos. Con eso basta para planear un viaje. Una categoría es un mapa de ese tipo para una parte de las matemáticas: puntos (los objetos), tramos con sentido (las flechas) y una regla para encadenarlos.</p></div><div class="prose"><p>Samuel Eilenberg y Saunders Mac Lane trabajaban en topología algebraica. Ahí aparecen a la vez muchas construcciones que a cada espacio le asignan un grupo, y a cada función continua un homomorfismo. Algunos isomorfismos (<i>isomorphisms</i>) entre esas construcciones se podían escribir sin elegir nada, y otros dependían de elegir una base o un generador. A los primeros los llamaban <b>naturales</b> (<i>natural</i>), y querían una definición precisa de esa palabra.</p><p>Su artículo de 1945, <i>General theory of natural equivalences</i>, la dio en tres escalones. Para decir qué es un isomorfismo natural hay que comparar dos construcciones; para decir qué es una construcción hay que decir de dónde sale y a dónde llega; y eso es una <b>categoría</b> (<i>category</i>). Las construcciones son los <b>funtores</b> (<i>functors</i>, <a href="03-funtores.html">cap. 3</a>) y las comparaciones entre ellas, las <b>transformaciones naturales</b> (<i>natural transformations</i>, <a href="04-transformaciones-naturales.html">cap. 4</a>). Las categorías nacieron, pues, como el suelo necesario para hablar de lo natural.</p><p>Después la teoría creció por su cuenta. Grothendieck la usó en 1957 para reorganizar el álgebra homológica; Daniel Kan definió las <b>adjunciones</b> (<i>adjunctions</i>, <a href="08-adjunciones.html">cap. 8</a>) en 1958; y en los años sesenta William Lawvere propuso hacer lógica y conjuntos con categorías.</p></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 380 440" role="img" aria-label="Línea de tiempo: 1945, Eilenberg y Mac Lane definen las categorías para hablar de lo natural; 1957, Grothendieck las usa en álgebra homológica; 1958, Kan define las adjunciones; años sesenta, Lawvere hace lógica con categorías. Debajo, tres escalones: categoría, funtor y transformación natural." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker></defs>
+<path d="M24 24 L24 204" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#cat01-1-muted)"/>
+<circle cx="24" cy="30" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="24.0" y="34.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)"></text>
+<text x="42.0" y="35.0" class="t t-b" text-anchor="start" style="fill:var(--accent)">1945</text>
+<text x="110.0" y="27.0" class="t t-s t-b" text-anchor="start" style="font-size:13px">Eilenberg y Mac Lane</text>
+<text x="110.0" y="45.0" class="t t-s t-m" text-anchor="start" style="font-size:13px">lo natural</text>
+<circle cx="24" cy="86" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="24.0" y="90.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)"></text>
+<text x="42.0" y="91.0" class="t t-b" text-anchor="start" style="fill:var(--accent)">1957</text>
+<text x="110.0" y="83.0" class="t t-s t-b" text-anchor="start" style="font-size:13px">Grothendieck</text>
+<text x="110.0" y="101.0" class="t t-s t-m" text-anchor="start" style="font-size:13px">álgebra homológica</text>
+<circle cx="24" cy="142" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="24.0" y="146.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)"></text>
+<text x="42.0" y="147.0" class="t t-b" text-anchor="start" style="fill:var(--accent)">1958</text>
+<text x="110.0" y="139.0" class="t t-s t-b" text-anchor="start" style="font-size:13px">Kan</text>
+<text x="110.0" y="157.0" class="t t-s t-m" text-anchor="start" style="font-size:13px">adjunciones</text>
+<circle cx="24" cy="198" r="7" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="24.0" y="202.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)"></text>
+<text x="42.0" y="203.0" class="t t-b" text-anchor="start" style="fill:var(--accent)">años 60</text>
+<text x="110.0" y="195.0" class="t t-s t-b" text-anchor="start" style="font-size:13px">Lawvere</text>
+<text x="110.0" y="213.0" class="t t-s t-m" text-anchor="start" style="font-size:13px">lógica y conjuntos</text>
+<rect x="8" y="356" width="364" height="52" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="190.0" y="377.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">1. Categoría</text>
+<text x="190.0" y="394.5" class="t t-s" text-anchor="middle" style="font-size:13px">objetos, flechas y composición (cap. 1)</text>
+<rect x="40" y="296" width="300" height="52" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="190.0" y="317.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">2. Funtor</text>
+<text x="190.0" y="334.5" class="t t-s" text-anchor="middle" style="font-size:13px">flechas entre categorías (cap. 3)</text>
+<rect x="75" y="236" width="230" height="52" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="190.0" y="257.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">3. Transformación natural</text>
+<text x="190.0" y="274.5" class="t t-s" text-anchor="middle" style="font-size:13px">lo que se quería (cap. 4)</text>
+<text x="190.0" y="430.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">Cada escalón se apoya en el de abajo</text>
+</svg></div><figcaption><b>De dónde sale cada palabra.</b> Arriba, la línea de tiempo: el trabajo de 1945 sobre lo natural, el álgebra homológica de Grothendieck, las adjunciones de Kan y la lógica categórica de Lawvere. Abajo, los tres escalones en el orden en que se necesitan: primero la categoría, sobre ella el funtor y sobre este la transformación natural, que era lo que se quería definir.</figcaption></figure><div class="prose"><p>Hoy las categorías son también una herramienta de ingeniería: la biblioteca mathlib del asistente de demostración (<i>proof assistant</i>) Lean tiene una clase <code>Category</code> sobre la que se escriben miles de teoremas; Haskell tiene <code>Control.Category</code> en su biblioteca base; Catlab.jl modela en Julia sistemas compuestos con categorías, y CQL (<i>Categorical Query Language</i>, lenguaje de consultas categórico) trata la migración de datos entre esquemas de bases de datos como funtores. Ojo al leer código: mathlib escribe la composición al revés que este curso, <code>f ≫ g</code> para «primero <span class="math">f</span>, después <span class="math">g</span>».</p></div></section>
+<section><h2>La definición: objetos, morfismos, composición asociativa e identidades</h2><div class="enunciado enunciado-definicion" id="cat01-categoria"><p class="enunciado-t"><b>Definición 1.1</b> <span class="nombre">(categoría)</span></p><p>Una <b>categoría</b> <span class="math">\mathcal C</span> consta de:</p><ol class="steps"><li><span>una clase <span class="math">\operatorname{Ob}\mathcal C</span> de <b>objetos</b> (<i>objects</i>);</span></li><li><span>para cada par de objetos <span class="math">A,B</span>, una colección <span class="math">\operatorname{Hom}_{\mathcal C}(A,B)</span> de <b>morfismos</b> (<i>morphisms</i>) o <b>flechas</b> (<i>arrows</i>), que se escriben <span class="math">f:A\to B</span>; <span class="math">A</span> es el <b>dominio</b> (<i>domain</i>) de <span class="math">f</span> y <span class="math">B</span> su <b>codominio</b> (<i>codomain</i>), y cada flecha tiene un solo dominio y un solo codominio;</span></li><li><span>una <b>composición</b> (<i>composition</i>): si <span class="math">f:A\to B</span> y <span class="math">g:B\to C</span>, una flecha <span class="math">g\circ f:A\to C</span> («primero <span class="math">f</span>, después <span class="math">g</span>»);</span></li><li><span>para cada objeto <span class="math">A</span>, una <b>identidad</b> (<i>identity</i>) <span class="math">\operatorname{id}_A:A\to A</span>.</span></li></ol><p>Deben cumplirse dos leyes. <b>Asociatividad</b>: si <span class="math">f:A\to B</span>, <span class="math">g:B\to C</span> y <span class="math">h:C\to D</span>,</p><div class="math-display" id="eq:cat01-asoc">h\circ(g\circ f)=(h\circ g)\circ f.\tag{1.1}</div><p><b>Identidad</b>: para toda <span class="math">f:A\to B</span>,</p><div class="math-display" id="eq:cat01-unidad">f\circ\operatorname{id}_A=f=\operatorname{id}_B\circ f.\tag{1.2}</div></div><div class="prose"><p>Tres cosas que la definición <b>no</b> dice. No dice que los objetos tengan elementos, ni que las flechas sean funciones, ni que <span class="math">g\circ f</span> se calcule de alguna manera: solo que existe, con los extremos correctos, y que las dos leyes se cumplen. Y la composición solo está definida cuando el codominio de la primera flecha es el dominio de la segunda; <span class="math">f\circ g</span> puede no existir aunque <span class="math">g\circ f</span> exista.</p><p>Por la asociatividad <a class="ref" href="#eq:cat01-asoc">(1.1)</a> se escribe <span class="math">h\circ g\circ f</span> sin paréntesis. Un <b>diagrama</b> de objetos y flechas <b>conmuta</b> (<i>commutes</i>) si dos caminos cualesquiera entre los mismos objetos dan la misma flecha al componer.</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 380 440" role="img" aria-label="El triángulo: objetos A, B y C; flechas f de A a B, g de B a C y h igual a g compuesta con f de A a C, con un lazo de identidad en cada objeto. Debajo, las leyes de asociatividad e identidad." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat01-2-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker><marker id="cat01-2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker></defs>
+<path d="M77.8 168.8 Q127.5 125.0 175.7 82.6" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-2-ink)"/>
+<text x="118.9" y="119.2" class="t t-b" text-anchor="middle" style="fill:var(--ink)">f</text>
+<path d="M202.8 81.2 Q252.5 125.0 300.7 167.4" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-2-ink)"/>
+<text x="261.1" y="119.2" class="t t-b" text-anchor="middle" style="fill:var(--ink)">g</text>
+<path d="M82.0 181.1 Q190.0 188.0 296.0 181.2" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#cat01-2-good)"/>
+<text x="190.0" y="204.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">h = g∘f</text>
+<path d="M57.6 196.4 C51.3 229.1 14.2 185.0 44.6 185.2" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#cat01-2-muted)"/>
+<text x="24.0" y="218.4" class="t t-s" text-anchor="middle" style="fill:var(--muted);font-size:13px">id<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">​</tspan></text>
+<path d="M182.2 53.8 C161.2 27.9 218.8 27.9 199.1 51.1" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#cat01-2-muted)"/>
+<text x="190.0" y="20.5" class="t t-s" text-anchor="middle" style="fill:var(--muted);font-size:13px">id<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">​</tspan></text>
+<path d="M332.4 184.4 C365.8 185.0 328.7 229.1 323.6 199.2" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#cat01-2-muted)"/>
+<text x="356.0" y="218.4" class="t t-s" text-anchor="middle" style="fill:var(--muted);font-size:13px">id<tspan dy="4" font-size="75%">C</tspan><tspan dy="-4">​</tspan></text>
+<circle cx="65" cy="180" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="65.0" y="184.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">A</text>
+<circle cx="190" cy="70" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="190.0" y="74.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">B</text>
+<circle cx="315" cy="180" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="315.0" y="184.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">C</text>
+<rect x="30" y="250" width="320" height="58" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="190.0" y="274.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">Asociatividad</text>
+<text x="190.0" y="291.5" class="t t-s" text-anchor="middle" style="font-size:13px">h∘(g∘f) = (h∘g)∘f</text>
+<rect x="30" y="316" width="320" height="58" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="190.0" y="340.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">Identidad</text>
+<text x="190.0" y="357.5" class="t t-s" text-anchor="middle" style="font-size:13px">f∘id<tspan dy="4" font-size="75%">A</tspan><tspan dy="-4">​</tspan> = f = id<tspan dy="4" font-size="75%">B</tspan><tspan dy="-4">​</tspan>∘f</text>
+<rect x="30" y="382" width="320" height="50" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="402.5" class="t t-s t-b" text-anchor="middle" style="font-size:13px">3 objetos, 6 flechas</text>
+<text x="190.0" y="419.5" class="t t-s" text-anchor="middle" style="font-size:13px">(3 de ellas identidades)</text>
+</svg></div><figcaption><b>Las piezas de una categoría, sobre el triángulo.</b> Tres objetos, las flechas <span class="math">f</span>, <span class="math">g</span> y <span class="math">h=g\circ f</span> (la composición, que cierra el triángulo y hace que conmute) y los tres lazos de identidad. Debajo, las dos leyes: asociatividad e identidad.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat01-id-unica"><p class="enunciado-t"><b>Proposición 1.2</b> <span class="nombre">(la identidad es única)</span></p><p>En una categoría cada objeto <span class="math">A</span> tiene una sola identidad: si <span class="math">e:A\to A</span> cumple <span class="math">f\circ e=f</span> para toda flecha <span class="math">f</span> que sale de <span class="math">A</span> y <span class="math">e\circ g=g</span> para toda flecha <span class="math">g</span> que llega a <span class="math">A</span>, entonces <span class="math">e=\operatorname{id}_A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-id-unica">Proposición 1.2</a></summary><p>Por la propiedad de <span class="math">e</span> aplicada a la flecha <span class="math">g=\operatorname{id}_A</span>, que llega a <span class="math">A</span>: <span class="math">e\circ\operatorname{id}_A=\operatorname{id}_A</span>. Por la ley <a class="ref" href="#eq:cat01-unidad">(1.2)</a> aplicada a <span class="math">f=e</span>: <span class="math">e\circ\operatorname{id}_A=e</span>. Luego <span class="math">e=\operatorname{id}_A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por eso basta con dar los objetos, las flechas y la composición: las identidades, si existen, están determinadas.</p></div><div class="enunciado enunciado-ejemplo" id="cat01-ej-triangulo"><p class="enunciado-t"><b>Ejemplo 1.3</b> <span class="nombre">(el triángulo 𝒯)</span></p><p>El <b>triángulo</b> <span class="math">\mathcal T</span> tiene objetos <span class="math">A,B,C</span>, flechas <span class="math">f:A\to B</span>, <span class="math">g:B\to C</span> y <span class="math">h=g\circ f:A\to C</span>, y las tres identidades: 3 objetos y 6 flechas. Los pares componibles sin identidades se reducen a uno, <span class="math">(g,f)</span>, y la asociatividad solo involucra ternas con alguna identidad, que se cumplen por <a class="ref" href="#eq:cat01-unidad">(1.2)</a>.</p></div><div class="enunciado enunciado-observacion" id="cat01-gal-triangulo"><p class="enunciado-t"><b>Observación 1.4</b> <span class="nombre">(La galería)</span></p><p><b>El triángulo <span class="math">\mathcal T</span></b> (entra aquí; vuelve en los <a href="02-morfismos-y-dualidad.html">caps. 2</a>, <a href="03-funtores.html">3</a> y <a href="07-lema-de-yoneda.html">7</a>) es la categoría más pequeña donde una composición dice algo: <span class="math">g\circ f</span> es una flecha con nombre propio, <span class="math">h</span>.</p></div><div class="prose"><p>Un contraejemplo: tres puntos con solo <span class="math">f:A\to B</span> y <span class="math">g:B\to C</span> y las identidades <b>no</b> forman una categoría, porque falta <span class="math">g\circ f</span>. No es un defecto del dibujo: es una flecha que la definición exige.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El constructor de categorías: dibuja objetos y flechas, define las composiciones y mira qué falta</h3></div><p class="hint">Elige un punto de partida y agrega objetos y flechas. Para cada par de flechas componibles, la tabla pide decir cuál es su composición (las identidades se componen solas). La lectura dice si ya es una categoría y, si no, qué composiciones faltan o qué terna incumple la asociatividad. El laboratorio arranca en el triángulo <span class="math">\mathcal T</span>: 3 objetos y 6 flechas.</p><style>
+[id="01-lab-1"] .cat1a-tabla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+[id="01-lab-1"] .cat1a-tabla label{display:grid;gap:3px;font:600 .9rem var(--f-mono);min-width:0}
+[id="01-lab-1"] .cat1a-tabla select{width:100%;min-width:0}
+[id="01-lab-1"] .cat1a-tabla label.cat1a-falta{color:var(--warm)}
+[id="01-lab-1"] svg{touch-action:pan-y}
+</style>
+<div class="opciones">
+  <label>Punto de partida
+    <select id="cat1a-pre">
+      <option value="tri" selected>Triángulo 𝒯</option>
+      <option value="roto">Triángulo sin g∘f</option>
+      <option value="par">Dos flechas paralelas</option>
+      <option value="lazos">Dos lazos con una tabla mala</option>
+      <option value="vacio">Dos objetos sin flechas</option>
+    </select></label>
+  <label>Flecha nueva: desde <select id="cat1a-de"></select></label>
+  <label>hasta <select id="cat1a-a"></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="cat1a-fl">Agregar flecha</button>
+  <button type="button" id="cat1a-ob">Agregar objeto</button>
+  <button type="button" id="cat1a-qf">Quitar la última flecha</button>
+  <button type="button" id="cat1a-ids" aria-pressed="false">Dibujar identidades</button>
+</div>
+<svg id="cat1a-svg" role="img" aria-label="Diagrama editable de objetos y flechas; las flechas que aún no tienen composición se marcan en naranja."></svg>
+<p class="hint">Arrastra los objetos. Elige abajo la composición g∘f (primero f, después g) de cada par componible.</p>
+<div class="cat1a-tabla" id="cat1a-tabla"></div>
+<div class="readout texto" id="cat1a-out" aria-live="polite"></div></div><div class="prose"><p>El mismo procedimiento sirve para cualquier categoría finita, y se puede escribir como un algoritmo.</p></div><figure class="fig fig-flujo" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 380 500" role="img" aria-label="Diagrama de flujo para verificar si una categoría finita lo es: revisar que cada par componible tenga composición con los extremos correctos, que las identidades funcionen y que toda terna sea asociativa. El primer «no» detiene la revisión y da el fallo." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat01-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--warm)"/></marker></defs>
+<rect x="20" y="12" width="210" height="56" rx="10" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="125.0" y="35.5" class="t t-s" text-anchor="middle" style="font-size:13px">Datos: objetos, flechas,</text>
+<text x="125.0" y="52.5" class="t t-s" text-anchor="middle" style="font-size:13px">extremos y tabla ∘</text>
+<path d="M125.0 68.0 Q125.0 85.0 125.0 100.0" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-good)"/>
+<rect x="20" y="102" width="210" height="56" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="125.5" class="t t-s" text-anchor="middle" style="font-size:13px">¿Cada par componible</text>
+<text x="125.0" y="142.5" class="t t-s" text-anchor="middle" style="font-size:13px">(g, f) tiene g∘f?</text>
+<path d="M125.0 158.0 Q125.0 175.0 125.0 190.0" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-good)"/>
+<text x="143.0" y="179.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<path d="M230.0 130.0 Q251.0 130.0 270.0 130.0" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-warm)"/>
+<text x="251.0" y="123.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="272" y="105" width="102" height="50" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="323.0" y="125.5" class="t t-s" text-anchor="middle" style="font-size:13px">falta una</text>
+<text x="323.0" y="142.5" class="t t-s" text-anchor="middle" style="font-size:13px">composición</text>
+<rect x="20" y="192" width="210" height="56" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="215.5" class="t t-s" text-anchor="middle" style="font-size:13px">¿g∘f va de dom f</text>
+<text x="125.0" y="232.5" class="t t-s" text-anchor="middle" style="font-size:13px">a cod g?</text>
+<path d="M125.0 248.0 Q125.0 265.0 125.0 280.0" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-good)"/>
+<text x="143.0" y="269.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<path d="M230.0 220.0 Q251.0 220.0 270.0 220.0" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-warm)"/>
+<text x="251.0" y="213.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="272" y="195" width="102" height="50" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="323.0" y="215.5" class="t t-s" text-anchor="middle" style="font-size:13px">extremos</text>
+<text x="323.0" y="232.5" class="t t-s" text-anchor="middle" style="font-size:13px">mal puestos</text>
+<rect x="20" y="282" width="210" height="56" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="305.5" class="t t-s" text-anchor="middle" style="font-size:13px">¿f∘id = f = id∘f</text>
+<text x="125.0" y="322.5" class="t t-s" text-anchor="middle" style="font-size:13px">para toda f?</text>
+<path d="M125.0 338.0 Q125.0 355.0 125.0 370.0" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-good)"/>
+<text x="143.0" y="359.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<path d="M230.0 310.0 Q251.0 310.0 270.0 310.0" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-warm)"/>
+<text x="251.0" y="303.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="272" y="285" width="102" height="50" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="323.0" y="305.5" class="t t-s" text-anchor="middle" style="font-size:13px">la identidad</text>
+<text x="323.0" y="322.5" class="t t-s" text-anchor="middle" style="font-size:13px">falla</text>
+<rect x="20" y="372" width="210" height="56" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="125.0" y="395.5" class="t t-s" text-anchor="middle" style="font-size:13px">¿(h∘g)∘f = h∘(g∘f)</text>
+<text x="125.0" y="412.5" class="t t-s" text-anchor="middle" style="font-size:13px">en cada terna?</text>
+<path d="M125.0 428.0 Q125.0 445.0 125.0 460.0" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-good)"/>
+<text x="143.0" y="449.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<path d="M230.0 400.0 Q251.0 400.0 270.0 400.0" style="stroke:var(--warm);stroke-width:1.8;fill:none" marker-end="url(#cat01-3-warm)"/>
+<text x="251.0" y="393.0" class="t t-b" text-anchor="middle" style="fill:var(--warm)">no</text>
+<rect x="272" y="375" width="102" height="50" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="323.0" y="395.5" class="t t-s" text-anchor="middle" style="font-size:13px">no es</text>
+<text x="323.0" y="412.5" class="t t-s" text-anchor="middle" style="font-size:13px">asociativa</text>
+<rect x="20" y="462" width="210" height="34" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="125.0" y="483.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">Es una categoría</text>
+</svg></div><figcaption><b>Verificar una categoría finita.</b> Primero los extremos, después que toda pareja componible tenga composición con los extremos correctos, luego las identidades y al final la asociatividad en cada terna encadenada. El primer fallo que aparece es el diagnóstico.</figcaption></figure></section>
+<section><h2>Las grandes: Set, Grp, Ring, Top, Vect_K y las funciones continuas, lineales y homomorfismos</h2><div class="prose"><p>Las categorías de estructuras matemáticas se obtienen casi todas con la misma receta.</p></div><div class="enunciado enunciado-proposicion" id="cat01-estructuradas"><p class="enunciado-t"><b>Proposición 1.5</b> <span class="nombre">(conjuntos con estructura)</span></p><p>Sea una clase de «conjuntos con estructura» y, para cada par de ellos, un conjunto de funciones <b>admisibles</b> tales que (i) la función identidad de cada uno es admisible y (ii) la composición de dos admisibles es admisible. Entonces esos objetos y esas funciones, con la composición de funciones, forman una categoría.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-estructuradas">Proposición 1.5</a></summary><p>La composición está definida y da flechas de la clase por (ii); las identidades están por (i). La asociatividad y la identidad son las de la composición de funciones: para todo <span class="math">x</span>, <span class="math">(h\circ(g\circ f))(x)=h(g(f(x)))=((h\circ g)\circ f)(x)</span>, y <span class="math">f(\operatorname{id}(x))=f(x)=\operatorname{id}(f(x))</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así que solo hay que comprobar, en cada caso, los puntos (i) y (ii).</p><div class="tbl"><table><thead><tr><th>Categoría</th><th>Objetos</th><th>Flechas</th></tr></thead><tbody><tr><td><span class="math">\mathbf{Set}</span></td><td>conjuntos</td><td>funciones</td></tr><tr><td><span class="math">\mathbf{Grp}</span></td><td>grupos</td><td>homomorfismos</td></tr><tr><td><span class="math">\mathbf{Ab}</span></td><td>grupos abelianos</td><td>homomorfismos</td></tr><tr><td><span class="math">\mathbf{Ring}</span></td><td>anillos con <span class="math">1</span></td><td>homomorfismos que conservan <span class="math">1</span></td></tr><tr><td><span class="math">\mathbf{Top}</span></td><td>espacios topológicos</td><td>funciones continuas</td></tr><tr><td><span class="math">\mathbf{Vect}_K</span></td><td>espacios sobre <span class="math">K</span></td><td>funciones lineales</td></tr></tbody></table></div></div><details class="demostracion" open><summary>Demostración · <a class="ref" href="#cat01-estructuradas">Proposición 1.5</a></summary><p><b>Los casos de la tabla.</b> <span class="math">\mathbf{Set}</span>: no hay condición. <span class="math">\mathbf{Grp}</span> (y <span class="math">\mathbf{Ab}</span>, con los mismos homomorfismos): la identidad respeta la operación, y <span class="math">(g\circ f)(xy)=g(f(x)f(y))=(g\circ f)(x)\,(g\circ f)(y)</span>. <span class="math">\mathbf{Ring}</span>: además de eso para la suma y el producto, <span class="math">(g\circ f)(1)=g(1)=1</span>. <span class="math">\mathbf{Vect}_K</span>: <span class="math">(g\circ f)(\lambda x+y)=g(\lambda f(x)+f(y))=\lambda(g\circ f)(x)+(g\circ f)(y)</span>. <span class="math">\mathbf{Top}</span>: la identidad es continua, y si <span class="math">U</span> es abierto, <span class="math">(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))</span> es abierto porque <span class="math">g^{-1}(U)</span> lo es. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Fíjate en que la flecha <b>incluye</b> su codominio: la inclusión <span class="math">\mathbb N\to\mathbb Z</span> y la identidad de <span class="math">\mathbb N</span> tienen la misma tabla de valores y son flechas distintas. Fíjate también en la condición del <span class="math">1</span> en <span class="math">\mathbf{Ring}</span>: sin ella, la función constante <span class="math">0</span> sería un homomorfismo y la categoría cambiaría (se ve en el <a href="02-morfismos-y-dualidad.html">cap. 2</a>). El anillo cero, donde <span class="math">1=0</span>, es un objeto de <span class="math">\mathbf{Ring}</span>.</p><p>La cuarta categoría que acompaña todo el curso viene de la programación.</p></div><div class="enunciado enunciado-definicion" id="cat01-tip"><p class="enunciado-t"><b>Definición 1.6</b> <span class="nombre">(la categoría Tip)</span></p><p><span class="math">\mathbf{Tip}</span> es la categoría cuyos objetos son los <b>tipos</b> (<i>types</i>) de un lenguaje funcional y cuyas flechas <span class="math">A\to B</span> son las funciones <b>totales y puras</b> (<i>total</i>, <i>pure</i>: terminan para toda entrada y no hacen nada más que devolver un valor) de tipo <span class="math">A\to B</span>. Dos flechas son iguales si devuelven lo mismo en cada entrada. La composición es la de funciones y la identidad es <code>id</code>.</p></div><div class="prose"><p>Las funciones totales y puras cumplen (i) y (ii): <code>id</code> es total y pura, y la composición <code>g . f</code> de dos totales y puras también. Con tipos reales de Haskell hay un matiz: existen programas que no terminan (se denotan <span class="math">\bot</span>), y con ellos y con la función <code>seq</code> se pueden distinguir funciones que aquí deberían ser iguales. Por eso en <span class="math">\mathbf{Tip}</span> se ignoran (el <a href="11-categorias-y-programacion.html">cap. 11</a> vuelve a ello). Hay, por ejemplo, exactamente 4 flechas de <code>Bool</code> a <code>Bool</code>: la identidad, la negación y las dos constantes.</p><p>Los tipos parecen conjuntos y <span class="math">\mathbf{Tip}</span> se parece a una parte de <span class="math">\mathbf{Set}</span>, pero no la tomamos como tal: solo tiene las funciones que se pueden programar. Los tipos algebraicos están en <a href="https://aaramirez.github.io/lenguajes-de-programacion/11-tipos-algebraicos-y-subtipos.html" target="_blank" rel="noopener">Lenguajes de programación</a>.</p></div><figure class="fig fig-comparacion" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 380 620" role="img" aria-label="Los cuatro mundos en dos filas. Set: objetos conjuntos, flechas funciones. Grp: objetos grupos, flechas homomorfismos. Top: objetos espacios topológicos, flechas funciones continuas. Tip: objetos tipos, flechas funciones totales y puras. En cada uno, un ejemplo de composición." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat01-4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<rect x="4" y="6" width="182" height="300" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="95.0" y="30.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Set</text>
+<text x="95.0" y="52.0" class="t t-s" text-anchor="middle" style="font-size:13px">objetos: conjuntos</text>
+<text x="95.0" y="70.0" class="t t-s" text-anchor="middle" style="font-size:13px">flechas:</text>
+<text x="95.0" y="86.0" class="t t-s" text-anchor="middle" style="font-size:13px">funciones</text>
+<path d="M56.0 140.0 Q56.0 157.0 56.0 172.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-4-ink)"/>
+<text x="68.0" y="161.0" class="t t-s" text-anchor="start" style="font-size:13px">n↦−n</text>
+<path d="M56.0 218.0 Q56.0 235.0 56.0 250.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-4-ink)"/>
+<text x="68.0" y="239.0" class="t t-s" text-anchor="start" style="font-size:13px">paridad</text>
+<path d="M75 118 Q194 196 75 274" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-4-good)"/>
+<text x="152.0" y="200.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">g∘f</text>
+<circle cx="56" cy="118" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="56.0" y="122.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">ℕ</text>
+<circle cx="56" cy="196" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="56.0" y="200.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">ℤ</text>
+<circle cx="56" cy="274" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="56.0" y="278.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">{0,1}</text>
+<rect x="194" y="6" width="182" height="300" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="285.0" y="30.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Grp</text>
+<text x="285.0" y="52.0" class="t t-s" text-anchor="middle" style="font-size:13px">objetos: grupos</text>
+<text x="285.0" y="70.0" class="t t-s" text-anchor="middle" style="font-size:13px">flechas:</text>
+<text x="285.0" y="86.0" class="t t-s" text-anchor="middle" style="font-size:13px">homomorfismos</text>
+<path d="M246.0 140.0 Q246.0 157.0 246.0 172.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-4-ink)"/>
+<text x="258.0" y="161.0" class="t t-s" text-anchor="start" style="font-size:13px">mód 6</text>
+<path d="M246.0 218.0 Q246.0 235.0 246.0 250.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-4-ink)"/>
+<text x="258.0" y="239.0" class="t t-s" text-anchor="start" style="font-size:13px">mód 3</text>
+<path d="M265 118 Q384 196 265 274" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-4-good)"/>
+<text x="342.0" y="200.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">g∘f</text>
+<circle cx="246" cy="118" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="246.0" y="122.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">ℤ</text>
+<circle cx="246" cy="196" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="246.0" y="200.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">ℤ<tspan dy="4" font-size="75%">6</tspan><tspan dy="-4">​</tspan></text>
+<circle cx="246" cy="274" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="246.0" y="278.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">ℤ<tspan dy="4" font-size="75%">3</tspan><tspan dy="-4">​</tspan></text>
+<rect x="4" y="314" width="182" height="300" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="95.0" y="338.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Top</text>
+<text x="95.0" y="360.0" class="t t-s" text-anchor="middle" style="font-size:13px">objetos: espacios</text>
+<text x="95.0" y="378.0" class="t t-s" text-anchor="middle" style="font-size:13px">flechas:</text>
+<text x="95.0" y="394.0" class="t t-s" text-anchor="middle" style="font-size:13px">continuas</text>
+<path d="M56.0 448.0 Q56.0 465.0 56.0 480.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-4-ink)"/>
+<text x="68.0" y="469.0" class="t t-s" text-anchor="start" style="font-size:13px">t↦2πt</text>
+<path d="M56.0 526.0 Q56.0 543.0 56.0 558.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-4-ink)"/>
+<text x="68.0" y="547.0" class="t t-s" text-anchor="start" style="font-size:13px">ángulo</text>
+<path d="M75 426 Q194 504 75 582" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-4-good)"/>
+<text x="152.0" y="508.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">g∘f</text>
+<circle cx="56" cy="426" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="56.0" y="430.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">[0,1]</text>
+<circle cx="56" cy="504" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="56.0" y="508.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">ℝ</text>
+<circle cx="56" cy="582" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="56.0" y="586.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">S¹</text>
+<rect x="194" y="314" width="182" height="300" rx="10" style="fill:var(--card);stroke:var(--accent);stroke-width:1.4"/>
+<text x="285.0" y="338.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Tip</text>
+<text x="285.0" y="360.0" class="t t-s" text-anchor="middle" style="font-size:13px">objetos: tipos</text>
+<text x="285.0" y="378.0" class="t t-s" text-anchor="middle" style="font-size:13px">flechas:</text>
+<text x="285.0" y="394.0" class="t t-s" text-anchor="middle" style="font-size:13px">totales y puras</text>
+<path d="M246.0 448.0 Q246.0 465.0 246.0 480.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-4-ink)"/>
+<text x="258.0" y="469.0" class="t t-s" text-anchor="start" style="font-size:13px">even</text>
+<path d="M246.0 526.0 Q246.0 543.0 246.0 558.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-4-ink)"/>
+<text x="258.0" y="547.0" class="t t-s" text-anchor="start" style="font-size:13px">letra</text>
+<path d="M265 426 Q384 504 265 582" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-4-good)"/>
+<text x="342.0" y="508.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">g∘f</text>
+<circle cx="246" cy="426" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="246.0" y="430.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">Int</text>
+<circle cx="246" cy="504" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="246.0" y="508.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">Bool</text>
+<circle cx="246" cy="582" r="21" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="246.0" y="586.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">Char</text>
+</svg></div><figcaption><b>Los cuatro mundos.</b> Conjuntos, grupos, espacios topológicos y tipos, con lo que es un objeto, lo que es una flecha y un ejemplo de composición en cada uno. Son los cuatro que se comparan a lo largo del curso: lo que cambia es la condición que se pide a las flechas.</figcaption></figure><div class="prose"><p>Una observación que da el tono del curso: <b>los elementos se recuperan con flechas</b>. En <span class="math">\mathbf{Set}</span>, dar un elemento de <span class="math">X</span> es dar una función desde un conjunto de un punto <span class="math">1=\{\ast\}</span>. En <span class="math">\mathbf{Grp}</span>, dar un elemento <span class="math">x\in G</span> es dar el homomorfismo <span class="math">\mathbb Z\to G</span> con <span class="math">1\mapsto x</span>, porque ese homomorfismo queda determinado por <span class="math">x</span> (manda <span class="math">n\mapsto x^n</span>; ver <a href="https://aaramirez.github.io/mate-algebra/03-homomorfismos.html" target="_blank" rel="noopener">homomorfismos</a>). En <span class="math">\mathbf{Top}</span>, un punto es una función continua desde el espacio de un punto. Una estructura se conoce por sus flechas.</p></div></section>
+<section><h2>Las pequeñas: un orden parcial es una categoría y un monoide es una categoría con un objeto (los órdenes están en Lógica y conjuntos)</h2><div class="prose"><p>No todas las categorías son catálogos de estructuras. Una sola estructura puede <b>ser</b> una categoría.</p><h3>Un monoide es una categoría de un objeto</h3><p>Un <b>monoide</b> (<i>monoid</i>) es un conjunto <span class="math">M</span> con una operación asociativa y un elemento neutro <span class="math">e</span>. No se piden inversos: <span class="math">(\mathbb N,+,0)</span> es un monoide, y también las palabras sobre un alfabeto con la concatenación.</p></div><div class="enunciado enunciado-proposicion" id="cat01-monoide"><p class="enunciado-t"><b>Proposición 1.7</b> <span class="nombre">(monoides y categorías de un objeto)</span></p><p>Dar un monoide <span class="math">(M,\cdot,e)</span> es lo mismo que dar una categoría con un solo objeto <span class="math">\ast</span> (con <span class="math">\operatorname{Hom}(\ast,\ast)</span> un conjunto): las flechas son los elementos de <span class="math">M</span>, la composición es <span class="math">x\circ y=x\cdot y</span> y la identidad es <span class="math">e</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-monoide">Proposición 1.7</a></summary><p>De monoide a categoría: hay un solo objeto, así que toda pareja de flechas es componible, y <span class="math">x\circ y=x\cdot y</span> cae en <span class="math">\operatorname{Hom}(\ast,\ast)=M</span>. La asociatividad y la identidad de la categoría son literalmente las del monoide. De categoría a monoide: si <span class="math">\operatorname{Ob}=\{\ast\}</span>, la composición es una operación en <span class="math">M=\operatorname{Hom}(\ast,\ast)</span>, asociativa por <a class="ref" href="#eq:cat01-asoc">(1.1)</a> y con neutro <span class="math">\operatorname{id}_\ast</span> por <a class="ref" href="#eq:cat01-unidad">(1.2)</a>. Las dos construcciones se deshacen una a otra: cada una guarda el mismo conjunto, la misma operación y el mismo neutro. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un grupo <span class="math">G</span> es un monoide donde todo elemento tiene inverso; la categoría de un objeto que le corresponde se escribe <span class="math">\mathbf BG</span>. En <span class="math">\mathbf BG</span> toda flecha es un isomorfismo, porque tiene una flecha inversa (los isomorfismos se estudian en el <a href="02-morfismos-y-dualidad.html">cap. 2</a>). Los grupos se repasan en <a href="https://aaramirez.github.io/mate-algebra/01-grupos.html" target="_blank" rel="noopener">Grupos</a>.</p></div><div class="enunciado enunciado-observacion" id="cat01-gal-bg"><p class="enunciado-t"><b>Observación 1.8</b> <span class="nombre">(La galería)</span></p><p><b>Un grupo como categoría <span class="math">\mathbf BG</span></b> (entra aquí; vuelve en los <a href="03-funtores.html">caps. 3</a>, donde sus funtores a <span class="math">\mathbf{Set}</span> son las acciones, y <a href="07-lema-de-yoneda.html">7</a>, donde el teorema de Cayley resulta ser un caso de Yoneda) es un solo objeto <span class="math">\ast</span> con una flecha por elemento del grupo.</p></div><figure class="fig fig-comparacion" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 380 480" role="img" aria-label="Arriba, la tabla de Z módulo 3 con elementos 1, a y b: a por a es b, a por b es 1, b por b es a. Debajo, la misma estructura como categoría de un objeto estrella con un lazo por elemento." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker><marker id="cat01-5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat01-5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--muted)"/></marker></defs>
+<text x="190.0" y="22.0" class="t t-b" text-anchor="middle">La tabla (ℤ/3)</text>
+<rect x="88" y="36" width="48" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="112.0" y="61.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">∘</text>
+<rect x="140" y="36" width="48" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="164.0" y="61.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">1</text>
+<rect x="192" y="36" width="48" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="216.0" y="61.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">a</text>
+<rect x="244" y="36" width="48" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="268.0" y="61.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">b</text>
+<rect x="88" y="80" width="48" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="112.0" y="105.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">1</text>
+<rect x="140" y="80" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="164.0" y="105.0" class="t" text-anchor="middle">1</text>
+<rect x="192" y="80" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="216.0" y="105.0" class="t" text-anchor="middle">a</text>
+<rect x="244" y="80" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="268.0" y="105.0" class="t" text-anchor="middle">b</text>
+<rect x="88" y="124" width="48" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="112.0" y="149.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">a</text>
+<rect x="140" y="124" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="164.0" y="149.0" class="t" text-anchor="middle">a</text>
+<rect x="192" y="124" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="216.0" y="149.0" class="t" text-anchor="middle">b</text>
+<rect x="244" y="124" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="268.0" y="149.0" class="t" text-anchor="middle">1</text>
+<rect x="88" y="168" width="48" height="40" rx="6" style="fill:var(--accent-soft);stroke:var(--line);stroke-width:1.4"/>
+<text x="112.0" y="193.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">b</text>
+<rect x="140" y="168" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="164.0" y="193.0" class="t" text-anchor="middle">b</text>
+<rect x="192" y="168" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="216.0" y="193.0" class="t" text-anchor="middle">1</text>
+<rect x="244" y="168" width="48" height="40" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="268.0" y="193.0" class="t" text-anchor="middle">a</text>
+<text x="190.0" y="232.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">fila ∘ columna</text>
+<text x="190.0" y="270.0" class="t t-b" text-anchor="middle">La categoría con un objeto</text>
+<path d="M180.9 371.1 C147.7 328.1 232.3 328.1 200.4 368.4" style="stroke:var(--muted);stroke-width:1.6;fill:none" marker-end="url(#cat01-5-muted)"/>
+<text x="190.0" y="321.8" class="t t-s" text-anchor="middle" style="fill:var(--muted);font-size:13px">1 = id</text>
+<path d="M208.9 380.9 C251.9 347.7 251.9 432.3 211.6 400.4" style="stroke:var(--accent);stroke-width:1.6;fill:none" marker-end="url(#cat01-5-accent)"/>
+<text x="262.2" y="394.0" class="t t-s" text-anchor="middle" style="fill:var(--accent);font-size:13px">a</text>
+<path d="M171.1 399.1 C128.1 432.3 128.1 347.7 168.4 379.6" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-5-good)"/>
+<text x="117.8" y="394.0" class="t t-s" text-anchor="middle" style="fill:var(--good);font-size:13px">b</text>
+<circle cx="190" cy="390" r="20" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="190.0" y="394.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">∗</text>
+<text x="190.0" y="444.0" class="t t-b" text-anchor="middle">a∘a = b,  a∘b = 1</text>
+<text x="190.0" y="466.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">componer lazos = mirar la tabla</text>
+</svg></div><figcaption><b>Un monoide, dos dibujos.</b> Arriba, la tabla de multiplicar de <span class="math">\mathbb Z/3</span>; debajo, la categoría de un objeto que le corresponde: los elementos son lazos sobre <span class="math">\ast</span>, el neutro es la identidad y componer dos lazos es mirar la casilla de la tabla.</figcaption></figure><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La tabla de composición: llena la tabla de un monoide de tres elementos y mira cómo se vuelve una categoría de un objeto</h3></div><p class="hint">Los elementos son <span class="math">1</span>, <span class="math">a</span> y <span class="math">b</span>, con <span class="math">1</span> neutro; tú decides los cuatro productos <span class="math">aa</span>, <span class="math">ab</span>, <span class="math">ba</span> y <span class="math">bb</span>. La lectura comprueba la asociatividad en las 27 ternas, señala la primera que falla y, cuando hay categoría, dice si además es un grupo. El laboratorio arranca en <span class="math">\mathbb Z/3</span>.</p><style>
+[id="01-lab-2"] .cat1b-zona{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center}
+[id="01-lab-2"] table.cat1b-t{border-collapse:collapse;font:600 1rem var(--f-mono);margin:0}
+[id="01-lab-2"] .cat1b-t th,[id="01-lab-2"] .cat1b-t td{border:1px solid var(--line);padding:6px 10px;text-align:center;min-width:44px}
+[id="01-lab-2"] .cat1b-t th{color:var(--accent);background:var(--paper)}
+[id="01-lab-2"] .cat1b-t select{font:600 1rem var(--f-mono)}
+[id="01-lab-2"] .cat1b-t td.cat1b-mal{background:var(--warm-soft);border:2px solid var(--warm)}
+[id="01-lab-2"] .cat1b-dib{flex:1 1 220px;max-width:320px;min-width:0}
+</style>
+<div class="btns">
+  <button type="button" id="cat1b-z3">Volver a ℤ/3</button>
+  <button type="button" id="cat1b-azar">Otra tabla al azar</button>
+  <button type="button" id="cat1b-semilla">Otra semilla</button>
+</div>
+<div class="cat1b-zona">
+  <table class="cat1b-t" id="cat1b-tabla" aria-label="Tabla de composición del monoide: fila compuesta con columna"></table>
+  <div class="cat1b-dib"><svg id="cat1b-svg" role="img" aria-label="La categoría de un objeto: un lazo por cada elemento 1, a y b sobre el único objeto."></svg></div>
+</div>
+<p class="hint">Fila ∘ columna. La fila y la columna de 1 están fijas porque 1 es la identidad.</p>
+<div class="readout texto" id="cat1b-out" aria-live="polite"></div></div><div class="enunciado enunciado-observacion" id="cat01-gal-monoides"><p class="enunciado-t"><b>Observación 1.9</b> <span class="nombre">(La galería)</span></p><p><b>Los monoides de tres elementos <span class="math">\{1,a,b\}</span></b> (entran aquí; vuelven en el <a href="07-lema-de-yoneda.html">cap. 7</a>, con Cayley): de las <span class="math">3^4=81</span> tablas posibles con <span class="math">1</span> neutro, <b>11</b> son asociativas, y salvo cambiar los nombres de <span class="math">a</span> y <span class="math">b</span> quedan <b>7</b> monoides distintos. El único grupo es <span class="math">\mathbb Z/3</span>.</p></div><div class="prose"><h3>Un orden es una categoría con a lo sumo una flecha entre dos objetos</h3><p>Un <b>preorden</b> (<i>preorder</i>) es una relación <span class="math">\le</span> reflexiva y transitiva; si además <span class="math">x\le y</span> y <span class="math">y\le x</span> obligan <span class="math">x=y</span>, es un <b>orden parcial</b> (<i>partial order</i>). Los órdenes están en <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/08-ordenes.html" target="_blank" rel="noopener">Lógica y conjuntos</a>.</p></div><div class="enunciado enunciado-proposicion" id="cat01-preorden"><p class="enunciado-t"><b>Proposición 1.10</b> <span class="nombre">(preórdenes y categorías delgadas)</span></p><p>Una categoría es <b>delgada</b> (<i>thin</i>) si cada <span class="math">\operatorname{Hom}(x,y)</span> tiene a lo sumo un elemento. Dar un preorden sobre un conjunto <span class="math">P</span> es lo mismo que dar una categoría delgada con conjunto de objetos <span class="math">P</span>: hay flecha <span class="math">x\to y</span> exactamente cuando <span class="math">x\le y</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-preorden">Proposición 1.10</a></summary><p>Dado el preorden, hay a lo sumo una flecha por par, así que la composición no tiene nada que elegir: de <span class="math">x\le y</span> y <span class="math">y\le z</span> sale <span class="math">x\le z</span> (transitividad), que es la única flecha posible <span class="math">x\to z</span>; la reflexividad da las identidades. Las dos leyes de la categoría se cumplen solas, porque ambos miembros son flechas con los mismos extremos y solo hay una. Al revés, dada la categoría delgada, defina <span class="math">x\le y</span> si <span class="math">\operatorname{Hom}(x,y)\ne\varnothing</span>: las identidades dan reflexividad y la composición da transitividad. Las dos construcciones son inversas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un orden parcial es entonces una categoría delgada en la que dos objetos distintos no tienen flechas en ambos sentidos.</p></div><div class="enunciado enunciado-ejemplo" id="cat01-ej-div"><p class="enunciado-t"><b>Ejemplo 1.11</b> <span class="nombre">(los divisores de 12)</span></p><p><span class="math">\operatorname{Div}(12)</span> tiene por objetos <span class="math">1,2,3,4,6,12</span> y una flecha <span class="math">a\to b</span> si <span class="math">a\mid b</span>. Con las identidades son <b>18 flechas</b>. El diagrama de Hasse (<i>Hasse diagram</i>) dibuja solo las 7 relaciones que no se deducen de otras: <span class="math">1</span>–<span class="math">2</span>, <span class="math">1</span>–<span class="math">3</span>, <span class="math">2</span>–<span class="math">4</span>, <span class="math">2</span>–<span class="math">6</span>, <span class="math">3</span>–<span class="math">6</span>, <span class="math">4</span>–<span class="math">12</span> y <span class="math">6</span>–<span class="math">12</span>. Las <span class="math">18-6-7=5</span> restantes, como <span class="math">1\to12</span>, existen como composiciones.</p></div><div class="enunciado enunciado-observacion" id="cat01-gal-div"><p class="enunciado-t"><b>Observación 1.12</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\operatorname{Div}(12)</span></b> (entra aquí; vuelve en los <a href="02-morfismos-y-dualidad.html">caps. 2</a>, <a href="05-productos-y-coproductos.html">5</a>, donde el producto es el máximo común divisor, y <a href="08-adjunciones.html">8</a>) es la categoría donde casi todo se calcula a mano.</p></div><figure class="fig fig-comparacion" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 380 360" role="img" aria-label="Divisores de 12. A la izquierda el diagrama de Hasse con siete aristas. A la derecha las flechas de la categoría entre objetos distintos: las siete de Hasse y las cinco que agrega la composición, de 1 a 4, de 1 a 6, de 1 a 12, de 2 a 12 y de 3 a 12." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat01-6-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<text x="84.0" y="28.0" class="t t-b" text-anchor="middle">Hasse: 7 aristas</text>
+<path d="M104.3 286.1 Q89.5 265.0 75.9 245.6" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M123.7 286.1 Q138.5 265.0 152.1 245.6" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M57.2 214.9 Q44.5 190.0 32.7 166.9" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M75.7 216.8 Q97.5 190.0 118.0 164.7" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M156.5 214.3 Q146.5 190.0 137.2 167.6" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M33.9 136.2 Q52.5 110.0 70.0 85.5" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M121.1 135.5 Q105.5 110.0 90.9 86.2" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<circle cx="114" cy="300" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="114.0" y="304.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">1</text>
+<circle cx="65" cy="230" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="65.0" y="234.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">2</text>
+<circle cx="163" cy="230" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="163.0" y="234.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">3</text>
+<circle cx="24" cy="150" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="24.0" y="154.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">4</text>
+<circle cx="130" cy="150" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="130.0" y="154.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">6</text>
+<circle cx="81" cy="70" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="81.0" y="74.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">12</text>
+<text x="272.0" y="28.0" class="t t-b" text-anchor="middle">Categoría: 7 + 5</text>
+<path d="M292.3 286.1 Q277.5 265.0 263.9 245.6" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M311.7 286.1 Q326.5 265.0 340.1 245.6" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M245.2 214.9 Q232.5 190.0 220.7 166.9" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M263.7 216.8 Q285.5 190.0 306.0 164.7" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M344.5 214.3 Q334.5 190.0 325.2 167.6" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M221.9 136.2 Q240.5 110.0 258.0 85.5" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M309.1 135.5 Q293.5 110.0 278.9 86.2" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-6-ink)"/>
+<path d="M287.6 291.0 Q218.4 248.2 213.2 169.0" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-6-good)"/>
+<path d="M309.6 284.8 Q337.8 228.0 322.7 168.4" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-6-good)"/>
+<path d="M299.6 283.2 Q285.5 185.0 271.7 88.8" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-6-good)"/>
+<path d="M249.4 213.4 Q235.1 147.4 261.4 87.4" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-6-good)"/>
+<path d="M351.3 213.0 Q352.7 128.1 284.6 80.8" style="stroke:var(--good);stroke-width:1.6;fill:none" marker-end="url(#cat01-6-good)"/>
+<circle cx="302" cy="300" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="302.0" y="304.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">1</text>
+<circle cx="253" cy="230" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="253.0" y="234.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">2</text>
+<circle cx="351" cy="230" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="351.0" y="234.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">3</text>
+<circle cx="212" cy="150" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="212.0" y="154.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">4</text>
+<circle cx="318" cy="150" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="318.0" y="154.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">6</text>
+<circle cx="269" cy="70" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="269.0" y="74.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">12</text>
+<text x="190.0" y="345.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">con las 6 identidades: 18 flechas</text>
+</svg></div><figcaption><b>El dibujo y la categoría.</b> A la izquierda, el diagrama de Hasse de <span class="math">\operatorname{Div}(12)</span>, con 7 aristas. A la derecha, todas las flechas entre objetos distintos: las 7 de Hasse y las 5 que aporta la composición. Con las 6 identidades son 18.</figcaption></figure><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El orden como categoría: dibuja un diagrama de Hasse y mira las flechas implícitas que agrega la transitividad</h3></div><p class="hint">Toca un elemento y después otro para poner o quitar la arista «el primero es menor que el segundo». El laboratorio calcula la clausura reflexiva y transitiva y dibuja las flechas que la composición obliga a tener. El laboratorio arranca en <span class="math">\operatorname{Div}(12)</span>: 6 objetos y 18 flechas.</p><div class="opciones">
+  <label>Elementos
+    <select id="cat1c-pre">
+      <option value="div" selected>Div(12): los divisores de 12</option>
+      <option value="cadena">Cadena de 4</option>
+      <option value="rombo">Rombo</option>
+      <option value="libre">Cuatro puntos sin relaciones</option>
+    </select></label>
+</div>
+<div class="btns">
+  <button type="button" id="cat1c-imp" aria-pressed="true">Flechas implícitas</button>
+  <button type="button" id="cat1c-ids" aria-pressed="false">Identidades</button>
+  <button type="button" id="cat1c-rst">Reiniciar</button>
+</div>
+<svg id="cat1c-svg" role="img" aria-label="Diagrama de Hasse editable: en negro las aristas dibujadas, en verde las flechas implícitas que agrega la transitividad."></svg>
+<p class="hint">Toca un elemento y después otro: pone (o quita) la arista «el primero es menor que el segundo». Lo menor va abajo.</p>
+<div class="legend"><span><i style="background:var(--ink)"></i>arista dibujada</span><span><i style="background:var(--good)"></i>flecha implícita por composición</span><span><i style="background:var(--accent)"></i>elemento elegido</span></div>
+<div class="readout texto" id="cat1c-out" aria-live="polite"></div></div><div class="prose"><p>La práctica siguiente lo hace en código, en un módulo que los demás capítulos reutilizan.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Categorías finitas en Python: verificar y romper una categoría</h3></div><p>Crea la carpeta del curso, con su entorno virtual, y guarda en ella <code>catfin.py</code>.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>py -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pip install numpy</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pip install numpy</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En Windows, si PowerShell no deja activar el entorno, ejecuta antes <code>Set-ExecutionPolicy -Scope Process RemoteSigned</code>. Guarda este archivo como <code>catfin.py</code> en la carpeta:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Categorías finitas con diccionarios. Módulo del curso «Teoría de categorías» (lo crea el capítulo 1)."""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">class Categoria:</span>
+<span class="ln">    """flechas: {nombre: (dominio, codominio)}; comp: {(g, f): g∘f}. Las identidades se llaman id_A y se agregan solas."""</span>
+<span class="ln"></span>
+<span class="ln">    def __init__(self, objetos, flechas, comp):</span>
+<span class="ln">        self.objetos = list(objetos)</span>
+<span class="ln">        self.flechas = {f"id_{a}": (a, a) for a in self.objetos}</span>
+<span class="ln">        self.flechas.update(flechas)</span>
+<span class="ln">        self.comp = dict(comp)</span>
+<span class="ln">        for f, (a, b) in self.flechas.items():</span>
+<span class="ln">            self.comp.setdefault((f, f"id_{a}"), f)</span>
+<span class="ln">            self.comp.setdefault((f"id_{b}", f), f)</span>
+<span class="ln"></span>
+<span class="ln">    def dom(self, f):</span>
+<span class="ln">        return self.flechas[f][0]</span>
+<span class="ln"></span>
+<span class="ln">    def cod(self, f):</span>
+<span class="ln">        return self.flechas[f][1]</span>
+<span class="ln"></span>
+<span class="ln">    def hom(self, a, b):</span>
+<span class="ln">        return [f for f, (x, y) in self.flechas.items() if (x, y) == (a, b)]</span>
+<span class="ln"></span>
+<span class="ln">    def componibles(self):</span>
+<span class="ln">        return [(g, f) for g, f in product(self.flechas, repeat=2) if self.dom(g) == self.cod(f)]</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def verificar(c):</span>
+<span class="ln">    """Devuelve la lista de fallos; vacía si es una categoría."""</span>
+<span class="ln">    fallos = []</span>
+<span class="ln">    for g, f in c.componibles():</span>
+<span class="ln">        h = c.comp.get((g, f))</span>
+<span class="ln">        if h is None:</span>
+<span class="ln">            fallos.append(f"falta {g}∘{f}")</span>
+<span class="ln">        elif c.flechas[h] != (c.dom(f), c.cod(g)):</span>
+<span class="ln">            fallos.append(f"{g}∘{f} = {h} tiene mal los extremos")</span>
+<span class="ln">    for f, (a, b) in c.flechas.items():</span>
+<span class="ln">        if c.comp.get((f, f"id_{a}")) != f or c.comp.get((f"id_{b}", f)) != f:</span>
+<span class="ln">            fallos.append(f"la identidad falla en {f}")</span>
+<span class="ln">    if fallos:</span>
+<span class="ln">        return fallos</span>
+<span class="ln">    for h, g in c.componibles():</span>
+<span class="ln">        for f in c.flechas:</span>
+<span class="ln">            if c.cod(f) == c.dom(g) and c.comp[c.comp[h, g], f] != c.comp[h, c.comp[g, f]]:</span>
+<span class="ln">                fallos.append(f"({h}∘{g})∘{f} ≠ {h}∘({g}∘{f})")</span>
+<span class="ln">    return fallos</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def triangulo():</span>
+<span class="ln">    return Categoria("ABC", {"f": ("A", "B"), "g": ("B", "C"), "h": ("A", "C")}, {("g", "f"): "h"})</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def orden(elementos, menor):</span>
+<span class="ln">    """El orden parcial como categoría: una flecha a→b si menor(a, b)."""</span>
+<span class="ln">    el = list(elementos)</span>
+<span class="ln">    fl = {f"{a}→{b}": (a, b) for a in el for b in el if a != b and menor(a, b)}</span>
+<span class="ln">    nombre = lambda a, b: f"id_{a}" if a == b else f"{a}→{b}"</span>
+<span class="ln">    comp = {(nombre(b, c), nombre(a, b)): nombre(a, c)</span>
+<span class="ln">            for a in el for b in el for c in el if menor(a, b) and menor(b, c)}</span>
+<span class="ln">    return Categoria(el, fl, comp)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def divisores(n):</span>
+<span class="ln">    return orden([d for d in range(1, n + 1) if n % d == 0], lambda a, b: b % a == 0)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def monoide(elementos, op, neutro):</span>
+<span class="ln">    """El monoide como categoría de un objeto «*». El neutro es la identidad id_*."""</span>
+<span class="ln">    nombre = lambda x: "id_*" if x == neutro else str(x)</span>
+<span class="ln">    fl = {str(x): ("*", "*") for x in elementos if x != neutro}</span>
+<span class="ln">    return Categoria("*", fl, {(nombre(x), nombre(y)): nombre(op(x, y)) for x in elementos for y in elementos})</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    import sys</span>
+<span class="ln">    sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln">    for nombre, c in [("triángulo", triangulo()), ("divisores de 12", divisores(12)),</span>
+<span class="ln">                      ("Z/3", monoide(range(3), lambda x, y: (x + y) % 3, 0))]:</span>
+<span class="ln">        print(f"{nombre}: {len(c.objetos)} objetos, {len(c.flechas)} flechas, fallos: {verificar(c)}")</span>
+<span class="ln">    roto = triangulo()</span>
+<span class="ln">    del roto.comp["g", "f"]</span>
+<span class="ln">    print("sin g∘f:", verificar(roto))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 84 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El archivo tiene tres partes. La clase <code>Categoria</code> guarda objetos, flechas con sus extremos y la tabla de composición, y agrega sola las identidades. La función <code>verificar</code> recorre los pares componibles, las identidades y las ternas, en el orden del diagrama de flujo, y devuelve la lista de fallos. Las funciones <code>triangulo</code>, <code>orden</code>, <code>divisores</code> y <code>monoide</code> construyen las categorías de este capítulo. Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python catfin.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Comprueba que salen 3, 6 y 1 objetos, con 6, 18 y 3 flechas, y ningún fallo; la última línea dice <code>sin g∘f: ['falta g∘f']</code>.</span></li><li><span>Abre Python (<code>python</code>) y rompe otra composición: <code>from catfin import *</code>, luego <code>c = divisores(12)</code>, <code>del c.comp["2→4", "1→2"]</code> y <code>verificar(c)</code>.</span></li><li><span>Ahora rompe la asociatividad sin borrar nada: <code>z = monoide(range(3), lambda x, y: (x + y) % 3, 0)</code>, después <code>z.comp["1", "1"] = "1"</code> y <code>verificar(z)</code>.</span></li></ol><p>El programa fija la codificación de salida y puedes redirigirlo a un archivo.</p><p><b>Qué observar:</b> el paso 2 devuelve exactamente <code>['falta 2→4∘1→2']</code>, la composición que quitaste. El paso 3 no borra nada y aun así devuelve cuatro ternas que incumplen la asociatividad, por ejemplo <code>(1∘1)∘2 ≠ 1∘(1∘2)</code>: una tabla completa y bien tipada puede no ser una categoría.</p></div></section>
+<section><h2>Categorías de relaciones, de matrices y de caminos en un grafo</h2><div class="prose"><p>En las categorías que siguen las flechas <b>no son funciones</b>, y aun así se componen.</p><h3>Relaciones</h3><p>Una <b>relación</b> (<i>relation</i>) de <span class="math">A</span> a <span class="math">B</span> es un subconjunto <span class="math">R\subseteq A\times B</span>; se escribe <span class="math">a\,R\,b</span> (ver <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/05-producto-cartesiano-y-relaciones.html" target="_blank" rel="noopener">relaciones</a>).</p></div><div class="enunciado enunciado-definicion" id="cat01-rel"><p class="enunciado-t"><b>Definición 1.13</b> <span class="nombre">(la categoría Rel)</span></p><p><span class="math">\mathbf{Rel}</span> tiene por objetos los conjuntos y por flechas <span class="math">A\to B</span> las relaciones de <span class="math">A</span> a <span class="math">B</span>. Si <span class="math">R:A\to B</span> y <span class="math">S:B\to C</span>, entonces <span class="math">S\circ R=\{(a,c): \text{existe } b\in B \text{ con } a\,R\,b \text{ y } b\,S\,c\}</span>; la identidad de <span class="math">A</span> es la diagonal <span class="math">\{(a,a)\}</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat01-rel-cat"><p class="enunciado-t"><b>Proposición 1.14</b> <span class="nombre">(Rel es una categoría)</span></p><p>La composición de relaciones es asociativa y la diagonal es su identidad.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-rel-cat">Proposición 1.14</a></summary><p>Sean <span class="math">R:A\to B</span>, <span class="math">S:B\to C</span> y <span class="math">T:C\to D</span>. Tanto <span class="math">(a,d)\in T\circ(S\circ R)</span> como <span class="math">(a,d)\in(T\circ S)\circ R</span> equivalen a «existen <span class="math">b\in B</span> y <span class="math">c\in C</span> con <span class="math">a\,R\,b</span>, <span class="math">b\,S\,c</span> y <span class="math">c\,T\,d</span>»: en un lado se agrupa primero el <span class="math">b</span> y en el otro el <span class="math">c</span>, y el orden de dos «existe» no importa. Para la identidad, <span class="math">(a,b)\in R\circ\Delta_A</span> quiere decir que hay <span class="math">a'</span> con <span class="math">a=a'</span> y <span class="math">a'\,R\,b</span>, o sea <span class="math">a\,R\,b</span>; igual por el otro lado. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Toda función da una relación (su gráfica), y la gráfica de <span class="math">g\circ f</span> es la composición de las gráficas, así que <span class="math">\mathbf{Set}</span> vive dentro de <span class="math">\mathbf{Rel}</span>. Pero <span class="math">\mathbf{Rel}</span> tiene más: cada relación <span class="math">R:A\to B</span> tiene una <b>recíproca</b> (<i>converse</i>) <span class="math">R^{-1}:B\to A</span>, aunque <span class="math">R</span> no sea una biyección. No es una inversa: <span class="math">R^{-1}\circ R</span> puede no ser la identidad.</p><h3>Matrices</h3></div><div class="enunciado enunciado-definicion" id="cat01-mat"><p class="enunciado-t"><b>Definición 1.15</b> <span class="nombre">(la categoría Mat_K)</span></p><p><span class="math">\mathbf{Mat}_K</span> tiene por objetos los números <span class="math">0,1,2,\dots</span> y por flechas <span class="math">n\to m</span> las matrices de <span class="math">m</span> filas y <span class="math">n</span> columnas con entradas en el cuerpo <span class="math">K</span>. La composición <span class="math">B\circ A</span> es el producto de matrices <span class="math">BA</span> y la identidad de <span class="math">n</span> es <span class="math">I_n</span>.</p></div><div class="prose"><p>La asociatividad y la identidad son las del producto de matrices. Aquí los objetos no son conjuntos de nada: son tamaños. Que <span class="math">\mathbf{Mat}_K</span> sea «la misma» categoría que la de los espacios de dimensión finita se precisa en el <a href="04-transformaciones-naturales.html">cap. 4</a>.</p></div><figure class="fig fig-comparacion" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 380 500" role="img" aria-label="Arriba, dos relaciones encadenadas: de 1 y 2 a los puntos a y b, y de ahí a x y y; la composición tiene flecha de 1 a x, de 1 a y y de 2 a y. Abajo, matrices como flechas: A de 2 a 3 y B de 3 a 2 se componen con el producto BA, de 2 a 2." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--good)"/></marker><marker id="cat01-7-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<text x="190.0" y="22.0" class="t t-b" text-anchor="middle">Relaciones: S∘R = «hay un intermedio»</text>
+<path d="M67.0 60.0 Q120.0 60.0 171.0 60.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-7-ink)"/>
+<path d="M64.8 68.4 Q120.0 100.0 173.5 130.6" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-7-ink)"/>
+<path d="M67.0 140.0 Q120.0 140.0 171.0 140.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-7-ink)"/>
+<path d="M207.0 60.0 Q260.0 60.0 311.0 60.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-7-ink)"/>
+<path d="M207.0 140.0 Q260.0 140.0 311.0 140.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-7-ink)"/>
+<text x="120.0" y="170.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">R</text>
+<text x="260.0" y="170.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">S</text>
+<circle cx="50" cy="60" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="50.0" y="64.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">1</text>
+<circle cx="50" cy="140" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="50.0" y="144.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">2</text>
+<circle cx="190" cy="60" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="190.0" y="64.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">a</text>
+<circle cx="190" cy="140" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="190.0" y="144.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">b</text>
+<circle cx="330" cy="60" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="330.0" y="64.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">x</text>
+<circle cx="330" cy="140" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="330.0" y="144.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">y</text>
+<rect x="60" y="182" width="260" height="46" rx="10" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="190.0" y="209.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">S∘R = {(1,x), (1,y), (2,y)}</text>
+<path d="M10 244 L370 244" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<text x="190.0" y="268.0" class="t t-b" text-anchor="middle">Matrices: los objetos son tamaños</text>
+<path d="M67.0 320.0 Q120.0 320.0 171.0 320.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-7-ink)"/>
+<text x="120.0" y="311.0" class="t t-b" text-anchor="middle" style="fill:var(--ink)">A (3×2)</text>
+<path d="M207.0 320.0 Q260.0 320.0 311.0 320.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-7-ink)"/>
+<text x="260.0" y="311.0" class="t t-b" text-anchor="middle" style="fill:var(--ink)">B (2×3)</text>
+<path d="M50 340 Q190 440 330 340" style="stroke:var(--good);stroke-width:1.8;fill:none" marker-end="url(#cat01-7-good)"/>
+<text x="190.0" y="412.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">B∘A = BA  (2×2)</text>
+<circle cx="50" cy="320" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="50.0" y="324.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">2</text>
+<circle cx="190" cy="320" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="190.0" y="324.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">3</text>
+<circle cx="330" cy="320" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="330.0" y="324.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">2</text>
+<rect x="50" y="432" width="280" height="56" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="190.0" y="455.5" class="t t-s" text-anchor="middle" style="font-size:13px">una flecha n → m es una matriz</text>
+<text x="190.0" y="472.5" class="t t-s" text-anchor="middle" style="font-size:13px">de m filas y n columnas</text>
+</svg></div><figcaption><b>Componer sin funciones.</b> Arriba, dos relaciones encadenadas: hay flecha de <span class="math">a</span> a <span class="math">c</span> si existe algún punto intermedio. Abajo, matrices: la composición de <span class="math">2\to 3</span> con <span class="math">3\to 2</span> es el producto, una matriz <span class="math">2\times2</span>.</figcaption></figure><div class="prose"><h3>Caminos en un grafo</h3><p>Un <b>grafo dirigido</b> (<i>directed graph</i>) tiene vértices y aristas <span class="math">u\to v</span>, con lazos y aristas múltiples permitidos. No es una categoría: faltan las composiciones. La manera más barata de convertirlo en una es inventarlas como <b>caminos</b>.</p></div><div class="enunciado enunciado-definicion" id="cat01-libre"><p class="enunciado-t"><b>Definición 1.16</b> <span class="nombre">(categoría libre sobre un grafo)</span></p><p>Los objetos son los vértices; las flechas <span class="math">u\to v</span> son los <b>caminos</b> (<i>paths</i>) finitos de aristas de <span class="math">u</span> a <span class="math">v</span>, incluido el camino vacío de cada vértice. La composición es la concatenación: si <span class="math">p</span> va de <span class="math">u</span> a <span class="math">v</span> y <span class="math">q</span> de <span class="math">v</span> a <span class="math">w</span>, entonces <span class="math">q\circ p</span> recorre <span class="math">p</span> y luego <span class="math">q</span>. La identidad de <span class="math">v</span> es el camino vacío.</p></div><div class="enunciado enunciado-proposicion" id="cat01-libre-cat"><p class="enunciado-t"><b>Proposición 1.17</b> <span class="nombre">(la categoría libre es una categoría)</span></p><p>Con la concatenación y los caminos vacíos, los caminos de un grafo forman una categoría.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-libre-cat">Proposición 1.17</a></summary><p>Un camino de <span class="math">u</span> a <span class="math">v</span> es una sucesión <span class="math">(a_1,\dots,a_k)</span> de aristas donde el final de cada una es el principio de la siguiente, con <span class="math">a_1</span> desde <span class="math">u</span> y <span class="math">a_k</span> hasta <span class="math">v</span>. Concatenar dos caminos que encajan vuelve a dar un camino. La concatenación de sucesiones es asociativa, y concatenar con la sucesión vacía no cambia nada. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="cat01-ej-q"><p class="enunciado-t"><b>Ejemplo 1.18</b> <span class="nombre">(el grafo Q)</span></p><p><span class="math">Q</span> tiene vértices <span class="math">1,2,3</span> y aristas <span class="math">a:1\to2</span>, <span class="math">b:2\to3</span>, <span class="math">c:1\to3</span>. Sus caminos son los 3 vacíos, <span class="math">a</span>, <span class="math">b</span>, <span class="math">c</span> y <span class="math">b\circ a</span>: <b>7</b> flechas. Ojo: <span class="math">c</span> y <span class="math">b\circ a</span> van de <span class="math">1</span> a <span class="math">3</span> y son flechas <b>distintas</b>, porque en una categoría libre no se identifica nada.</p></div><div class="enunciado enunciado-proposicion" id="cat01-conteo"><p class="enunciado-t"><b>Proposición 1.19</b> <span class="nombre">(contar caminos)</span></p><p>Sea <span class="math">M</span> la <b>matriz de adyacencia</b> (<i>adjacency matrix</i>) del grafo, con <span class="math">M_{uv}</span> el número de aristas <span class="math">u\to v</span>. El número de caminos de longitud <span class="math">n</span> de <span class="math">u</span> a <span class="math">v</span> es <span class="math">(M^n)_{uv}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-conteo">Proposición 1.19</a></summary><p>Inducción en <span class="math">n</span>. Para <span class="math">n=0</span>, <span class="math">M^0=I</span>: un camino vacío de <span class="math">u</span> a <span class="math">u</span> y ninguno entre vértices distintos. Un camino de longitud <span class="math">n+1</span> de <span class="math">u</span> a <span class="math">v</span> es un camino de longitud <span class="math">n</span> de <span class="math">u</span> a algún <span class="math">w</span> seguido de una arista <span class="math">w\to v</span>, de manera única; luego el número es <span class="math">\sum_w(M^n)_{uw}M_{wv}=(M^{n+1})_{uv}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-observacion" id="cat01-gal-q"><p class="enunciado-t"><b>Observación 1.20</b> <span class="nombre">(La galería)</span></p><p><b>El grafo <span class="math">Q</span></b> (entra aquí; vuelve en el <a href="03-funtores.html">cap. 3</a>) tiene 7 caminos. Si se le añade la arista <span class="math">d:3\to1</span>, aparece un ciclo y hay infinitos: por longitud <span class="math">0,1,2,\dots,8</span> hay <span class="math">3,4,5,7,9,12,16,21,28</span>.</p></div><figure class="fig fig-esquema" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 380 540" role="img" aria-label="Arriba a la izquierda, el grafo Q con aristas a de 1 a 2, b de 2 a 3 y c de 1 a 3. A la derecha, las siete flechas de la categoría libre: tres caminos vacíos, a, b, c y b compuesto con a. Debajo, barras del número de caminos por longitud cuando se añade d de 3 a 1: 3, 4, 5, 7, 9, 12, 16, 21, 28." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-8-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<text x="95.0" y="22.0" class="t t-b" text-anchor="middle">Grafo Q</text>
+<path d="M38.1 185.1 Q62.5 140.0 86.0 96.7" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-8-ink)"/>
+<text x="51.1" y="137.8" class="t t-b" text-anchor="middle" style="fill:var(--ink)">a</text>
+<path d="M104.0 94.4 Q132.5 140.0 159.9 183.9" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-8-ink)"/>
+<text x="143.5" y="137.1" class="t t-b" text-anchor="middle" style="fill:var(--ink)">b</text>
+<path d="M46.3 204.7 Q100.0 220.0 151.7 205.2" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-8-ink)"/>
+<text x="100.0" y="227.0" class="t t-b" text-anchor="middle" style="fill:var(--ink)">c</text>
+<circle cx="30" cy="200" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="30.0" y="204.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">1</text>
+<circle cx="95" cy="80" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="95.0" y="84.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">2</text>
+<circle cx="170" cy="200" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="170.0" y="204.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">3</text>
+<text x="290.0" y="22.0" class="t t-b" text-anchor="middle">Sus 7 caminos</text>
+<rect x="225" y="34" width="130" height="28" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="52.0" class="t t-s" text-anchor="middle" style="font-size:13px">vacío en 1</text>
+<rect x="225" y="67" width="130" height="28" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="85.0" class="t t-s" text-anchor="middle" style="font-size:13px">vacío en 2</text>
+<rect x="225" y="100" width="130" height="28" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="118.0" class="t t-s" text-anchor="middle" style="font-size:13px">vacío en 3</text>
+<rect x="225" y="133" width="130" height="28" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="151.0" class="t t-s" text-anchor="middle" style="font-size:13px">a : 1→2</text>
+<rect x="225" y="166" width="130" height="28" rx="10" style="fill:var(--card);stroke:var(--line);stroke-width:1.4"/>
+<text x="290.0" y="184.0" class="t t-s" text-anchor="middle" style="font-size:13px">b : 2→3</text>
+<rect x="225" y="199" width="130" height="28" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="290.0" y="217.0" class="t t-s" text-anchor="middle" style="font-size:13px">c : 1→3</text>
+<rect x="225" y="232" width="130" height="28" rx="10" style="fill:var(--warm-soft);stroke:var(--warm);stroke-width:1.4"/>
+<text x="290.0" y="250.0" class="t t-s" text-anchor="middle" style="font-size:13px">b∘a : 1→3</text>
+<text x="290.0" y="280.0" class="t t-s" text-anchor="middle" style="fill:var(--warm);font-size:13px">c ≠ b∘a</text>
+<text x="190.0" y="312.0" class="t t-b" text-anchor="middle">Con d: 3→1, infinitos caminos</text>
+<rect x="16" y="483.2" width="28" height="16.799999999999997" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="30.0" y="476.2" class="t t-s t-b" text-anchor="middle" style="font-size:13px">3</text>
+<text x="30.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">0</text>
+<rect x="56" y="477.6" width="28" height="22.4" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="70.0" y="470.6" class="t t-s t-b" text-anchor="middle" style="font-size:13px">4</text>
+<text x="70.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">1</text>
+<rect x="96" y="472.0" width="28" height="28.0" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="110.0" y="465.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">5</text>
+<text x="110.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">2</text>
+<rect x="136" y="460.8" width="28" height="39.199999999999996" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="150.0" y="453.8" class="t t-s t-b" text-anchor="middle" style="font-size:13px">7</text>
+<text x="150.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">3</text>
+<rect x="176" y="449.6" width="28" height="50.4" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="190.0" y="442.6" class="t t-s t-b" text-anchor="middle" style="font-size:13px">9</text>
+<text x="190.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">4</text>
+<rect x="216" y="432.8" width="28" height="67.19999999999999" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="230.0" y="425.8" class="t t-s t-b" text-anchor="middle" style="font-size:13px">12</text>
+<text x="230.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">5</text>
+<rect x="256" y="410.4" width="28" height="89.6" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="270.0" y="403.4" class="t t-s t-b" text-anchor="middle" style="font-size:13px">16</text>
+<text x="270.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">6</text>
+<rect x="296" y="382.4" width="28" height="117.6" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="310.0" y="375.4" class="t t-s t-b" text-anchor="middle" style="font-size:13px">21</text>
+<text x="310.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">7</text>
+<rect x="336" y="343.20000000000005" width="28" height="156.79999999999998" rx="4" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="350.0" y="336.2" class="t t-s t-b" text-anchor="middle" style="font-size:13px">28</text>
+<text x="350.0" y="517.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">8</text>
+<text x="190.0" y="535.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">número de caminos por longitud</text>
+</svg></div><figcaption><b>De grafo a categoría.</b> Arriba, el grafo <span class="math">Q</span> con sus 3 aristas y, junto a él, las 7 flechas de la categoría libre, donde <span class="math">c</span> y <span class="math">b\circ a</span> siguen siendo distintas. Debajo, el número de caminos por longitud cuando se cierra el ciclo con <span class="math">d</span>.</figcaption></figure><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Caminos en un grafo: elige un grafo dirigido y mira la categoría libre que genera</h3></div><p class="hint">Elige el grafo y construye un camino tocando aristas, una tras otra. La lectura escribe el camino como composición, cuenta cuántos caminos hay de cada longitud y dice si la categoría libre es finita. El laboratorio arranca en <span class="math">Q</span>, con sus 7 caminos.</p><style>
+[id="01-lab-4"] .cat1d-t{border-collapse:collapse;font:500 .85rem var(--f-mono);margin:0 auto}
+[id="01-lab-4"] .cat1d-t td,[id="01-lab-4"] .cat1d-t th{border:1px solid var(--line);padding:2px 6px;text-align:center}
+[id="01-lab-4"] .cat1d-rueda{overflow-x:auto;max-width:100%}
+</style>
+<div class="opciones">
+  <label>Grafo
+    <select id="cat1d-pre">
+      <option value="q" selected>Q: a, b, c</option>
+      <option value="qd">Q con la arista d: 3 → 1</option>
+      <option value="cadena">Cadena 1 → 2 → 3 → 4</option>
+      <option value="lazos">Un vértice con dos lazos</option>
+    </select></label>
+</div>
+<svg id="cat1d-svg" role="img" aria-label="Grafo dirigido; al tocar aristas se concatenan en un camino, resaltado en color."></svg>
+<div class="btns" id="cat1d-aristas"></div>
+<div class="btns">
+  <button type="button" id="cat1d-des">Quitar la última</button>
+  <button type="button" id="cat1d-bor">Vaciar el camino</button>
+</div>
+<div class="cat1d-rueda"><table class="cat1d-t" id="cat1d-tabla" aria-label="Número de caminos según su longitud"></table></div>
+<div class="readout texto" id="cat1d-out" aria-live="polite"></div></div></section>
+<section><h2>Construcciones: la categoría opuesta, el producto de categorías y las categorías coma</h2><div class="prose"><p>Dadas categorías, hay recetas para fabricar otras.</p><h3>La opuesta</h3></div><div class="enunciado enunciado-definicion" id="cat01-opuesta"><p class="enunciado-t"><b>Definición 1.21</b> <span class="nombre">(categoría opuesta)</span></p><p>La <b>categoría opuesta</b> (<i>opposite category</i>) <span class="math">\mathcal C^{op}</span> tiene los mismos objetos y <span class="math">\operatorname{Hom}_{\mathcal C^{op}}(A,B)=\operatorname{Hom}_{\mathcal C}(B,A)</span>. Si <span class="math">f:B\to A</span> en <span class="math">\mathcal C</span>, escribimos <span class="math">f^{op}:A\to B</span>. La composición es</p><div class="math-display" id="eq:cat01-op">f^{op}\circ g^{op}=(g\circ f)^{op},\tag{1.3}</div><p>con <span class="math">\operatorname{id}_A^{op}</span> como identidad.</p></div><div class="enunciado enunciado-proposicion" id="cat01-op-cat"><p class="enunciado-t"><b>Proposición 1.22</b> <span class="nombre">(la opuesta es una categoría)</span></p><p><span class="math">\mathcal C^{op}</span> es una categoría y <span class="math">(\mathcal C^{op})^{op}=\mathcal C</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-op-cat">Proposición 1.22</a></summary><p>Los extremos cuadran: con <span class="math">f:A\to B</span> y <span class="math">g:B\to C</span> en <span class="math">\mathcal C</span>, <span class="math">g^{op}:C\to B</span> y <span class="math">f^{op}:B\to A</span>, así que <span class="math">f^{op}\circ g^{op}:C\to A</span>, igual que <span class="math">(g\circ f)^{op}</span>. Asociatividad: por <a class="ref" href="#eq:cat01-op">(1.3)</a> aplicada dos veces, <span class="math">f^{op}\circ(g^{op}\circ h^{op})=((h\circ g)\circ f)^{op}</span> y <span class="math">(f^{op}\circ g^{op})\circ h^{op}=(h\circ(g\circ f))^{op}</span>, iguales por la asociatividad de <span class="math">\mathcal C</span>. Identidad: <span class="math">f^{op}\circ\operatorname{id}_B^{op}=(\operatorname{id}_B\circ f)^{op}=f^{op}</span>, e igual por el otro lado. Voltear dos veces devuelve objetos, flechas y composición originales. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>No se invierte ninguna función: <span class="math">f^{op}</span> es la misma <span class="math">f</span>, leída al revés. Si <span class="math">\mathcal C</span> es un preorden, <span class="math">\mathcal C^{op}</span> es el orden contrario; en <span class="math">\operatorname{Div}(12)^{op}</span> hay flecha <span class="math">x\to y</span> cuando <span class="math">y\mid x</span>. Para un monoide, <span class="math">(\mathbf BM)^{op}</span> es el monoide con el producto <span class="math">x\ast y=yx</span>.</p><h3>El producto</h3></div><div class="enunciado enunciado-definicion" id="cat01-producto"><p class="enunciado-t"><b>Definición 1.23</b> <span class="nombre">(producto de categorías)</span></p><p><span class="math">\mathcal C\times\mathcal D</span> tiene por objetos los pares <span class="math">(C,D)</span> y por flechas <span class="math">(C,D)\to(C',D')</span> los pares <span class="math">(f,g)</span> con <span class="math">f:C\to C'</span> y <span class="math">g:D\to D'</span>. Se compone componente a componente: <span class="math">(f',g')\circ(f,g)=(f'\circ f,\ g'\circ g)</span>, con identidad <span class="math">(\operatorname{id}_C,\operatorname{id}_D)</span>.</p></div><div class="prose"><p>Las leyes se cumplen porque cada componente las cumple. Contar es fácil: <span class="math">\mathcal T\times\mathcal T</span> tiene <span class="math">3\cdot3=9</span> objetos y <span class="math">6\cdot6=36</span> flechas. Y <span class="math">\operatorname{Div}(12)</span> es el producto de la cadena <span class="math">\{1,2,4\}</span> por la cadena <span class="math">\{1,3\}</span>: la flecha <span class="math">(d,e)\to(d',e')</span> existe si <span class="math">d\mid d'</span> y <span class="math">e\mid e'</span>, y corresponde a <span class="math">d\,e\mid d'e'</span>, porque <span class="math">12=4\cdot3</span> con <span class="math">4</span> y <span class="math">3</span> coprimos. Se cuentan <span class="math">6\cdot3=18</span> flechas, las de antes.</p><h3>Categorías coma</h3><p>Fijado un objeto <span class="math">X</span>, las flechas que llegan a <span class="math">X</span> forman una categoría.</p></div><div class="enunciado enunciado-definicion" id="cat01-rebanada"><p class="enunciado-t"><b>Definición 1.24</b> <span class="nombre">(categoría rebanada)</span></p><p>La <b>categoría rebanada</b> (<i>slice category</i>) <span class="math">\mathcal C/X</span> tiene por objetos las flechas <span class="math">u:A\to X</span>, y por flechas de <span class="math">u</span> a <span class="math">v:B\to X</span> las <span class="math">k:A\to B</span> de <span class="math">\mathcal C</span> con <span class="math">v\circ k=u</span>. Se componen como en <span class="math">\mathcal C</span>. La <b>categoría bajo <span class="math">X</span></b> (<i>coslice category</i>) <span class="math">X/\mathcal C</span> es la misma idea con las flechas que salen de <span class="math">X</span>: los objetos son <span class="math">u:X\to A</span> y las flechas <span class="math">k:A\to B</span> con <span class="math">k\circ u=v</span>. En rigor, cada flecha es la terna <span class="math">(k,u,v)</span>, para que tenga un solo dominio.</p></div><div class="enunciado enunciado-proposicion" id="cat01-rebanada-cat"><p class="enunciado-t"><b>Proposición 1.25</b> <span class="nombre">(la rebanada es una categoría)</span></p><p><span class="math">\mathcal C/X</span> es una categoría.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-rebanada-cat">Proposición 1.25</a></summary><p>Si <span class="math">k:u\to v</span> y <span class="math">l:v\to w</span> (con <span class="math">w:C\to X</span>), entonces <span class="math">w\circ(l\circ k)=(w\circ l)\circ k=v\circ k=u</span>, así que <span class="math">l\circ k:u\to w</span>. La identidad <span class="math">\operatorname{id}_A</span> cumple <span class="math">u\circ\operatorname{id}_A=u</span>, luego es flecha de <span class="math">u</span> a <span class="math">u</span>. Asociatividad e identidad son las de <span class="math">\mathcal C</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En <span class="math">\mathbf{Set}/I</span>, un objeto es un conjunto <span class="math">A</span> repartido en «cajones» indexados por <span class="math">I</span> (la fibra <span class="math">u^{-1}(i)</span>): equivale a una familia de conjuntos indexada por <span class="math">I</span>. En <span class="math">1/\mathbf{Set}</span> los objetos son los <b>conjuntos con un punto marcado</b>. En un preorden, <span class="math">\mathcal C/x</span> es el conjunto de los elementos que están por debajo de <span class="math">x</span>: <span class="math">\operatorname{Div}(12)/4</span> tiene los objetos <span class="math">1,2,4</span> y 6 flechas. Y <span class="math">\mathcal T/C</span> tiene tres objetos (<span class="math">h</span>, <span class="math">g</span> e <span class="math">\operatorname{id}_C</span>) y 6 flechas: las tres identidades, <span class="math">f:h\to g</span>, <span class="math">g:g\to\operatorname{id}_C</span> y <span class="math">h:h\to\operatorname{id}_C</span>.</p><p>La forma general es la <b>categoría coma</b> (<i>comma category</i>) <span class="math">(F\downarrow G)</span>, que usa dos funtores <span class="math">F:\mathcal A\to\mathcal C</span> y <span class="math">G:\mathcal B\to\mathcal C</span> (un <b>funtor</b> asigna objetos y flechas respetando composición e identidades; <a href="03-funtores.html">cap. 3</a>): los objetos son ternas <span class="math">(A,B,u:FA\to GB)</span> y las flechas, pares <span class="math">(a,b)</span> con <span class="math">u'\circ Fa=Gb\circ u</span>, que se componen par a par. La rebanada es el caso en que <span class="math">F</span> es la identidad y <span class="math">G</span> elige el objeto <span class="math">X</span>.</p></div><figure class="fig fig-comparacion" id="01-diagrama-9"><div class="lienzo"><svg data-pulido="1" viewBox="0 0 380 700" role="img" aria-label="Tres construcciones, de arriba abajo. La opuesta del triángulo, con las flechas al revés; el producto de la cadena 1, 2, 4 por la cadena 1, 3, que es Div(12); y la rebanada sobre X, donde un objeto es una flecha a X y una flecha entre objetos es un triángulo que conmuta, v compuesta con k igual a u." style="max-width:520px;margin:0 auto">
+<defs><marker id="cat01-9-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--accent)"/></marker><marker id="cat01-9-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5L10 5L0 9.5L2.5 5z" style="fill:var(--ink)"/></marker></defs>
+<text x="190.0" y="24.0" class="t t-b" text-anchor="middle">Opuesta</text>
+<path d="M178.0 72.0 Q140.0 110.0 103.4 146.6" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-accent)"/>
+<text x="149.2" y="123.2" class="t t-b" text-anchor="middle" style="fill:var(--accent)">f<tspan dy="-.45em" font-size="75%">op</tspan><tspan dy=".3375em">​</tspan></text>
+<path d="M278.0 148.0 Q240.0 110.0 203.4 73.4" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-accent)"/>
+<text x="230.8" y="123.2" class="t t-b" text-anchor="middle" style="fill:var(--accent)">g<tspan dy="-.45em" font-size="75%">op</tspan><tspan dy=".3375em">​</tspan></text>
+<path d="M273.1 161.4 Q190.0 168.0 108.9 161.5" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-accent)"/>
+<text x="190.0" y="184.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">h<tspan dy="-.45em" font-size="75%">op</tspan><tspan dy=".3375em">​</tspan></text>
+<circle cx="90" cy="160" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="90.0" y="164.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">A</text>
+<circle cx="190" cy="60" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="190.0" y="64.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">B</text>
+<circle cx="290" cy="160" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="290.0" y="164.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">C</text>
+<text x="190.0" y="205.0" class="t t-b" text-anchor="middle">f<tspan dy="-.45em" font-size="75%">op</tspan><tspan dy=".3375em">​</tspan>∘g<tspan dy="-.45em" font-size="75%">op</tspan><tspan dy=".3375em">​</tspan> = h<tspan dy="-.45em" font-size="75%">op</tspan><tspan dy=".3375em">​</tspan></text>
+<path d="M10 224 L370 224" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<text x="190.0" y="248.0" class="t t-b" text-anchor="middle">Producto</text>
+<path d="M135.0 413.0 Q135.0 395.0 135.0 379.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<path d="M152.0 430.0 Q190.0 430.0 226.0 430.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<circle cx="135" cy="430" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="135.0" y="434.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">1</text>
+<path d="M245.0 413.0 Q245.0 395.0 245.0 379.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<circle cx="245" cy="430" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="245.0" y="434.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">3</text>
+<path d="M135.0 343.0 Q135.0 325.0 135.0 309.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<path d="M152.0 360.0 Q190.0 360.0 226.0 360.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<circle cx="135" cy="360" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="135.0" y="364.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">2</text>
+<path d="M245.0 343.0 Q245.0 325.0 245.0 309.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<circle cx="245" cy="360" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="245.0" y="364.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">6</text>
+<path d="M152.0 290.0 Q190.0 290.0 226.0 290.0" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<circle cx="135" cy="290" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="135.0" y="294.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">4</text>
+<circle cx="245" cy="290" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="245.0" y="294.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">12</text>
+<text x="190.0" y="472.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">{1,2,4} × {1,3} = Div(12)</text>
+<path d="M10 492 L370 492" style="stroke:var(--line);stroke-width:1.2;fill:none"/>
+<text x="190.0" y="516.0" class="t t-b" text-anchor="middle">Rebanada sobre X</text>
+<path d="M107.0 555.0 Q190.0 555.0 271.0 555.0" style="stroke:var(--accent);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-accent)"/>
+<text x="190.0" y="546.0" class="t t-b" text-anchor="middle" style="fill:var(--accent)">k</text>
+<path d="M101.6 567.4 Q137.2 605.4 175.5 637.7" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<text x="129.7" y="617.4" class="t t-b" text-anchor="middle" style="fill:var(--ink)">u</text>
+<path d="M278.4 567.4 Q242.8 605.4 204.5 637.7" style="stroke:var(--ink);stroke-width:1.8;fill:none" marker-end="url(#cat01-9-ink)"/>
+<text x="250.3" y="617.4" class="t t-b" text-anchor="middle" style="fill:var(--ink)">v</text>
+<circle cx="90" cy="555" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="90.0" y="559.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">A</text>
+<circle cx="290" cy="555" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="290.0" y="559.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">B</text>
+<circle cx="190" cy="650" r="15" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="190.0" y="654.5" class="t t-b" text-anchor="middle" style="fill:var(--ink)">X</text>
+<text x="190.0" y="692.0" class="t t-b" text-anchor="middle" style="fill:var(--good)">conmuta: v∘k = u</text>
+</svg></div><figcaption><b>Tres construcciones.</b> Arriba, la opuesta del triángulo: las mismas tres flechas, al revés. En el centro, el producto de dos cadenas, que es <span class="math">\operatorname{Div}(12)</span>. Abajo, un objeto de la rebanada es una flecha a <span class="math">X</span> y una flecha entre dos objetos es un triángulo que conmuta.</figcaption></figure><div class="lab" id="01-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Dar vuelta las flechas: aplica «opuesta» a cualquier categoría dibujada y mira qué se convierte en qué</h3></div><p class="hint">Elige una categoría y aprieta «Dar vuelta». Cada flecha cambia de sentido (y de nombre, si lo lleva escrito), y la lectura traduce cada composición a la de la opuesta, con la regla <a class="ref" href="#eq:cat01-op">(1.3)</a>. Toca un objeto para ver qué flechas salen y llegan, antes y después.</p><div class="opciones">
+  <label>Categoría
+    <select id="cat1e-pre">
+      <option value="tri" selected>Triángulo 𝒯</option>
+      <option value="div">Div(12)</option>
+      <option value="z3">Un grupo: ℤ/3 como categoría</option>
+      <option value="par">Dos flechas paralelas y una más</option>
+    </select></label>
+  <label>Composición a traducir <select id="cat1e-comp"></select></label>
+</div>
+<div class="btns"><button type="button" id="cat1e-vuelta" aria-pressed="false">Dar vuelta</button></div>
+<svg id="cat1e-svg" role="img" aria-label="Categoría dibujada; al dar vuelta, cada flecha cambia de sentido y lleva el superíndice op."></svg>
+<p class="hint">Toca un objeto para ver qué flechas salen y llegan. Las identidades no se dibujan.</p>
+<div class="readout texto" id="cat1e-out" aria-live="polite"></div></div></section>
+<section><h2>Tamaño: categorías pequeñas, localmente pequeñas y grandes</h2><div class="prose"><p><span class="math">\mathbf{Set}</span> tiene por objetos «todos los conjuntos», y esa colección no es un conjunto.</p></div><div class="enunciado enunciado-proposicion" id="cat01-no-conjunto"><p class="enunciado-t"><b>Proposición 1.26</b> <span class="nombre">(no hay un conjunto de todos los conjuntos)</span></p><p>No existe un conjunto <span class="math">U</span> cuyos elementos sean todos los conjuntos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat01-no-conjunto">Proposición 1.26</a></summary><p>Si existiera, cada subconjunto de <span class="math">U</span> sería un conjunto y por lo tanto un elemento de <span class="math">U</span>: <span class="math">\mathcal P(U)\subseteq U</span>. La inclusión sería una función inyectiva <span class="math">\mathcal P(U)\to U</span>, que contradice el teorema de Cantor (<span class="math">\lvert\mathcal P(U)\rvert&gt;\lvert U\rvert</span>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por eso se habla de <b>clases</b> (<i>classes</i>), colecciones definidas por una propiedad que no siempre son conjuntos; las paradojas que obligan a distinguirlas están en <a href="https://aaramirez.github.io/mate-logica-y-conjuntos/11-paradojas-y-zfc.html" target="_blank" rel="noopener">Paradojas y los axiomas de Zermelo-Fraenkel</a>. Otra salida, equivalente para nuestros fines, es fijar un <b>universo</b> (<i>universe</i>) de Grothendieck y llamar «pequeño» a lo que está dentro.</p></div><div class="enunciado enunciado-definicion" id="cat01-tamano"><p class="enunciado-t"><b>Definición 1.27</b> <span class="nombre">(tamaño de una categoría)</span></p><p><span class="math">\mathcal C</span> es <b>pequeña</b> (<i>small</i>) si <span class="math">\operatorname{Ob}\mathcal C</span> es un conjunto y cada <span class="math">\operatorname{Hom}(A,B)</span> es un conjunto; es <b>localmente pequeña</b> (<i>locally small</i>) si cada <span class="math">\operatorname{Hom}(A,B)</span> es un conjunto, aunque los objetos formen una clase; y es <b>grande</b> (<i>large</i>) si no es pequeña.</p></div><div class="prose"><div class="tbl"><table><thead><tr><th>Categoría</th><th>Pequeña</th><th>Localmente pequeña</th></tr></thead><tbody><tr><td><span class="math">\mathcal T</span>, <span class="math">\operatorname{Div}(12)</span>, <span class="math">\mathbf BG</span>, la libre sobre <span class="math">Q</span></td><td>sí</td><td>sí</td></tr><tr><td><span class="math">\mathbf{Set}</span>, <span class="math">\mathbf{Grp}</span>, <span class="math">\mathbf{Ring}</span>, <span class="math">\mathbf{Top}</span>, <span class="math">\mathbf{Vect}_K</span>, <span class="math">\mathbf{Rel}</span></td><td>no</td><td>sí</td></tr><tr><td><span class="math">\mathbf{Mat}_K</span></td><td>sí</td><td>sí</td></tr><tr><td><span class="math">\mathbf{Tip}</span></td><td>sí, si los tipos forman un conjunto</td><td>sí</td></tr></tbody></table></div><p><span class="math">\mathbf{Set}</span> es localmente pequeña porque las funciones <span class="math">A\to B</span> son un subconjunto de <span class="math">\mathcal P(A\times B)</span>. Y es grande por <a class="ref" href="#cat01-no-conjunto">Proposición 1.26</a>. En este curso, salvo que se diga otra cosa, las categorías son localmente pequeñas. El tamaño importa cuando se arman categorías de categorías (<span class="math">\mathbf{Cat}</span>, <a href="03-funtores.html">cap. 3</a>), en Yoneda (<a href="07-lema-de-yoneda.html">cap. 7</a>) y en el teorema del funtor adjunto (<a href="08-adjunciones.html">cap. 8</a>).</p></div><figure class="fig fig-mapa" id="01-diagrama-10"><div class="lienzo"><svg viewBox="0 0 380 470" role="img" aria-label="Zonas anidadas. Las categorías pequeñas, con el triángulo, Div(12), la de un grupo, la libre sobre Q y las matrices, están dentro de las localmente pequeñas. En estas, fuera de las pequeñas, están las grandes: Set, Grp, Ring, Top, Vect y Rel. Fuera de la zona azul quedan las categorías en las que algún Hom es una clase." style="max-width:520px;margin:0 auto">
+<defs></defs>
+<rect x="6" y="6" width="368" height="456" rx="18" style="fill:var(--card);stroke:var(--muted);stroke-width:1.4"/>
+<text x="22.0" y="30.0" class="t t-b" text-anchor="start">Todas las categorías</text>
+<rect x="20" y="44" width="340" height="370" rx="16" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.4"/>
+<text x="190.0" y="68.0" class="t t-s t-b" text-anchor="middle" style="font-size:13px">Localmente pequeñas: Hom es conjunto</text>
+<rect x="40" y="82" width="300" height="150" rx="14" style="fill:var(--good-soft);stroke:var(--good);stroke-width:1.4"/>
+<text x="190.0" y="106.0" class="t t-b" text-anchor="middle">Pequeñas</text>
+<text x="190.0" y="134.0" class="t" text-anchor="middle">𝒯 y Div(12)</text>
+<text x="190.0" y="161.0" class="t" text-anchor="middle">BG de un grupo G</text>
+<text x="190.0" y="188.0" class="t" text-anchor="middle">la libre sobre Q</text>
+<text x="190.0" y="215.0" class="t" text-anchor="middle">Mat de un cuerpo K</text>
+<text x="190.0" y="262.0" class="t t-b" text-anchor="middle">Grandes</text>
+<text x="190.0" y="292.0" class="t" text-anchor="middle">Set, Grp, Ab</text>
+<text x="190.0" y="319.0" class="t" text-anchor="middle">Ring, Top</text>
+<text x="190.0" y="346.0" class="t" text-anchor="middle">Vect de un cuerpo K</text>
+<text x="190.0" y="373.0" class="t" text-anchor="middle">Rel</text>
+<text x="190.0" y="436.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">Fuera del recuadro azul: algún Hom</text>
+<text x="190.0" y="453.0" class="t t-s t-m" text-anchor="middle" style="font-size:13px">es una clase, no un conjunto</text>
+</svg></div><figcaption><b>Tres tamaños.</b> Las categorías pequeñas están dentro de las localmente pequeñas, y éstas dentro de todas; las grandes siguen siendo localmente pequeñas. Los ejemplos del capítulo colocados en su sitio; fuera del recuadro azul quedan las categorías en las que algún Hom ya es una clase.</figcaption></figure><div class="ml"><b>En la práctica</b><p>Un sistema de tipos, una base de datos o una tubería de datos (<i>data pipeline</i>) son categorías en potencia: los tipos o tablas son objetos, las funciones o claves foráneas (<i>foreign keys</i>) son flechas, y el requisito de componer sin ambigüedad es la asociatividad. CQL usa exactamente esta lectura para mover datos entre esquemas, y Catlab.jl para componer modelos. El vocabulario sirve cuando necesitas decir qué operación se puede encadenar con cuál.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cat01-ej-contar"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuántas flechas tiene <span class="math">\operatorname{Div}(30)</span>, contando identidades? ¿Y <span class="math">\mathcal T\times\operatorname{Div}(12)</span>?</p></div><details class="pista"><summary>Pista</summary><p>En <span class="math">\operatorname{Div}(n)</span> cuenta, para cada <span class="math">d</span>, sus divisores. En el producto multiplica.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Div}(30)</span> tiene los 8 divisores <span class="math">1,2,3,5,6,10,15,30</span>; cada divisor con <span class="math">k</span> primos distintos tiene <span class="math">2^k</span> divisores, así que hay <span class="math">1+3\cdot2+3\cdot4+8=27</span> flechas (es <span class="math">3^3</span>, porque es el producto de tres cadenas de 2 elementos, cada una con 3 flechas). <span class="math">\mathcal T\times\operatorname{Div}(12)</span> tiene <span class="math">6\cdot18=108</span> flechas.</p></details><div class="ejercicio" id="cat01-ej-cuales"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Di cuáles de estas colecciones son categorías, con la composición usual: (a) conjuntos y funciones inyectivas; (b) conjuntos y funciones no inyectivas; (c) conjuntos finitos y funciones sobreyectivas; (d) grupos y homomorfismos con núcleo trivial.</p></div><details class="pista"><summary>Pista</summary><p>Mira la identidad y si la composición se queda dentro.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Sí: la identidad es inyectiva y la composición de inyectivas lo es. (b) No: la identidad de un conjunto es inyectiva, así que un objeto quedaría sin identidad. (c) Sí, por el mismo motivo que (a). (d) Sí: núcleo trivial es lo mismo que inyectivo, así que es el caso (a) restringido a grupos.</p></details><div class="ejercicio" id="cat01-ej-noasoc"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">\{1,a,b\}</span> y <span class="math">1</span> neutro, considera la tabla <span class="math">aa=b</span>, <span class="math">ab=1</span>, <span class="math">ba=a</span>, <span class="math">bb=a</span>. Demuestra que no es un monoide.</p></div><details class="pista"><summary>Pista</summary><p>Prueba la terna <span class="math">(a,a,a)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(aa)a=ba=a</span>, pero <span class="math">a(aa)=ab=1</span>. Como <span class="math">a\ne1</span>, la operación no es asociativa. El laboratorio 2 encuentra 6 ternas que fallan de las 27.</p></details><div class="ejercicio" id="cat01-ej-rel"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sean <span class="math">R=\{(1,a),(1,b),(2,b)\}</span> de <span class="math">\{1,2\}</span> a <span class="math">\{a,b\}</span> y <span class="math">S=\{(a,x),(b,y)\}</span> de <span class="math">\{a,b\}</span> a <span class="math">\{x,y\}</span>. Calcula <span class="math">S\circ R</span> y demuestra que si <span class="math">f,g</span> son funciones, la gráfica de <span class="math">g\circ f</span> es la composición de las gráficas.</p></div><details class="pista"><summary>Pista</summary><p>Para la segunda parte, el intermediario <span class="math">b</span> es obligado: <span class="math">b=f(a)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">S\circ R=\{(1,x),(1,y),(2,y)\}</span>: <span class="math">1</span> llega a <span class="math">x</span> por <span class="math">a</span> y a <span class="math">y</span> por <span class="math">b</span>; <span class="math">2</span> solo llega a <span class="math">y</span>. Para funciones: <span class="math">(a,c)</span> está en la composición de las gráficas si hay <span class="math">b</span> con <span class="math">b=f(a)</span> y <span class="math">c=g(b)</span>; ese <span class="math">b</span> existe y es único, y la condición equivale a <span class="math">c=g(f(a))</span>, o sea <span class="math">(a,c)</span> en la gráfica de <span class="math">g\circ f</span>.</p></details><div class="ejercicio" id="cat01-ej-caminos"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">Q</span> con la arista <span class="math">d:3\to1</span>, escribe la matriz de adyacencia, comprueba que hay 7 caminos de longitud 3 y demuestra que hay infinitos caminos en total.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">M^3</span> y suma sus entradas; para lo segundo busca un ciclo.</p></details><details class="solucion"><summary>Solución</summary><p>Con filas y columnas <span class="math">1,2,3</span>: <span class="math">M=\begin{pmatrix}0&amp;1&amp;1\\0&amp;0&amp;1\\1&amp;0&amp;0\end{pmatrix}</span>. Entonces <span class="math">M^3=\begin{pmatrix}1&amp;1&amp;1\\0&amp;1&amp;1\\1&amp;0&amp;1\end{pmatrix}</span>, cuyas entradas suman <span class="math">7</span>. Hay infinitos caminos porque <span class="math">d\circ c</span> es un ciclo <span class="math">1\to1</span> de longitud 2, y sus potencias <span class="math">(d\circ c)^k</span> son caminos de longitud <span class="math">2k</span>, todos distintos.</p></details><div class="ejercicio" id="cat01-ej-rebanada"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">\mathbf{Ring}</span> la categoría de anillos con <span class="math">1</span>. Demuestra que <span class="math">\mathbb Z/\mathbf{Ring}</span> tiene los mismos objetos y flechas que <span class="math">\mathbf{Ring}</span>, en un sentido que debes precisar.</p></div><details class="pista"><summary>Pista</summary><p>¿Cuántos homomorfismos de anillos hay de <span class="math">\mathbb Z</span> en un anillo <span class="math">R</span>?</p></details><details class="solucion"><summary>Solución</summary><p>Un homomorfismo <span class="math">\mathbb Z\to R</span> debe mandar <span class="math">1\mapsto1_R</span> y por la suma <span class="math">n\mapsto n\cdot1_R</span>, así que hay exactamente uno, <span class="math">u_R</span>. Cada objeto de <span class="math">\mathbb Z/\mathbf{Ring}</span> es un par <span class="math">(R,u_R)</span>, que se identifica con <span class="math">R</span>. Una flecha <span class="math">k:u_R\to u_S</span> es un homomorfismo <span class="math">k:R\to S</span> con <span class="math">k\circ u_R=u_S</span>, condición que se cumple sola, porque <span class="math">k\circ u_R</span> es un homomorfismo <span class="math">\mathbb Z\to S</span> y solo hay uno. Objetos y flechas se corresponden uno a uno y la composición es la misma.</p></details><div class="ejercicio" id="cat01-ej-libre"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">\mathcal L</span> la categoría libre sobre un grafo <span class="math">\Gamma</span> y <span class="math">\mathcal C</span> una categoría. Da a cada vértice <span class="math">v</span> un objeto <span class="math">Fv</span> y a cada arista <span class="math">a:u\to v</span> una flecha <span class="math">Fa:Fu\to Fv</span>. Demuestra que hay <b>una sola</b> manera de extender esta asignación a todos los caminos de modo que identidades vayan a identidades y composiciones a composiciones.</p></div><details class="pista"><summary>Pista</summary><p>Un camino de longitud <span class="math">k</span> es la composición de sus <span class="math">k</span> aristas.</p></details><details class="solucion"><summary>Solución</summary><p>Existencia: define <span class="math">F</span> del camino vacío en <span class="math">v</span> como <span class="math">\operatorname{id}_{Fv}</span>, y de <span class="math">(a_1,\dots,a_k)</span> como <span class="math">Fa_k\circ\dots\circ Fa_1</span> (sin paréntesis, por asociatividad). Los extremos encajan porque los de las aristas encajan. Al concatenar dos caminos, el producto de flechas se concatena, así que <span class="math">F(q\circ p)=Fq\circ Fp</span>, también cuando uno es vacío (por la ley de identidad). Unicidad: el camino <span class="math">(a_1,\dots,a_k)</span> es <span class="math">a_k\circ\dots\circ a_1</span> en <span class="math">\mathcal L</span>, así que cualquier extensión que respete composición e identidades está obligada a dar la fórmula anterior. Esa es la propiedad universal de la categoría libre, que reaparece en los <a href="03-funtores.html">caps. 3</a> y <a href="08-adjunciones.html">8</a>.</p></details><div class="ejercicio" id="cat01-ej-op-prod"><p class="enunciado-t"><b>Ejercicio 1.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">(\mathcal C\times\mathcal D)^{op}</span> y <span class="math">\mathcal C^{op}\times\mathcal D^{op}</span> tienen los mismos objetos, flechas y composición.</p></div><details class="pista"><summary>Pista</summary><p>Escribe qué es una flecha <span class="math">(C,D)\to(C',D')</span> a cada lado.</p></details><details class="solucion"><summary>Solución</summary><p>Los objetos son los pares <span class="math">(C,D)</span> en los dos. Una flecha <span class="math">(C,D)\to(C',D')</span> en <span class="math">(\mathcal C\times\mathcal D)^{op}</span> es una flecha <span class="math">(C',D')\to(C,D)</span> de <span class="math">\mathcal C\times\mathcal D</span>, es decir, un par <span class="math">f:C'\to C</span>, <span class="math">g:D'\to D</span>; y eso es un par <span class="math">(f^{op},g^{op})</span>, o sea una flecha de <span class="math">\mathcal C^{op}\times\mathcal D^{op}</span>. La composición en ambos lados es la de <span class="math">\mathcal C</span> y <span class="math">\mathcal D</span> con el orden invertido en cada componente, por <a class="ref" href="#eq:cat01-op">(1.3)</a> y la definición de producto. Las identidades coinciden.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Ponme a prueba con categorías</h3></div><div class="code-copia"><pre><code>Dame una colección de objetos y flechas (con algunas composiciones ya definidas) y pregúntame si es una categoría. Yo diré qué falta: composiciones, identidades o asociatividad. Corrige mi respuesta sin resolverla por mí y da otro caso más difícil cuando acierte.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi demostración de que algo es una categoría</h3></div><div class="code-copia"><pre><code>Te voy a pasar la definición de una categoría que inventé (objetos, flechas, composición e identidades) y mi demostración de las dos leyes. Revisa que las composiciones tengan los extremos correctos, que las identidades estén en la categoría y que la asociatividad no use nada que no haya demostrado. Señala el primer error.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Para tener una categoría no hace falta que los objetos tengan elementos ni que las flechas sean funciones: basta con poder componer. Los conjuntos, los grupos, los espacios y los tipos lo son; también un orden, un monoide, las relaciones, las matrices y los caminos de un grafo. Voltear las flechas, multiplicar categorías o mirar las que llegan a un objeto fabrica categorías nuevas sin demostrar de nuevo las leyes desde cero. <b>Una categoría es cualquier cosa con flechas que se componen de manera asociativa y tienen identidades.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuándo está definida <span class="math">g\circ f</span>?</summary><p>Cuando el codominio de <span class="math">f</span> es el dominio de <span class="math">g</span>.</p></details><details><summary>¿Por qué un grupo se puede ver como una categoría?</summary><p>Con un solo objeto y una flecha por elemento; la composición es el producto del grupo y el neutro es la identidad.</p></details><details><summary>¿Cuántas flechas tiene <span class="math">\operatorname{Div}(12)</span> contando identidades, y cuántas aristas su diagrama de Hasse?</summary><p>18 flechas y 7 aristas.</p></details><details><summary>En la categoría libre sobre <span class="math">Q</span>, ¿son <span class="math">c</span> y <span class="math">b\circ a</span> la misma flecha?</summary><p>No: son dos caminos distintos de 1 a 3; no se identifica nada.</p></details><details><summary>¿Qué es <span class="math">f^{op}</span>?</summary><p>La misma flecha <span class="math">f:B\to A</span> de <span class="math">\mathcal C</span>, vista como <span class="math">A\to B</span>; no es una inversa.</p></details><details><summary>¿Es <span class="math">\mathbf{Set}</span> una categoría pequeña?</summary><p>No: sus objetos no forman un conjunto, aunque cada <span class="math">\operatorname{Hom}(A,B)</span> sí.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué hace que <code>seq</code> en Haskell distinga <code>undefined</code> de <code>\x -&gt; undefined</code>, y por qué eso rompe la ley de identidad en la «categoría» de los tipos de Haskell?<small>Pista: busca «Hask is not a category seq».</small></li><li>¿Qué es un grupoide (<i>groupoid</i>) y qué relación tiene con las categorías de un objeto donde toda flecha es invertible?<small>Pista: busca «groupoid category theory».</small></li><li>¿Qué pide un universo de Grothendieck y qué axioma de teoría de conjuntos garantiza que existen?<small>Pista: busca «Grothendieck universe inaccessible cardinal».</small></li><li>¿Qué es una categoría enriquecida (<i>enriched category</i>), donde los Hom son objetos de otra categoría y no conjuntos?<small>Pista: busca «enriched category».</small></li><li>¿Qué es una 2-categoría, donde además hay flechas entre flechas?<small>Pista: busca «2-category».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Category_%28mathematics%29" target="_blank" rel="noopener">Category (mathematics) <small>la definición, ejemplos y la historia, en inglés</small></a><a class="vid" href="https://arxiv.org/abs/1612.09375" target="_blank" rel="noopener">Basic Category Theory, de Tom Leinster <small>libro introductorio de acceso libre, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/category" target="_blank" rel="noopener">Category, en el nLab <small>la definición y sus variantes, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/category-theory/" target="_blank" rel="noopener">Category Theory, Stanford Encyclopedia of Philosophy <small>historia y sentido filosófico, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Comma_category" target="_blank" rel="noopener">Comma category <small>la categoría coma general y sus casos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Free_category" target="_blank" rel="noopener">Free category <small>la categoría libre sobre un grafo, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Eilenberg/" target="_blank" rel="noopener">Samuel Eilenberg en MacTutor <small>vida y obra, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/MacLane/" target="_blank" rel="noopener">Saunders Mac Lane en MacTutor <small>vida y obra, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Category/Basic.html" target="_blank" rel="noopener">Category en mathlib <small>la definición tal como está en el asistente de demostración Lean, en inglés</small></a><a class="vid" href="https://hackage.haskell.org/package/base/docs/Control-Category.html" target="_blank" rel="noopener">Control.Category <small>la clase de categorías en la biblioteca base de Haskell, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+// Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*NUCLEO*/
+  const esId=n=>n.startsWith('id_');
+  const extremos=(C,n)=>{if(esId(n))return [n.slice(3),n.slice(3)];const f=C.fl.find(x=>x.id===n);return [f.a,f.b];};
+  const todas=C=>C.objs.map(o=>'id_'+o).concat(C.fl.map(f=>f.id));
+  const comp=(C,g,f)=>esId(f)?g:esId(g)?f:C.comp[g+'|'+f];
+  const pares=C=>{const r=[];C.fl.forEach(f=>C.fl.forEach(g=>{if(g.a===f.b)r.push([g.id,f.id]);}));return r;};
+  function verificar(C){
+    const faltan=pares(C).filter(([g,f])=>!comp(C,g,f)),asoc=[];
+    if(!faltan.length){
+      const t=todas(C);
+      for(const f of t)for(const g of t){if(extremos(C,g)[0]!==extremos(C,f)[1])continue;
+        for(const h of t){if(extremos(C,h)[0]!==extremos(C,g)[1])continue;
+          if(comp(C,comp(C,h,g),f)!==comp(C,h,comp(C,g,f)))asoc.push([h,g,f]);}}
+    }
+    return {faltan,asoc,flechas:t_(C)};
+  }
+  function t_(C){return C.objs.length+C.fl.length;}
+  const PRE={
+    tri:()=>({objs:['A','B','C'],fl:[{id:'f',a:'A',b:'B'},{id:'g',a:'B',b:'C'},{id:'h',a:'A',b:'C'}],comp:{'g|f':'h'}}),
+    roto:()=>({objs:['A','B','C'],fl:[{id:'f',a:'A',b:'B'},{id:'g',a:'B',b:'C'},{id:'h',a:'A',b:'C'}],comp:{}}),
+    par:()=>({objs:['A','B'],fl:[{id:'f',a:'A',b:'B'},{id:'g',a:'A',b:'B'}],comp:{}}),
+    lazos:()=>({objs:['A'],fl:[{id:'a',a:'A',b:'A'},{id:'b',a:'A',b:'A'}],comp:{'a|a':'b','a|b':'id_A','b|a':'a','b|b':'a'}}),
+    vacio:()=>({objs:['A','B'],fl:[],comp:{}})
+  };
+  /*FIN*/
+  const POS={A:[80,240],B:[240,70],C:[400,240],D:[240,250]};
+  const NOMBRES=['f','g','h','k','m','n','p','q'];
+  const nomTxt=n=>esId(n)?'id_'+n.slice(3):n;
+  let C,ids=false;
+  const D=diagramaCat($('#cat1a-svg'),{pre:'cat1a',w:480,h:310});
+  function cargar(k){
+    C=PRE[k]();D.objetos=C.objs.map(o=>({id:o,x:POS[o][0],y:POS[o][1],t:o}));
+    if(k==='par'||k==='vacio'){D.objetos[0].x=110;D.objetos[0].y=160;D.objetos[1].x=370;D.objetos[1].y=160;}
+    if(k==='lazos'){D.objetos[0].x=240;D.objetos[0].y=165;}
+    pintar();
+  }
+  function flechasDibujo(res){
+    const grupo={};C.fl.forEach(f=>{const k=[f.a,f.b].sort().join();(grupo[k]=grupo[k]||[]).push(f);});
+    const mal=new Set();res.faltan.forEach(([g,f])=>{mal.add(g);mal.add(f);});res.asoc.slice(0,1).forEach(t=>t.forEach(x=>mal.add(x)));
+    const out=[],nL={};
+    C.fl.forEach(f=>{
+      const g=grupo[[f.a,f.b].sort().join()],i=g.indexOf(f);
+      const o={id:f.id,a:f.a,b:f.b,t:f.id,color:mal.has(f.id)?'--warm':(Object.values(C.comp).includes(f.id)&&!res.faltan.length&&!res.asoc.length?'--good':'--ink')};
+      if(f.a===f.b){const n=(nL[f.a]=(nL[f.a]||0)+1);o.lado=[-90,30,150,90,-30,-150,0,180][(n-1)%8];}
+      else{let k=g.length===1?0:(i%2?-1:1)*(Math.ceil((i+1)/2))*34;if(f.a>f.b)k=Math.abs(k)||34;else if(g.some(x=>x.a>x.b))k=Math.abs(k)||34;o.curva=k;}
+      out.push(o);
+    });
+    if(ids)C.objs.forEach(o=>out.push({id:'id_'+o,a:o,b:o,t:'id',color:'--muted',lado:90,alto:36,grosor:1.4}));
+    return out;
+  }
+  function pintar(){
+    const res=verificar(C);
+    D.flechas=flechasDibujo(res);D.dibujar();
+    ['#cat1a-de','#cat1a-a'].forEach((s,i)=>{const e=$(s),v=e.value;e.innerHTML=C.objs.map(o=>'<option>'+o+'</option>').join('');e.value=C.objs.includes(v)?v:C.objs[Math.min(i,C.objs.length-1)];});
+    $('#cat1a-fl').disabled=C.fl.length>=NOMBRES.length;$('#cat1a-ob').disabled=C.objs.length>=4;$('#cat1a-qf').disabled=!C.fl.length;
+    const T=$('#cat1a-tabla');T.innerHTML='';
+    pares(C).forEach(([g,f])=>{
+      const a=extremos(C,f)[0],c=extremos(C,g)[1],ops=todas(C).filter(n=>{const x=extremos(C,n);return x[0]===a&&x[1]===c;});
+      const l=document.createElement('label'),v=C.comp[g+'|'+f];
+      if(!v)l.className='cat1a-falta';
+      l.innerHTML=g+'∘'+f+' : '+a+' → '+c+'<select><option value="">'+(ops.length?'— sin definir —':'no hay flecha '+a+' → '+c)+'</option>'+ops.map(n=>'<option value="'+n+'">'+nomTxt(n)+'</option>').join('')+'</select>';
+      const s=l.querySelector('select');s.value=v||'';
+      s.addEventListener('change',()=>{if(s.value)C.comp[g+'|'+f]=s.value;else delete C.comp[g+'|'+f];pintar();});
+      T.appendChild(l);
+    });
+    const n=C.objs.length;let h;
+    const cuenta=n+(n===1?' objeto, ':' objetos, ')+res.flechas+' flechas ('+n+(n===1?' identidad)':' identidades)');
+    if(res.faltan.length){h='<span class="big warn">Todavía no es una categoría: '+cuenta+'.</span><span>Faltan '+res.faltan.length+' composición(es): '+res.faltan.map(([g,f])=>g+'∘'+f).join(', ')+'.</span>';
+      const sin=res.faltan.find(([g,f])=>{const a=extremos(C,f)[0],c=extremos(C,g)[1];return !todas(C).some(x=>{const e=extremos(C,x);return e[0]===a&&e[1]===c;});});
+      if(sin)h+='<span class="warn">Para '+sin[0]+'∘'+sin[1]+' no hay ninguna flecha con esos extremos: tienes que agregarla.</span>';}
+    else if(res.asoc.length){const [x,y,z]=res.asoc[0];h='<span class="big warn">No es una categoría: la composición no es asociativa.</span><span>('+x+'∘'+y+')∘'+z+' = '+nomTxt(comp(C,comp(C,x,y),z))+', pero '+x+'∘('+y+'∘'+z+') = '+nomTxt(comp(C,x,comp(C,y,z)))+'. Fallan '+res.asoc.length+' ternas.</span>';}
+    else h='<span class="big ok">Es una categoría: '+cuenta+'.</span><span>Las identidades se componen solas y toda terna es asociativa.</span>';
+    $('#cat1a-out').innerHTML=h;
+  }
+  $('#cat1a-pre').addEventListener('change',e=>cargar(e.target.value));
+  $('#cat1a-fl').addEventListener('click',()=>{const id=NOMBRES.find(n=>!C.fl.some(f=>f.id===n));if(!id)return;C.fl.push({id,a:$('#cat1a-de').value,b:$('#cat1a-a').value});pintar();});
+  $('#cat1a-ob').addEventListener('click',()=>{const o=['A','B','C','D'].find(x=>!C.objs.includes(x));if(!o)return;C.objs.push(o);D.objetos.push({id:o,x:POS[o][0],y:POS[o][1],t:o});pintar();});
+  $('#cat1a-qf').addEventListener('click',()=>{const f=C.fl.pop();if(!f)return;Object.keys(C.comp).forEach(k=>{if(k.split('|').includes(f.id)||C.comp[k]===f.id)delete C.comp[k];});pintar();});
+  $('#cat1a-ids').addEventListener('click',e=>{ids=!ids;e.currentTarget.setAttribute('aria-pressed',ids);pintar();});
+  cargar('tri');
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+// Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*NUCLEO*/
+  const E=['1','a','b'];
+  // t = [aa, ab, ba, bb] con 0 = 1, 1 = a, 2 = b
+  const op=(t,x,y)=>x===0?y:y===0?x:t[(x-1)*2+(y-1)];
+  function fallos(t){const r=[];for(let x=0;x<3;x++)for(let y=0;y<3;y++)for(let z=0;z<3;z++)if(op(t,op(t,x,y),z)!==op(t,x,op(t,y,z)))r.push([x,y,z]);return r;}
+  const esGrupo=t=>[1,2].every(x=>[0,1,2].some(y=>op(t,x,y)===0&&op(t,y,x)===0));
+  const conmuta=t=>t[1]===t[2];
+  const cambiar=t=>{const s=v=>v===1?2:v===2?1:0;return [s(t[3]),s(t[2]),s(t[1]),s(t[0])];}; // cambiar a <-> b
+  const clave=t=>t.join('');
+  const canon=t=>clave(t)<clave(cambiar(t))?clave(t):clave(cambiar(t));
+  const TODAS=[];for(let i=0;i<81;i++){const t=[Math.floor(i/27)%3,Math.floor(i/9)%3,Math.floor(i/3)%3,i%3];if(!fallos(t).length)TODAS.push(t);}
+  const CLASES=[...new Set(TODAS.map(canon))];
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+  const Z3=[2,0,0,1];
+  /*FIN*/
+  let t=Z3.slice(),semilla=2026,azar=mulberry32(semilla);const vistas=new Set();
+  const D=diagramaCat($('#cat1b-svg'),{pre:'cat1b',w:300,h:260});
+  D.objetos=[{id:'*',x:150,y:150,t:'∗',fijo:true}];
+  function pintar(){
+    const f=fallos(t),ok=!f.length;
+    const col=ok?'--good':'--ink';
+    D.flechas=[{id:'1',a:'*',b:'*',t:'1 = id',lado:-90,color:'--muted',alto:62},{id:'a',a:'*',b:'*',t:'a',lado:25,color:col,alto:62},{id:'b',a:'*',b:'*',t:'b',lado:155,color:col,alto:62}];
+    D.dibujar();
+    const T=$('#cat1b-tabla');
+    let h='<tr><th>∘</th>'+E.map(x=>'<th>'+x+'</th>').join('')+'</tr>';
+    const mal=new Set();if(!ok){const [x,y,z]=f[0];[[x,y],[y,z],[op(t,x,y),z],[x,op(t,y,z)]].forEach(p=>mal.add(p.join()));}
+    for(let i=0;i<3;i++){h+='<tr><th>'+E[i]+'</th>';for(let j=0;j<3;j++){
+      const cls=mal.has(i+','+j)?' class="cat1b-mal"':'';
+      if(i&&j){const k=(i-1)*2+(j-1);h+='<td'+cls+'><select data-k="'+k+'" aria-label="'+E[i]+' compuesto con '+E[j]+'">'+E.map((x,v)=>'<option value="'+v+'"'+(t[k]===v?' selected':'')+'>'+x+'</option>').join('')+'</select></td>';}
+      else h+='<td'+cls+'>'+E[op(t,i,j)]+'</td>';}
+      h+='</tr>';}
+    T.innerHTML=h;
+    T.querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{t[+s.dataset.k]=+s.value;pintar();const n=T.querySelector('select[data-k="'+s.dataset.k+'"]');if(n)n.focus();}));
+    let out;
+    const tabla='aa='+E[t[0]]+', ab='+E[t[1]]+', ba='+E[t[2]]+', bb='+E[t[3]];
+    if(ok){vistas.add(clave(t));
+      out='<span class="big ok">Es una categoría de un objeto: 27 de 27 ternas asocian.</span><span>'+tabla+'. '+(esGrupo(t)?'Además es un grupo: toda flecha tiene inversa (es ℤ/3).':'No es un grupo: hay una flecha sin inversa.')+' '+(conmuta(t)?'Conmutativo.':'No conmutativo.')+'</span>';
+      out+='<span>Tablas asociativas distintas que has visitado: '+vistas.size+'.</span>';}
+    else{const [x,y,z]=f[0];out='<span class="big warn">No es una categoría: fallan '+f.length+' de las 27 ternas.</span><span>('+E[x]+E[y]+')'+E[z]+' = '+E[op(t,op(t,x,y),z)]+', pero '+E[x]+'('+E[y]+E[z]+') = '+E[op(t,x,op(t,y,z))]+'. '+tabla+'.</span>';}
+    out+='<span>Semilla del azar: '+semilla+'.</span>';
+    $('#cat1b-out').innerHTML=out;
+  }
+  $('#cat1b-z3').addEventListener('click',()=>{t=Z3.slice();pintar();});
+  $('#cat1b-azar').addEventListener('click',()=>{t=[0,1,2,3].map(()=>Math.floor(azar()*3));pintar();});
+  $('#cat1b-semilla').addEventListener('click',()=>{semilla++;azar=mulberry32(semilla);t=[0,1,2,3].map(()=>Math.floor(azar()*3));pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+// Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*NUCLEO*/
+  // alcanzabilidad: ruta[i][j] = camino más corto por las aristas dibujadas (lista de vértices) o null
+  function clausura(el,aristas){
+    const r={};el.forEach(s=>{r[s]={[s]:[s]};const cola=[s];while(cola.length){const x=cola.shift();aristas.forEach(([a,b])=>{if(a===x&&!r[s][b]){r[s][b]=r[s][x].concat(b);cola.push(b);}});}});
+    return r;
+  }
+  function resumen(el,aristas){
+    const r=clausura(el,aristas),flechas=[];el.forEach(a=>el.forEach(b=>{if(a!==b&&r[a][b])flechas.push([a,b]);}));
+    const dib=new Set(aristas.map(e=>e.join('>')));
+    const implicitas=flechas.filter(([a,b])=>!dib.has(a+'>'+b));
+    const redundantes=aristas.filter(([a,b])=>el.some(m=>m!==a&&m!==b&&r[a][m]&&r[m][b]));
+    const ciclo=flechas.find(([a,b])=>r[b][a]);
+    return {r,flechas,implicitas,redundantes,ciclo,total:flechas.length+el.length};
+  }
+  const PRE={
+    div:{el:['1','2','3','4','6','12'],pos:{1:[240,335],2:[160,255],3:[320,255],4:[80,160],6:[270,160],12:[180,60]},
+      aristas:[['1','2'],['1','3'],['2','4'],['2','6'],['3','6'],['4','12'],['6','12']],curvas:{'1>4':50,'1>6':-32,'1>12':0,'2>12':30,'3>12':-80}},
+    cadena:{el:['p','q','r','s'],pos:{p:[240,335],q:[240,245],r:[240,155],s:[240,65]},aristas:[['p','q'],['q','r'],['r','s']],curvas:{'p>r':75,'q>s':-75,'p>s':-140}},
+    rombo:{el:['⊥','a','b','⊤'],pos:{'⊥':[240,330],a:[100,195],b:[380,195],'⊤':[240,60]},aristas:[['⊥','a'],['⊥','b'],['a','⊤'],['b','⊤']],curvas:{}},
+    libre:{el:['w','x','y','z'],pos:{w:[110,300],x:[370,300],y:[110,90],z:[370,90]},aristas:[],curvas:{}}
+  };
+  /*FIN*/
+  let K='div',P,aristas,sel=null,imp=true,ids=false;
+  const D=diagramaCat($('#cat1c-svg'),{pre:'cat1c',w:480,h:380,onObj:id=>{
+    if(sel===null){sel=id;}
+    else if(sel===id){sel=null;}
+    else{const i=aristas.findIndex(([a,b])=>a===sel&&b===id);if(i>=0)aristas.splice(i,1);else aristas.push([sel,id]);sel=null;}
+    pintar();}});
+  function cargar(k){K=k;P=PRE[k];aristas=P.aristas.map(e=>e.slice());sel=null;D.objetos=P.el.map(e=>({id:e,x:P.pos[e][0],y:P.pos[e][1],t:e}));pintar();}
+  function pintar(){
+    const s=resumen(P.el,aristas);
+    D.objetos.forEach(o=>o.color=o.id===sel?'--accent':null);
+    const fl=aristas.map(([a,b])=>({id:a+'>'+b,a,b,color:'--ink',curva:s.r[b][a]?22:0}));
+    if(imp)s.implicitas.forEach(([a,b],i)=>{const k=a+'>'+b;fl.push({id:k,a,b,color:'--good',grosor:1.6,curva:P.curvas[k]!==undefined?P.curvas[k]:(i%2?-34:34)});});
+    if(ids)P.el.forEach(e=>fl.push({id:'id'+e,a:e,b:e,color:'--muted',alto:30,grosor:1.3}));
+    D.flechas=fl;D.dibujar();
+    const n=P.el.length,dib=s.flechas.length-s.implicitas.length;
+    let h='<span class="big '+(s.ciclo?'warn':'ok')+'">'+n+' objetos y '+s.total+' flechas: '+n+' identidades, '+dib+' dibujadas y '+s.implicitas.length+' implícitas.</span>';
+    if(s.implicitas.length){h+='<span>Composiciones que aparecen solas: '+s.implicitas.slice(0,6).map(([a,b])=>{const c=s.r[a][b];return a+'→'+b+' (por '+c.join('→')+')';}).join('; ')+(s.implicitas.length>6?'…':'')+'.</span>';}
+    if(s.ciclo)h+='<span class="warn">Hay un ciclo ('+s.ciclo[0]+' ≤ '+s.ciclo[1]+' y '+s.ciclo[1]+' ≤ '+s.ciclo[0]+'): es un preorden, sigue siendo categoría, pero ya no es un orden parcial.</span>';
+    else h+='<span>Es un orden parcial: entre dos objetos hay a lo sumo una flecha y ningún ciclo.</span>';
+    if(s.redundantes.length)h+='<span>Aristas que ya salían de otras (no van en un diagrama de Hasse): '+s.redundantes.map(e=>e.join('→')).join(', ')+'.</span>';
+    if(sel!==null)h+='<span><b>Elegido '+sel+'.</b> Toca otro elemento.</span>';
+    $('#cat1c-out').innerHTML=h;
+  }
+  $('#cat1c-pre').addEventListener('change',e=>cargar(e.target.value));
+  $('#cat1c-rst').addEventListener('click',()=>cargar(K));
+  $('#cat1c-imp').addEventListener('click',e=>{imp=!imp;e.currentTarget.setAttribute('aria-pressed',imp);pintar();});
+  $('#cat1c-ids').addEventListener('click',e=>{ids=!ids;e.currentTarget.setAttribute('aria-pressed',ids);pintar();});
+  cargar('div');
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+// Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*NUCLEO*/
+  const PRE={
+    q:{v:['1','2','3'],e:[['a','1','2'],['b','2','3'],['c','1','3']]},
+    qd:{v:['1','2','3'],e:[['a','1','2'],['b','2','3'],['c','1','3'],['d','3','1']]},
+    cadena:{v:['1','2','3','4'],e:[['a','1','2'],['b','2','3'],['c','3','4']]},
+    lazos:{v:['1'],e:[['a','1','1'],['b','1','1']]}
+  };
+  const matriz=g=>g.v.map(u=>g.v.map(w=>g.e.filter(x=>x[1]===u&&x[2]===w).length));
+  const mul=(A,B)=>A.map(f=>B[0].map((_,j)=>f.reduce((s,x,k)=>s+x*B[k][j],0)));
+  function conteo(g,n){const M=matriz(g);let P=g.v.map((_,i)=>g.v.map((__,j)=>+(i===j)));const r=[];
+    for(let k=0;k<=n;k++){r.push(P.reduce((s,f)=>s+f.reduce((a,b)=>a+b,0),0));P=mul(P,M);}return r;}
+  const infinito=g=>{const c=conteo(g,g.v.length);return c[g.v.length]>0;};
+  const nombreCamino=c=>c.length?c.slice().reverse().join('∘'):'vacío';
+  /*FIN*/
+  let K='q',G,camino=[],inicio='1',aviso='';
+  const POS={q:{1:[80,230],2:[240,70],3:[400,230]},qd:{1:[80,230],2:[240,70],3:[400,230]},cadena:{1:[60,160],2:[180,160],3:[300,160],4:[420,160]},lazos:{1:[240,160]}};
+  const D=diagramaCat($('#cat1d-svg'),{pre:'cat1d',w:480,h:300,onFlecha:id=>poner(id),onObj:id=>{inicio=id;camino=[];aviso='';pintar();}});
+  const extremo=()=>camino.length?G.e.find(x=>x[0]===camino[camino.length-1])[2]:inicio;
+  function poner(id){
+    const x=G.e.find(y=>y[0]===id);if(!x)return;
+    if(!camino.length){inicio=x[1];camino=[id];aviso='';}
+    else if(extremo()===x[1]){if(camino.length<12){camino.push(id);aviso='';}else aviso='Basta: el camino ya tiene 12 aristas.';}
+    else aviso=id+' sale de '+x[1]+', pero el camino termina en '+extremo()+': no se pueden componer.';
+    pintar();
+  }
+  function cargar(k){K=k;G=PRE[k];camino=[];inicio=G.v[0];aviso='';
+    D.objetos=G.v.map(v=>({id:v,x:POS[k][v][0],y:POS[k][v][1],t:v}));
+    $('#cat1d-aristas').innerHTML=G.e.map(x=>'<button type="button" data-a="'+x[0]+'">'+x[0]+': '+x[1]+' → '+x[2]+'</button>').join('');
+    $('#cat1d-aristas').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>poner(b.dataset.a)));
+    pintar();}
+  function pintar(){
+    const usadas=new Set(camino);
+    D.objetos.forEach(o=>o.color=o.id===inicio||o.id===extremo()?'--accent':null);
+    D.flechas=G.e.map((x,i)=>{const o={id:x[0],a:x[1],b:x[2],t:x[0],color:usadas.has(x[0])?'--accent':'--ink',grosor:usadas.has(x[0])?3:2};
+      if(x[1]===x[2])o.lado=i?20:200;else if(x[0]==='c'&&K!=='cadena')o.curva=-20;else if(x[0]==='d')o.curva=-90;return o;});
+    D.dibujar();
+    const n=conteo(G,8),inf=infinito(G);
+    $('#cat1d-tabla').innerHTML='<tr><th>longitud</th>'+n.map((_,i)=>'<th>'+i+'</th>').join('')+'</tr><tr><th>caminos</th>'+n.map((v,i)=>'<td'+(i===camino.length?' style="color:var(--accent);font-weight:700"':'')+'>'+v+'</td>').join('')+'</tr>';
+    let h='<span class="big">Camino: '+nombreCamino(camino)+' : '+inicio+' → '+extremo()+' (longitud '+camino.length+')</span>';
+    h+='<span>Primero va la arista de la derecha. '+(camino.length?'':'El camino vacío es la identidad de '+inicio+'; toca otro vértice para cambiarla.')+'</span>';
+    if(aviso)h+='<span class="warn">'+aviso+'</span>';
+    h+=inf?'<span class="warn">El grafo tiene un ciclo: la categoría libre tiene infinitas flechas.</span>':'<span class="ok">No hay ciclos: la categoría libre es finita, con '+conteo(G,G.v.length).reduce((a,b)=>a+b,0)+' flechas, identidades incluidas.</span>';
+    $('#cat1d-out').innerHTML=h;
+  }
+  $('#cat1d-pre').addEventListener('change',e=>cargar(e.target.value));
+  $('#cat1d-des').addEventListener('click',()=>{camino.pop();aviso='';pintar();});
+  $('#cat1d-bor').addEventListener('click',()=>{camino=[];aviso='';pintar();});
+  cargar('q');
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+// Núcleo de diagramas del curso «Teoría de categorías». Cópialo dentro del <script> de cada laboratorio que dibuje un diagrama
+// (cada laboratorio es autónomo) y cambia solo el prefijo de los ids de marker con la opción `pre`.
+//   const D = diagramaCat(svg, {pre:'cat1a', w:480, h:300, onObj:id=>{}, onFlecha:id=>{}, onMover:(id,x,y)=>{}});
+//   D.objetos = [{id:'A', x:80, y:60, t:'A', color:'--accent'}];         // color opcional; `fijo:true` impide arrastrar
+//   D.flechas = [{id:'f', a:'A', b:'B', t:'f', curva:0, color:'--ink', guion:false, grosor:2, sep:14}];  // a===b dibuja un lazo; `sep` aleja el rótulo
+//   D.dibujar();
+// Colores del curso: conmuta u obligado = --good; no conmuta = --warm; elegido = --accent; la flecha única (∃!) va con guion:true y --good.
+function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+  /*NUCLEO*/
+  const div=()=>{const el=[1,2,3,4,6,12],fl=[],c=[];el.forEach(a=>el.forEach(b=>{if(a!==b&&b%a===0)fl.push({id:a+'→'+b,a:''+a,b:''+b});}));
+    fl.forEach(f=>fl.forEach(g=>{if(g.a===f.b)c.push([g.id,f.id,f.a+'→'+g.b]);}));return {objs:el.map(String),fl,comp:c};};
+  const PRE={
+    tri:{objs:['A','B','C'],fl:[{id:'f',a:'A',b:'B'},{id:'g',a:'B',b:'C'},{id:'h',a:'A',b:'C'}],comp:[['g','f','h']]},
+    div:div(),
+    z3:{objs:['∗'],fl:[{id:'a',a:'∗',b:'∗'},{id:'b',a:'∗',b:'∗'}],comp:[['a','a','b'],['a','b','id'],['b','a','id'],['b','b','a']]},
+    par:{objs:['X','Y','Z'],fl:[{id:'f',a:'X',b:'Y'},{id:'g',a:'X',b:'Y'},{id:'k',a:'Y',b:'Z'},{id:'m',a:'X',b:'Z'},{id:'n',a:'X',b:'Z'}],comp:[['k','f','m'],['k','g','n']]}
+  };
+  // la opuesta: cambia dom y cod, y (g∘f = h) pasa a (f^op ∘ g^op = h^op)
+  const opuesta=C=>({objs:C.objs,fl:C.fl.map(f=>({id:f.id,a:f.b,b:f.a})),comp:C.comp.map(([g,f,h])=>[f,g,h])});
+  const salen=(C,x)=>C.fl.filter(f=>f.a===x).map(f=>f.id),llegan=(C,x)=>C.fl.filter(f=>f.b===x).map(f=>f.id);
+  /*FIN*/
+  const POS={tri:{A:[80,240],B:[240,70],C:[400,240]},div:{1:[240,330],2:[160,250],3:[320,250],4:[80,155],6:[270,155],12:[180,55]},z3:{'∗':[240,170]},par:{X:[70,190],Y:[240,70],Z:[410,190]}};
+  const CUR={div:{'1→4':50,'1→6':-32,'1→12':0,'2→12':30,'3→12':-80},par:{f:28,g:-28,m:-20,n:-70}};
+  let K='tri',op=false,obj=null;
+  const D=diagramaCat($('#cat1e-svg'),{pre:'cat1e',w:480,h:370,onObj:id=>{obj=obj===id?null:id;pintar();}});
+  const nombre=(x,o)=>x==='id'?'id':(o?x+'ᵒᵖ':x);
+  function cargar(k){K=k;obj=null;D.objetos=PRE[k].objs.map(o=>({id:o,x:POS[k][o][0],y:POS[k][o][1],t:o}));
+    $('#cat1e-comp').innerHTML=PRE[k].comp.map((c,i)=>'<option value="'+i+'">'+c[0]+' ∘ '+c[1]+' = '+c[2]+'</option>').join('');pintar();}
+  function pintar(){
+    const C=PRE[K],V=op?opuesta(C):C,i=+$('#cat1e-comp').value||0,[g,f,h]=C.comp[i],marca=new Set([g,f,h]);
+    D.objetos.forEach(o=>o.color=o.id===obj?'--accent':null);
+    D.flechas=V.fl.map((x,j)=>{const o={id:x.id,a:x.a,b:x.b,t:K==='div'?'':nombre(x.id,op),color:marca.has(x.id)?'--accent':'--ink',grosor:marca.has(x.id)?3:1.7};
+      if(x.a===x.b){o.lado=j?20:160;o.alto=66;}
+      else{let k=(CUR[K]||{})[x.id]||0;o.curva=op?-k:k;}
+      return o;});
+    D.dibujar();
+    const enC=g+' ∘ '+f+' = '+h,enOp=nombre(f,true)+' ∘ '+nombre(g,true)+' = '+nombre(h,true);
+    let out='<span class="big">'+(op?'En la opuesta 𝒞ᵒᵖ: '+enOp:'En 𝒞: '+enC)+'</span><span>'+(op?'Viene de '+enC+' en 𝒞.':'En la opuesta se lee '+enOp+'.')+' Primero va la flecha de la derecha.</span>';
+    if(obj!==null){
+      const l=a=>a.length?a.map(x=>nombre(x,op)).join(', '):'ninguna';
+      out+='<span>En '+(op?'𝒞ᵒᵖ':'𝒞')+', de '+obj+' salen: '+l(salen(V,obj))+'; llegan: '+l(llegan(V,obj))+'.</span><span>En la otra, lo que sale y lo que llega se intercambian.</span>';}
+    else out+='<span>Los objetos son los mismos; cambia el sentido de las '+C.fl.length+' flechas dibujadas.</span>';
+    $('#cat1e-out').innerHTML=out;
+  }
+  $('#cat1e-pre').addEventListener('change',e=>cargar(e.target.value));
+  $('#cat1e-comp').addEventListener('change',pintar);
+  $('#cat1e-vuelta').addEventListener('click',e=>{op=!op;e.currentTarget.setAttribute('aria-pressed',op);pintar();});
+  cargar('tri');
+})();
+</script>
+</body>
+</html>

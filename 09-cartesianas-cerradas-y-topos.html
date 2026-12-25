@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cartesianas cerradas y topos · Teoría de categorías · Teoría de categorías</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Categorías, funtores y transformaciones naturales, límites y colímites, el lema de Yoneda, adjunciones, categorías cartesianas cerradas, mónadas, álgebras iniciales y la topología algebraica vista con flechas, con las demostraciones completas de los teoremas centrales.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cartesianas-cerradas-y-topos">
+<header class="topbar"><a class="brand" href="index.html">Teoría de <b>categorías</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 09 DE 13</span><h1>Categorías cartesianas cerradas y topos</h1><p class="lede">En conjuntos, las funciones de A a B forman a su vez un conjunto. Este capítulo convierte esa frase en una propiedad universal (el exponencial) y sigue sus consecuencias: las categorías que la tienen hablan el cálculo lambda tipado, sus versiones delgadas y con sumas son las álgebras de la lógica intuicionista y, si además tienen un objeto de valores de verdad, son topos, universos donde se puede hacer matemática y donde «p o no p» no siempre vale.</p><p class="descargas"><a href="09-cartesianas-cerradas-y-topos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>Una función de dos variables <span class="math">g(c,a)</span> se puede leer como una máquina que, al recibir <span class="math">c</span>, devuelve <b>otra función</b>, la que espera <span class="math">a</span>. Los programadores lo llaman currificar; en <a href="08-adjunciones.html">adjunciones</a> es una correspondencia entre flechas. Este capítulo la toma como definición de «la categoría tiene sus propias funciones como objetos». El capítulo se apoya en cuatro ejemplos concretos: los conjuntos, los abiertos de un espacio de tres puntos, los grafos y los conjuntos que cambian en etapas. Se usan productos (<a href="05-productos-y-coproductos.html">cap. 5</a>), límites (<a href="06-limites-y-colimites.html">cap. 6</a>), Yoneda (<a href="07-lema-de-yoneda.html">cap. 7</a>) y adjunciones (<a href="08-adjunciones.html">cap. 8</a>).</p></div></section>
+<section><h2>Objetos exponenciales y la evaluación</h2><div class="analogia"><b>Imagínalo así</b><p>Una fábrica de sellos recibe un encargo de dos datos: el diseño y el papel. En vez de imprimir de una vez, puede fabricar primero un sello con el diseño y guardarlo en el almacén; después, cualquiera estampa el sello sobre el papel. El almacén de sellos es el exponencial y el acto de estampar es la evaluación.</p></div><div class="prose"><p>Empieza en <span class="math">\mathbf{Set}</span>. Para conjuntos <span class="math">A</span> y <span class="math">B</span>, las funciones <span class="math">A\to B</span> forman un conjunto <span class="math">B^A</span>, y hay una función que las usa: la <b>evaluación</b> (<i>evaluation</i>) <span class="math">\operatorname{ev}:B^A\times A\to B</span>, <span class="math">\operatorname{ev}(f,a)=f(a)</span>. Lo que hace especial a <span class="math">B^A</span> no es que sus elementos sean funciones, sino esto: toda función <span class="math">g:C\times A\to B</span> se escribe de una sola manera como <span class="math">g(c,a)=\operatorname{ev}(\lambda g(c),a)</span>, con <span class="math">\lambda g:C\to B^A</span>.</p></div><div class="enunciado enunciado-observacion" id="cat09-gal-conj"><p class="enunciado-t"><b>Observación 9.1</b> <span class="nombre">(La galería)</span></p><p><b>Los conjuntos pequeños</b> (entran en el <a href="05-productos-y-coproductos.html">cap. 5</a>) son <span class="math">A=\{1,2,3\}</span> y <span class="math">B=\{x,y\}</span>: <span class="math">\lvert B^A\rvert=8</span> y <span class="math">\lvert A^B\rvert=9</span>.</p></div><div class="lab" id="09-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La evaluación: elige conjuntos A y B, arma el exponencial Bᴬ y mira la flecha de evaluación por casos</h3></div><p class="hint">Cada botón es una función del exponencial, escrita por sus valores. Elige una función y un punto, y la tabla de ev marca la casilla. Abajo defines a tu gusto una función <span class="math">g</span> de dos variables, con <span class="math">C=\{★,◇\}</span>, y el laboratorio te dice qué función del exponencial es <span class="math">\lambda g(★)</span> y cuál <span class="math">\lambda g(◇)</span>.</p><style>
+[id="09-lab-1"] .cat9a-scroll{overflow-x:auto}
+[id="09-lab-1"] table select{width:auto;font:inherit;padding:2px}
+[id="09-lab-1"] td.cat9a-el{color:var(--accent);font-weight:700}
+[id="09-lab-1"] .cat9a-f{font-family:var(--f-mono)}
+</style>
+<div class="opciones">
+  <label>Exponencial <select id="cat9a-dir"><option value="BA" selected>Bᴬ: funciones A → B</option><option value="AB">Aᴮ: funciones B → A</option></select></label>
+  <label>Elementos de A <select id="cat9a-na"><option>1</option><option>2</option><option selected>3</option></select></label>
+  <label>Elementos de B <select id="cat9a-nb"><option>1</option><option selected>2</option><option>3</option></select></label>
+</div>
+<p class="hint">Elige una función del exponencial y un punto: la evaluación ev devuelve el valor.</p>
+<div class="btns" id="cat9a-fs" role="group" aria-label="Funciones del exponencial"></div>
+<div class="btns" id="cat9a-as" role="group" aria-label="Elemento del dominio"></div>
+<svg id="cat9a-svg" role="group" aria-label="Diagrama de la propiedad universal: g de C por A a B, ev del exponencial por A a B y la flecha lambda g por identidad. Los objetos se arrastran."></svg>
+<div class="cat9a-scroll"><table class="tbl" id="cat9a-ev"></table></div>
+<p class="hint">Ahora al revés: define g(c, a) con C = {★, ◇}. La tabla de abajo da la única λg : C → exponencial.</p>
+<div class="cat9a-scroll"><table class="tbl" id="cat9a-g"></table></div>
+<div class="readout texto" id="cat9a-out" aria-live="polite"></div></div><div class="prose"><p>Ahora la definición con flechas. Fija una categoría <span class="math">\mathcal C</span> con <b>productos finitos</b> (<i>finite products</i>: un objeto terminal <span class="math">1</span> y productos binarios). Para flechas <span class="math">f:X\to Y</span> y <span class="math">g:X'\to Y'</span> escribe <span class="math">f\times g=\langle f\circ\pi_1,g\circ\pi_2\rangle:X\times X'\to Y\times Y'</span>.</p></div><div class="enunciado enunciado-definicion" id="cat09-exponencial"><p class="enunciado-t"><b>Definición 9.2</b> <span class="nombre">(objeto exponencial)</span></p><p>Un <b>exponencial</b> (<i>exponential object</i>) de <span class="math">B</span> con <span class="math">A</span> es un objeto <span class="math">B^A</span> con una flecha <span class="math">\operatorname{ev}:B^A\times A\to B</span>, la <b>evaluación</b>, tal que para todo objeto <span class="math">C</span> y toda flecha <span class="math">g:C\times A\to B</span> hay <b>una única</b> flecha <span class="math">\lambda g:C\to B^A</span> (la <b>transpuesta</b> o currificada, <i>curry</i>) con</p><div class="math-display" id="eq:cat09-ev">\operatorname{ev}\circ(\lambda g\times\operatorname{id}_A)=g.\tag{9.1}</div></div><figure class="fig fig-esquema" id="09-diagrama-1"><div class="lienzo"><svg viewBox="0 0 480 300" role="img" aria-label="Propiedad universal del exponencial. A la derecha, evaluación va de B elevado a A por A hacia B. A la izquierda, C por A; una flecha g va de C por A a B, y la única flecha vertical lambda g por identidad de A va de C por A a B elevado a A por A, con ev compuesta con ella igual a g. Debajo, la única flecha lambda g de C a B elevado a A.">
+<defs><marker id="cat09-1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat09-1-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="20" y="30" width="130" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="85.0" y="58.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">C × A</text>
+<rect x="20" y="170" width="130" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="85.0" y="198.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">B<tspan dy="-.45em" font-size="72%">A</tspan><tspan dy=".32em">​</tspan> × A</text>
+<rect x="330" y="170" width="130" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="395.0" y="198.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">B</text>
+<path d="M154 68 L328 176" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-1-ink)"/>
+<text x="258" y="108" text-anchor="middle" style="font-family:var(--f-body);font-size:20.2px;font-weight:700;fill:var(--ink)">g</text>
+<path d="M154 193 L326 193" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-1-ink)"/>
+<text x="240" y="215" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">ev</text>
+<path d="M85 80 L85 166" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-1-good)" stroke-dasharray="6 5"/>
+<text x="98" y="128" text-anchor="start" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--good)">λg × id<tspan dy=".25em" font-size="72%">A</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="205" y="160" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--good)">conmuta</text>
+<rect x="20" y="244" width="60" height="40" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="50.0" y="269.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">C</text>
+<rect x="390" y="244" width="70" height="40" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="425.0" y="269.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">B<tspan dy="-.45em" font-size="72%">A</tspan><tspan dy=".32em">​</tspan></text>
+<path d="M84 264 L386 264" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-1-good)" stroke-dasharray="6 5"/>
+<text x="235" y="255" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--good)">∃! λg</text>
+</svg></div><figcaption><b>La propiedad universal del exponencial.</b> Para cada <span class="math">g:C\times A\to B</span> existe una sola <span class="math">\lambda g:C\to B^A</span> (con guiones) que hace conmutar el triángulo formado por <span class="math">g</span>, <span class="math">\lambda g\times\operatorname{id}_A</span> y <span class="math">\operatorname{ev}</span>.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat09-unico"><p class="enunciado-t"><b>Proposición 9.3</b> <span class="nombre">(el exponencial es único salvo único isomorfismo)</span></p><p>Si <span class="math">(E,\operatorname{ev})</span> y <span class="math">(E',\operatorname{ev}')</span> son exponenciales de <span class="math">B</span> con <span class="math">A</span>, hay un único isomorfismo <span class="math">\varphi:E\to E'</span> con <span class="math">\operatorname{ev}'\circ(\varphi\times\operatorname{id}_A)=\operatorname{ev}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-unico">Proposición 9.3</a></summary><p>La universalidad de <span class="math">E'</span> da la única <span class="math">\varphi</span> con esa ecuación, y la de <span class="math">E</span>, la única <span class="math">\psi:E'\to E</span> con <span class="math">\operatorname{ev}\circ(\psi\times\operatorname{id})=\operatorname{ev}'</span>. Entonces <span class="math">\operatorname{ev}\circ((\psi\circ\varphi)\times\operatorname{id})=\operatorname{ev}\circ(\psi\times\operatorname{id})\circ(\varphi\times\operatorname{id})=\operatorname{ev}'\circ(\varphi\times\operatorname{id})=\operatorname{ev}</span>. Como <span class="math">\operatorname{id}_E</span> también lo cumple, la unicidad da <span class="math">\psi\circ\varphi=\operatorname{id}_E</span>. Igual, <span class="math">\varphi\circ\psi=\operatorname{id}_{E'}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="cat09-adjunta"><p class="enunciado-t"><b>Teorema 9.4</b> <span class="nombre">(el exponencial es adjunto del producto)</span></p><p>Si <span class="math">B^A</span> existe, <span class="math">g\mapsto\lambda g</span> es una biyección</p><div class="math-display" id="eq:cat09-curry">\begin{gathered}\operatorname{Hom}(C\times A,B)\\ \cong\operatorname{Hom}(C,B^A),\end{gathered}\tag{9.2}</div><p>natural en <span class="math">C</span> y, entre los <span class="math">B</span> que tienen exponencial con <span class="math">A</span>, en <span class="math">B</span>. Si <span class="math">B^A</span> existe para todo <span class="math">B</span>, entonces <span class="math">(-)^A</span> es un funtor y <span class="math">(-\times A)\dashv(-)^A</span>, con la evaluación como counidad.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-adjunta">Teorema 9.4</a></summary><p>La inversa de <span class="math">g\mapsto\lambda g</span> es <span class="math">h\mapsto\operatorname{ev}\circ(h\times\operatorname{id}_A)</span>: una vuelta es <a class="ref" href="#eq:cat09-ev">(9.1)</a> y la otra es la unicidad, porque <span class="math">h</span> es la única flecha que cumple <a class="ref" href="#eq:cat09-ev">(9.1)</a> para <span class="math">g=\operatorname{ev}\circ(h\times\operatorname{id})</span>.</p><p><b>Natural en <span class="math">C</span>.</b> Sea <span class="math">u:C'\to C</span>. Como <span class="math">(\lambda g\circ u)\times\operatorname{id}=(\lambda g\times\operatorname{id})\circ(u\times\operatorname{id})</span>, al aplicar <span class="math">\operatorname{ev}</span> sale <span class="math">g\circ(u\times\operatorname{id})</span>. Por unicidad, <span class="math">\lambda(g\circ(u\times\operatorname{id}))=\lambda g\circ u</span>.</p><p><b>Natural en <span class="math">B</span>.</b> Para <span class="math">b:B\to B'</span>, si también existe <span class="math">B'^A</span>, define <span class="math">b^A=\lambda(b\circ\operatorname{ev}):B^A\to B'^A</span>. Entonces <span class="math">\operatorname{ev}'\circ((b^A\circ\lambda g)\times\operatorname{id})=\operatorname{ev}'\circ(b^A\times\operatorname{id})\circ(\lambda g\times\operatorname{id})=b\circ\operatorname{ev}\circ(\lambda g\times\operatorname{id})=b\circ g</span>, así que <span class="math">\lambda(b\circ g)=b^A\circ\lambda g</span>. Con <span class="math">g=b'\circ\operatorname{ev}</span> esto da <span class="math">(b\circ b')^A=b^A\circ b'^A</span>, y con <span class="math">b=\operatorname{id}</span>, <span class="math">\lambda(\operatorname{ev})=\operatorname{id}</span>: <span class="math">(-)^A</span> es funtor. La biyección natural es la definición de adjunción (<a href="08-adjunciones.html">cap. 8</a>), y la flecha que corresponde a <span class="math">\operatorname{id}_{B^A}</span> es <span class="math">\operatorname{ev}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Poniendo <span class="math">C=1</span> y usando <span class="math">1\times A\cong A</span> salen <span class="math">\operatorname{Hom}(1,B^A)\cong\operatorname{Hom}(A,B)</span>: los <b>puntos</b> del exponencial son las flechas <span class="math">A\to B</span>. Una flecha se ha vuelto un elemento de un objeto.</p></div><figure class="fig fig-comparacion" id="09-diagrama-2"><div class="lienzo"><svg viewBox="0 0 480 380" role="img" aria-label="Los cuatro mundos del exponencial. En conjuntos existe: es el conjunto de funciones de A a B. En tipos existe: es el tipo función a flecha b. En espacios topológicos no existe siempre; existe, por ejemplo, si A es localmente compacto y Hausdorff. En grupos no existe salvo en el caso trivial.">
+<defs></defs>
+<rect x="10" y="8" width="460" height="80" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="240.0" y="53.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)"></text>
+<text x="26" y="36" text-anchor="start" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--accent)">Set: conjuntos</text>
+<text x="454" y="36" text-anchor="end" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--good)">existe siempre</text>
+<text x="240" y="68" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:500;fill:var(--ink)">B<tspan dy="-.45em" font-size="72%">A</tspan><tspan dy=".32em">​</tspan> = {funciones A → B}</text>
+<rect x="10" y="101" width="460" height="80" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="240.0" y="146.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)"></text>
+<text x="26" y="129" text-anchor="start" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--accent)">Tip: tipos</text>
+<text x="454" y="129" text-anchor="end" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--good)">existe siempre</text>
+<text x="240" y="161" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:500;fill:var(--ink)">B<tspan dy="-.45em" font-size="72%">A</tspan><tspan dy=".32em">​</tspan> = a -&gt; b</text>
+<rect x="10" y="194" width="460" height="80" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="240.0" y="239.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)"></text>
+<text x="26" y="222" text-anchor="start" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--accent)">Top: espacios</text>
+<text x="454" y="222" text-anchor="end" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--warm)">no siempre</text>
+<text x="240" y="254" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:500;fill:var(--ink)">compacto-abierta si A es «bueno»</text>
+<rect x="10" y="287" width="460" height="80" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="240.0" y="332.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)"></text>
+<text x="26" y="315" text-anchor="start" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--accent)">Grp: grupos</text>
+<text x="454" y="315" text-anchor="end" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--warm)">solo lo trivial</text>
+<text x="240" y="347" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:500;fill:var(--ink)">no hay grupo B<tspan dy="-.45em" font-size="72%">A</tspan><tspan dy=".32em">​</tspan></text>
+</svg></div><figcaption><b>Los cuatro mundos del exponencial.</b> En <span class="math">\mathbf{Set}</span> y en <span class="math">\mathbf{Tip}</span> existe siempre; en <span class="math">\mathbf{Top}</span> solo para algunos <span class="math">A</span>; en <span class="math">\mathbf{Grp}</span> prácticamente nunca. Las pruebas están en la sección siguiente.</figcaption></figure><div class="prose"><div class="tbl"><table><thead><tr><th>Mundo</th><th>¿Qué es <span class="math">B^A</span>?</th></tr></thead><tbody><tr><td><span class="math">\mathbf{Set}</span></td><td>el conjunto de funciones <span class="math">A\to B</span>; <span class="math">\operatorname{ev}(f,a)=f(a)</span></td></tr><tr><td><span class="math">\mathbf{Grp}</span></td><td>no existe salvo en casos triviales (ver abajo)</td></tr><tr><td><span class="math">\mathbf{Top}</span></td><td>no siempre; existe, por ejemplo, con la topología compacto-abierta (<i>compact-open</i>) si <span class="math">A</span> es localmente compacto y Hausdorff</td></tr><tr><td><span class="math">\mathbf{Tip}</span></td><td>el tipo función <code>a -&gt; b</code>; <span class="math">\lambda</span> es <code>curry</code> y <span class="math">\operatorname{ev}</span> es <code>\(f, x) -&gt; f x</code></td></tr></tbody></table></div></div></section>
+<section><h2>Categorías cartesianas cerradas: Set, Cat y los conjuntos parcialmente ordenados con implicación</h2><div class="enunciado enunciado-definicion" id="cat09-ccc"><p class="enunciado-t"><b>Definición 9.5</b> <span class="nombre">(categoría cartesiana cerrada)</span></p><p>Una categoría es <b>cartesiana cerrada</b> (<i>cartesian closed</i>, se abrevia CCC) si tiene objeto terminal, productos binarios y un exponencial <span class="math">B^A</span> para cada par de objetos.</p></div><div class="enunciado enunciado-proposicion" id="cat09-set"><p class="enunciado-t"><b>Proposición 9.6</b> <span class="nombre">(Set es cartesiana cerrada)</span></p><p><span class="math">\mathbf{Set}</span> es cartesiana cerrada.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-set">Proposición 9.6</a></summary><p>El terminal es un punto y el producto es el cartesiano. Sea <span class="math">B^A</span> el conjunto de funciones y <span class="math">\operatorname{ev}(f,a)=f(a)</span>. Dada <span class="math">g:C\times A\to B</span>, la ecuación <a class="ref" href="#eq:cat09-ev">(9.1)</a> dice <span class="math">\lambda g(c)(a)=g(c,a)</span> para todo <span class="math">c</span> y <span class="math">a</span>: esa fórmula define una <span class="math">\lambda g</span> y obliga a que sea la única. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La cuenta <span class="math">\lvert B^A\rvert=\lvert B\rvert^{\lvert A\rvert}</span> vale también con conjuntos vacíos: <span class="math">\lvert B^{\varnothing}\rvert=1</span> (hay una sola función vacía) y <span class="math">\lvert\varnothing^A\rvert=0</span> si <span class="math">A\ne\varnothing</span>.</p><h3>Un conjunto ordenado con implicación</h3><p>Los órdenes son categorías <b>delgadas</b> (<i>thin</i>: a lo más una flecha entre dos objetos; <a href="01-categorias.html">cap. 1</a>). Ahí el producto es el ínfimo <span class="math">a\wedge b</span>, el terminal es el máximo <span class="math">\top</span>, y todo diagrama conmuta.</p></div><div class="enunciado enunciado-proposicion" id="cat09-poset"><p class="enunciado-t"><b>Proposición 9.7</b> <span class="nombre">(órdenes cartesianos cerrados)</span></p><p>Un orden con máximo e ínfimos binarios es cartesiano cerrado si y solo si para todo <span class="math">a,b</span> hay un elemento <span class="math">a\to b</span> tal que, para todo <span class="math">x</span>,</p><div class="math-display" id="eq:cat09-imp">\begin{gathered}x\wedge a\le b\\ \iff x\le a\to b.\end{gathered}\tag{9.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-poset">Proposición 9.7</a></summary><p>El exponencial <span class="math">b^a</span> es un objeto con flecha <span class="math">\operatorname{ev}</span>, es decir con <span class="math">b^a\wedge a\le b</span>, tal que de cada <span class="math">x</span> con <span class="math">x\wedge a\le b</span> sale una flecha <span class="math">x\to b^a</span>, es decir <span class="math">x\le b^a</span>. Si <span class="math">b^a</span> existe, la vuelta de <a class="ref" href="#eq:cat09-imp">(9.3)</a> sale de que <span class="math">x\le b^a</span> implica <span class="math">x\wedge a\le b^a\wedge a\le b</span>. Si existe <span class="math">a\to b</span> con <a class="ref" href="#eq:cat09-imp">(9.3)</a>, al poner <span class="math">x=a\to b</span> sale la evaluación, y la flecha única es automática porque el orden es delgado. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La flecha <span class="math">\operatorname{ev}</span> es el <b>modus ponens</b>: <span class="math">(a\to b)\wedge a\le b</span>. Tres ejemplos. En una cadena con máximo, <span class="math">a\to b</span> es <span class="math">\top</span> si <span class="math">a\le b</span> y <span class="math">b</span> si no. En el conjunto de partes <span class="math">\mathcal P(S)</span>, <span class="math">a\to b=(S\setminus a)\cup b</span>. Y en <span class="math">\operatorname{Div}(12)</span> el ínfimo es el máximo común divisor y <span class="math">a\to b</span> es el mayor <span class="math">x</span> con <span class="math">\operatorname{mcd}(x,a)\mid b</span>. Como el máximo es 12 y la negación se define como <span class="math">\neg a=a\to1</span>, donde 1 es el mínimo, sale <span class="math">\neg2=3</span>, <span class="math">\neg3=4</span> y <span class="math">\neg\neg2=4\ne2</span>.</p></div><div class="enunciado enunciado-observacion" id="cat09-gal-div"><p class="enunciado-t"><b>Observación 9.8</b> <span class="nombre">(La galería)</span></p><p><b><span class="math">\operatorname{Div}(12)</span></b> (entra en el <a href="01-categorias.html">cap. 1</a>) es el orden de divisibilidad de 1, 2, 3, 4, 6, 12, con producto <span class="math">\operatorname{mcd}</span> y coproducto <span class="math">\operatorname{mcm}</span> (<a href="05-productos-y-coproductos.html">cap. 5</a>).</p></div><figure class="fig fig-esquema" id="09-diagrama-3"><div class="lienzo"><svg viewBox="0 0 480 370" role="img" aria-label="Diagrama de Hasse de Div(12): 1 abajo, encima 2 y 3, luego 4 y 6, y 12 arriba. El producto es el máximo común divisor. Se marca que la negación de 2 es 3, la de 3 es 4 y la doble negación de 2 es 4, distinta de 2.">
+<defs><marker id="cat09-3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M230 320 L170 225" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M230 320 L320 225" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M170 225 L110 130" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M170 225 L270 130" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M320 225 L270 130" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M110 130 L200 40" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M270 130 L200 40" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<rect x="178" y="20" width="44" height="40" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="200.0" y="45.95" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">12</text>
+<rect x="88" y="110" width="44" height="40" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="110.0" y="135.95" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">4</text>
+<rect x="248" y="110" width="44" height="40" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="270.0" y="135.95" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">6</text>
+<rect x="148" y="205" width="44" height="40" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="170.0" y="230.95" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">2</text>
+<rect x="298" y="205" width="44" height="40" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="320.0" y="230.95" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">3</text>
+<rect x="208" y="300" width="44" height="40" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="230.0" y="325.95" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">1</text>
+<text x="12" y="34" text-anchor="start" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--ink)">a ∧ b = mcd</text>
+<text x="12" y="56" text-anchor="start" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--ink)">a → b = mayor x con</text>
+<text x="12" y="76" text-anchor="start" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--ink)">mcd(x, a) | b</text>
+<rect x="345" y="40" width="130" height="100" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="410.0" y="65.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¬a = a → 1</text>
+<text x="410.0" y="85.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--ink)">¬2 = 3</text>
+<text x="410.0" y="105.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--ink)">¬3 = 4</text>
+<text x="410.0" y="125.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--ink)">¬¬2 = 4 ≠ 2</text>
+<text x="400" y="300" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--warm)">2 ∨ ¬2 = 6</text>
+<text x="400" y="322" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--warm)">no es 12</text>
+</svg></div><figcaption><b><span class="math">\operatorname{Div}(12)</span> como cartesiana cerrada.</b> El diagrama de Hasse, la regla de la implicación y algunas negaciones. <span class="math">2\vee\neg2=\operatorname{mcm}(2,3)=6</span>, que no es el máximo.</figcaption></figure><div class="prose"><h3>Cat</h3></div><div class="enunciado enunciado-teorema" id="cat09-cat"><p class="enunciado-t"><b>Teorema 9.9</b> <span class="nombre">(Cat es cartesiana cerrada)</span></p><p>En <span class="math">\mathbf{Cat}</span>, las categorías pequeñas y los funtores, el exponencial <span class="math">\mathcal D^{\mathcal C}</span> es la categoría de funtores <span class="math">[\mathcal C,\mathcal D]</span> (<a href="04-transformaciones-naturales.html">cap. 4</a>).</p></div><details class="demostracion" open><summary>Demostración · <a class="ref" href="#cat09-cat">Teorema 9.9</a></summary><p>El terminal es la categoría con un objeto y su identidad, y el producto es <span class="math">\mathcal E\times\mathcal C</span>. Define <span class="math">\operatorname{ev}:[\mathcal C,\mathcal D]\times\mathcal C\to\mathcal D</span> por <span class="math">\operatorname{ev}(F,c)=Fc</span> y, para <span class="math">(\alpha,f):(F,c)\to(F',c')</span>, <span class="math">\operatorname{ev}(\alpha,f)=F'f\circ\alpha_c</span>; es un funtor por la naturalidad de <span class="math">\alpha</span>. Sea <span class="math">H:\mathcal E\times\mathcal C\to\mathcal D</span>. Para cada <span class="math">e</span>, <span class="math">\lambda H(e)=H(e,-)</span> es un funtor <span class="math">\mathcal C\to\mathcal D</span>. Para <span class="math">u:e\to e'</span>, las flechas <span class="math">H(u,\operatorname{id}_c)</span> forman una transformación natural <span class="math">\lambda H(u)</span>, porque <span class="math">H(\operatorname{id},f)\circ H(u,\operatorname{id})=H(u,f)=H(u,\operatorname{id})\circ H(\operatorname{id},f)</span>. La funtorialidad de <span class="math">H</span> hace que <span class="math">\lambda H</span> sea funtor, y <span class="math">\operatorname{ev}\circ(\lambda H\times\operatorname{id})</span> da <span class="math">H(\operatorname{id}_{e'},f)\circ H(u,\operatorname{id}_c)=H(u,f)</span>. Si <span class="math">K:\mathcal E\to[\mathcal C,\mathcal D]</span> cumple <span class="math">\operatorname{ev}\circ(K\times\operatorname{id})=H</span>, entonces <span class="math">K(e)(c)=H(e,c)</span>, <span class="math">K(e)(f)=H(\operatorname{id}_e,f)</span> (evaluando en <span class="math">(\operatorname{id},f)</span>) y <span class="math">K(u)_c=H(u,\operatorname{id}_c)</span> (evaluando en <span class="math">(u,\operatorname{id})</span>): <span class="math">K=\lambda H</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><h3>Dos consecuencias y dos que no lo son</h3><p>En una CCC valen las leyes de los exponentes de la escuela. Por ejemplo, <span class="math">(B\times C)^A\cong B^A\times C^A</span>: para todo <span class="math">X</span>,</p><div class="math-display">\begin{gathered}
+\operatorname{Hom}(X,(B\times C)^A)\\
+\cong\operatorname{Hom}(X\times A,B\times C)\\
+\cong\operatorname{Hom}(X\times A,B)\\
+\times\operatorname{Hom}(X\times A,C),
+\end{gathered}</div><p>y el último término es <span class="math">\operatorname{Hom}(X,B^A\times C^A)</span>; todas las biyecciones son naturales en <span class="math">X</span>, así que Yoneda (<a href="07-lema-de-yoneda.html">cap. 7</a>) da el isomorfismo. Si además hay objeto inicial <span class="math">0</span>, entonces <span class="math">0\times A\cong0</span>, porque <span class="math">\operatorname{Hom}(0\times A,B)\cong\operatorname{Hom}(0,B^A)</span> tiene exactamente un elemento para todo <span class="math">B</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat09-grp"><p class="enunciado-t"><b>Proposición 9.10</b> <span class="nombre">(Grp no es cartesiana cerrada)</span></p><p><span class="math">\mathbf{Grp}</span> no es cartesiana cerrada.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-grp">Proposición 9.10</a></summary><p>El grupo trivial <span class="math">1</span> es a la vez terminal e inicial. Si <span class="math">\mathbf{Grp}</span> fuera CCC, por lo anterior <span class="math">1\times A\cong1</span> para todo <span class="math">A</span>. Pero <span class="math">1\times A\cong A</span>. Luego todo grupo sería trivial, y <span class="math">\mathbb Z/2</span> no lo es. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El mismo argumento sirve en cualquier categoría con <b>objeto cero</b> (<i>zero object</i>, inicial y terminal a la vez) y algún objeto no isomorfo a él, como <span class="math">\mathbf{Ab}</span> o <span class="math">\mathbf{Vect}_K</span>. Tienen otra estructura de «funciones», la de las flechas lineales, pero es adjunta del producto <b>tensorial</b>, no del cartesiano (<a href="13-categorias-monoidales.html">cap. 13</a>).</p><p><b><span class="math">\mathbf{Top}</span> tampoco es cartesiana cerrada</b> (se enuncia con referencia): con <span class="math">S</span> el espacio de Sierpiński y <span class="math">\mathbb Q</span> los racionales, no existe el exponencial <span class="math">S^{\mathbb Q}</span>; la demostración está en la página sobre <a href="https://ncatlab.org/nlab/show/convenient+category+of+topological+spaces" target="_blank" rel="noopener">categorías cómodas de espacios</a>. Por eso en topología algebraica se trabaja con subcategorías, como los espacios compactamente generados, que sí son cerradas. Los cocientes están en <a href="https://aaramirez.github.io/mate-topologia/05-productos-y-cocientes.html" target="_blank" rel="noopener">Topología</a>.</p></div></section>
+<section><h2>El cálculo lambda tipado como lenguaje de una cartesiana cerrada (el cálculo lambda está en Lenguajes de programación)</h2><div class="prose"><p>El <a href="https://aaramirez.github.io/lenguajes-de-programacion/06-calculo-lambda.html" target="_blank" rel="noopener">cálculo lambda</a> con tipos describe funciones sin nombre. Sus <b>tipos</b> (<i>types</i>) son unos tipos base, <span class="math">1</span>, <span class="math">A\times B</span> y <span class="math">A\to B</span>; sus <b>términos</b> (<i>terms</i>) son variables <span class="math">x</span>, el par vacío <span class="math">\langle\rangle</span>, pares <span class="math">\langle s,t\rangle</span>, proyecciones <span class="math">\pi_1t,\pi_2t</span>, abstracciones <span class="math">\lambda x{:}A.\,t</span>, aplicaciones <span class="math">s\,t</span> y constantes <span class="math">f\,t</span> para funciones dadas <span class="math">f:A\to B</span>. Un <b>contexto</b> <span class="math">\Gamma=x_1{:}A_1,\dots,x_n{:}A_n</span> lista las variables libres con su tipo, y <span class="math">\Gamma\vdash t:B</span> dice que <span class="math">t</span> tiene tipo <span class="math">B</span> en ese contexto.</p><p>La idea: <b>un término es una flecha</b> del producto de los tipos de su contexto a su tipo. En una CCC <span class="math">\mathcal C</span>, donde cada tipo base y cada constante tienen un objeto y una flecha asignados, se define <span class="math">\llbracket t\rrbracket:\llbracket\Gamma\rrbracket\to\llbracket B\rrbracket</span>, con <span class="math">\llbracket A\to B\rrbracket=\llbracket B\rrbracket^{\llbracket A\rrbracket}</span> y el producto de los tipos del contexto, asociado así: <span class="math">\llbracket\varnothing\rrbracket=1</span> y <span class="math">\llbracket\Gamma,x{:}A\rrbracket=\llbracket\Gamma\rrbracket\times\llbracket A\rrbracket</span>:</p><div class="tbl"><table><thead><tr><th>Término</th><th>Flecha</th></tr></thead><tbody><tr><td><span class="math">x_i</span></td><td><span class="math">\pi_i</span></td></tr><tr><td><span class="math">\langle\rangle</span></td><td>la única flecha a <span class="math">1</span></td></tr><tr><td><span class="math">\langle s,t\rangle</span>, <span class="math">\pi_it</span></td><td><span class="math">\langle\llbracket s\rrbracket,\llbracket t\rrbracket\rangle</span>, <span class="math">\pi_i\circ\llbracket t\rrbracket</span></td></tr><tr><td><span class="math">f\,t</span></td><td><span class="math">f\circ\llbracket t\rrbracket</span></td></tr><tr><td><span class="math">s\,t</span></td><td><span class="math">\operatorname{ev}\circ\langle\llbracket s\rrbracket,\llbracket t\rrbracket\rangle</span></td></tr><tr><td><span class="math">\lambda x{:}A.\,t</span></td><td><span class="math">\lambda\llbracket t\rrbracket</span>, con <span class="math">t</span> en el contexto <span class="math">\Gamma,x{:}A</span></td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="09-diagrama-4"><div class="lienzo"><svg viewBox="0 0 480 500" role="img" aria-label="Flujo para interpretar un término del cálculo lambda como flecha. Se mira la forma del término: variable, par, proyección, constante aplicada, aplicación o abstracción, y en cada caso se construye la flecha con proyección, emparejamiento, composición, evaluación o currificación, interpretando antes las partes.">
+<defs><marker id="cat09-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat09-4-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="90" y="8" width="300" height="40" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="240.0" y="33.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">término t en contexto Γ</text>
+<path d="M160 50 L160 66" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-4-ink)"/>
+<rect x="10" y="70" width="252" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="136.0" y="98.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¿Es una variable x<tspan dy=".25em" font-size="72%">i</tspan><tspan dy="-.18em">​</tspan>?</text>
+<rect x="306" y="70" width="164" height="46" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="388.0" y="98.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">π<tspan dy=".25em" font-size="72%">i</tspan><tspan dy="-.18em">​</tspan></text>
+<path d="M264 93 L304 93" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-4-good)"/>
+<text x="284" y="86" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--good)">sí</text>
+<path d="M136 118 L136 138" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-4-ink)"/>
+<text x="150" y="133" text-anchor="start" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--muted)">no</text>
+<rect x="10" y="140" width="252" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="136.0" y="168.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¿Es un par ⟨s, t⟩?</text>
+<rect x="306" y="140" width="164" height="46" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="388.0" y="168.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">⟨[[s]], [[t]]⟩</text>
+<path d="M264 163 L304 163" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-4-good)"/>
+<text x="284" y="156" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--good)">sí</text>
+<path d="M136 188 L136 208" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-4-ink)"/>
+<text x="150" y="203" text-anchor="start" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--muted)">no</text>
+<rect x="10" y="210" width="252" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="136.0" y="238.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¿Es una proyección π<tspan dy=".25em" font-size="72%">i</tspan><tspan dy="-.18em">​</tspan> t?</text>
+<rect x="306" y="210" width="164" height="46" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="388.0" y="238.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">π<tspan dy=".25em" font-size="72%">i</tspan><tspan dy="-.18em">​</tspan> ∘ [[t]]</text>
+<path d="M264 233 L304 233" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-4-good)"/>
+<text x="284" y="226" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--good)">sí</text>
+<path d="M136 258 L136 278" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-4-ink)"/>
+<text x="150" y="273" text-anchor="start" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--muted)">no</text>
+<rect x="10" y="280" width="252" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="136.0" y="308.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¿Es f t, con f constante?</text>
+<rect x="306" y="280" width="164" height="46" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="388.0" y="308.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">f ∘ [[t]]</text>
+<path d="M264 303 L304 303" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-4-good)"/>
+<text x="284" y="296" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--good)">sí</text>
+<path d="M136 328 L136 348" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-4-ink)"/>
+<text x="150" y="343" text-anchor="start" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--muted)">no</text>
+<rect x="10" y="350" width="252" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="136.0" y="378.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¿Es una aplicación s t?</text>
+<rect x="306" y="350" width="164" height="46" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="388.0" y="378.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">ev ∘ ⟨[[s]], [[t]]⟩</text>
+<path d="M264 373 L304 373" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-4-good)"/>
+<text x="284" y="366" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--good)">sí</text>
+<path d="M136 398 L136 418" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-4-ink)"/>
+<text x="150" y="413" text-anchor="start" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--muted)">no</text>
+<rect x="10" y="420" width="252" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="136.0" y="448.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¿Es una abstracción λx. t?</text>
+<rect x="306" y="420" width="164" height="46" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="388.0" y="448.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">λ([[t]])</text>
+<path d="M264 443 L304 443" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-4-good)"/>
+<text x="284" y="436" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--good)">sí</text>
+<text x="240" y="488" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--muted)">las partes se interpretan primero (recursión)</text>
+</svg></div><figcaption><b>Interpretar un término como flecha.</b> Según la forma del término se elige la operación categórica y se interpretan antes sus partes.</figcaption></figure><div class="lab" id="09-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diagrama a lambda término: combina flechas en una cartesiana cerrada y mira el término del cálculo lambda que les corresponde</h3></div><p class="hint">La bandeja trae las flechas de una CCC de conjuntos finitos. Elige <span class="math">u</span> y <span class="math">v</span> y combínalas: componer, emparejar, currificar o aplicar. Cada flecha nueva sale dibujada (los objetos se arrastran con el dedo) con su término, antes y después de reducir, y el laboratorio comprueba entrada por entrada que la flecha y el término calculan lo mismo. Arranca currificando <span class="math">k:A\times B\to C</span>.</p><style>
+[id="09-lab-2"] .cat9b-mono{font-family:var(--f-mono);overflow-wrap:anywhere}
+[id="09-lab-2"] .cat9b-chips button{font-family:var(--f-mono);text-align:left;max-width:100%;overflow-wrap:anywhere}
+</style>
+<p class="hint">Toca una flecha de la bandeja para ponerla en u, y otra para v. Luego elige cómo combinarlas. Los tipos son A = {1, 2, 3}, B = {x, y} y C = {0, 1}. Y⇒Z es el exponencial de Z con Y, el objeto de las funciones de Y a Z.</p>
+<div class="btns cat9b-chips" id="cat9b-bandeja" role="group" aria-label="Bandeja de flechas"></div>
+<div class="opciones">
+  <label>u <select id="cat9b-u"></select></label>
+  <label>v <select id="cat9b-v"></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="cat9b-comp">Componer v ∘ u</button>
+  <button type="button" id="cat9b-par">Emparejar ⟨u, v⟩</button>
+  <button type="button" id="cat9b-cur">Currificar λu</button>
+  <button type="button" id="cat9b-apl">Aplicar ev ∘ ⟨u, v⟩</button>
+  <button type="button" id="cat9b-ini">Empezar de nuevo</button>
+</div>
+<svg id="cat9b-svg" role="group" aria-label="Diagrama de la última construcción: objetos que son tipos y flechas entre ellos. Los objetos se arrastran."></svg>
+<div class="readout texto" id="cat9b-out" aria-live="polite"></div></div><div class="prose"><p>Que la traducción sea buena es un teorema: los términos que el cálculo considera iguales dan la misma flecha. Las igualdades son la <b>β-reducción</b> (<i>β-reduction</i>) <span class="math">(\lambda x.\,t)\,s=t[s/x]</span>, la <b>η</b> (<i>η-conversion</i>) <span class="math">\lambda x.\,f\,x=f</span> (con <span class="math">x</span> no libre en <span class="math">f</span>), las de pares y la η del tipo <span class="math">1</span>: todo término <span class="math">t:1</span> es igual a <span class="math">\langle\rangle</span>. La pieza clave es que sustituir es componer.</p></div><div class="enunciado enunciado-lema" id="cat09-sustitucion"><p class="enunciado-t"><b>Lema 9.11</b> <span class="nombre">(sustitución)</span></p><p>Si <span class="math">\Gamma=x_1{:}A_1,\dots</span> y <span class="math">t</span> está en el contexto <span class="math">\Gamma</span>, y <span class="math">\sigma_i</span> son términos de tipo <span class="math">A_i</span> en el contexto <span class="math">\Delta</span>, entonces <span class="math">\llbracket t[\sigma]\rrbracket=\llbracket t\rrbracket\circ\langle\llbracket\sigma_1\rrbracket,\dots,\llbracket\sigma_n\rrbracket\rangle</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-sustitucion">Lema 9.11</a></summary><p>Escribe <span class="math">s=\langle\llbracket\sigma_1\rrbracket,\dots\rangle</span>. Primero para sustituciones de variables por variables (renombres), por inducción en <span class="math">t</span>. Variable: <span class="math">\pi_i\circ s=\llbracket\sigma_i\rrbracket</span>. Par, proyección, constante y aplicación salen de la hipótesis de inducción y de <span class="math">\langle a,b\rangle\circ s=\langle a\circ s,b\circ s\rangle</span>. Abstracción: dentro de <span class="math">\lambda x</span> el renombre se extiende con <span class="math">x\mapsto x</span>, cuya flecha es <span class="math">s\times\operatorname{id}</span>; la inducción da <span class="math">\llbracket t\rrbracket\circ(s\times\operatorname{id})</span>, y <span class="math">\lambda(\llbracket t\rrbracket\circ(s\times\operatorname{id}))=\lambda\llbracket t\rrbracket\circ s</span> por la naturalidad en <span class="math">C</span> de <a class="ref" href="#cat09-adjunta">Teorema 9.4</a>. Esto incluye el <b>debilitamiento</b> (<i>weakening</i>): ver <span class="math">t</span> en <span class="math">\Delta,y</span> es componer con la proyección <span class="math">\pi_1</span>. Ya con él, la misma inducción vale para sustituciones generales: en el caso <span class="math">\lambda x</span> la sustitución extendida es <span class="math">(\sigma_i \text{ debilitada}, x)</span>, cuya flecha es <span class="math">\langle s\circ\pi_1,\pi_2\rangle=s\times\operatorname{id}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="cat09-correccion"><p class="enunciado-t"><b>Teorema 9.12</b> <span class="nombre">(corrección)</span></p><p>En toda CCC, los términos iguales por β, η y las leyes de pares tienen la misma interpretación.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-correccion">Teorema 9.12</a></summary><p><b>β.</b> Sea <span class="math">h=\llbracket t\rrbracket:\llbracket\Gamma\rrbracket\times A\to B</span> y <span class="math">a=\llbracket s\rrbracket</span>. Entonces <span class="math">\llbracket(\lambda x.t)s\rrbracket=\operatorname{ev}\circ\langle\lambda h,a\rangle=\operatorname{ev}\circ(\lambda h\times\operatorname{id})\circ\langle\operatorname{id},a\rangle=h\circ\langle\operatorname{id},a\rangle</span>, que es <span class="math">\llbracket t[s/x]\rrbracket</span> por <a class="ref" href="#cat09-sustitucion">Lema 9.11</a>. <b>η.</b> Si <span class="math">\llbracket f\rrbracket=m</span>, el cuerpo <span class="math">f\,x</span> es <span class="math">\operatorname{ev}\circ(m\times\operatorname{id})</span> (debilitamiento), cuya transpuesta es <span class="math">m</span> por unicidad. <b>Pares.</b> <span class="math">\pi_1\circ\langle a,b\rangle=a</span>, <span class="math">\pi_2\circ\langle a,b\rangle=b</span> y <span class="math">\langle\pi_1\circ m,\pi_2\circ m\rangle=m</span>; para el tipo <span class="math">1</span>, todas las flechas a <span class="math">1</span> son iguales. Las igualdades se conservan dentro de un término más grande porque la interpretación se define por partes. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay también la vuelta, que se enuncia sin demostración: los tipos y los términos, módulo estas igualdades, forman una CCC (la <b>categoría sintáctica</b>, <i>syntactic category</i>), y dos términos iguales en todas las CCC son iguales en el cálculo. Es el teorema de Lambek y Scott (<a href="https://ncatlab.org/nlab/show/cartesian+closed+category" target="_blank" rel="noopener">cartesianas cerradas</a>). El <a href="11-categorias-y-programacion.html">cap. 11</a> sigue con <span class="math">\mathbf{Tip}</span>. La idea tiene usos en compiladores: la máquina abstracta categórica (<i>categorical abstract machine</i>) evalúa combinadores de CCC y dio nombre a Caml, y Conal Elliott propuso <a href="http://conal.net/papers/compiling-to-categories/" target="_blank" rel="noopener">compilar a categorías</a>: reinterpretar un programa en otra CCC, como circuitos o derivadas.</p></div></section>
+<section><h2>La lógica intuicionista y las álgebras de Heyting (Curry-Howard está en Lógica simbólica)</h2><div class="prose"><p>El ejemplo concreto es el <b>espacio de tres puntos</b>: <span class="math">X=\{1,2,3\}</span> con abiertos <span class="math">\varnothing</span>, <span class="math">\{1\}</span>, <span class="math">\{2\}</span>, <span class="math">\{1,2\}</span> y <span class="math">X</span>.</p></div><div class="enunciado enunciado-observacion" id="cat09-gal-tres"><p class="enunciado-t"><b>Observación 9.13</b> <span class="nombre">(La galería)</span></p><p><b>El espacio de tres puntos</b> (entra aquí) es ese <span class="math">X</span>. Los conjuntos abiertos, ordenados por inclusión, son una categoría delgada; los espacios están en <a href="https://aaramirez.github.io/mate-topologia/04-espacios-topologicos.html" target="_blank" rel="noopener">Topología</a>.</p></div><div class="prose"><p>Imagina cada abierto como una afirmación que se puede comprobar con observaciones finitas: «el punto está en <span class="math">U</span>». El «y» es la intersección y el «o», la unión. ¿Qué es la implicación? Por <a class="ref" href="#eq:cat09-imp">(9.3)</a>, <span class="math">U\to V</span> debe ser el mayor abierto <span class="math">W</span> con <span class="math">W\cap U\subseteq V</span>. La negación es <span class="math">\neg U=U\to\varnothing</span>.</p></div><div class="lab" id="09-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El álgebra de Heyting de los abiertos: en un espacio pequeño, calcula la negación de un abierto y mira que su doble negación no lo devuelve</h3></div><p class="hint">Elige una topología de partida o marca tú mismo qué subconjuntos de <span class="math">\{1,2,3\}</span> son abiertos (el laboratorio comprueba que sea una topología). Después elige <span class="math">U</span>, <span class="math">V</span> y la operación: el resultado se resalta en el <b>retículo</b> (<i>lattice</i>: aquí, los abiertos ordenados por inclusión, con su ínfimo y su supremo) y, en la implicación y la negación, se listan los abiertos que la definen. La tabla de abajo resume cada abierto.</p><style>
+[id="09-lab-3"] .cat9c-sub label{display:inline-flex;gap:4px;align-items:center;margin-right:10px;font-family:var(--f-mono)}
+[id="09-lab-3"] .cat9c-scroll{overflow-x:auto}
+[id="09-lab-3"] tr.cat9c-sel td{color:var(--accent);font-weight:700}
+</style>
+<div class="btns" role="group" aria-label="Topologías de partida">
+  <button type="button" data-t="tres">Tres puntos</button>
+  <button type="button" data-t="cadena">Cadena</button>
+  <button type="button" data-t="discreta">Discreta</button>
+  <button type="button" data-t="indiscreta">Indiscreta</button>
+</div>
+<div class="cat9c-sub" id="cat9c-sub" role="group" aria-label="Subconjuntos de 1, 2, 3 que son abiertos"></div>
+<div class="opciones">
+  <label>U <select id="cat9c-u"></select></label>
+  <label>V <select id="cat9c-v"></select></label>
+  <label>Operación <select id="cat9c-op"><option value="y">U ∧ V</option><option value="o">U ∨ V</option><option value="imp">U → V</option><option value="no">¬U</option><option value="nono" selected>¬¬U</option><option value="tercio">U ∨ ¬U</option></select></label>
+</div>
+<svg id="cat9c-svg" role="group" aria-label="Retículo de abiertos ordenados por inclusión, con U, V y el resultado señalados. Los abiertos se arrastran."></svg>
+<div class="readout texto" id="cat9c-out" aria-live="polite"></div>
+<div class="cat9c-scroll"><table class="tbl" id="cat9c-tabla"></table></div></div><figure class="fig fig-esquema" id="09-diagrama-5"><div class="lienzo"><svg viewBox="0 0 480 344" role="img" aria-label="El espacio de tres puntos 1, 2, 3 con abiertos vacío, {1}, {2}, {1,2} y todo X. A la izquierda los puntos con los abiertos como óvalos; a la derecha el retículo de abiertos con las negaciones: la de {1} es {2}, la de {2} es {1}, la de {1,2} es el vacío.">
+<defs><marker id="cat09-5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="cat09-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<ellipse cx="115" cy="165" rx="105" ry="145" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<ellipse cx="115" cy="120" rx="78" ry="72" style="fill:none;stroke:var(--good);stroke-width:1.8"/>
+<circle cx="82" cy="120" r="6" style="fill:var(--ink)"/>
+<text x="82" y="148" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">1</text>
+<circle cx="150" cy="120" r="6" style="fill:var(--ink)"/>
+<text x="150" y="148" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">2</text>
+<circle cx="115" cy="250" r="6" style="fill:var(--ink)"/>
+<text x="115" y="278" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">3</text>
+<ellipse cx="82" cy="128" rx="24" ry="36" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+<ellipse cx="150" cy="128" rx="24" ry="36" style="fill:none;stroke:var(--accent);stroke-width:1.8"/>
+<text x="115" y="332" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:500;fill:var(--ink)">X = {1, 2, 3}</text>
+<path d="M360 272 L295 192" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M360 272 L425 192" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M295 192 L360 112" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M425 192 L360 112" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<path d="M360 112 L360 36" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<rect x="324" y="18" width="72" height="36" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="360.0" y="41.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">X</text>
+<rect x="324" y="94" width="72" height="36" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="360.0" y="117.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">{1,2}</text>
+<rect x="259" y="174" width="72" height="36" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="295.0" y="197.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">{1}</text>
+<rect x="389" y="174" width="72" height="36" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="425.0" y="197.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">{2}</text>
+<rect x="324" y="254" width="72" height="36" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="360.0" y="277.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">∅</text>
+<path d="M333 182 Q360 158 387 182" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat09-5-warm)"/>
+<text x="360" y="162" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--warm)">¬</text>
+<text x="360" y="222" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--warm)">¬{1} = {2}</text>
+<text x="360" y="318" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--warm)">{1} ∨ ¬{1} = {1,2} ≠ X</text>
+</svg></div><figcaption><b>El espacio y sus abiertos.</b> A la izquierda, los tres puntos con los abiertos como óvalos; a la derecha, el retículo, donde la negación de <span class="math">\{1\}</span> es <span class="math">\{2\}</span>. El punto 3 no está en ningún abierto pequeño, y por eso <span class="math">\{1\}\cup\neg\{1\}</span> no llega a <span class="math">X</span>.</figcaption></figure><figure class="fig fig-flujo" id="09-diagrama-6"><div class="lienzo"><svg viewBox="0 0 480 420" role="img" aria-label="Flujo para calcular U implica V en los abiertos de un espacio finito: tomar cada abierto W; comprobar si W intersección U está contenido en V; si sí, se guarda; al terminar, U implica V es la unión de los guardados; la negación es U implica el vacío.">
+<defs><marker id="cat09-6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat09-6-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="cat09-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="100" y="8" width="280" height="44" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="240.0" y="35.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">abiertos U, V</text>
+<path d="M240 54 L240 74" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-6-ink)"/>
+<rect x="100" y="78" width="280" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="240.0" y="105.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">toma el siguiente abierto W</text>
+<path d="M240 124 L240 144" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-6-ink)"/>
+<rect x="100" y="148" width="280" height="44" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="240.0" y="175.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¿W ∩ U ⊆ V?</text>
+<path d="M240 194 L240 234" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-6-good)"/>
+<text x="252" y="218" text-anchor="start" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--good)">sí</text>
+<rect x="100" y="238" width="280" height="44" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="240.0" y="265.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">guarda W</text>
+<path d="M382 170 H440 V100 H384" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat09-6-warm)"/>
+<text x="462" y="140" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--warm)">no</text>
+<path d="M98 260 H40 V100 H96" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-6-ink)"/>
+<text x="56" y="200" text-anchor="start" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--ink)">otro</text>
+<path d="M240 284 L240 304" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-6-ink)"/>
+<text x="252" y="300" text-anchor="start" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--muted)">no quedan</text>
+<rect x="100" y="308" width="280" height="44" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="240.0" y="335.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">U → V = unión de los guardados</text>
+<path d="M240 354 L240 374" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-6-ink)"/>
+<rect x="100" y="378" width="280" height="36" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="240.0" y="401.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">¬U = U → ∅</text>
+</svg></div><figcaption><b>Calcular una implicación.</b> Se recorren los abiertos, se guardan los que cumplen <span class="math">W\cap U\subseteq V</span> y se unen.</figcaption></figure><div class="enunciado enunciado-definicion" id="cat09-heyting"><p class="enunciado-t"><b>Definición 9.14</b> <span class="nombre">(álgebra de Heyting)</span></p><p>Un <b>álgebra de Heyting</b> (<i>Heyting algebra</i>) es un orden con mínimo <span class="math">0</span>, máximo <span class="math">1</span>, ínfimos <span class="math">a\wedge b</span>, supremos <span class="math">a\vee b</span> y una implicación <span class="math">a\to b</span> que cumple <a class="ref" href="#eq:cat09-imp">(9.3)</a>. Es una CCC delgada con coproductos finitos. La <b>negación</b> es <span class="math">\neg a=a\to0</span>, y es un <b>álgebra de Boole</b> si además <span class="math">a\vee\neg a=1</span> para todo <span class="math">a</span> (<a href="https://aaramirez.github.io/mate-logica-y-conjuntos/08-ordenes.html" target="_blank" rel="noopener">órdenes</a>).</p></div><div class="enunciado enunciado-proposicion" id="cat09-abiertos"><p class="enunciado-t"><b>Proposición 9.15</b> <span class="nombre">(los abiertos son Heyting)</span></p><p>Los abiertos de un espacio <span class="math">X</span> forman un álgebra de Heyting con <span class="math">U\to V</span> igual a la unión de todos los abiertos <span class="math">W</span> con <span class="math">W\cap U\subseteq V</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-abiertos">Proposición 9.15</a></summary><p>Las uniones e intersecciones finitas de abiertos son abiertas, así que hay <span class="math">\varnothing</span>, <span class="math">X</span>, <span class="math">\wedge</span> y <span class="math">\vee</span>. Sea <span class="math">W^*</span> la unión de los <span class="math">W</span> con <span class="math">W\cap U\subseteq V</span>. Es abierto, y <span class="math">W^*\cap U=\bigcup(W\cap U)\subseteq V</span>. Luego si <span class="math">Y\subseteq W^*</span>, <span class="math">Y\cap U\subseteq V</span>; y si <span class="math">Y\cap U\subseteq V</span>, <span class="math">Y</span> es uno de los <span class="math">W</span> y <span class="math">Y\subseteq W^*</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por tanto <span class="math">\neg U</span> es el <b>interior</b> del complemento. En el espacio de tres puntos: <span class="math">\neg\{1\}=\{2\}</span> y <span class="math">\{1\}\cup\neg\{1\}=\{1,2\}\ne X</span>. Además <span class="math">\neg\{1,2\}=\varnothing</span> y <span class="math">\neg\neg\{1,2\}=X\ne\{1,2\}</span>.</p></div><div class="enunciado enunciado-teorema" id="cat09-doble"><p class="enunciado-t"><b>Teorema 9.16</b> <span class="nombre">(la doble negación)</span></p><p>En un álgebra de Heyting, para todo <span class="math">u</span>: <span class="math">u\le\neg\neg u</span> y <span class="math">\neg\neg\neg u=\neg u</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-doble">Teorema 9.16</a></summary><p>Por <a class="ref" href="#eq:cat09-imp">(9.3)</a>, <span class="math">u\wedge\neg u\le0</span>, o sea <span class="math">\neg u\wedge u\le0</span>, o sea <span class="math">u\le\neg u\to0=\neg\neg u</span>. La negación invierte el orden: si <span class="math">u\le v</span>, entonces <span class="math">\neg v\wedge u\le\neg v\wedge v\le0</span>, así que <span class="math">\neg v\le\neg u</span>. Aplicada a <span class="math">u\le\neg\neg u</span> da <span class="math">\neg\neg\neg u\le\neg u</span>; y la primera parte aplicada a <span class="math">\neg u</span> da <span class="math">\neg u\le\neg\neg\neg u</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="cat09-distributiva"><p class="enunciado-t"><b>Proposición 9.17</b> <span class="nombre">(distributividad y De Morgan)</span></p><p>En un álgebra de Heyting, <span class="math">a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)</span> y <span class="math">\neg(a\vee b)=\neg a\wedge\neg b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-distributiva">Proposición 9.17</a></summary><p>«<span class="math">\ge</span>» es claro. Sea <span class="math">d=(a\wedge b)\vee(a\wedge c)</span>. Como <span class="math">b\wedge a\le d</span>, sale <span class="math">b\le a\to d</span>, y lo mismo <span class="math">c</span>; luego <span class="math">b\vee c\le a\to d</span>, es decir <span class="math">(b\vee c)\wedge a\le d</span>. (Es «<span class="math">-\wedge a</span> es adjunto izquierdo y conserva supremos».) Para De Morgan: <span class="math">x\le\neg(a\vee b)</span> equivale a <span class="math">x\wedge(a\vee b)=0</span>, que por distributividad equivale a <span class="math">x\wedge a=0</span> y <span class="math">x\wedge b=0</span>, es decir, a <span class="math">x\le\neg a\wedge\neg b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-proposicion" id="cat09-boole"><p class="enunciado-t"><b>Proposición 9.18</b> <span class="nombre">(cuándo es de Boole)</span></p><p>Un álgebra de Heyting es de Boole si y solo si <span class="math">\neg\neg u=u</span> para todo <span class="math">u</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-boole">Proposición 9.18</a></summary><p>(⇒) <span class="math">\neg\neg u=\neg\neg u\wedge(u\vee\neg u)=(\neg\neg u\wedge u)\vee(\neg\neg u\wedge\neg u)=u\vee0=u</span>, usando <span class="math">u\le\neg\neg u</span>. (⇐) Por De Morgan <span class="math">\neg(u\vee\neg u)=\neg u\wedge\neg\neg u=0</span>, así que <span class="math">\neg\neg(u\vee\neg u)=1</span>, y por hipótesis <span class="math">u\vee\neg u=1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Ahora la lógica. La <b>lógica intuicionista</b> (<i>intuitionistic logic</i>) es la de las pruebas que construyen: «<span class="math">p\vee q</span>» exige dar una prueba de una de las dos. Sus reglas de <a href="https://aaramirez.github.io/logica-simbolica/03-deduccion-natural.html" target="_blank" rel="noopener">deducción natural</a> (<i>natural deduction</i>), los tipos son proposiciones y los términos, pruebas: el cálculo de la sección anterior, con sumas, es el lenguaje de las pruebas, y un álgebra de Heyting es lo que queda cuando solo importa <b>si</b> hay prueba.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Heyting en Python: los abiertos sin tercero excluido</h3></div><p>Entra en la carpeta <code>categorias</code> del <a href="01-categorias.html">cap. 1</a>, que ya tiene <code>catfin.py</code>, y activa su entorno.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/categorias</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>heyting.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Operaciones de Heyting sobre los abiertos de una topología finita."""</span>
+<span class="ln">import sys</span>
+<span class="ln">from itertools import combinations</span>
+<span class="ln"></span>
+<span class="ln">from catfin import orden, verificar</span>
+<span class="ln"></span>
+<span class="ln">sys.stdout.reconfigure(encoding="utf-8")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def conjunto(u):</span>
+<span class="ln">    return "{" + ",".join(str(p) for p in sorted(u)) + "}" if u else "∅"</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def es_topologia(puntos, abiertos):</span>
+<span class="ln">    return (frozenset() in abiertos and frozenset(puntos) in abiertos</span>
+<span class="ln">            and all(u &amp; v in abiertos and u | v in abiertos for u, v in combinations(abiertos, 2)))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def implica(abiertos, u, v):</span>
+<span class="ln">    """U → V: la unión de todos los abiertos W con W ∩ U ⊆ V."""</span>
+<span class="ln">    return frozenset().union(*[w for w in abiertos if w &amp; u &lt;= v])</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def analizar(titulo, puntos, abiertos):</span>
+<span class="ln">    ab = [frozenset(u) for u in abiertos]</span>
+<span class="ln">    assert es_topologia(puntos, ab), "no es una topología"</span>
+<span class="ln">    x, vacio = frozenset(puntos), frozenset()</span>
+<span class="ln">    nombre = {conjunto(u): u for u in ab}</span>
+<span class="ln">    cat = orden(nombre, lambda a, b: nombre[a] &lt;= nombre[b])</span>
+<span class="ln">    assert verificar(cat) == []</span>
+<span class="ln">    # La propiedad universal de la exponencial: W ∩ U ⊆ V  si y solo si  W ⊆ (U → V).</span>
+<span class="ln">    ternas = [(w, u, v) for w in ab for u in ab for v in ab]</span>
+<span class="ln">    assert all((w &amp; u &lt;= v) == (w &lt;= implica(ab, u, v)) for w, u, v in ternas)</span>
+<span class="ln">    print(f"\n{titulo}: {len(ab)} abiertos, {len(cat.flechas)} flechas, "</span>
+<span class="ln">          f"{len(ternas)} ternas cumplen la adjunción")</span>
+<span class="ln">    print(f"{'U':&lt;8}{'¬U':&lt;8}{'¬¬U':&lt;8}{'U∨¬U':&lt;8}")</span>
+<span class="ln">    malos = []</span>
+<span class="ln">    for u in ab:</span>
+<span class="ln">        no_u = implica(ab, u, vacio)</span>
+<span class="ln">        doble = implica(ab, no_u, vacio)</span>
+<span class="ln">        print(f"{conjunto(u):&lt;8}{conjunto(no_u):&lt;8}{conjunto(doble):&lt;8}{conjunto(u | no_u):&lt;8}")</span>
+<span class="ln">        assert u &lt;= doble and implica(ab, doble, vacio) == no_u</span>
+<span class="ln">        if u | no_u != x:</span>
+<span class="ln">            malos.append(conjunto(u))</span>
+<span class="ln">    print("U ∨ ¬U no es todo el espacio para:", ", ".join(malos) or "ninguno (es booleana)")</span>
+<span class="ln">    print(f"{'U':&lt;8}{'V':&lt;8}{'U∧V':&lt;8}{'U∨V':&lt;8}{'U→V':&lt;8}")</span>
+<span class="ln">    for u, v in ((ab[1], ab[min(2, len(ab) - 1)]), (ab[-2], ab[1])):</span>
+<span class="ln">        fila = (u, v, u &amp; v, u | v, implica(ab, u, v))</span>
+<span class="ln">        print("".join(f"{conjunto(w):&lt;8}" for w in fila))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">if __name__ == "__main__":</span>
+<span class="ln">    analizar("Tres puntos", {1, 2, 3}, [(), (1,), (2,), (1, 2), (1, 2, 3)])</span>
+<span class="ln">    analizar("Sierpiński", {1, 2}, [(), (1,), (1, 2)])</span>
+<span class="ln">    analizar("Discreto de dos puntos", {1, 2}, [(), (1,), (2,), (1, 2)])</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 55 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p>El programa construye con <code>orden</code> la categoría de abiertos, comprueba sobre todas las ternas la adjunción <a class="ref" href="#eq:cat09-imp">(9.3)</a> calcula la tabla de negaciones y, para dos pares de abiertos, <span class="math">U\wedge V</span>, <span class="math">U\vee V</span> y <span class="math">U\to V</span>. Ejecútalo:</p><div class="cmds"><div class="cmd-panel" data-so="win mac linux"><div class="cmd-l"><code>python heyting.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>La salida, en esta máquina:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">Tres puntos: 5 abiertos, 14 flechas, 125 ternas cumplen la adjunción</span>
+<span class="ln">U       ¬U      ¬¬U     U∨¬U</span>
+<span class="ln">∅       {1,2,3} ∅       {1,2,3}</span>
+<span class="ln">{1}     {2}     {1}     {1,2}</span>
+<span class="ln">{2}     {1}     {2}     {1,2}</span>
+<span class="ln">{1,2}   ∅       {1,2,3} {1,2}</span>
+<span class="ln">{1,2,3} ∅       {1,2,3} {1,2,3}</span>
+<span class="ln">U ∨ ¬U no es todo el espacio para: {1}, {2}, {1,2}</span>
+<span class="ln">U       V       U∧V     U∨V     U→V</span>
+<span class="ln">{1}     {2}     ∅       {1,2}   {2}</span>
+<span class="ln">{1,2}   {1}     {1}     {1,2}   {1}</span>
+<span class="ln"></span>
+<span class="ln">Sierpiński: 3 abiertos, 6 flechas, 27 ternas cumplen la adjunción</span>
+<span class="ln">U       ¬U      ¬¬U     U∨¬U</span>
+<span class="ln">∅       {1,2}   ∅       {1,2}</span>
+<span class="ln">{1}     ∅       {1,2}   {1}</span>
+<span class="ln">{1,2}   ∅       {1,2}   {1,2}</span>
+<span class="ln">U ∨ ¬U no es todo el espacio para: {1}</span>
+<span class="ln">U       V       U∧V     U∨V     U→V</span>
+<span class="ln">{1}     {1,2}   {1}     {1,2}   {1,2}</span>
+<span class="ln">{1}     {1}     {1}     {1}     {1,2}</span>
+<span class="ln"></span>
+<span class="ln">Discreto de dos puntos: 4 abiertos, 9 flechas, 64 ternas cumplen la adjunción</span>
+<span class="ln">U       ¬U      ¬¬U     U∨¬U</span>
+<span class="ln">∅       {1,2}   ∅       {1,2}</span>
+<span class="ln">{1}     {2}     {1}     {1,2}</span>
+<span class="ln">{2}     {1}     {2}     {1,2}</span>
+<span class="ln">{1,2}   ∅       {1,2}   {1,2}</span>
+<span class="ln">U ∨ ¬U no es todo el espacio para: ninguno (es booleana)</span>
+<span class="ln">U       V       U∧V     U∨V     U→V</span>
+<span class="ln">{1}     {2}     ∅       {1,2}   {2}</span>
+<span class="ln">{2}     {1}     ∅       {1,2}   {1}</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 32 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Añade al final una topología tuya, por ejemplo <code>analizar("Mía", {1, 2, 3}, [(), (1,), (1, 2), (1, 3), (1, 2, 3)])</code>, y vuelve a ejecutar. Si le quitas un abierto necesario, el programa avisa que no es una topología.</span></li></ol><p>La segunda tabla de cada bloque muestra las otras operaciones: en los tres puntos, <span class="math">\{1\}\to\{2\}</span> es <span class="math">\{2\}</span> y <span class="math">\{1,2\}\to\{1\}</span> es <span class="math">\{1\}</span>.</p><p><b>Qué observar:</b> los abiertos <span class="math">U</span> para los que <span class="math">U\vee\neg U</span> no es todo el espacio. En los tres puntos son <span class="math">\{1\}</span>, <span class="math">\{2\}</span> y <span class="math">\{1,2\}</span>; en la topología discreta, ninguno, porque cada abierto tiene su complemento abierto.</p></div></section>
+<section><h2>El clasificador de subobjetos y los topos elementales</h2><div class="prose"><p>En <span class="math">\mathbf{Set}</span>, un subconjunto <span class="math">S\subseteq X</span> se describe igual de bien con una función <span class="math">X\to\{0,1\}</span> que dice quién está dentro. Para generalizarlo, un <b>subobjeto</b> (<i>subobject</i>) de <span class="math">X</span> es una clase de monomorfismos <span class="math">m:S\to X</span> (<a href="02-morfismos-y-dualidad.html">cap. 2</a>), donde <span class="math">m</span> y <span class="math">m'</span> son el mismo si <span class="math">m=m'\circ k</span> con <span class="math">k</span> un isomorfismo; <span class="math">\operatorname{Sub}(X)</span> es su conjunto, ordenado por inclusión.</p></div><div class="enunciado enunciado-definicion" id="cat09-clasificador"><p class="enunciado-t"><b>Definición 9.19</b> <span class="nombre">(clasificador de subobjetos)</span></p><p>Sea <span class="math">\mathcal C</span> con terminal y límites finitos. Un <b>clasificador de subobjetos</b> (<i>subobject classifier</i>) es un objeto <span class="math">\Omega</span> con una flecha <span class="math">\mathrm{true}:1\to\Omega</span> tal que para cada mono <span class="math">m:S\to X</span> hay una <b>única</b> <span class="math">\chi_m:X\to\Omega</span> que hace de <span class="math">S</span> el producto fibrado (<a href="06-limites-y-colimites.html">cap. 6</a>) de <span class="math">\mathrm{true}</span> a lo largo de <span class="math">\chi_m</span>:</p><div class="math-display">\begin{CD}
+S @&gt;{!}&gt;&gt; 1\\
+@VmVV @VV{\mathrm{true}}V\\
+X @&gt;&gt;{\chi_m}&gt; \Omega
+\end{CD}</div></div><figure class="fig fig-esquema" id="09-diagrama-7"><div class="lienzo"><svg viewBox="0 0 480 290" role="img" aria-label="Cuadrado del clasificador de subobjetos: el subobjeto S entra en X por m; S va al terminal 1 y true va de 1 a Omega; la única flecha chi de X a Omega hace que el cuadrado sea un producto fibrado. En conjuntos, chi vale 1 en los elementos de S y 0 fuera.">
+<defs><marker id="cat09-7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat09-7-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+<rect x="60" y="24" width="90" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="105.0" y="52.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">S</text>
+<rect x="330" y="24" width="90" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="375.0" y="52.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">1</text>
+<rect x="60" y="160" width="90" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="105.0" y="188.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">X</text>
+<rect x="330" y="160" width="90" height="46" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="375.0" y="189.65" text-anchor="middle" style="font-family:var(--f-body);font-size:21.3px;font-weight:700;fill:var(--ink)">Ω</text>
+<path d="M154 47 L326 47" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-7-ink)"/>
+<text x="240" y="36" text-anchor="middle" style="font-family:var(--f-body);font-size:20.2px;font-weight:500;fill:var(--ink)">!</text>
+<path d="M105 74 L105 156" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-7-ink)"/>
+<text x="88" y="120" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--ink)">m</text>
+<path d="M375 74 L375 156" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-7-ink)"/>
+<text x="388" y="120" text-anchor="start" style="font-family:var(--f-body);font-size:17.9px;font-weight:500;fill:var(--ink)">true</text>
+<path d="M154 183 L326 183" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-7-good)" stroke-dasharray="6 5"/>
+<text x="240" y="172" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--good)">∃! χ<tspan dy=".25em" font-size="72%">m</tspan><tspan dy="-.18em">​</tspan></text>
+<path d="M112 104 H134 V82" style="fill:none;stroke:var(--ink);stroke-width:1.8"/>
+<text x="240" y="118" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:500;fill:var(--muted)">producto fibrado</text>
+<text x="240" y="248" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:500;fill:var(--ink)">en Set:  χ<tspan dy=".25em" font-size="72%">m</tspan><tspan dy="-.18em">​</tspan>(x) = 1 si x ∈ S, y 0 si no</text>
+<text x="240" y="274" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--accent)">Sub(X) ≅ Hom(X, Ω)</text>
+</svg></div><figcaption><b>El cuadrado del clasificador.</b> La flecha característica <span class="math">\chi_m</span> (con guiones) es la única que vuelve <span class="math">S</span> el producto fibrado. Dar un subobjeto es dar una flecha a <span class="math">\Omega</span>.</figcaption></figure><div class="prose"><p>Con <span class="math">\chi</span> se escribe <span class="math">\operatorname{Sub}(X)\cong\operatorname{Hom}(X,\Omega)</span>: el funtor <span class="math">\operatorname{Sub}</span> es representable (<a href="07-lema-de-yoneda.html">cap. 7</a>).</p></div><div class="enunciado enunciado-proposicion" id="cat09-omega-set"><p class="enunciado-t"><b>Proposición 9.20</b> <span class="nombre">(en Set, Ω = {0, 1})</span></p><p><span class="math">\Omega=\{0,1\}</span> y <span class="math">\mathrm{true}=1</span> clasifican en <span class="math">\mathbf{Set}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-omega-set">Proposición 9.20</a></summary><p>Para <span class="math">S\subseteq X</span>, pon <span class="math">\chi(x)=1</span> si <span class="math">x\in S</span> y <span class="math">0</span> si no. El producto fibrado de <span class="math">\mathrm{true}</span> es <span class="math">\{x:\chi(x)=1\}=S</span>. Unicidad: cualquier <span class="math">\chi'</span> con ese producto fibrado cumple <span class="math">\chi'^{-1}(1)=S</span>, y una función a <span class="math">\{0,1\}</span> queda determinada por la preimagen de <span class="math">1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-definicion" id="cat09-topos"><p class="enunciado-t"><b>Definición 9.21</b> <span class="nombre">(topos elemental)</span></p><p>Un <b>topos elemental</b> (<i>elementary topos</i>) es una categoría con límites finitos, exponenciales para todo par de objetos (es cartesiana cerrada) y clasificador de subobjetos.</p></div><div class="prose"><p>De esos axiomas se deduce que también hay colímites finitos (es un teorema de Paré, que no demostramos). La noción la aislaron Lawvere y Tierney hacia 1970; antes, Grothendieck había usado los topos de haces en geometría algebraica (<a href="https://ncatlab.org/nlab/show/topos" target="_blank" rel="noopener">topos</a>). <span class="math">\mathbf{Set}</span> es el topos modelo. <span class="math">\mathbf{Grp}</span> y <span class="math">\mathbf{Top}</span> no lo son (no son CCC).</p></div><div class="lab" id="09-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El clasificador de subobjetos: en Set es {0, 1}; en la categoría de grafos mira los cinco valores de verdad que aparecen</h3></div><p class="hint">Elige <span class="math">S</span> dentro de <span class="math">X</span> tocando sus elementos (vértices y aristas, o puntos). El laboratorio pinta la flecha <span class="math">\chi:X\to\Omega</span>: qué valor recibe cada elemento. Cambia a «En Set» para comparar.</p><style>
+[id="09-lab-4"] .cat9d-scroll{overflow-x:auto}
+</style>
+<div class="btns" role="group" aria-label="Categoría">
+  <button type="button" id="cat9d-mset" aria-pressed="false">En Set</button>
+  <button type="button" id="cat9d-mgr" aria-pressed="true">En grafos</button>
+</div>
+<p class="hint">Toca para poner o quitar del subobjeto S (en color). Una arista arrastra consigo sus extremos; quitar un vértice quita sus aristas.</p>
+<div class="btns" id="cat9d-els" role="group" aria-label="Elementos del subobjeto"></div>
+<p class="hint">El objeto X:</p>
+<svg id="cat9d-g" role="group" aria-label="El objeto X con el subobjeto S en color. Los vértices se arrastran."></svg>
+<p class="hint">El clasificador Ω, con los valores que usa χ en color:</p>
+<svg id="cat9d-o" role="group" aria-label="El objeto clasificador Omega, con los valores usados en color."></svg>
+<div class="readout texto" id="cat9d-out" aria-live="polite"></div>
+<div class="cat9d-scroll"><table class="tbl" id="cat9d-t"></table></div></div><div class="prose"><p>Un <b>grafo dirigido</b> (<i>directed graph</i>) con lazos y flechas múltiples es un conjunto de vértices <span class="math">V</span>, uno de aristas <span class="math">E</span> y dos funciones <span class="math">s,t:E\to V</span>; un morfismo manda vértices a vértices y aristas a aristas respetando <span class="math">s</span> y <span class="math">t</span>. Un subgrafo es un par de subconjuntos cerrado por extremos.</p></div><div class="enunciado enunciado-observacion" id="cat09-gal-grafo"><p class="enunciado-t"><b>Observación 9.22</b> <span class="nombre">(La galería)</span></p><p><b>El grafo <span class="math">Q</span></b> (entra en el <a href="01-categorias.html">cap. 1</a>), con vértices 1, 2, 3 y aristas <span class="math">a:1\to2</span>, <span class="math">b:2\to3</span>, <span class="math">c:1\to3</span>, es un objeto de esta categoría; allí generaba caminos, aquí tiene subgrafos.</p></div><figure class="fig fig-esquema" id="09-diagrama-8"><div class="lienzo"><svg viewBox="0 0 480 330" role="img" aria-label="El grafo Omega: dos vértices, «fuera» y «dentro», y cinco flechas: un lazo en fuera (arista y extremos fuera), una de fuera a dentro, una de dentro a fuera, un lazo en dentro para la arista que no está aunque sus extremos sí, y otro lazo en dentro para la arista que sí está.">
+<defs><marker id="cat09-8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat09-8-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="cat09-8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="70" y="150" width="90" height="48" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="115.0" y="179.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">fuera</text>
+<rect x="320" y="150" width="90" height="48" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="365.0" y="179.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">dentro</text>
+<path d="M146 148 Q240 70 334 148" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-8-ink)"/>
+<text x="240" y="96" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--ink)">solo el final dentro</text>
+<path d="M334 200 Q240 278 146 200" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-8-ink)"/>
+<text x="240" y="260" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--ink)">solo el inicio dentro</text>
+<path d="M78 156 C20 90 8 230 76 192" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat09-8-warm)"/>
+<text x="46" y="134" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--warm)">nada</text>
+<path d="M346 148 C310 66 408 54 390 146" style="fill:none;stroke:var(--warm);stroke-width:1.8" marker-end="url(#cat09-8-warm)"/>
+<text x="355" y="40" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--warm)">extremos dentro,</text>
+<text x="355" y="58" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--warm)">arista fuera</text>
+<path d="M350 200 C320 290 420 288 392 202" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-8-good)"/>
+<text x="370" y="295" text-anchor="middle" style="font-family:var(--f-body);font-size:15.7px;font-weight:700;fill:var(--good)">arista dentro (true)</text>
+<text x="130" y="318" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--accent)">2 vértices, 5 flechas</text>
+</svg></div><figcaption><b>El clasificador de grafos.</b> <span class="math">\Omega</span> tiene dos vértices, «fuera» y «dentro», y cinco flechas; <span class="math">\mathrm{true}</span> elige «dentro» con su lazo marcado.</figcaption></figure><div class="enunciado enunciado-proposicion" id="cat09-omega-grafos"><p class="enunciado-t"><b>Proposición 9.23</b> <span class="nombre">(el clasificador de grafos)</span></p><p>El grafo <span class="math">\Omega</span> con vértices <span class="math">\{\text{fuera},\text{dentro}\}</span> y cinco aristas, descritas por las tres preguntas «¿está el inicio en <span class="math">S</span>?, ¿el final?, ¿la arista?» (nada; solo el final; solo el inicio; los dos extremos sin la arista; la arista), y con <span class="math">\mathrm{true}</span> eligiendo «dentro» y la arista «arista dentro», clasifica los subgrafos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-omega-grafos">Proposición 9.23</a></summary><p>Las cinco combinaciones son las posibles, porque una arista en <span class="math">S</span> tiene sus extremos en <span class="math">S</span>. Dado <span class="math">S\subseteq G</span>, define <span class="math">\chi</span> en los vértices con «dentro» si está en <span class="math">S</span> y en cada arista con la combinación de sus tres respuestas; respeta <span class="math">s</span> y <span class="math">t</span> por construcción, y la preimagen de <span class="math">\mathrm{true}</span> es <span class="math">S</span>. Unicidad: sea <span class="math">\chi'</span> con preimagen de <span class="math">\mathrm{true}</span> igual a <span class="math">S</span>. En vértices queda fijada. En una arista <span class="math">e</span>, <span class="math">\chi'(e)</span> es una arista de <span class="math">\Omega</span> entre <span class="math">\chi'(se)</span> y <span class="math">\chi'(te)</span>. Si no son ambos «dentro», hay una sola. Si lo son, hay dos, y la de <span class="math">\mathrm{true}</span> corresponde a <span class="math">e\in S</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Así, las aristas tienen cinco valores de verdad y los vértices dos. El terminal de los grafos es el lazo (un vértice, una arista), y sus subgrafos son tres: nada, el vértice y el lazo entero. Esos son los <b>valores de verdad globales</b>, las flechas <span class="math">1\to\Omega</span>: hay uno intermedio, «existe pero no está conectado consigo mismo».</p></div></section>
+<section><h2>Ejemplos: los haces sobre un espacio y los conjuntos que varían en el tiempo</h2><div class="prose"><h3>Haces</h3><p>Piensa en las funciones continuas reales: a cada abierto <span class="math">U</span> le corresponde el conjunto <span class="math">F(U)</span> de funciones continuas <span class="math">U\to\mathbb R</span>; si <span class="math">V\subseteq U</span>, se restringen; y funciones definidas en los trozos de un cubrimiento, que coinciden en los solapes, se pegan en una sola.</p></div><div class="enunciado enunciado-definicion" id="cat09-haz"><p class="enunciado-t"><b>Definición 9.24</b> <span class="nombre">(haz)</span></p><p>Un <b>prehaz</b> (<i>presheaf</i>) sobre <span class="math">X</span> es un funtor contravariante <span class="math">F</span> de los abiertos a <span class="math">\mathbf{Set}</span>. Es un <b>haz</b> (<i>sheaf</i>) si para todo abierto <span class="math">U</span>, todo cubrimiento <span class="math">U=\bigcup U_i</span> y toda familia <span class="math">s_i\in F(U_i)</span> que coincide en cada <span class="math">U_i\cap U_j</span>, hay un <b>único</b> <span class="math">s\in F(U)</span> que restringe a cada <span class="math">s_i</span>.</p></div><div class="prose"><p>El prehaz de las funciones <b>acotadas</b> no es un haz en <span class="math">\mathbb R</span>: <span class="math">f(x)=x</span> es acotada en cada intervalo <span class="math">(-n,n)</span> pero no en la unión. Los morfismos de haces son las transformaciones naturales y forman la categoría <span class="math">\mathbf{Sh}(X)</span>.</p></div><div class="enunciado enunciado-proposicion" id="cat09-sh-tres"><p class="enunciado-t"><b>Proposición 9.25</b> <span class="nombre">(haces sobre tres puntos)</span></p><p>Un haz sobre el espacio de tres puntos es lo mismo que un diagrama <span class="math">Q\xleftarrow{\rho_1}P\xrightarrow{\rho_2}R</span> de conjuntos: <span class="math">P=F(X)</span>, <span class="math">Q=F(\{1\})</span>, <span class="math">R=F(\{2\})</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-sh-tres">Proposición 9.25</a></summary><p>El vacío se cubre con la familia vacía, así que <span class="math">F(\varnothing)</span> es un punto. <span class="math">\{1,2\}</span> se cubre con <span class="math">\{1\}</span> y <span class="math">\{2\}</span>, que no se cortan: el pegado dice <span class="math">F(\{1,2\})\cong Q\times R</span>. Todo cubrimiento de <span class="math">X</span> contiene a <span class="math">X</span> (es el único abierto con el punto 3), así que no impone nada sobre <span class="math">F(X)</span>; y los cubrimientos que contienen a <span class="math">U</span> mismo se cumplen solos. Luego un haz queda dado por <span class="math">P</span>, <span class="math">Q</span>, <span class="math">R</span> y la restricción <span class="math">P\to Q\times R</span>, que es un par de funciones; y cada tal diagrama define un haz con esas reglas. Un morfismo es una terna de funciones que conmuta con <span class="math">\rho_1</span> y <span class="math">\rho_2</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="09-diagrama-9"><div class="lienzo"><svg viewBox="0 0 480 340" role="img" aria-label="Un haz sobre el espacio de tres puntos: F(X) con dos restricciones hacia F({1}) y F({2}); F({1,2}) queda forzado a ser el producto F({1}) por F({2}) y F del vacío es un punto. Así un haz es un diagrama Q a la izquierda, P en medio y R a la derecha.">
+<defs><marker id="cat09-9-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="cat09-9-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="cat09-9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="175" y="16" width="130" height="46" rx="9" style="fill:var(--card);stroke:var(--accent);stroke-width:1.6"/>
+<text x="240.0" y="44.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">F(X) = P</text>
+<rect x="130" y="110" width="220" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="240.0" y="138.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">F({1,2}) ≅ Q × R</text>
+<rect x="20" y="210" width="140" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="90.0" y="238.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">F({1}) = Q</text>
+<rect x="320" y="210" width="140" height="46" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="390.0" y="238.6" text-anchor="middle" style="font-family:var(--f-body);font-size:17.9px;font-weight:700;fill:var(--ink)">F({2}) = R</text>
+<rect x="175" y="290" width="130" height="40" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="240.0" y="315.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">F(∅) = 1</text>
+<path d="M240 64 L240 106" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-9-ink)"/>
+<text x="252" y="90" text-anchor="start" style="font-family:var(--f-body);font-size:15.7px;font-weight:500;fill:var(--muted)">restricción</text>
+<path d="M190 158 L115 206" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-9-ink)"/>
+<path d="M290 158 L365 206" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#cat09-9-ink)"/>
+<path d="M115 258 L196 288" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-9-muted)"/>
+<path d="M365 258 L284 288" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-9-muted)"/>
+<path d="M176 40 Q60 60 66 206" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-9-good)"/>
+<path d="M304 40 Q420 60 414 206" style="fill:none;stroke:var(--good);stroke-width:1.8" marker-end="url(#cat09-9-good)"/>
+<text x="56" y="86" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--good)">ρ<tspan dy=".25em" font-size="72%">1</tspan><tspan dy="-.18em">​</tspan></text>
+<text x="424" y="86" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--good)">ρ<tspan dy=".25em" font-size="72%">2</tspan><tspan dy="-.18em">​</tspan></text>
+</svg></div><figcaption><b>El haz como diagrama.</b> <span class="math">F(\{1,2\})</span> está forzado y <span class="math">F(\varnothing)</span> es un punto; queda un diagrama con dos flechas que salen de <span class="math">F(X)</span>.</figcaption></figure><div class="prose"><p>Para un espacio cualquiera, <span class="math">\mathbf{Sh}(X)</span> es un topos y su clasificador es <span class="math">\Omega(U)=\{\text{abiertos }W\subseteq U\}</span> (con referencia: <a href="https://ncatlab.org/nlab/show/sheaf" target="_blank" rel="noopener">haces</a>). En el de tres puntos da <span class="math">2</span> valores en <span class="math">\{1\}</span>, <span class="math">2</span> en <span class="math">\{2\}</span>, <span class="math">4=2\times2</span> en <span class="math">\{1,2\}</span> y <span class="math">5</span> en <span class="math">X</span>. Los valores de verdad globales <span class="math">1\to\Omega</span> son <b>los cinco abiertos</b>: el álgebra de Heyting del laboratorio 3 es la lógica de este universo.</p><h3>Conjuntos que varían en el tiempo</h3><p>Un <b>conjunto en etapas</b> (o que varía en el tiempo) es <span class="math">X_0\to X_1\to X_2</span>: conjuntos y funciones que dicen en qué se convierte cada elemento. Puede haber fusiones (dos elementos distintos que se vuelven uno) y elementos que aparecen. Un subobjeto es una parte <span class="math">S_n\subseteq X_n</span> <b>cerrada</b>: lo que entra, se queda. Es como el saber en el tiempo: una vez establecido, no se olvida.</p></div><div class="lab" id="09-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Conjuntos en el tiempo: arma un conjunto que cambia en tres etapas y mira por qué «p o no p» no vale en la etapa inicial</h3></div><p class="hint">Cada columna es una etapa y las flechas dicen en qué se convierte cada elemento. Toca un elemento para marcar que cumple <span class="math">p</span> (desde ahí en adelante) y cambia las flechas con los selectores. La tabla da, para cada elemento, el valor de <span class="math">p</span>, <span class="math">\neg p</span>, <span class="math">p\vee\neg p</span> y <span class="math">\neg\neg p</span>.</p><style>
+[id="09-lab-5"] .cat9e-scroll{overflow-x:auto}
+[id="09-lab-5"] table select{width:auto;font:inherit;padding:2px}
+[id="09-lab-5"] td.cat9e-mal{color:var(--warm);font-weight:700}
+</style>
+<div class="btns" role="group" aria-label="Conjuntos de partida">
+  <button type="button" data-p="uno">Una sola proposición</button>
+  <button type="button" data-p="junta">Dos hilos que se juntan</button>
+  <button type="button" data-p="aparte">Uno nunca llega</button>
+</div>
+<p class="hint">Un elemento que cumple p la sigue cumpliendo en las etapas siguientes.</p>
+<svg id="cat9e-svg" role="group" aria-label="Tres etapas de un conjunto que cambia, con flechas de una etapa a la siguiente. En color, los elementos que cumplen p."></svg>
+<div class="btns" id="cat9e-els" role="group" aria-label="Elementos que cumplen p"></div>
+<div class="cat9e-scroll"><table class="tbl" id="cat9e-tr"></table></div>
+<div class="cat9e-scroll"><table class="tbl" id="cat9e-t"></table></div>
+<div class="readout texto" id="cat9e-out" aria-live="polite"></div></div><div class="enunciado enunciado-teorema" id="cat09-etapas"><p class="enunciado-t"><b>Teorema 9.26</b> <span class="nombre">(el clasificador en etapas)</span></p><p>En conjuntos en tres etapas, <span class="math">\Omega_n=\{\text{desde }k: n\le k\le2\}\cup\{\text{nunca}\}</span>, con las transiciones que mandan «desde <span class="math">k</span>» a «desde <span class="math">\max(k,n+1)</span>» y «nunca» a «nunca», clasifica los subobjetos con <span class="math">\mathrm{true}_n</span> = «desde <span class="math">n</span>».</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#cat09-etapas">Teorema 9.26</a></summary><p>Sea <span class="math">S\subseteq X</span> cerrada. Para <span class="math">x\in X_n</span>, sea <span class="math">\chi_n(x)</span> «desde la primera etapa <span class="math">m\ge n</span> en que la imagen de <span class="math">x</span> está en <span class="math">S</span>», o «nunca». Conmuta con las transiciones: la primera etapa para la imagen <span class="math">x'</span> de <span class="math">x</span> es la de <span class="math">x</span> si era mayor que <span class="math">n</span>, y <span class="math">n+1</span> si <span class="math">x</span> ya estaba en <span class="math">S</span> (por cierre), que es la fórmula. La preimagen de <span class="math">\mathrm{true}</span> es <span class="math">\{x:\chi_n(x)=\text{desde }n\}=S_n</span>. Unicidad: si <span class="math">\chi'</span> natural tiene esa preimagen, <span class="math">\chi'_n(x)=\text{desde }k</span> si y solo si la imagen de <span class="math">x</span> en la etapa <span class="math">k</span> está en <span class="math">S</span> y en ninguna anterior, porque <span class="math">\chi'</span> conmuta con las transiciones y «desde <span class="math">k</span>» llega a <span class="math">\mathrm{true}</span> exactamente en la etapa <span class="math">k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay 4 valores en la etapa 0, 3 en la 1 y 2 en la 2. Las operaciones son las de un álgebra de Heyting de «conjuntos de etapas cerrados hacia el futuro». Si <span class="math">p</span> se vuelve cierta en la etapa 2, entonces <span class="math">\neg p</span> (que dice «no lo será nunca») es <b>nunca</b> y <span class="math">p\vee\neg p</span> es «desde la 2», no «desde la 0».</p></div><figure class="fig fig-mapa" id="09-diagrama-10"><div class="lienzo"><svg viewBox="0 0 480 330" role="img" aria-label="Los valores de verdad de los conjuntos en tres etapas. En la etapa 0 hay cuatro: desde 0, desde 1, desde 2 y nunca. En la etapa 1 hay tres y en la etapa 2 hay dos. Las transiciones convierten «desde 0» y «desde 1» en «desde 1», que significa cierto ya en la etapa 1.">
+<defs><marker id="cat09-10-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="80" y="24" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--accent)">Ω(0): 4</text>
+<rect x="30" y="46" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="80.0" y="70.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">desde 0</text>
+<rect x="30" y="114" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="80.0" y="138.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">desde 1</text>
+<rect x="30" y="182" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="80.0" y="206.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">desde 2</text>
+<rect x="30" y="250" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="80.0" y="274.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">nunca</text>
+<text x="240" y="24" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--accent)">Ω(1): 3</text>
+<rect x="190" y="114" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="240.0" y="138.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">desde 1</text>
+<rect x="190" y="182" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--line);stroke-width:1.6"/>
+<text x="240.0" y="206.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">desde 2</text>
+<rect x="190" y="250" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="240.0" y="274.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">nunca</text>
+<text x="400" y="24" text-anchor="middle" style="font-family:var(--f-body);font-size:19.0px;font-weight:700;fill:var(--accent)">Ω(2): 2</text>
+<rect x="350" y="182" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--good);stroke-width:1.6"/>
+<text x="400.0" y="206.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">desde 2</text>
+<rect x="350" y="250" width="100" height="38" rx="9" style="fill:var(--card);stroke:var(--warm);stroke-width:1.6"/>
+<text x="400.0" y="274.25" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--ink)">nunca</text>
+<path d="M132 64 L186 132" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-10-muted)"/>
+<path d="M132 132 L186 132" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-10-muted)"/>
+<path d="M132 200 L186 200" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-10-muted)"/>
+<path d="M132 268 L186 268" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-10-muted)"/>
+<path d="M292 132 L346 200" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-10-muted)"/>
+<path d="M292 200 L346 200" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-10-muted)"/>
+<path d="M292 268 L346 268" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#cat09-10-muted)"/>
+<text x="240" y="322" text-anchor="middle" style="font-family:var(--f-body);font-size:16.8px;font-weight:700;fill:var(--good)">lo cierto ahora sigue cierto después</text>
+</svg></div><figcaption><b>Los valores de verdad en el tiempo.</b> En cada etapa, los valores posibles; las flechas llevan «desde 0» a «desde 1» y «desde 1» a «desde 2». Lo cierto ahora sigue cierto después.</figcaption></figure><div class="prose"><p>Los tres ejemplos (grafos, haces de tres puntos y etapas) son categorías de funtores a <span class="math">\mathbf{Set}</span> desde una categoría pequeña: dos flechas paralelas, un diagrama con dos flechas que salen de un punto y la cadena <span class="math">0\to1\to2</span>. <b>Toda</b> categoría de funtores de ese tipo es un topos (con referencia: <a href="https://ncatlab.org/nlab/show/subobject+classifier" target="_blank" rel="noopener">clasificador</a>); el exponencial se calcula con Yoneda, <span class="math">B^A(c)=\operatorname{Nat}(\operatorname{Hom}(c,-)\times A,B)</span>, y no punto a punto.</p></div></section>
+<section><h2>Un topos donde el tercero excluido falla</h2><div class="prose"><p>Un topos es <b>booleano</b> (<i>boolean</i>) si cada <span class="math">\operatorname{Sub}(X)</span> es un álgebra de Boole. <span class="math">\mathbf{Set}</span> lo es: <span class="math">S\cup(X\setminus S)=X</span>.</p></div><div class="enunciado enunciado-teorema" id="cat09-no-boole"><p class="enunciado-t"><b>Teorema 9.27</b> <span class="nombre">(tres topos que no son booleanos)</span></p><p>Ni los haces sobre el espacio de tres puntos, ni los grafos, ni los conjuntos en tres etapas son booleanos.</p></div><details class="demostracion" open><summary>Demostración · <a class="ref" href="#cat09-no-boole">Teorema 9.27</a></summary><p>En los tres basta un subobjeto <span class="math">S</span> con <span class="math">S\vee\neg S\ne X</span>, donde <span class="math">\neg S</span> es el mayor subobjeto disjunto de <span class="math">S</span>.</p><p><b>Haces.</b> Los subobjetos del haz terminal <span class="math">1</span> (un punto en cada abierto) son los abiertos; el subhaz <span class="math">\{1\}</span> tiene <span class="math">\neg\{1\}=\{2\}</span> y <span class="math">\{1\}\vee\{2\}=\{1,2\}\ne X</span>.</p><p><b>Grafos.</b> En el grafo de una arista <span class="math">e:u\to v</span>, sea <span class="math">S=\{u\}</span>. Un subgrafo disjunto de <span class="math">S</span> no puede tener <span class="math">u</span>, ni <span class="math">e</span>; el mayor es <span class="math">\{v\}</span>. Entonces <span class="math">S\vee\neg S=\{u,v\}</span>, sin la arista.</p><p><b>Etapas.</b> Con <span class="math">X_n</span> un punto en cada etapa y <span class="math">S</span> el que entra en la etapa 2: <span class="math">\neg S=\varnothing</span>, porque un subobjeto cerrado disjunto de <span class="math">S</span> que tuviera un elemento en la etapa 0 lo tendría también en la 2. Luego <span class="math">S\vee\neg S=S</span>, que no tiene nada en las etapas 0 y 1. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>¿Qué se aprende? Que en un topos se puede razonar con objetos, subobjetos y flechas como en conjuntos, <b>con la condición</b> de que las pruebas sean intuicionistas: lo que se demuestra intuicionistamente, sin elección (y sin suponer los números naturales, salvo que el topos los tenga), vale en todos los topos a la vez, y lo que usa el tercero excluido puede fallar en algunos (con referencia: Mac Lane y Moerdijk, <a href="https://en.wikipedia.org/wiki/Topos" target="_blank" rel="noopener">topos</a>). Hay más: el <b>axioma de elección</b> implica el tercero excluido en cualquier topos (<b>teorema de Diaconescu</b>, con <a href="https://ncatlab.org/nlab/show/Diaconescu-Goodman-Myhill+theorem" target="_blank" rel="noopener">referencia</a>), así que en estos tres tampoco vale la elección. Y <span class="math">\mathbf{Sh}(X)</span> es booleano exactamente cuando todo abierto es también cerrado: la necesidad se ve arriba (un abierto cuyo complemento no es abierto da <span class="math">U\vee\neg U\ne X</span>), y la suficiencia se cita.</p></div><div class="ml"><b>En la práctica</b><p>El asistente de demostración Lean tiene en mathlib las dos piezas del capítulo: las cartesianas cerradas son categorías con <code>CartesianMonoidalCategory</code> y <code>MonoidalClosed</code> (la antigua clase <code>CartesianClosed</code> está marcada como obsoleta), y el clasificador está en <code>CategoryTheory.Subobject.Classifier</code>. En Haskell, <code>curry</code> y <code>uncurry</code> son la biyección <a class="ref" href="#eq:cat09-curry">(9.2)</a> y vienen en la biblioteca estándar. Lean permite además razonar de forma clásica: el tercero excluido entra como consecuencia de un axioma de elección, igual que en el teorema de Diaconescu.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="cat09-ej-cuenta"><p class="enunciado-t"><b>Ejercicio 9.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con <span class="math">A=\{1,2,3\}</span> y <span class="math">B=\{x,y\}</span>: ¿cuántos elementos tienen <span class="math">B^A</span>, <span class="math">A^B</span>, <span class="math">(B^A)^B</span> y <span class="math">B^{A\times B}</span>?</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">\lvert Y^X\rvert=\lvert Y\rvert^{\lvert X\rvert}</span> y la ley <span class="math">(C^B)^A\cong C^{A\times B}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lvert B^A\rvert=2^3=8</span>, <span class="math">\lvert A^B\rvert=3^2=9</span>, <span class="math">\lvert(B^A)^B\rvert=8^2=64</span> y <span class="math">\lvert B^{A\times B}\rvert=2^6=64</span>: coinciden, como debe.</p></details><div class="ejercicio" id="cat09-ej-div"><p class="enunciado-t"><b>Ejercicio 9.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>En <span class="math">\operatorname{Div}(12)</span> calcula <span class="math">6\to4</span>, <span class="math">\neg6</span> y di cuáles <span class="math">a</span> cumplen <span class="math">a\vee\neg a=12</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">6\to4</span> es el mayor <span class="math">x</span> con <span class="math">\operatorname{mcd}(x,6)\mid4</span>. Recuerda que <span class="math">\neg a=a\to1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">6\to4</span>: los <span class="math">x</span> con <span class="math">\operatorname{mcd}(x,6)\in\{1,2\}</span> son <span class="math">1,2,4</span>, así que vale <span class="math">4</span>. <span class="math">\neg6=1</span>. <span class="math">a\vee\neg a</span> es <span class="math">12,6,12,12,6,12</span> para <span class="math">a=1,2,3,4,6,12</span>: cumplen <span class="math">1,3,4,12</span>.</p></details><div class="ejercicio" id="cat09-ej-exp1"><p class="enunciado-t"><b>Ejercicio 9.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que en una CCC <span class="math">A^1\cong A</span> y <span class="math">1^A\cong1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">\operatorname{Hom}(X,A^1)</span> y <span class="math">\operatorname{Hom}(X,1^A)</span> y usa Yoneda.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\operatorname{Hom}(X,A^1)\cong\operatorname{Hom}(X\times1,A)\cong\operatorname{Hom}(X,A)</span>, natural en <span class="math">X</span>, así que <span class="math">A^1\cong A</span>. <span class="math">\operatorname{Hom}(X,1^A)\cong\operatorname{Hom}(X\times A,1)</span>, que tiene un solo elemento para todo <span class="math">X</span>: <span class="math">1^A</span> es terminal.</p></details><div class="ejercicio" id="cat09-ej-lambda"><p class="enunciado-t"><b>Ejercicio 9.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Escribe el término <span class="math">\lambda p.\,\langle\pi_2p,\pi_1p\rangle</span> como flecha de una CCC, y explica por qué la flecha correspondiente <span class="math">A\times B\to B\times A</span> es un isomorfismo.</p></div><details class="pista"><summary>Pista</summary><p>Interpreta primero el cuerpo en el contexto <span class="math">p:A\times B</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El cuerpo es <span class="math">\sigma=\langle\pi_2,\pi_1\rangle</span>, y el término cerrado es su currificación <span class="math">\lambda(\sigma\circ\pi_2):1\to(B\times A)^{A\times B}</span>. <span class="math">\sigma</span> tiene inversa <span class="math">\sigma'=\langle\pi_2,\pi_1\rangle:B\times A\to A\times B</span>, porque <span class="math">\pi_1\circ\sigma'\circ\sigma=\pi_2\circ\sigma=\pi_1</span> y <span class="math">\pi_2\circ\sigma'\circ\sigma=\pi_2</span>. Luego <span class="math">\sigma'\circ\sigma=\operatorname{id}</span>, y lo mismo al revés.</p></details><div class="ejercicio" id="cat09-ej-neg"><p class="enunciado-t"><b>Ejercicio 9.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En el espacio de Sierpiński (abiertos <span class="math">\varnothing,\{1\},\{1,2\}</span>) calcula <span class="math">\neg\{1\}</span> y <span class="math">\neg\neg\{1\}</span>, y demuestra que <span class="math">\neg\neg(p\vee\neg p)</span> vale en toda álgebra de Heyting.</p></div><details class="pista"><summary>Pista</summary><p>Para la segunda, usa De Morgan para calcular <span class="math">\neg(p\vee\neg p)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\neg\{1\}=\varnothing</span> (el complemento <span class="math">\{2\}</span> no contiene abiertos no vacíos) y <span class="math">\neg\neg\{1\}=\{1,2\}</span>. Por De Morgan, <span class="math">\neg(p\vee\neg p)=\neg p\wedge\neg\neg p=0</span>, así que <span class="math">\neg\neg(p\vee\neg p)=\neg0=1</span>. Intuicionistamente no puede <b>negarse</b> el tercero excluido; solo no se puede afirmar.</p></details><div class="ejercicio" id="cat09-ej-grafo"><p class="enunciado-t"><b>Ejercicio 9.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Cuántos morfismos hay del grafo de una arista <span class="math">u\to v</span> a <span class="math">\Omega</span>? ¿Y del grafo <span class="math">Q</span>?</p></div><details class="pista"><summary>Pista</summary><p>Cada morfismo a <span class="math">\Omega</span> es un subgrafo.</p></details><details class="solucion"><summary>Solución</summary><p>Del grafo de una arista, tantos como sus subgrafos: <span class="math">\varnothing</span>, <span class="math">\{u\}</span>, <span class="math">\{v\}</span>, <span class="math">\{u,v\}</span>, todo: 5. En <span class="math">Q</span> cuenta los subgrafos: para cada conjunto <span class="math">W</span> de vértices, <span class="math">2^{k}</span> donde <span class="math">k</span> es el número de aristas con ambos extremos en <span class="math">W</span>. <span class="math">W=\varnothing</span> y los tres de un vértice dan <span class="math">1</span> cada uno (4); <span class="math">\{1,2\},\{2,3\},\{1,3\}</span> dan <span class="math">2</span> cada uno (6); <span class="math">\{1,2,3\}</span> da <span class="math">2^3=8</span>. Total <span class="math">18</span>.</p></details><div class="ejercicio" id="cat09-ej-op"><p class="enunciado-t"><b>Ejercicio 9.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">\mathcal C</span> es una CCC con inicial <span class="math">0</span>, toda flecha <span class="math">A\to0</span> es un isomorfismo.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">A\times0\cong0</span> y la flecha <span class="math">\langle\operatorname{id},f\rangle:A\to A\times0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">f:A\to0</span>. Se sabe <span class="math">A\times0\cong0\times A\cong0</span>, así que <span class="math">A\times0</span> es inicial. La flecha <span class="math">\langle\operatorname{id}_A,f\rangle:A\to A\times0</span> seguida de <span class="math">\pi_1</span> es <span class="math">\operatorname{id}_A</span>. Y <span class="math">\langle\operatorname{id},f\rangle\circ\pi_1:A\times0\to A\times0</span> es la identidad, porque de un inicial sale una sola flecha. Luego <span class="math">A\cong A\times0\cong0</span>, y <span class="math">f</span>, la única flecha de ese inicial a <span class="math">0</span>, es un isomorfismo.</p></details><div class="ejercicio" id="cat09-ej-etapas"><p class="enunciado-t"><b>Ejercicio 9.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En conjuntos en etapas <span class="math">X_0\to X_1</span>, con <span class="math">X_0=\{a,a'\}</span>, <span class="math">X_1=\{b\}</span>, describe <span class="math">\Omega</span> y calcula el número de subobjetos de <span class="math">X</span>.</p></div><details class="pista"><summary>Pista</summary><p>Un subobjeto es un par cerrado: si <span class="math">a\in S_0</span> entonces <span class="math">b\in S_1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\Omega_0=\{\text{desde }0,\text{desde }1,\text{nunca}\}</span> y <span class="math">\Omega_1=\{\text{desde }1,\text{nunca}\}</span>. Los subobjetos: si <span class="math">b\notin S_1</span>, <span class="math">S_0=\varnothing</span> (1); si <span class="math">b\in S_1</span>, <span class="math">S_0</span> es cualquier subconjunto de <span class="math">\{a,a'\}</span> (4). En total 5, que es el número de morfismos <span class="math">X\to\Omega</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Pregúntame si es cartesiana cerrada</h3></div><div class="code-copia"><pre><code>Dame una categoría (un orden finito, una categoría pequeña o una de estructuras) y pregúntame si es cartesiana cerrada. Yo responderé con el exponencial o con un argumento de que no puede existir. Corrige mi respuesta sin darme la solución y sube la dificultad cuando acierte.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Traduce mi prueba a términos lambda</h3></div><div class="code-copia"><pre><code>Te voy a escribir una demostración en deducción natural intuicionista. Tradúcela a un término del cálculo lambda tipado, di qué flecha de una CCC representa y señala si en algún paso usé el tercero excluido.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Cuando entre dos objetos hay un tercer objeto que representa las flechas de uno al otro, la categoría tiene variables, abstracción y aplicación: es un lenguaje. Delgada y con coproductos finitos, es la lógica intuicionista; con un objeto de valores de verdad, es un topos, un universo de conjuntos con su propia lógica. <b>Si las funciones entre objetos son a su vez objetos, la categoría ya habla el idioma del cálculo lambda.</b></p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dice la propiedad universal de <span class="math">B^A</span>?</summary><p>Que cada <span class="math">g:C\times A\to B</span> es <span class="math">\operatorname{ev}\circ(\lambda g\times\operatorname{id})</span> para una sola <span class="math">\lambda g:C\to B^A</span>.</p></details><details><summary>¿Por qué <span class="math">\mathbf{Grp}</span> no es cartesiana cerrada?</summary><p>Porque tiene objeto cero, y en una CCC con inicial <span class="math">0\times A\cong0</span>, lo que haría triviales todos los grupos.</p></details><details><summary>¿A qué flecha corresponde una aplicación <span class="math">s\,t</span>?</summary><p>A <span class="math">\operatorname{ev}\circ\langle\llbracket s\rrbracket,\llbracket t\rrbracket\rangle</span>.</p></details><details><summary>En el espacio de tres puntos, ¿cuánto es <span class="math">\neg\neg\{1,2\}</span>?</summary><p><span class="math">X</span>, que no es <span class="math">\{1,2\}</span>.</p></details><details><summary>¿Cuántas flechas tiene el <span class="math">\Omega</span> de los grafos?</summary><p>Cinco, sobre dos vértices.</p></details><details><summary>¿Es booleano el topos de conjuntos en tres etapas?</summary><p>No: con <span class="math">p</span> cierta desde la 2, <span class="math">p\vee\neg p</span> no vale antes.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un álgebra de Heyting <b>completa</b> o marco (<i>frame</i>), y cómo se habla de espacios sin puntos?<small>Pista: busca «pointless topology locale».</small></li><li>¿Qué hace que la teoría de modelos de Kripke sea un caso de prehaces sobre un orden?<small>Pista: busca «Kripke semantics intuitionistic logic presheaf».</small></li><li>¿Qué es el método de forzado de Cohen visto con haces, y qué prueba sobre la hipótesis del continuo?<small>Pista: busca «forcing sheaf topos Lawvere Tierney».</small></li><li>¿Qué es el topos efectivo, donde toda función total <span class="math">\mathbb N\to\mathbb N</span> es computable?<small>Pista: busca «effective topos».</small></li><li>¿Qué es una topología de Grothendieck y en qué se parece a un cubrimiento de abiertos?<small>Pista: busca «Grothendieck topology sieve».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Cartesian_closed_category" target="_blank" rel="noopener">Cartesian closed category <small>definición, ejemplos y relación con el cálculo lambda, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Heyting_algebra" target="_blank" rel="noopener">Heyting algebra <small>las álgebras de la lógica intuicionista, en inglés</small></a><a class="vid" href="https://plato.stanford.edu/entries/logic-intuitionistic/" target="_blank" rel="noopener">Intuitionistic Logic, Stanford Encyclopedia of Philosophy <small>la lógica y sus semánticas, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/topos" target="_blank" rel="noopener">Topos en el nLab <small>el concepto y sus variantes, en inglés</small></a><a class="vid" href="https://ncatlab.org/nlab/show/subobject+classifier" target="_blank" rel="noopener">Subobject classifier en el nLab <small>el clasificador con ejemplos de prehaces, en inglés</small></a><a class="vid" href="https://math.ucr.edu/home/baez/topos.html" target="_blank" rel="noopener">An informal introduction to topos theory, de John Baez <small>una vista panorámica y corta, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Categorical_abstract_machine" target="_blank" rel="noopener">Categorical abstract machine <small>la máquina que dio nombre a Caml, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monoidal/Closed/Cartesian.html" target="_blank" rel="noopener">Cartesian closed categories en mathlib <small>cómo están definidas en Lean, en inglés</small></a><a class="vid" href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Subobject/Classifier/Defs.html" target="_blank" rel="noopener">Subobject classifier en mathlib <small>la definición formal, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  const funciones=(dom,cod)=>{let r=[[]];dom.forEach(()=>{const s=[];r.forEach(f=>cod.forEach(y=>s.push(f.concat([y]))));r=s;});return r;};
+  const conjuntos=(na,nb,dir)=>{const A=['1','2','3'].slice(0,na),B=['x','y','z'].slice(0,nb);return dir==='BA'?{D:A,E:B}:{D:B,E:A};};
+  const ev=(D,f,a)=>f[D.indexOf(a)];
+  const curry=(C,D,g)=>C.map(c=>D.map(a=>g[c+','+a]));
+  const contar=(C,D,E)=>({desdeProducto:Math.pow(E.length,C.length*D.length),haciaExp:Math.pow(Math.pow(E.length,D.length),C.length)});
+  /*FIN*/
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  const C=['★','◇'];
+  const S=diagramaCat($('#cat9a-svg'),{pre:'cat9a',w:320,h:230});
+  let D,E,F,f=0,a=0,g={},dir='BA';
+  const etq=()=>dir==='BA'?'Bᴬ':'Aᴮ',dom=()=>dir==='BA'?'A':'B',cod=()=>dir==='BA'?'B':'A';
+  const escr=fn=>'('+D.map((d,i)=>d+'↦'+fn[i]).join(', ')+')';
+  const sel=(k)=>C.map(c=>c).join(k);
+  function objetos(){
+    S.objetos=[{id:'C',x:70,y:45,t:'C×'+dom()},{id:'X',x:70,y:180,t:etq()+'×'+dom()},{id:'B',x:260,y:180,t:cod()}];
+    S.flechas=[{id:'g',a:'C',b:'B',t:'g'},{id:'e',a:'X',b:'B',t:'ev'},{id:'l',a:'C',b:'X',t:'λg×id',color:'--good',guion:true,ladoTexto:-1}];
+    S.dibujar();
+  }
+  function reiniciar(){
+    dir=$('#cat9a-dir').value;
+    const s=conjuntos(+$('#cat9a-na').value,+$('#cat9a-nb').value,dir);D=s.D;E=s.E;F=funciones(D,E);f=Math.min(1,F.length-1);a=0;g={};
+    C.forEach((c,i)=>D.forEach((d,j)=>{g[c+','+d]=E[(i+j)%E.length];}));
+    objetos();pintar();
+  }
+  function grupo(id,items,activo,poner){
+    const c=$(id);c.innerHTML='';
+    items.forEach((t,i)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.className='cat9a-f';b.setAttribute('aria-pressed',i===activo);
+      b.addEventListener('click',()=>{poner(i);pintar();const n=$(id).children[i];n&&n.focus();});c.appendChild(b);});
+  }
+  function pintar(){
+    grupo('#cat9a-fs',F.map((h,i)=>'f'+(i+1)+' = '+escr(h)),f,i=>{f=i;});
+    grupo('#cat9a-as',D.map(d=>'punto '+d),a,i=>{a=i;});
+    $('#cat9a-ev').innerHTML='<caption>ev : '+etq()+' × '+dom()+' → '+cod()+'</caption><tr><th>función</th>'+D.map(d=>'<th>'+d+'</th>').join('')+'</tr>'+
+      F.map((h,i)=>'<tr><td>f'+(i+1)+'</td>'+h.map((v,j)=>'<td class="'+(i===f&&j===a?'cat9a-el':'')+'">'+v+'</td>').join('')+'</tr>').join('');
+    $('#cat9a-g').innerHTML='<tr><th>g(c, a)</th>'+D.map(d=>'<th>a = '+d+'</th>').join('')+'<th>λg(c)</th></tr>'+C.map(c=>{
+      const h=D.map(d=>g[c+','+d]),i=F.findIndex(k=>k.join()===h.join());
+      return '<tr><td>c = '+c+'</td>'+D.map(d=>'<td><select data-k="'+c+','+d+'" aria-label="g de '+c+' y '+d+'">'+E.map(v=>'<option'+(g[c+','+d]===v?' selected':'')+'>'+v+'</option>').join('')+'</select></td>').join('')+'<td>f'+(i+1)+'</td></tr>';}).join('');
+    $('#cat9a-g').querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{const k=s.dataset.k;g[k]=s.value;pintar();const n=$('#cat9a-g').querySelector('select[data-k="'+k+'"]');n&&n.focus();}));
+    const l=curry(C,D,g),bien=C.every((c,i)=>D.every(d=>ev(D,l[i],d)===g[c+','+d])),n=contar(C,D,E);
+    $('#cat9a-out').innerHTML='<span class="big">|'+etq()+'| = '+E.length+'<sup>'+D.length+'</sup> = '+F.length+'</span>'+
+      '<span>ev(f'+(f+1)+', '+D[a]+') = <strong>'+ev(D,F[f],D[a])+'</strong></span>'+
+      '<span class="'+(bien?'ok':'warn')+'">ev(λg(c), a) = g(c, a) en los '+C.length*D.length+' pares: '+(bien?'sí':'no')+'.</span>'+
+      '<span>Funciones C×'+dom()+' → '+cod()+': '+n.desdeProducto+'. Funciones C → '+etq()+': '+n.haciaExp+'. Cada g tiene una λg y solo una.</span>';
+  }
+  ['dir','na','nb'].forEach(k=>$('#cat9a-'+k).addEventListener('change',reiniciar));
+  reiniciar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  const P=(a,b)=>['x',a,b],X=(a,b)=>['>',a,b];
+  const igual=(s,t)=>JSON.stringify(s)===JSON.stringify(t);
+  const tipo=t=>typeof t==='string'?t:t[0]==='x'?sub(t[1])+'×'+sub(t[2]):sub(t[1])+'⇒'+sub(t[2]);
+  const sub=t=>typeof t==='string'?t:'('+tipo(t)+')';
+  const BASE={A:['1','2','3'],B:['x','y'],C:['0','1']};
+  function elems(t){
+    if(typeof t==='string')return BASE[t];
+    const a=elems(t[1]),b=elems(t[2]);
+    if(t[0]==='x'){const r=[];a.forEach(p=>b.forEach(q=>r.push([p,q])));return r;}
+    let r=[[]];a.forEach(()=>{const s=[];r.forEach(f=>b.forEach(y=>s.push(f.concat([y]))));r=s;});return r;
+  }
+  const idx=(t,v)=>elems(t).findIndex(e=>igual(e,v));
+  const TABLAS={f:{'1':'x','2':'y','3':'x'},g:{x:'1',y:'0'},k:{'1,x':'0','1,y':'1','2,x':'1','2,y':'1','3,x':'0','3,y':'0'}};
+  let n=0;
+  const ren=(t,m)=>{m=m||{};
+    if(t[0]==='var')return ['var',m[t[1]]||t[1]];
+    if(t[0]==='lam'){const y='y'+(++n);return ['lam',y,ren(t[2],Object.assign({},m,{[t[1]]:y}))];}
+    if(t[0]==='con')return ['con',t[1],ren(t[2],m)];
+    return [t[0]].concat(t.slice(1).map(s=>ren(s,m)));};
+  const subst=(t,v,s)=>{
+    if(t[0]==='var')return t[1]===v?ren(s):t;
+    if(t[0]==='lam')return ['lam',t[1],subst(t[2],v,s)];
+    if(t[0]==='con')return ['con',t[1],subst(t[2],v,s)];
+    return [t[0]].concat(t.slice(1).map(u=>subst(u,v,s)));};
+  const libre=(t,v)=>t[0]==='var'?t[1]===v:t[0]==='lam'?t[1]!==v&&libre(t[2],v):t[0]==='con'?libre(t[2],v):t.slice(1).some(s=>libre(s,v));
+  function normal(t){
+    if(t[0]==='var')return t;
+    if(t[0]==='con')return ['con',t[1],normal(t[2])];
+    if(t[0]==='lam'){const b=normal(t[2]);
+      return b[0]==='app'&&b[2][0]==='var'&&b[2][1]===t[1]&&!libre(b[1],t[1])?b[1]:['lam',t[1],b];}
+    const s=t.slice(1).map(normal);
+    if(t[0]==='app'&&s[0][0]==='lam')return normal(subst(s[0][2],s[0][1],s[1]));
+    if((t[0]==='fst'||t[0]==='snd')&&s[0][0]==='pair')return s[0][t[0]==='fst'?1:2];
+    if(t[0]==='pair'&&s[0][0]==='fst'&&s[1][0]==='snd'&&igual(s[0][1],s[1][1]))return s[0][1];
+    return [t[0]].concat(s);
+  }
+  function texto(t,at){
+    if(t[0]==='var')return t[1].replace(/^y(\d+)/,(m,d)=>'y'+d);
+    if(t[0]==='pair')return '⟨'+texto(t[1])+', '+texto(t[2])+'⟩';
+    let s;
+    if(t[0]==='lam')s='λ'+t[1]+'. '+texto(t[2]);
+    else if(t[0]==='fst'||t[0]==='snd')s=(t[0]==='fst'?'π₁ ':'π₂ ')+texto(t[1],1);
+    else if(t[0]==='con')s=t[1]+' '+texto(t[2],1);
+    else s=texto(t[1],t[1][0]==='app'?0:1)+' '+texto(t[2],1);
+    return at?'('+s+')':s;
+  }
+  function eva(t,env,dom){
+    switch(t[0]){
+      case 'var':return env[t[1]].v;
+      case 'pair':return [eva(t[1],env),eva(t[2],env)];
+      case 'fst':return eva(t[1],env)[0];
+      case 'snd':return eva(t[1],env)[1];
+      case 'con':{const a=eva(t[2],env);return TABLAS[t[1]][String(a)];}
+      case 'lam':return {lam:t,env};
+      case 'app':{const f=eva(t[1],env),a=eva(t[2],env);
+        if(Array.isArray(f.fn))return f.fn[idx(f.t,a)];
+        return eva(f.lam[2],Object.assign({},f.env,{[f.lam[1]]:{v:a}}));}
+    }
+  }
+  // Convierte un valor del evaluador en el elemento del conjunto de tipo T
+  function canon(v,T){
+    if(typeof T==='string')return v;
+    if(T[0]==='x')return [canon(v[0],T[1]),canon(v[1],T[2])];
+    if(Array.isArray(v))return v;
+    return elems(T[1]).map(a=>canon(eva(v.lam[2],Object.assign({},v.env,{[v.lam[1]]:{v:a}})),T[2]));
+  }
+  // Una flecha: expresión categórica, dominio, codominio, término en p y tabla
+  const flecha=(e,d,c,t,tab)=>({e,d,c,t,tab});
+  const p=['var','p'];
+  const base=()=>{
+    const AB=P('A','B');
+    return [flecha('f','A','B',['con','f',p],elems('A').map(a=>TABLAS.f[a])),
+      flecha('g','B','C',['con','g',p],elems('B').map(b=>TABLAS.g[b])),
+      flecha('k',AB,'C',['con','k',p],elems(AB).map(v=>TABLAS.k[String(v)])),
+      flecha('π₁',AB,'A',['fst',p],elems(AB).map(v=>v[0])),
+      flecha('π₂',AB,'B',['snd',p],elems(AB).map(v=>v[1])),
+      flecha('id',('A'),'A',p,elems('A'))];
+  };
+  const par=s=>/[∘ ]/.test(s)?'('+s+')':s;
+  function operar(op,u,v){
+    const val=(w,x)=>w.tab[idx(w.d,x)];
+    if(op==='comp'){if(!igual(u.c,v.d))return 'El codominio de u debe ser el dominio de v.';
+      return flecha(par(v.e)+' ∘ '+par(u.e),u.d,v.c,subst(ren(v.t),'p',u.t),elems(u.d).map(x=>val(v,val(u,x))));}
+    if(op==='par'){if(!igual(u.d,v.d))return 'u y v deben tener el mismo dominio.';
+      return flecha('⟨'+u.e+', '+v.e+'⟩',u.d,P(u.c,v.c),['pair',ren(u.t),ren(v.t)],elems(u.d).map(x=>[val(u,x),val(v,x)]));}
+    if(op==='cur'){if(typeof u.d==='string'||u.d[0]!=='x')return 'El dominio de u debe ser un producto X × Y.';
+      const y='y'+(++n),X1=u.d[1],Y=u.d[2];
+      return flecha('λ('+u.e+')',X1,X(Y,u.c),['lam',y,subst(ren(u.t),'p',['pair',p,['var',y]])],elems(X1).map(a=>elems(Y).map(b=>val(u,[a,b]))));}
+    if(op==='apl'){if(!igual(u.d,v.d)||typeof u.c==='string'||u.c[0]!=='>'||!igual(u.c[1],v.c))return 'Hace falta u : X → (Y⇒Z) y v : X → Y.';
+      return flecha('ev ∘ ⟨'+u.e+', '+v.e+'⟩',u.d,u.c[2],['app',ren(u.t),ren(v.t)],elems(u.d).map(x=>val(u,x)[idx(v.c,val(v,x))]));}
+  }
+  function comprobar(w){
+    const t=normal(w.t);
+    return elems(w.d).every((x,i)=>igual(canon(eva(t,{p:{v:x}}),w.c),w.tab[i])&&igual(canon(eva(w.t,{p:{v:x}}),w.c),w.tab[i]));
+  }
+  /*FIN*/
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  const S=diagramaCat($('#cat9b-svg'),{pre:'cat9b',w:330,h:250,radio:23});
+  let L,hist,turno=0;
+  const nombre=w=>w.e+' : '+tipo(w.d)+' → '+tipo(w.c);
+  function dibujar(op,u,v,w){
+    const o=(id,x,y,t)=>({id,x,y,t:tipo(t)});
+    if(op==='comp'){S.objetos=[o('X',52,70,u.d),o('Y',165,180,u.c),o('Z',278,70,w.c)];
+      S.flechas=[{id:'u',a:'X',b:'Y',t:'u'},{id:'v',a:'Y',b:'Z',t:'v'},{id:'w',a:'X',b:'Z',t:'v∘u',color:'--accent'}];}
+    else if(op==='par'){S.objetos=[o('X',165,45,u.d),o('P',165,195,w.c),o('Y',49,195,u.c),o('Z',281,195,v.c)];
+      S.flechas=[{id:'w',a:'X',b:'P',t:'⟨u,v⟩',color:'--good',guion:true},{id:'u',a:'X',b:'Y',t:'u'},{id:'v',a:'X',b:'Z',t:'v'},{id:'1',a:'P',b:'Y',t:'π₁'},{id:'2',a:'P',b:'Z',t:'π₂'}];}
+    else if(op==='cur'){S.objetos=[o('P',68,60,u.d),o('Z',262,60,u.c),o('X',68,190,w.d),o('E',262,190,w.c)];
+      S.flechas=[{id:'u',a:'P',b:'Z',t:'u'},{id:'w',a:'X',b:'E',t:'λu',color:'--good',guion:true}];}
+    else{S.objetos=[o('X',52,125,u.d),o('P',180,125,P(u.c,v.c)),o('Z',292,125,w.c)];
+      S.flechas=[{id:'w',a:'X',b:'P',t:'⟨u,v⟩'},{id:'e',a:'P',b:'Z',t:'ev'},{id:'t',a:'X',b:'Z',t:'w',curva:-80,color:'--accent'}];}
+    S.dibujar();
+  }
+  function pintar(msg){
+    const sU=$('#cat9b-u'),sV=$('#cat9b-v'),a=+sU.value||0,b=+sV.value||0;
+    sU.innerHTML=sV.innerHTML=L.map((w,i)=>'<option value="'+i+'">'+nombre(w)+'</option>').join('');
+    sU.value=a;sV.value=b;
+    const bd=$('#cat9b-bandeja');bd.innerHTML='';
+    L.forEach((w,i)=>{const x=document.createElement('button');x.type='button';x.textContent=nombre(w);x.setAttribute('aria-pressed',i===a||i===b);
+      x.addEventListener('click',()=>{(turno?sV:sU).value=i;turno=1-turno;pintar(msg);const q=$('#cat9b-bandeja').children[i];q&&q.focus();});bd.appendChild(x);});
+    const h=hist;
+    let t='';
+    if(msg)t+='<span class="warn">'+msg+'</span>';
+    if(h){const w=h.w;t+='<span class="big">Flecha: <span class="cat9b-mono">'+nombre(w)+'</span></span>'+
+      '<span>Término en el contexto p : '+tipo(w.d)+': <span class="cat9b-mono">'+texto(w.t)+'</span></span>'+
+      '<span>Reducido (β, η): <span class="cat9b-mono"><strong>'+texto(normal(w.t))+'</strong></span></span>'+
+      '<span class="'+(comprobar(w)?'ok':'warn')+'">La flecha y el término '+(comprobar(w)?'dan lo mismo en las '+elems(w.d).length+' entradas.':'no coinciden.')+'</span>';}
+    $('#cat9b-out').innerHTML=t;
+  }
+  function hacer(op){
+    const u=L[+$('#cat9b-u').value],v=L[+$('#cat9b-v').value],w=operar(op,u,v);
+    if(typeof w==='string'){pintar(w);return;}
+    if(elems(w.d).length>60||(typeof w.c!=='string'&&tipo(w.c).length>24)){pintar('Ese tipo crece demasiado para mostrarlo: empieza de nuevo.');return;}
+    let i=L.findIndex(z=>z.e===w.e&&igual(z.d,w.d));if(i<0){L.push(w);i=L.length-1;}
+    hist={w,op,u,v};pintar('');dibujar(op,u,v,w);
+  }
+  function inicio(){
+    L=base();n=0;turno=0;$('#cat9b-u').innerHTML='';$('#cat9b-v').innerHTML='';
+    const u=L[2],w=operar('cur',u);L.push(w);hist={w};
+    pintar('');$('#cat9b-u').value=2;$('#cat9b-v').value=0;pintar('');dibujar('cur',u,u,w);
+  }
+  ['comp','par','cur','apl'].forEach(op=>$('#cat9b-'+op).addEventListener('click',()=>hacer(op)));
+  $('#cat9b-ini').addEventListener('click',inicio);
+  ['u','v'].forEach(k=>$('#cat9b-'+k).addEventListener('change',()=>pintar('')));
+  inicio();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  // Un subconjunto de {1,2,3} es una máscara de 3 bits
+  const nom=u=>u===0?'∅':'{'+[1,2,3].filter(i=>u>>(i-1)&1).join(',')+'}';
+  const dentro=(u,v)=>(u&v)===u;
+  const esTop=a=>a.includes(0)&&a.includes(7)&&a.every(u=>a.every(v=>a.includes(u&v)&&a.includes(u|v)));
+  const imp=(a,u,v)=>a.filter(w=>dentro(w&u,v)).reduce((s,w)=>s|w,0);
+  const no=(a,u)=>imp(a,u,0);
+  const PRE={tres:[0,1,2,3,7],cadena:[0,1,3,7],discreta:[0,1,2,3,4,5,6,7],indiscreta:[0,7]};
+  const calc=(a,op,u,v)=>({y:u&v,o:u|v,imp:imp(a,u,v),no:no(a,u),nono:no(a,no(a,u)),tercio:u|no(a,u)})[op];
+  /*FIN*/
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  const S=diagramaCat($('#cat9c-svg'),{pre:'cat9c',w:320,h:330,radio:23});
+  let on=PRE.tres.slice(),posiciones={},clave='';
+  const pos=a=>{const niv={};a.forEach(u=>{const k=[1,2,4].filter(b=>u&b).length;(niv[k]=niv[k]||[]).push(u);});
+    const ks=Object.keys(niv).map(Number).sort();const r={};
+    ks.forEach((k,i)=>niv[k].forEach((u,j)=>{r[u]={x:320*(j+1)/(niv[k].length+1),y:ks.length>1?305-i*(270/(ks.length-1)):170};}));return r;};
+  function subs(){
+    $('#cat9c-sub').innerHTML=[0,1,2,4,3,5,6,7].map(u=>'<label><input type="checkbox" data-u="'+u+'"'+(on.includes(u)?' checked':'')+(u===0||u===7?' disabled':'')+'>'+nom(u)+'</label>').join('');
+    $('#cat9c-sub').querySelectorAll('input').forEach(c=>c.addEventListener('change',()=>{const u=+c.dataset.u;on=c.checked?on.concat([u]):on.filter(w=>w!==u);pintar();const n=$('#cat9c-sub').querySelector('input[data-u="'+u+'"]');n&&n.focus();}));
+  }
+  function llenar(sel,a,def){const prev=sel.value===''?def:+sel.value;sel.innerHTML=a.map(u=>'<option value="'+u+'">'+nom(u)+'</option>').join('');sel.value=a.includes(prev)?prev:a[a.length>2?a.length-2:0];}
+  function pintar(){
+    subs();
+    const a=on.slice().sort((p,q)=>[1,2,4].filter(b=>p&b).length-[1,2,4].filter(b=>q&b).length||p-q);
+    if(!esTop(a)){
+      S.objetos=[];S.flechas=[];S.dibujar();$('#cat9c-tabla').innerHTML='';
+      let par='';a.some(u=>a.some(v=>{if(!a.includes(u&v)){par='falta '+nom(u)+' ∩ '+nom(v)+' = '+nom(u&v);return true;}if(!a.includes(u|v)){par='falta '+nom(u)+' ∪ '+nom(v)+' = '+nom(u|v);return true;}return false;}));
+      $('#cat9c-out').innerHTML='<span class="warn">No es una topología: '+par+'.</span>';return;
+    }
+    llenar($('#cat9c-u'),a,3);llenar($('#cat9c-v'),a,1);
+    const u=+$('#cat9c-u').value,v=+$('#cat9c-v').value,op=$('#cat9c-op').value,r=calc(a,op,u,v),usaV=['y','o','imp'].includes(op);
+    $('#cat9c-v').disabled=!usaV;
+    if(a.join()!==clave){posiciones=pos(a);clave=a.join();}
+    S.objetos=a.map(w=>({id:'o'+w,x:posiciones[w].x,y:posiciones[w].y,t:nom(w),color:w===r?'--good':w===u||(usaV&&w===v)?'--accent':undefined}));
+    const fl=[];a.forEach(p=>a.forEach(q=>{if(p!==q&&dentro(p,q)&&!a.some(m=>m!==p&&m!==q&&dentro(p,m)&&dentro(m,q)))fl.push({id:p+'-'+q,a:'o'+p,b:'o'+q});}));
+    S.flechas=fl;S.dibujar();
+    const forma={y:nom(u)+' ∧ '+nom(v),o:nom(u)+' ∨ '+nom(v),imp:nom(u)+' → '+nom(v),no:'¬'+nom(u),nono:'¬¬'+nom(u),tercio:nom(u)+' ∨ ¬'+nom(u)}[op];
+    let h='<span class="big">'+forma+' = '+nom(r)+'</span>';
+    if(op==='imp'||op==='no'){const t=op==='imp'?v:0;h+='<span>Abiertos W con W ∩ '+nom(u)+' ⊆ '+nom(t)+': '+a.filter(w=>dentro(w&u,t)).map(nom).join(', ')+'. Su unión es '+nom(r)+'.</span>';}
+    if(op==='nono')h+='<span>¬'+nom(u)+' = '+nom(no(a,u))+'. '+(r===u?'La doble negación devuelve U.':'La doble negación no devuelve U: es más grande.')+'</span>';
+    if(op==='tercio')h+='<span class="'+(r===7?'ok':'warn')+'">'+(r===7?'Es todo el espacio.':'No es todo el espacio.')+'</span>';
+    const malos=a.filter(w=>(w|no(a,w))!==7);
+    h+='<span>Abiertos con U ∨ ¬U ≠ X: '+(malos.length?malos.map(nom).join(', '):'ninguno: el álgebra es de Boole')+'.</span>';
+    $('#cat9c-out').innerHTML=h;
+    $('#cat9c-tabla').innerHTML='<tr><th>U</th><th>¬U</th><th>¬¬U</th><th>U ∨ ¬U</th></tr>'+a.map(w=>'<tr class="'+(w===u?'cat9c-sel':'')+'"><td>'+nom(w)+'</td><td>'+nom(no(a,w))+'</td><td>'+nom(no(a,no(a,w)))+'</td><td>'+nom(w|no(a,w))+'</td></tr>').join('');
+  }
+  document.querySelectorAll('[id="09-lab-3"] button[data-t]').forEach(b=>b.addEventListener('click',()=>{on=PRE[b.dataset.t].slice();clave='';pintar();}));
+  ['u','v','op'].forEach(k=>$('#cat9c-'+k).addEventListener('change',pintar));
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  const V=['u','v','w'],E={e1:['v','v'],e2:['v','u'],e3:['u','v'],e4:['u','w'],e5:['w','u']};
+  // Las cinco flechas de Ω: [inicio dentro, final dentro, arista dentro]
+  const OMEGA={ni:[0,0,0],fin:[0,1,0],ini:[1,0,0],ext:[1,1,0],si:[1,1,1]};
+  const NOMBRE={ni:'nada',fin:'solo el final',ini:'solo el inicio',ext:'extremos, sin arista',si:'arista dentro'};
+  function alternar(s,x){
+    const r=new Set(s);
+    if(V.includes(x)){if(r.has(x)){r.delete(x);Object.keys(E).forEach(e=>{if(E[e].includes(x))r.delete(e);});}else r.add(x);}
+    else if(r.has(x))r.delete(x);else{r.add(x);E[x].forEach(v=>r.add(v));}
+    return r;
+  }
+  const chiArista=(s,e)=>{const t=[+s.has(E[e][0]),+s.has(E[e][1]),+s.has(e)];return Object.keys(OMEGA).find(k=>OMEGA[k].join()===t.join());};
+  const chi=s=>({v:Object.fromEntries(V.map(v=>[v,+s.has(v)])),e:Object.fromEntries(Object.keys(E).map(e=>[e,chiArista(s,e)]))});
+  const preimagenTrue=c=>new Set(V.filter(v=>c.v[v]===1).concat(Object.keys(E).filter(e=>c.e[e]==='si')));
+  /*FIN*/
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  const G=diagramaCat($('#cat9d-g'),{pre:'cat9d',w:330,h:250,onObj:id=>cambia(id),onFlecha:id=>cambia(id)});
+  const O=diagramaCat($('#cat9d-o'),{pre:'cat9do',w:330,h:270,radio:27});
+  const X=['1','2','3','4'];
+  let modo='gr',s=new Set(['u','w','e4']),sset=new Set(['1','3']);
+  const pos={u:{x:165,y:60},v:{x:70,y:190},w:{x:275,y:190}};
+  function cambia(x){if(modo==='gr'){s=alternar(s,x);}else{sset.has(x)?sset.delete(x):sset.add(x);}pintar();
+    const b=$('#cat9d-els').querySelector('button[data-x="'+x+'"]');if(b&&document.activeElement===document.body)b.focus();}
+  function pintar(){
+    const gr=modo==='gr',els=gr?V.concat(Object.keys(E)):X,cur=gr?s:sset;
+    $('#cat9d-mset').setAttribute('aria-pressed',!gr);$('#cat9d-mgr').setAttribute('aria-pressed',gr);
+    const c=$('#cat9d-els');c.innerHTML='';
+    els.forEach(x=>{const b=document.createElement('button');b.type='button';b.dataset.x=x;b.textContent=E[x]?x+': '+E[x][0]+'→'+E[x][1]:x;b.setAttribute('aria-pressed',cur.has(x));
+      b.addEventListener('click',()=>{cambia(x);const q=$('#cat9d-els').querySelector('button[data-x="'+x+'"]');q&&q.focus();});c.appendChild(b);});
+    let h,t;
+    if(gr){
+      const k=chi(s),usados=new Set(Object.values(k.e)),vus=new Set(Object.values(k.v));
+      G.objetos=V.map(v=>({id:v,x:pos[v].x,y:pos[v].y,t:v,color:s.has(v)?'--accent':undefined}));
+      const col=e=>s.has(e)?'--accent':'--ink';
+      G.flechas=Object.keys(E).map(e=>({id:e,a:E[e][0],b:E[e][1],t:e,color:col(e),grosor:s.has(e)?3:2,curva:e==='e1'?0:22,lado:e==='e1'?150:undefined}));
+      const oc=id=>usados.has(id)?'--accent':'--muted';
+      O.objetos=[{id:'f',x:105,y:150,t:'fuera',color:vus.has(0)?'--accent':undefined},{id:'d',x:250,y:150,t:'dentro',color:vus.has(1)?'--accent':undefined}];
+      O.flechas=[{id:'ni',a:'f',b:'f',t:'nada',lado:180,color:oc('ni')},{id:'fin',a:'f',b:'d',t:'solo final',curva:55,color:oc('fin')},
+        {id:'ini',a:'d',b:'f',t:'solo inicio',curva:55,color:oc('ini')},{id:'ext',a:'d',b:'d',t:'sin arista',lado:270,color:oc('ext')},{id:'si',a:'d',b:'d',t:'true',lado:45,color:oc('si')}];
+      const igual=[...preimagenTrue(k)].sort().join()===[...s].sort().join();
+      h='<span class="big">χ usa '+usados.size+' de los 5 valores de arista y '+vus.size+' de los 2 de vértice</span>'+
+        '<span class="'+(igual?'ok':'warn')+'">La preimagen de true (vértices «dentro» y aristas «true») es '+(igual?'exactamente S.':'distinta de S.')+'</span>';
+      t='<tr><th>elemento</th><th>χ(elemento)</th></tr>'+V.map(v=>'<tr><td>'+v+'</td><td>'+(k.v[v]?'dentro':'fuera')+'</td></tr>').join('')+
+        Object.keys(E).map(e=>'<tr><td>'+e+'</td><td>'+NOMBRE[k.e[e]]+'</td></tr>').join('');
+    }else{
+      G.objetos=X.map((x,i)=>({id:x,x:45+i*80,y:125,t:x,color:sset.has(x)?'--accent':undefined}));G.flechas=[];
+      const v1=X.some(x=>sset.has(x)),v0=X.some(x=>!sset.has(x));
+      O.objetos=[{id:'0',x:100,y:140,t:'0',color:v0?'--accent':undefined},{id:'1',x:230,y:140,t:'1',color:v1?'--accent':undefined}];O.flechas=[];
+      h='<span class="big">χ usa '+(+v0+ +v1)+' de los 2 valores de verdad</span><span class="ok">La preimagen de 1 es exactamente S = {'+X.filter(x=>sset.has(x)).join(', ')+'}.</span><span>En Set no hay más que «sí» y «no».</span>';
+      t='<tr><th>x</th><th>χ(x)</th></tr>'+X.map(x=>'<tr><td>'+x+'</td><td>'+(+sset.has(x))+'</td></tr>').join('');
+    }
+    G.dibujar();O.dibujar();$('#cat9d-out').innerHTML=h;$('#cat9d-t').innerHTML=t;
+  }
+  $('#cat9d-mset').addEventListener('click',()=>{modo='set';pintar();});
+  $('#cat9d-mgr').addEventListener('click',()=>{modo='gr';pintar();});
+  pintar();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  /*NUCLEO*/
+  // conj.n[i]: elementos de la etapa i; conj.f: a qué elemento de la etapa siguiente va cada uno
+  const PRE={
+    uno:{n:[['a'],['b'],['c']],f:{a:'b',b:'c'},s:['c']},
+    junta:{n:[['a','a′'],['b','b′'],['c']],f:{a:'b','a′':'b′',b:'c','b′':'c'},s:['b','c']},
+    aparte:{n:[['a','a′'],['b','b′'],['c','c′']],f:{a:'b','a′':'b′',b:'c','b′':'c′'},s:['c']}
+  };
+  const etapa=(C,x)=>C.n.findIndex(l=>l.includes(x));
+  const cerrar=(C,s)=>{const r=new Set(s);C.n.forEach((l,i)=>l.forEach(x=>{if(r.has(x)&&i<2)r.add(C.f[x]);}));return r;};
+  // Quitar x obliga a quitar todo lo que llega a x
+  const quitar=(C,s,x)=>{const r=new Set(s),q=[x];while(q.length){const y=q.pop();r.delete(y);Object.keys(C.f).forEach(z=>{if(C.f[z]===y&&r.has(z))q.push(z);});}return r;};
+  const NUNCA=9;
+  function chi(C,s,x){let y=x;for(let m=etapa(C,x);m<=2;m++){if(s.has(y))return m;y=C.f[y];}return NUNCA;}
+  const neg=(C,x,k)=>k===NUNCA?etapa(C,x):NUNCA;
+  const fila=(C,s,x)=>{const p=chi(C,s,x),no=neg(C,x,p);return {p,no,o:Math.min(p,no),nono:neg(C,x,no),n:etapa(C,x)};};
+  const nom=k=>k===NUNCA?'nunca':'desde '+k;
+  /*FIN*/
+  function diagramaCat(svg, op) {
+  const NS = 'http://www.w3.org/2000/svg', w = op.w || 480, h = op.h || 300, R = op.radio || 19;
+  const D = {objetos: [], flechas: []};
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  svg.style.cssText += ';width:100%;height:auto;display:block;max-width:' + w * 1.4 + 'px;margin:auto';
+  const el = (n, at, padre) => {const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); (padre || svg).appendChild(e); return e;};
+  const v = c => `var(${c || '--ink'})`;
+  const activable = (e, nombre, fn) => {
+    e.style.cursor = 'pointer'; e.setAttribute('tabindex', '0'); e.setAttribute('role', 'button'); e.setAttribute('aria-label', nombre); e.setAttribute('data-foco', nombre);
+    e.addEventListener('keydown', ev => {if (ev.key === 'Enter' || ev.key === ' ') {ev.preventDefault(); fn();}});
+  };
+  let arr = null;
+  const texto = (t, x, y, color, tam, peso) => {
+    const e = el('text', {x, y, 'text-anchor': 'middle', 'dominant-baseline': 'central'});
+    e.style.cssText = `font:${peso || 600} ${tam || 16}px var(--f-body);fill:${v(color)};paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round;pointer-events:none`;
+    e.textContent = t; return e;
+  };
+  D.dibujar = () => {
+    const act = document.activeElement, foco = act && svg.contains(act) ? act.getAttribute('data-foco') : null; // el teclado no pierde su lugar al redibujar
+    svg.textContent = '';
+    const defs = el('defs', {}), col = {};
+    D.flechas.forEach(f => {col[f.color || '--ink'] = 1;});
+    Object.keys(col).forEach(c => {
+      const m = el('marker', {id: `${op.pre}-m${c.replace(/-/g, '')}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 11, markerHeight: 11, markerUnits: 'userSpaceOnUse', orient: 'auto'}, defs);
+      el('path', {d: 'M0 0.5L10 5L0 9.5L2.5 5z', style: `fill:${v(c)}`}, m);
+    });
+    const pos = Object.fromEntries(D.objetos.map(o => [o.id, o]));
+    D.flechas.forEach(f => {
+      const a = pos[f.a], b = pos[f.b]; if (!a || !b) return;
+      let d, tx, ty;
+      if (a === b) { // lazo hacia fuera del centro del dibujo; `lado` (grados) lo cambia
+        const an = f.lado != null ? f.lado * Math.PI / 180 : Math.atan2(a.y - h / 2, a.x - w / 2 || 1e-6), L = f.alto || 58;
+        const p = (g, r) => [a.x + r * Math.cos(an + g), a.y + r * Math.sin(an + g)];
+        const [p0, p1, q0, q1] = [p(-.45, R + 3), p(.45, R + 5), p(-.55, R + L), p(.55, R + L)];
+        d = `M${p0}C${q0} ${q1} ${p1}`; [tx, ty] = p(0, R + L * .75 + 10);
+      } else {
+        const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L, k = f.curva || 0;
+        const cx = (a.x + b.x) / 2 + nx * k, cy = (a.y + b.y) / 2 + ny * k; // curva>0 se abre a la izquierda del sentido de la flecha
+        const hacia = (o, r) => {const u = cx - o.x, t = cy - o.y, m = Math.hypot(u, t) || 1; return [o.x + u / m * r, o.y + t / m * r];};
+        d = `M${hacia(a, R + 3)}Q${cx},${cy} ${hacia(b, R + 5)}`;
+        const s = f.ladoTexto || (k < 0 ? -1 : 1); tx = (a.x + b.x) / 2 + nx * (k / 2 + s * (f.sep || 14)); ty = (a.y + b.y) / 2 + ny * (k / 2 + s * (f.sep || 14));
+      }
+      el('path', {d, 'marker-end': `url(#${op.pre}-m${(f.color || '--ink').replace(/-/g, '')})`, style: `fill:none;stroke:${v(f.color)};stroke-width:${f.grosor || 2}${f.guion ? ';stroke-dasharray:6 5' : ''}`});
+      if (f.t) texto(f.t, tx, ty, f.color, 15);
+      if (op.onFlecha) {
+        const z = el('path', {d, style: 'fill:none;stroke:transparent;stroke-width:26'});
+        z.addEventListener('click', () => op.onFlecha(f.id)); activable(z, 'flecha ' + (f.t || f.id), () => op.onFlecha(f.id));
+      }
+    });
+    D.objetos.forEach(o => {
+      const g = el('g', {});
+      el('circle', {cx: o.x, cy: o.y, r: R, style: `fill:var(--card);stroke:${v(o.color || '--line')};stroke-width:2`}, g);
+      const t = texto(o.t || o.id, o.x, o.y, o.color, (o.t || o.id).length > 3 ? 12 : 16, 700); g.appendChild(t);
+      if (op.onObj) activable(g, 'objeto ' + (o.t || o.id), () => op.onObj(o.id));
+      if (!o.fijo) {g.style.cursor = 'grab'; g.style.touchAction = 'none'; g.addEventListener('touchstart', ev => ev.preventDefault(), {passive: false});}
+      g.addEventListener('pointerdown', ev => {arr = {o, x: ev.clientX, y: ev.clientY, movio: false}; try {svg.setPointerCapture(ev.pointerId);} catch (e) {}});
+    });
+    if (foco) {const e = [...svg.querySelectorAll('[data-foco]')].find(x => x.getAttribute('data-foco') === foco); if (e) e.focus({preventScroll: true});}
+  };
+  svg.addEventListener('pointermove', ev => {
+    if (!arr) return;
+    if (Math.hypot(ev.clientX - arr.x, ev.clientY - arr.y) > 5) arr.movio = true;
+    if (!arr.movio || arr.o.fijo) return;
+    const r = svg.getBoundingClientRect(), lim = (z, m) => Math.max(R + 4, Math.min(m - R - 4, z));
+    arr.o.x = lim((ev.clientX - r.left) * w / r.width, w); arr.o.y = lim((ev.clientY - r.top) * h / r.height, h);
+    if (op.onMover) op.onMover(arr.o.id, arr.o.x, arr.o.y);
+    D.dibujar();
+  });
+  const fin = ev => {if (!arr) return; const {o, movio} = arr; arr = null; if (!movio && ev.type === 'pointerup' && op.onObj) op.onObj(o.id);};
+  svg.addEventListener('pointerup', fin); svg.addEventListener('pointercancel', fin);
+  return D;
+}
+
+  const D=diagramaCat($('#cat9e-svg'),{pre:'cat9e',w:330,h:230,onObj:id=>cambia(id)});
+  let C,s,pos;
+  function cargar(k){C=JSON.parse(JSON.stringify(PRE[k]));s=cerrar(C,C.s);pos={};
+    C.n.forEach((l,i)=>l.forEach((x,j)=>{pos[x]={x:45+i*120,y:l.length===1?120:70+j*105};}));pintar();}
+  function cambia(x){s=s.has(x)?quitar(C,s,x):cerrar(C,[...s,x]);pintar();}
+  function pintar(){
+    const todos=C.n.flat(),filas=Object.fromEntries(todos.map(x=>[x,fila(C,s,x)]));
+    D.objetos=todos.map(x=>({id:x,x:pos[x].x,y:pos[x].y,t:x,color:s.has(x)?'--accent':filas[x].o>filas[x].n?'--warm':undefined}));
+    D.flechas=Object.keys(C.f).map(x=>({id:x,a:x,b:C.f[x]}));D.dibujar();
+    const NS='http://www.w3.org/2000/svg';
+    [0,1,2].forEach(i=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',45+i*120);t.setAttribute('y',18);t.setAttribute('text-anchor','middle');t.style.cssText='font:700 14px var(--f-body);fill:var(--muted)';t.textContent='etapa '+i;$('#cat9e-svg').appendChild(t);});
+    const c=$('#cat9e-els');c.innerHTML='';
+    todos.forEach(x=>{const b=document.createElement('button');b.type='button';b.textContent=x+' cumple p';b.setAttribute('aria-pressed',s.has(x));
+      b.addEventListener('click',()=>{cambia(x);const q=[...$('#cat9e-els').children][todos.indexOf(x)];q&&q.focus();});c.appendChild(b);});
+    $('#cat9e-tr').innerHTML='<tr><th>elemento</th><th>en la etapa siguiente es</th></tr>'+Object.keys(C.f).map(x=>'<tr><td>'+x+'</td><td><select data-x="'+x+'" aria-label="imagen de '+x+'">'+C.n[etapa(C,x)+1].map(y=>'<option'+(C.f[x]===y?' selected':'')+'>'+y+'</option>').join('')+'</select></td></tr>').join('');
+    $('#cat9e-tr').querySelectorAll('select').forEach(q=>q.addEventListener('change',()=>{const x=q.dataset.x;C.f[x]=q.value;s=cerrar(C,s);pintar();const n=$('#cat9e-tr').querySelector('select[data-x="'+x+'"]');n&&n.focus();}));
+    $('#cat9e-t').innerHTML='<tr><th>x (etapa)</th><th>p</th><th>¬p</th><th>p ∨ ¬p</th><th>¬¬p</th></tr>'+todos.map(x=>{const f=filas[x];return '<tr><td>'+x+' ('+f.n+')</td><td>'+nom(f.p)+'</td><td>'+nom(f.no)+'</td><td class="'+(f.o>f.n?'cat9e-mal':'')+'">'+nom(f.o)+'</td><td>'+nom(f.nono)+'</td></tr>';}).join('');
+    const ini=C.n[0].filter(x=>filas[x].o>0);
+    $('#cat9e-out').innerHTML=ini.length?'<span class="warn">En la etapa 0, «p o no p» no vale para '+ini.join(', ')+'.</span><span>Todavía no cumple p, pero más adelante sí: no se puede afirmar «nunca».</span>':
+      '<span class="ok">En la etapa 0, «p o no p» vale para todos los elementos.</span><span>Cada uno ya cumple p o no la cumplirá jamás.</span>';
+  }
+  document.querySelectorAll('[id="09-lab-5"] button[data-p]').forEach(b=>b.addEventListener('click',()=>cargar(b.dataset.p)));
+  cargar('uno');
+})();
+</script>
+</body>
+</html>
