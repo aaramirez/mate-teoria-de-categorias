@@ -57,7 +57,7 @@ Algunos ejemplos que ya conoces, sin que se llamaran así:
 
 **Proposición 3.5** (funtores de un grupo a Set). Sea $G$ un grupo y $\mathbf BG$ su categoría de un objeto. Un funtor $F:\mathbf BG\to\mathbf{Set}$ es lo mismo que un conjunto $X=F(\ast)$ con una **acción** (*action*) izquierda de $G$, con $g\cdot x=F(g)(x)$.
 
-**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-accion).** La composición en $\mathbf BG$ es el producto de $G$, así que [(3.1)](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#eq:cat03-leyes) dice $F(e)=\operatorname{id}_X$ y $F(gh)=F(g)\circ F(h)$; es decir, $e\cdot x=x$ y $(gh)\cdot x=g\cdot(h\cdot x)$, los dos axiomas de una acción ([acciones de grupos](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html)). Al revés, una acción define $F(g)(x)=g\cdot x$, que cumple las dos leyes. $\blacksquare$
+**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-accion).** La composición en $\mathbf BG$ es el producto de $G$, así que [(3.1)](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#eq:cat03-leyes) dice $F(e)=\operatorname{id}_X$ y $F(gh)=F(g)\circ F(h)$; es decir, $e\cdot x=x$ y $(gh)\cdot x=g\cdot(h\cdot x)$, los dos axiomas de una acción ([acciones de grupos](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html)). Al revés, una acción define $F(g)(x)=g\cdot x$, que cumple las dos leyes.
 
 ∎
 
@@ -71,7 +71,7 @@ $$
 \mathcal Dg(\mathcal Df\,p)(z)=\sum_{g(y)=z}\ \sum_{f(x)=y}p(x)=\sum_{g(f(x))=z}p(x)=\mathcal D(g\circ f)(p)(z),
 $$
 
-porque los conjuntos $f^{-1}(y)$ con $g(y)=z$ son disjuntos y su unión es $(g\circ f)^{-1}(z)$. $\blacksquare$
+porque los conjuntos $f^{-1}(y)$ con $g(y)=z$ son disjuntos y su unión es $(g\circ f)^{-1}(z)$.
 
 ∎
 
@@ -190,7 +190,7 @@ Sea $X$ un conjunto y $X^{-1}$ otra copia con símbolos $x^{-1}$. Una **palabra 
 
 *Inyectiva:* aplicada a $\varnothing$, $\sigma_{y_n}$ antepone $y_n$, luego $\sigma_{y_{n-1}}$ antepone $y_{n-1}$ (no cancela, porque la palabra es reducida), y así: $\Phi(w)(\varnothing)=w$. *Sobreyectiva:* un elemento de $\Gamma$ es un producto de $\sigma_y$ (la inversa de $\sigma_y$ es $\sigma_{y^{-1}}$); si en el producto aparece $\sigma_y\sigma_{y^{-1}}$, se borra, y tras finitos pasos queda el producto de una palabra reducida.
 
-Entonces $\Phi$ es una biyección, y $\Gamma$ es un grupo. Transportamos su producto a $W$: $u\ast v=\Phi^{-1}(\Phi u\circ\Phi v)$. Cualquier serie de cancelaciones sobre la concatenación $uv$ no cambia la permutación y termina en una palabra reducida; como $\Phi$ es inyectiva, todas terminan en la misma. Así $u\ast v$ está bien definido y $W$ es un grupo, con neutro $\varnothing$. $\blacksquare$
+Entonces $\Phi$ es una biyección, y $\Gamma$ es un grupo. Transportamos su producto a $W$: $u\ast v=\Phi^{-1}(\Phi u\circ\Phi v)$. Cualquier serie de cancelaciones sobre la concatenación $uv$ no cambia la permutación y termina en una palabra reducida; como $\Phi$ es inyectiva, todas terminan en la misma. Así $u\ast v$ está bien definido y $W$ es un grupo, con neutro $\varnothing$.
 
 ∎
 
@@ -198,7 +198,7 @@ Sea $\eta_X:X\to UF(X)$ la inclusión de las letras. La propiedad que justifica 
 
 **Teorema 3.9** (propiedad universal del grupo libre). Para todo grupo $G$ y toda función $f:X\to UG$ existe un único homomorfismo $\hat f:F(X)\to G$ con $U\hat f\circ\eta_X=f$.
 
-**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-teo-extension).** Pon $\hat f(y_1\cdots y_n)=f(y_1)\cdots f(y_n)$, con $f(x^{-1})=f(x)^{-1}$. Cancelar un par $xx^{-1}$ no cambia el valor en $G$, así que $\hat f(u\ast v)=\hat f(u)\hat f(v)$: es un homomorfismo, y $\hat f(x)=f(x)$. Es único porque todo elemento de $F(X)$ es producto de letras y de sus inversos, y un homomorfismo queda determinado por las letras. $\blacksquare$
+**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-teo-extension).** Pon $\hat f(y_1\cdots y_n)=f(y_1)\cdots f(y_n)$, con $f(x^{-1})=f(x)^{-1}$. Cancelar un par $xx^{-1}$ no cambia el valor en $G$, así que $\hat f(u\ast v)=\hat f(u)\hat f(v)$: es un homomorfismo, y $\hat f(x)=f(x)$. Es único porque todo elemento de $F(X)$ es producto de letras y de sus inversos, y un homomorfismo queda determinado por las letras.
 
 ∎
 
@@ -208,7 +208,7 @@ Para que $F$ sea un funtor hay que decir qué hace con las funciones $h:X\to Y$:
 
 **Proposición 3.10** (F es un funtor). $F:\mathbf{Set}\to\mathbf{Grp}$ respeta identidades y composición.
 
-**Demostración · [Proposición 3.10](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-f-funtor).** $F(\operatorname{id}_X)$ y $\operatorname{id}_{F(X)}$ son homomorfismos que coinciden en las letras: por unicidad ([Teorema 3.9](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-teo-extension)), son iguales. Para $h:X\to Y$ y $k:Y\to Z$, $Fk\circ Fh$ y $F(k\circ h)$ son homomorfismos $F(X)\to F(Z)$ que mandan $x$ a $k(h(x))$: también son iguales. $\blacksquare$
+**Demostración · [Proposición 3.10](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-f-funtor).** $F(\operatorname{id}_X)$ y $\operatorname{id}_{F(X)}$ son homomorfismos que coinciden en las letras: por unicidad ([Teorema 3.9](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-teo-extension)), son iguales. Para $h:X\to Y$ y $k:Y\to Z$, $Fk\circ Fh$ y $F(k\circ h)$ son homomorfismos $F(X)\to F(Z)$ que mandan $x$ a $k(h(x))$: también son iguales.
 
 ∎
 
@@ -228,7 +228,7 @@ No toda asignación de objetos se puede completar a un funtor. El **centro** $Z(
 
 **Proposición 3.13** (el centro no es un funtor). No existe un funtor $F:\mathbf{Grp}\to\mathbf{Grp}$ con $F(G)=Z(G)$.
 
-**Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-centro).** Sea $i:\mathbb Z/2\to S_3$ la inclusión generada por una transposición y $s:S_3\to\mathbb Z/2$ el signo ([permutaciones](https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.html)). Entonces $s\circ i=\operatorname{id}_{\mathbb Z/2}$. Si $F$ existiera, $F(s)\circ F(i)=F(\operatorname{id})=\operatorname{id}_{Z(\mathbb Z/2)}$, con $Z(\mathbb Z/2)=\mathbb Z/2$. Pero $Z(S_3)$ es trivial, así que la composición pasa por un grupo de un elemento y es constante: contradicción. $\blacksquare$
+**Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-centro).** Sea $i:\mathbb Z/2\to S_3$ la inclusión generada por una transposición y $s:S_3\to\mathbb Z/2$ el signo ([permutaciones](https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.html)). Entonces $s\circ i=\operatorname{id}_{\mathbb Z/2}$. Si $F$ existiera, $F(s)\circ F(i)=F(\operatorname{id})=\operatorname{id}_{Z(\mathbb Z/2)}$, con $Z(\mathbb Z/2)=\mathbb Z/2$. Pero $Z(S_3)$ es trivial, así que la composición pasa por un grupo de un elemento y es constante: contradicción.
 
 ∎
 
@@ -266,7 +266,7 @@ Cada objeto $A$ de una categoría tiene una pregunta asociada: ¿qué flechas sa
 
 **Proposición 3.16** (son funtores). $\operatorname{Hom}(A,-)$ es un funtor covariante y $\operatorname{Hom}(-,B)$ uno contravariante. Además, para $f:X'\to X$ y $g:B\to B'$, se cumple $g_*\circ f^*=f^*\circ g_*$ como funciones $\operatorname{Hom}(X,B)\to\operatorname{Hom}(X',B')$.
 
-**Demostración · [Proposición 3.16](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-hom).** $(\operatorname{id}_X)_*u=\operatorname{id}\circ u=u$, y $(g\circ f)_*u=(g\circ f)\circ u=g\circ(f\circ u)=g_*(f_*u)$: son la identidad y la asociatividad de $\mathcal C$. Igual $(\operatorname{id})^*v=v$ y $(g\circ f)^*v=v\circ g\circ f=f^*(g^*v)$, con el orden invertido. La última igualdad es $g\circ(u\circ f)=(g\circ u)\circ f$: otra vez la asociatividad. $\blacksquare$
+**Demostración · [Proposición 3.16](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-hom).** $(\operatorname{id}_X)_*u=\operatorname{id}\circ u=u$, y $(g\circ f)_*u=(g\circ f)\circ u=g\circ(f\circ u)=g_*(f_*u)$: son la identidad y la asociatividad de $\mathcal C$. Igual $(\operatorname{id})^*v=v$ y $(g\circ f)^*v=v\circ g\circ f=f^*(g^*v)$, con el orden invertido. La última igualdad es $g\circ(u\circ f)=(g\circ u)\circ f$: otra vez la asociatividad.
 
 ∎
 
@@ -321,7 +321,7 @@ Lo que se dice con una ecuación sobre composiciones sobrevive a un funtor. Lo q
 
 **Proposición 3.19** (se conservan isos, secciones y retracciones). Sea $F:\mathcal C\to\mathcal D$. Si $r\circ s=\operatorname{id}$ (con $s$ sección y $r$ retracción, [cap. 2](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html)), entonces $Fr\circ Fs=\operatorname{id}$. En particular, $F$ lleva secciones a secciones, retracciones a retracciones e isomorfismos a isomorfismos, con $F(f^{-1})=(Ff)^{-1}$.
 
-**Demostración · [Proposición 3.19](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-conserva).** $Fr\circ Fs=F(r\circ s)=F(\operatorname{id})=\operatorname{id}$. Un isomorfismo $f$ cumple $f^{-1}\circ f=\operatorname{id}_A$ y $f\circ f^{-1}=\operatorname{id}_B$; aplicando $F$ a las dos resulta que $F(f^{-1})$ es inversa de $Ff$. $\blacksquare$
+**Demostración · [Proposición 3.19](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-conserva).** $Fr\circ Fs=F(r\circ s)=F(\operatorname{id})=\operatorname{id}$. Un isomorfismo $f$ cumple $f^{-1}\circ f=\operatorname{id}_A$ y $f\circ f^{-1}=\operatorname{id}_B$; aplicando $F$ a las dos resulta que $F(f^{-1})$ es inversa de $Ff$.
 
 ∎
 
@@ -343,7 +343,7 @@ En cambio, al revés, un funtor con buenas propiedades **refleja** (*reflects*) 
 
 **Demostración · [Proposición 3.21](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-refleja).** (a) Sea $Fm$ mono y $m\circ a=m\circ b$. Entonces $Fm\circ Fa=Fm\circ Fb$, así que $Fa=Fb$, y por fidelidad $a=b$. Para epis, igual, con $e$ a la derecha (es el enunciado dual).
 
-(b) Sea $m:A\to B$ con $Fm$ iso e inversa $h:FB\to FA$. Por plenitud hay $k:B\to A$ con $Fk=h$. Entonces $F(k\circ m)=h\circ Fm=\operatorname{id}_{FA}=F(\operatorname{id}_A)$, y la fidelidad da $k\circ m=\operatorname{id}_A$; igual $m\circ k=\operatorname{id}_B$. Para el final: un iso $\theta:FA\to FB$ es $Fm$ para algún $m$ (plenitud), y $m$ es iso por lo anterior. $\blacksquare$
+(b) Sea $m:A\to B$ con $Fm$ iso e inversa $h:FB\to FA$. Por plenitud hay $k:B\to A$ con $Fk=h$. Entonces $F(k\circ m)=h\circ Fm=\operatorname{id}_{FA}=F(\operatorname{id}_A)$, y la fidelidad da $k\circ m=\operatorname{id}_A$; igual $m\circ k=\operatorname{id}_B$. Para el final: un iso $\theta:FA\to FB$ es $Fm$ para algún $m$ (plenitud), y $m$ es iso por lo anterior.
 
 ∎
 
@@ -359,7 +359,7 @@ La restricción a pequeñas tiene motivo: un funtor entre categorías pequeñas 
 
 **Proposición 3.23** (isomorfismos de categorías). Un funtor $F$ entre categorías pequeñas es un isomorfismo en $\mathbf{Cat}$ si y solo si es biyectivo en objetos y plenamente fiel.
 
-**Demostración · [Proposición 3.23](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-iso-cat).** (⇒) Si $G$ es inverso, $F$ es biyectivo en objetos; es fiel porque $G(Ff)=f$, y pleno porque $h:FA\to FB$ es $F(Gh)$, con $Gh:GFA=A\to GFB=B$. (⇐) Define $G$ con $G(D)=F^{-1}(D)$ en objetos y, para $h:D\to E$, $G(h)$ como la única $k$ con $Fk=h$. $G$ es funtor: $F(Gh'\circ Gh)=h'\circ h=F(G(h'\circ h))$ y $F$ es fiel, así que $Gh'\circ Gh=G(h'\circ h)$; igual con las identidades. Por construcción $FG=\operatorname{Id}$ y $GF=\operatorname{Id}$. $\blacksquare$
+**Demostración · [Proposición 3.23](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-iso-cat).** (⇒) Si $G$ es inverso, $F$ es biyectivo en objetos; es fiel porque $G(Ff)=f$, y pleno porque $h:FA\to FB$ es $F(Gh)$, con $Gh:GFA=A\to GFB=B$. (⇐) Define $G$ con $G(D)=F^{-1}(D)$ en objetos y, para $h:D\to E$, $G(h)$ como la única $k$ con $Fk=h$. $G$ es funtor: $F(Gh'\circ Gh)=h'\circ h=F(G(h'\circ h))$ y $F$ es fiel, así que $Gh'\circ Gh=G(h'\circ h)$; igual con las identidades. Por construcción $FG=\operatorname{Id}$ y $GF=\operatorname{Id}$.
 
 ∎
 

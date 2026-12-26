@@ -47,7 +47,7 @@ $$
 
 **Proposición 9.3** (el exponencial es único salvo único isomorfismo). Si $(E,\operatorname{ev})$ y $(E',\operatorname{ev}')$ son exponenciales de $B$ con $A$, hay un único isomorfismo $\varphi:E\to E'$ con $\operatorname{ev}'\circ(\varphi\times\operatorname{id}_A)=\operatorname{ev}$.
 
-**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-unico).** La universalidad de $E'$ da la única $\varphi$ con esa ecuación, y la de $E$, la única $\psi:E'\to E$ con $\operatorname{ev}\circ(\psi\times\operatorname{id})=\operatorname{ev}'$. Entonces $\operatorname{ev}\circ((\psi\circ\varphi)\times\operatorname{id})=\operatorname{ev}\circ(\psi\times\operatorname{id})\circ(\varphi\times\operatorname{id})=\operatorname{ev}'\circ(\varphi\times\operatorname{id})=\operatorname{ev}$. Como $\operatorname{id}_E$ también lo cumple, la unicidad da $\psi\circ\varphi=\operatorname{id}_E$. Igual, $\varphi\circ\psi=\operatorname{id}_{E'}$. $\blacksquare$
+**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-unico).** La universalidad de $E'$ da la única $\varphi$ con esa ecuación, y la de $E$, la única $\psi:E'\to E$ con $\operatorname{ev}\circ(\psi\times\operatorname{id})=\operatorname{ev}'$. Entonces $\operatorname{ev}\circ((\psi\circ\varphi)\times\operatorname{id})=\operatorname{ev}\circ(\psi\times\operatorname{id})\circ(\varphi\times\operatorname{id})=\operatorname{ev}'\circ(\varphi\times\operatorname{id})=\operatorname{ev}$. Como $\operatorname{id}_E$ también lo cumple, la unicidad da $\psi\circ\varphi=\operatorname{id}_E$. Igual, $\varphi\circ\psi=\operatorname{id}_{E'}$.
 
 ∎
 
@@ -63,7 +63,7 @@ natural en $C$ y, entre los $B$ que tienen exponencial con $A$, en $B$. Si $B^A$
 
 **Natural en $C$.** Sea $u:C'\to C$. Como $(\lambda g\circ u)\times\operatorname{id}=(\lambda g\times\operatorname{id})\circ(u\times\operatorname{id})$, al aplicar $\operatorname{ev}$ sale $g\circ(u\times\operatorname{id})$. Por unicidad, $\lambda(g\circ(u\times\operatorname{id}))=\lambda g\circ u$.
 
-**Natural en $B$.** Para $b:B\to B'$, si también existe $B'^A$, define $b^A=\lambda(b\circ\operatorname{ev}):B^A\to B'^A$. Entonces $\operatorname{ev}'\circ((b^A\circ\lambda g)\times\operatorname{id})=\operatorname{ev}'\circ(b^A\times\operatorname{id})\circ(\lambda g\times\operatorname{id})=b\circ\operatorname{ev}\circ(\lambda g\times\operatorname{id})=b\circ g$, así que $\lambda(b\circ g)=b^A\circ\lambda g$. Con $g=b'\circ\operatorname{ev}$ esto da $(b\circ b')^A=b^A\circ b'^A$, y con $b=\operatorname{id}$, $\lambda(\operatorname{ev})=\operatorname{id}$: $(-)^A$ es funtor. La biyección natural es la definición de adjunción ([cap. 8](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html)), y la flecha que corresponde a $\operatorname{id}_{B^A}$ es $\operatorname{ev}$. $\blacksquare$
+**Natural en $B$.** Para $b:B\to B'$, si también existe $B'^A$, define $b^A=\lambda(b\circ\operatorname{ev}):B^A\to B'^A$. Entonces $\operatorname{ev}'\circ((b^A\circ\lambda g)\times\operatorname{id})=\operatorname{ev}'\circ(b^A\times\operatorname{id})\circ(\lambda g\times\operatorname{id})=b\circ\operatorname{ev}\circ(\lambda g\times\operatorname{id})=b\circ g$, así que $\lambda(b\circ g)=b^A\circ\lambda g$. Con $g=b'\circ\operatorname{ev}$ esto da $(b\circ b')^A=b^A\circ b'^A$, y con $b=\operatorname{id}$, $\lambda(\operatorname{ev})=\operatorname{id}$: $(-)^A$ es funtor. La biyección natural es la definición de adjunción ([cap. 8](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html)), y la flecha que corresponde a $\operatorname{id}_{B^A}$ es $\operatorname{ev}$.
 
 ∎
 
@@ -84,7 +84,7 @@ Poniendo $C=1$ y usando $1\times A\cong A$ salen $\operatorname{Hom}(1,B^A)\cong
 
 **Proposición 9.6** (Set es cartesiana cerrada). $\mathbf{Set}$ es cartesiana cerrada.
 
-**Demostración · [Proposición 9.6](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-set).** El terminal es un punto y el producto es el cartesiano. Sea $B^A$ el conjunto de funciones y $\operatorname{ev}(f,a)=f(a)$. Dada $g:C\times A\to B$, la ecuación [(9.1)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-ev) dice $\lambda g(c)(a)=g(c,a)$ para todo $c$ y $a$: esa fórmula define una $\lambda g$ y obliga a que sea la única. $\blacksquare$
+**Demostración · [Proposición 9.6](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-set).** El terminal es un punto y el producto es el cartesiano. Sea $B^A$ el conjunto de funciones y $\operatorname{ev}(f,a)=f(a)$. Dada $g:C\times A\to B$, la ecuación [(9.1)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-ev) dice $\lambda g(c)(a)=g(c,a)$ para todo $c$ y $a$: esa fórmula define una $\lambda g$ y obliga a que sea la única.
 
 ∎
 
@@ -100,7 +100,7 @@ $$
 \begin{gathered}x\wedge a\le b\\ \iff x\le a\to b.\end{gathered}\tag{9.3}
 $$
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-poset).** El exponencial $b^a$ es un objeto con flecha $\operatorname{ev}$, es decir con $b^a\wedge a\le b$, tal que de cada $x$ con $x\wedge a\le b$ sale una flecha $x\to b^a$, es decir $x\le b^a$. Si $b^a$ existe, la vuelta de [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp) sale de que $x\le b^a$ implica $x\wedge a\le b^a\wedge a\le b$. Si existe $a\to b$ con [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp), al poner $x=a\to b$ sale la evaluación, y la flecha única es automática porque el orden es delgado. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-poset).** El exponencial $b^a$ es un objeto con flecha $\operatorname{ev}$, es decir con $b^a\wedge a\le b$, tal que de cada $x$ con $x\wedge a\le b$ sale una flecha $x\to b^a$, es decir $x\le b^a$. Si $b^a$ existe, la vuelta de [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp) sale de que $x\le b^a$ implica $x\wedge a\le b^a\wedge a\le b$. Si existe $a\to b$ con [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp), al poner $x=a\to b$ sale la evaluación, y la flecha única es automática porque el orden es delgado.
 
 ∎
 
@@ -114,7 +114,7 @@ La flecha $\operatorname{ev}$ es el **modus ponens**: $(a\to b)\wedge a\le b$. T
 
 **Teorema 9.9** (Cat es cartesiana cerrada). En $\mathbf{Cat}$, las categorías pequeñas y los funtores, el exponencial $\mathcal D^{\mathcal C}$ es la categoría de funtores $[\mathcal C,\mathcal D]$ ([cap. 4](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html)).
 
-**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-cat).** El terminal es la categoría con un objeto y su identidad, y el producto es $\mathcal E\times\mathcal C$. Define $\operatorname{ev}:[\mathcal C,\mathcal D]\times\mathcal C\to\mathcal D$ por $\operatorname{ev}(F,c)=Fc$ y, para $(\alpha,f):(F,c)\to(F',c')$, $\operatorname{ev}(\alpha,f)=F'f\circ\alpha_c$; es un funtor por la naturalidad de $\alpha$. Sea $H:\mathcal E\times\mathcal C\to\mathcal D$. Para cada $e$, $\lambda H(e)=H(e,-)$ es un funtor $\mathcal C\to\mathcal D$. Para $u:e\to e'$, las flechas $H(u,\operatorname{id}_c)$ forman una transformación natural $\lambda H(u)$, porque $H(\operatorname{id},f)\circ H(u,\operatorname{id})=H(u,f)=H(u,\operatorname{id})\circ H(\operatorname{id},f)$. La funtorialidad de $H$ hace que $\lambda H$ sea funtor, y $\operatorname{ev}\circ(\lambda H\times\operatorname{id})$ da $H(\operatorname{id}_{e'},f)\circ H(u,\operatorname{id}_c)=H(u,f)$. Si $K:\mathcal E\to[\mathcal C,\mathcal D]$ cumple $\operatorname{ev}\circ(K\times\operatorname{id})=H$, entonces $K(e)(c)=H(e,c)$, $K(e)(f)=H(\operatorname{id}_e,f)$ (evaluando en $(\operatorname{id},f)$) y $K(u)_c=H(u,\operatorname{id}_c)$ (evaluando en $(u,\operatorname{id})$): $K=\lambda H$. $\blacksquare$
+**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-cat).** El terminal es la categoría con un objeto y su identidad, y el producto es $\mathcal E\times\mathcal C$. Define $\operatorname{ev}:[\mathcal C,\mathcal D]\times\mathcal C\to\mathcal D$ por $\operatorname{ev}(F,c)=Fc$ y, para $(\alpha,f):(F,c)\to(F',c')$, $\operatorname{ev}(\alpha,f)=F'f\circ\alpha_c$; es un funtor por la naturalidad de $\alpha$. Sea $H:\mathcal E\times\mathcal C\to\mathcal D$. Para cada $e$, $\lambda H(e)=H(e,-)$ es un funtor $\mathcal C\to\mathcal D$. Para $u:e\to e'$, las flechas $H(u,\operatorname{id}_c)$ forman una transformación natural $\lambda H(u)$, porque $H(\operatorname{id},f)\circ H(u,\operatorname{id})=H(u,f)=H(u,\operatorname{id})\circ H(\operatorname{id},f)$. La funtorialidad de $H$ hace que $\lambda H$ sea funtor, y $\operatorname{ev}\circ(\lambda H\times\operatorname{id})$ da $H(\operatorname{id}_{e'},f)\circ H(u,\operatorname{id}_c)=H(u,f)$. Si $K:\mathcal E\to[\mathcal C,\mathcal D]$ cumple $\operatorname{ev}\circ(K\times\operatorname{id})=H$, entonces $K(e)(c)=H(e,c)$, $K(e)(f)=H(\operatorname{id}_e,f)$ (evaluando en $(\operatorname{id},f)$) y $K(u)_c=H(u,\operatorname{id}_c)$ (evaluando en $(u,\operatorname{id})$): $K=\lambda H$.
 
 ∎
 
@@ -135,7 +135,7 @@ y el último término es $\operatorname{Hom}(X,B^A\times C^A)$; todas las biyecc
 
 **Proposición 9.10** (Grp no es cartesiana cerrada). $\mathbf{Grp}$ no es cartesiana cerrada.
 
-**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-grp).** El grupo trivial $1$ es a la vez terminal e inicial. Si $\mathbf{Grp}$ fuera CCC, por lo anterior $1\times A\cong1$ para todo $A$. Pero $1\times A\cong A$. Luego todo grupo sería trivial, y $\mathbb Z/2$ no lo es. $\blacksquare$
+**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-grp).** El grupo trivial $1$ es a la vez terminal e inicial. Si $\mathbf{Grp}$ fuera CCC, por lo anterior $1\times A\cong1$ para todo $A$. Pero $1\times A\cong A$. Luego todo grupo sería trivial, y $\mathbb Z/2$ no lo es.
 
 ∎
 
@@ -172,13 +172,13 @@ Que la traducción sea buena es un teorema: los términos que el cálculo consid
 
 **Lema 9.11** (sustitución). Si $\Gamma=x_1{:}A_1,\dots$ y $t$ está en el contexto $\Gamma$, y $\sigma_i$ son términos de tipo $A_i$ en el contexto $\Delta$, entonces $\llbracket t[\sigma]\rrbracket=\llbracket t\rrbracket\circ\langle\llbracket\sigma_1\rrbracket,\dots,\llbracket\sigma_n\rrbracket\rangle$.
 
-**Demostración · [Lema 9.11](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sustitucion).** Escribe $s=\langle\llbracket\sigma_1\rrbracket,\dots\rangle$. Primero para sustituciones de variables por variables (renombres), por inducción en $t$. Variable: $\pi_i\circ s=\llbracket\sigma_i\rrbracket$. Par, proyección, constante y aplicación salen de la hipótesis de inducción y de $\langle a,b\rangle\circ s=\langle a\circ s,b\circ s\rangle$. Abstracción: dentro de $\lambda x$ el renombre se extiende con $x\mapsto x$, cuya flecha es $s\times\operatorname{id}$; la inducción da $\llbracket t\rrbracket\circ(s\times\operatorname{id})$, y $\lambda(\llbracket t\rrbracket\circ(s\times\operatorname{id}))=\lambda\llbracket t\rrbracket\circ s$ por la naturalidad en $C$ de [Teorema 9.4](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-adjunta). Esto incluye el **debilitamiento** (*weakening*): ver $t$ en $\Delta,y$ es componer con la proyección $\pi_1$. Ya con él, la misma inducción vale para sustituciones generales: en el caso $\lambda x$ la sustitución extendida es $(\sigma_i \text{ debilitada}, x)$, cuya flecha es $\langle s\circ\pi_1,\pi_2\rangle=s\times\operatorname{id}$. $\blacksquare$
+**Demostración · [Lema 9.11](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sustitucion).** Escribe $s=\langle\llbracket\sigma_1\rrbracket,\dots\rangle$. Primero para sustituciones de variables por variables (renombres), por inducción en $t$. Variable: $\pi_i\circ s=\llbracket\sigma_i\rrbracket$. Par, proyección, constante y aplicación salen de la hipótesis de inducción y de $\langle a,b\rangle\circ s=\langle a\circ s,b\circ s\rangle$. Abstracción: dentro de $\lambda x$ el renombre se extiende con $x\mapsto x$, cuya flecha es $s\times\operatorname{id}$; la inducción da $\llbracket t\rrbracket\circ(s\times\operatorname{id})$, y $\lambda(\llbracket t\rrbracket\circ(s\times\operatorname{id}))=\lambda\llbracket t\rrbracket\circ s$ por la naturalidad en $C$ de [Teorema 9.4](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-adjunta). Esto incluye el **debilitamiento** (*weakening*): ver $t$ en $\Delta,y$ es componer con la proyección $\pi_1$. Ya con él, la misma inducción vale para sustituciones generales: en el caso $\lambda x$ la sustitución extendida es $(\sigma_i \text{ debilitada}, x)$, cuya flecha es $\langle s\circ\pi_1,\pi_2\rangle=s\times\operatorname{id}$.
 
 ∎
 
 **Teorema 9.12** (corrección). En toda CCC, los términos iguales por β, η y las leyes de pares tienen la misma interpretación.
 
-**Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-correccion).** **β.** Sea $h=\llbracket t\rrbracket:\llbracket\Gamma\rrbracket\times A\to B$ y $a=\llbracket s\rrbracket$. Entonces $\llbracket(\lambda x.t)s\rrbracket=\operatorname{ev}\circ\langle\lambda h,a\rangle=\operatorname{ev}\circ(\lambda h\times\operatorname{id})\circ\langle\operatorname{id},a\rangle=h\circ\langle\operatorname{id},a\rangle$, que es $\llbracket t[s/x]\rrbracket$ por [Lema 9.11](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sustitucion). **η.** Si $\llbracket f\rrbracket=m$, el cuerpo $f\,x$ es $\operatorname{ev}\circ(m\times\operatorname{id})$ (debilitamiento), cuya transpuesta es $m$ por unicidad. **Pares.** $\pi_1\circ\langle a,b\rangle=a$, $\pi_2\circ\langle a,b\rangle=b$ y $\langle\pi_1\circ m,\pi_2\circ m\rangle=m$; para el tipo $1$, todas las flechas a $1$ son iguales. Las igualdades se conservan dentro de un término más grande porque la interpretación se define por partes. $\blacksquare$
+**Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-correccion).** **β.** Sea $h=\llbracket t\rrbracket:\llbracket\Gamma\rrbracket\times A\to B$ y $a=\llbracket s\rrbracket$. Entonces $\llbracket(\lambda x.t)s\rrbracket=\operatorname{ev}\circ\langle\lambda h,a\rangle=\operatorname{ev}\circ(\lambda h\times\operatorname{id})\circ\langle\operatorname{id},a\rangle=h\circ\langle\operatorname{id},a\rangle$, que es $\llbracket t[s/x]\rrbracket$ por [Lema 9.11](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sustitucion). **η.** Si $\llbracket f\rrbracket=m$, el cuerpo $f\,x$ es $\operatorname{ev}\circ(m\times\operatorname{id})$ (debilitamiento), cuya transpuesta es $m$ por unicidad. **Pares.** $\pi_1\circ\langle a,b\rangle=a$, $\pi_2\circ\langle a,b\rangle=b$ y $\langle\pi_1\circ m,\pi_2\circ m\rangle=m$; para el tipo $1$, todas las flechas a $1$ son iguales. Las igualdades se conservan dentro de un término más grande porque la interpretación se define por partes.
 
 ∎
 
@@ -206,7 +206,7 @@ Imagina cada abierto como una afirmación que se puede comprobar con observacion
 
 **Proposición 9.15** (los abiertos son Heyting). Los abiertos de un espacio $X$ forman un álgebra de Heyting con $U\to V$ igual a la unión de todos los abiertos $W$ con $W\cap U\subseteq V$.
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-abiertos).** Las uniones e intersecciones finitas de abiertos son abiertas, así que hay $\varnothing$, $X$, $\wedge$ y $\vee$. Sea $W^*$ la unión de los $W$ con $W\cap U\subseteq V$. Es abierto, y $W^*\cap U=\bigcup(W\cap U)\subseteq V$. Luego si $Y\subseteq W^*$, $Y\cap U\subseteq V$; y si $Y\cap U\subseteq V$, $Y$ es uno de los $W$ y $Y\subseteq W^*$. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-abiertos).** Las uniones e intersecciones finitas de abiertos son abiertas, así que hay $\varnothing$, $X$, $\wedge$ y $\vee$. Sea $W^*$ la unión de los $W$ con $W\cap U\subseteq V$. Es abierto, y $W^*\cap U=\bigcup(W\cap U)\subseteq V$. Luego si $Y\subseteq W^*$, $Y\cap U\subseteq V$; y si $Y\cap U\subseteq V$, $Y$ es uno de los $W$ y $Y\subseteq W^*$.
 
 ∎
 
@@ -214,19 +214,19 @@ Por tanto $\neg U$ es el **interior** del complemento. En el espacio de tres pun
 
 **Teorema 9.16** (la doble negación). En un álgebra de Heyting, para todo $u$: $u\le\neg\neg u$ y $\neg\neg\neg u=\neg u$.
 
-**Demostración · [Teorema 9.16](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-doble).** Por [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp), $u\wedge\neg u\le0$, o sea $\neg u\wedge u\le0$, o sea $u\le\neg u\to0=\neg\neg u$. La negación invierte el orden: si $u\le v$, entonces $\neg v\wedge u\le\neg v\wedge v\le0$, así que $\neg v\le\neg u$. Aplicada a $u\le\neg\neg u$ da $\neg\neg\neg u\le\neg u$; y la primera parte aplicada a $\neg u$ da $\neg u\le\neg\neg\neg u$. $\blacksquare$
+**Demostración · [Teorema 9.16](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-doble).** Por [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp), $u\wedge\neg u\le0$, o sea $\neg u\wedge u\le0$, o sea $u\le\neg u\to0=\neg\neg u$. La negación invierte el orden: si $u\le v$, entonces $\neg v\wedge u\le\neg v\wedge v\le0$, así que $\neg v\le\neg u$. Aplicada a $u\le\neg\neg u$ da $\neg\neg\neg u\le\neg u$; y la primera parte aplicada a $\neg u$ da $\neg u\le\neg\neg\neg u$.
 
 ∎
 
 **Proposición 9.17** (distributividad y De Morgan). En un álgebra de Heyting, $a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)$ y $\neg(a\vee b)=\neg a\wedge\neg b$.
 
-**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-distributiva).** «$\ge$» es claro. Sea $d=(a\wedge b)\vee(a\wedge c)$. Como $b\wedge a\le d$, sale $b\le a\to d$, y lo mismo $c$; luego $b\vee c\le a\to d$, es decir $(b\vee c)\wedge a\le d$. (Es «$-\wedge a$ es adjunto izquierdo y conserva supremos».) Para De Morgan: $x\le\neg(a\vee b)$ equivale a $x\wedge(a\vee b)=0$, que por distributividad equivale a $x\wedge a=0$ y $x\wedge b=0$, es decir, a $x\le\neg a\wedge\neg b$. $\blacksquare$
+**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-distributiva).** «$\ge$» es claro. Sea $d=(a\wedge b)\vee(a\wedge c)$. Como $b\wedge a\le d$, sale $b\le a\to d$, y lo mismo $c$; luego $b\vee c\le a\to d$, es decir $(b\vee c)\wedge a\le d$. (Es «$-\wedge a$ es adjunto izquierdo y conserva supremos».) Para De Morgan: $x\le\neg(a\vee b)$ equivale a $x\wedge(a\vee b)=0$, que por distributividad equivale a $x\wedge a=0$ y $x\wedge b=0$, es decir, a $x\le\neg a\wedge\neg b$.
 
 ∎
 
 **Proposición 9.18** (cuándo es de Boole). Un álgebra de Heyting es de Boole si y solo si $\neg\neg u=u$ para todo $u$.
 
-**Demostración · [Proposición 9.18](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-boole).** (⇒) $\neg\neg u=\neg\neg u\wedge(u\vee\neg u)=(\neg\neg u\wedge u)\vee(\neg\neg u\wedge\neg u)=u\vee0=u$, usando $u\le\neg\neg u$. (⇐) Por De Morgan $\neg(u\vee\neg u)=\neg u\wedge\neg\neg u=0$, así que $\neg\neg(u\vee\neg u)=1$, y por hipótesis $u\vee\neg u=1$. $\blacksquare$
+**Demostración · [Proposición 9.18](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-boole).** (⇒) $\neg\neg u=\neg\neg u\wedge(u\vee\neg u)=(\neg\neg u\wedge u)\vee(\neg\neg u\wedge\neg u)=u\vee0=u$, usando $u\le\neg\neg u$. (⇐) Por De Morgan $\neg(u\vee\neg u)=\neg u\wedge\neg\neg u=0$, así que $\neg\neg(u\vee\neg u)=1$, y por hipótesis $u\vee\neg u=1$.
 
 ∎
 
@@ -370,7 +370,7 @@ Con $\chi$ se escribe $\operatorname{Sub}(X)\cong\operatorname{Hom}(X,\Omega)$: 
 
 **Proposición 9.20** (en Set, Ω = {0, 1}). $\Omega=\{0,1\}$ y $\mathrm{true}=1$ clasifican en $\mathbf{Set}$.
 
-**Demostración · [Proposición 9.20](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-omega-set).** Para $S\subseteq X$, pon $\chi(x)=1$ si $x\in S$ y $0$ si no. El producto fibrado de $\mathrm{true}$ es $\{x:\chi(x)=1\}=S$. Unicidad: cualquier $\chi'$ con ese producto fibrado cumple $\chi'^{-1}(1)=S$, y una función a $\{0,1\}$ queda determinada por la preimagen de $1$. $\blacksquare$
+**Demostración · [Proposición 9.20](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-omega-set).** Para $S\subseteq X$, pon $\chi(x)=1$ si $x\in S$ y $0$ si no. El producto fibrado de $\mathrm{true}$ es $\{x:\chi(x)=1\}=S$. Unicidad: cualquier $\chi'$ con ese producto fibrado cumple $\chi'^{-1}(1)=S$, y una función a $\{0,1\}$ queda determinada por la preimagen de $1$.
 
 ∎
 
@@ -398,7 +398,7 @@ Un **grafo dirigido** (*directed graph*) con lazos y flechas múltiples es un co
 
 **Proposición 9.23** (el clasificador de grafos). El grafo $\Omega$ con vértices $\{\text{fuera},\text{dentro}\}$ y cinco aristas, descritas por las tres preguntas «¿está el inicio en $S$?, ¿el final?, ¿la arista?» (nada; solo el final; solo el inicio; los dos extremos sin la arista; la arista), y con $\mathrm{true}$ eligiendo «dentro» y la arista «arista dentro», clasifica los subgrafos.
 
-**Demostración · [Proposición 9.23](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-omega-grafos).** Las cinco combinaciones son las posibles, porque una arista en $S$ tiene sus extremos en $S$. Dado $S\subseteq G$, define $\chi$ en los vértices con «dentro» si está en $S$ y en cada arista con la combinación de sus tres respuestas; respeta $s$ y $t$ por construcción, y la preimagen de $\mathrm{true}$ es $S$. Unicidad: sea $\chi'$ con preimagen de $\mathrm{true}$ igual a $S$. En vértices queda fijada. En una arista $e$, $\chi'(e)$ es una arista de $\Omega$ entre $\chi'(se)$ y $\chi'(te)$. Si no son ambos «dentro», hay una sola. Si lo son, hay dos, y la de $\mathrm{true}$ corresponde a $e\in S$. $\blacksquare$
+**Demostración · [Proposición 9.23](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-omega-grafos).** Las cinco combinaciones son las posibles, porque una arista en $S$ tiene sus extremos en $S$. Dado $S\subseteq G$, define $\chi$ en los vértices con «dentro» si está en $S$ y en cada arista con la combinación de sus tres respuestas; respeta $s$ y $t$ por construcción, y la preimagen de $\mathrm{true}$ es $S$. Unicidad: sea $\chi'$ con preimagen de $\mathrm{true}$ igual a $S$. En vértices queda fijada. En una arista $e$, $\chi'(e)$ es una arista de $\Omega$ entre $\chi'(se)$ y $\chi'(te)$. Si no son ambos «dentro», hay una sola. Si lo son, hay dos, y la de $\mathrm{true}$ corresponde a $e\in S$.
 
 ∎
 
@@ -416,7 +416,7 @@ El prehaz de las funciones **acotadas** no es un haz en $\mathbb R$: $f(x)=x$ es
 
 **Proposición 9.25** (haces sobre tres puntos). Un haz sobre el espacio de tres puntos es lo mismo que un diagrama $Q\xleftarrow{\rho_1}P\xrightarrow{\rho_2}R$ de conjuntos: $P=F(X)$, $Q=F(\{1\})$, $R=F(\{2\})$.
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sh-tres).** El vacío se cubre con la familia vacía, así que $F(\varnothing)$ es un punto. $\{1,2\}$ se cubre con $\{1\}$ y $\{2\}$, que no se cortan: el pegado dice $F(\{1,2\})\cong Q\times R$. Todo cubrimiento de $X$ contiene a $X$ (es el único abierto con el punto 3), así que no impone nada sobre $F(X)$; y los cubrimientos que contienen a $U$ mismo se cumplen solos. Luego un haz queda dado por $P$, $Q$, $R$ y la restricción $P\to Q\times R$, que es un par de funciones; y cada tal diagrama define un haz con esas reglas. Un morfismo es una terna de funciones que conmuta con $\rho_1$ y $\rho_2$. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sh-tres).** El vacío se cubre con la familia vacía, así que $F(\varnothing)$ es un punto. $\{1,2\}$ se cubre con $\{1\}$ y $\{2\}$, que no se cortan: el pegado dice $F(\{1,2\})\cong Q\times R$. Todo cubrimiento de $X$ contiene a $X$ (es el único abierto con el punto 3), así que no impone nada sobre $F(X)$; y los cubrimientos que contienen a $U$ mismo se cumplen solos. Luego un haz queda dado por $P$, $Q$, $R$ y la restricción $P\to Q\times R$, que es un par de funciones; y cada tal diagrama define un haz con esas reglas. Un morfismo es una terna de funciones que conmuta con $\rho_1$ y $\rho_2$.
 
 ∎
 
@@ -438,7 +438,7 @@ Un **conjunto en etapas** (o que varía en el tiempo) es $X_0\to X_1\to X_2$: co
 
 **Teorema 9.26** (el clasificador en etapas). En conjuntos en tres etapas, $\Omega_n=\{\text{desde }k: n\le k\le2\}\cup\{\text{nunca}\}$, con las transiciones que mandan «desde $k$» a «desde $\max(k,n+1)$» y «nunca» a «nunca», clasifica los subobjetos con $\mathrm{true}_n$ = «desde $n$».
 
-**Demostración · [Teorema 9.26](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-etapas).** Sea $S\subseteq X$ cerrada. Para $x\in X_n$, sea $\chi_n(x)$ «desde la primera etapa $m\ge n$ en que la imagen de $x$ está en $S$», o «nunca». Conmuta con las transiciones: la primera etapa para la imagen $x'$ de $x$ es la de $x$ si era mayor que $n$, y $n+1$ si $x$ ya estaba en $S$ (por cierre), que es la fórmula. La preimagen de $\mathrm{true}$ es $\{x:\chi_n(x)=\text{desde }n\}=S_n$. Unicidad: si $\chi'$ natural tiene esa preimagen, $\chi'_n(x)=\text{desde }k$ si y solo si la imagen de $x$ en la etapa $k$ está en $S$ y en ninguna anterior, porque $\chi'$ conmuta con las transiciones y «desde $k$» llega a $\mathrm{true}$ exactamente en la etapa $k$. $\blacksquare$
+**Demostración · [Teorema 9.26](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-etapas).** Sea $S\subseteq X$ cerrada. Para $x\in X_n$, sea $\chi_n(x)$ «desde la primera etapa $m\ge n$ en que la imagen de $x$ está en $S$», o «nunca». Conmuta con las transiciones: la primera etapa para la imagen $x'$ de $x$ es la de $x$ si era mayor que $n$, y $n+1$ si $x$ ya estaba en $S$ (por cierre), que es la fórmula. La preimagen de $\mathrm{true}$ es $\{x:\chi_n(x)=\text{desde }n\}=S_n$. Unicidad: si $\chi'$ natural tiene esa preimagen, $\chi'_n(x)=\text{desde }k$ si y solo si la imagen de $x$ en la etapa $k$ está en $S$ y en ninguna anterior, porque $\chi'$ conmuta con las transiciones y «desde $k$» llega a $\mathrm{true}$ exactamente en la etapa $k$.
 
 ∎
 
@@ -460,7 +460,7 @@ Un topos es **booleano** (*boolean*) si cada $\operatorname{Sub}(X)$ es un álge
 
 **Grafos.** En el grafo de una arista $e:u\to v$, sea $S=\{u\}$. Un subgrafo disjunto de $S$ no puede tener $u$, ni $e$; el mayor es $\{v\}$. Entonces $S\vee\neg S=\{u,v\}$, sin la arista.
 
-**Etapas.** Con $X_n$ un punto en cada etapa y $S$ el que entra en la etapa 2: $\neg S=\varnothing$, porque un subobjeto cerrado disjunto de $S$ que tuviera un elemento en la etapa 0 lo tendría también en la 2. Luego $S\vee\neg S=S$, que no tiene nada en las etapas 0 y 1. $\blacksquare$
+**Etapas.** Con $X_n$ un punto en cada etapa y $S$ el que entra en la etapa 2: $\neg S=\varnothing$, porque un subobjeto cerrado disjunto de $S$ que tuviera un elemento en la etapa 0 lo tendría también en la 2. Luego $S\vee\neg S=S$, que no tiene nada en las etapas 0 y 1.
 
 ∎
 

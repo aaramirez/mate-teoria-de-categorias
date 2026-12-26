@@ -60,7 +60,7 @@ Por la asociatividad [(1.1)](https://aaramirez.github.io/mate-teoria-de-categori
 
 **Proposición 1.2** (la identidad es única). En una categoría cada objeto $A$ tiene una sola identidad: si $e:A\to A$ cumple $f\circ e=f$ para toda flecha $f$ que sale de $A$ y $e\circ g=g$ para toda flecha $g$ que llega a $A$, entonces $e=\operatorname{id}_A$.
 
-**Demostración · [Proposición 1.2](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-id-unica).** Por la propiedad de $e$ aplicada a la flecha $g=\operatorname{id}_A$, que llega a $A$: $e\circ\operatorname{id}_A=\operatorname{id}_A$. Por la ley [(1.2)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-unidad) aplicada a $f=e$: $e\circ\operatorname{id}_A=e$. Luego $e=\operatorname{id}_A$. $\blacksquare$
+**Demostración · [Proposición 1.2](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-id-unica).** Por la propiedad de $e$ aplicada a la flecha $g=\operatorname{id}_A$, que llega a $A$: $e\circ\operatorname{id}_A=\operatorname{id}_A$. Por la ley [(1.2)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-unidad) aplicada a $f=e$: $e\circ\operatorname{id}_A=e$. Luego $e=\operatorname{id}_A$.
 
 ∎
 
@@ -90,7 +90,7 @@ Las categorías de estructuras matemáticas se obtienen casi todas con la misma 
 
 **Proposición 1.5** (conjuntos con estructura). Sea una clase de «conjuntos con estructura» y, para cada par de ellos, un conjunto de funciones **admisibles** tales que (i) la función identidad de cada uno es admisible y (ii) la composición de dos admisibles es admisible. Entonces esos objetos y esas funciones, con la composición de funciones, forman una categoría.
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-estructuradas).** La composición está definida y da flechas de la clase por (ii); las identidades están por (i). La asociatividad y la identidad son las de la composición de funciones: para todo $x$, $(h\circ(g\circ f))(x)=h(g(f(x)))=((h\circ g)\circ f)(x)$, y $f(\operatorname{id}(x))=f(x)=\operatorname{id}(f(x))$. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-estructuradas).** La composición está definida y da flechas de la clase por (ii); las identidades están por (i). La asociatividad y la identidad son las de la composición de funciones: para todo $x$, $(h\circ(g\circ f))(x)=h(g(f(x)))=((h\circ g)\circ f)(x)$, y $f(\operatorname{id}(x))=f(x)=\operatorname{id}(f(x))$.
 
 ∎
 
@@ -105,7 +105,7 @@ Así que solo hay que comprobar, en cada caso, los puntos (i) y (ii).
 | $\mathbf{Top}$ | espacios topológicos | funciones continuas |
 | $\mathbf{Vect}_K$ | espacios sobre $K$ | funciones lineales |
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-estructuradas).** **Los casos de la tabla.** $\mathbf{Set}$: no hay condición. $\mathbf{Grp}$ (y $\mathbf{Ab}$, con los mismos homomorfismos): la identidad respeta la operación, y $(g\circ f)(xy)=g(f(x)f(y))=(g\circ f)(x)\,(g\circ f)(y)$. $\mathbf{Ring}$: además de eso para la suma y el producto, $(g\circ f)(1)=g(1)=1$. $\mathbf{Vect}_K$: $(g\circ f)(\lambda x+y)=g(\lambda f(x)+f(y))=\lambda(g\circ f)(x)+(g\circ f)(y)$. $\mathbf{Top}$: la identidad es continua, y si $U$ es abierto, $(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))$ es abierto porque $g^{-1}(U)$ lo es. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-estructuradas).** **Los casos de la tabla.** $\mathbf{Set}$: no hay condición. $\mathbf{Grp}$ (y $\mathbf{Ab}$, con los mismos homomorfismos): la identidad respeta la operación, y $(g\circ f)(xy)=g(f(x)f(y))=(g\circ f)(x)\,(g\circ f)(y)$. $\mathbf{Ring}$: además de eso para la suma y el producto, $(g\circ f)(1)=g(1)=1$. $\mathbf{Vect}_K$: $(g\circ f)(\lambda x+y)=g(\lambda f(x)+f(y))=\lambda(g\circ f)(x)+(g\circ f)(y)$. $\mathbf{Top}$: la identidad es continua, y si $U$ es abierto, $(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))$ es abierto porque $g^{-1}(U)$ lo es.
 
 ∎
 
@@ -133,7 +133,7 @@ Un **monoide** (*monoid*) es un conjunto $M$ con una operación asociativa y un 
 
 **Proposición 1.7** (monoides y categorías de un objeto). Dar un monoide $(M,\cdot,e)$ es lo mismo que dar una categoría con un solo objeto $\ast$ (con $\operatorname{Hom}(\ast,\ast)$ un conjunto): las flechas son los elementos de $M$, la composición es $x\circ y=x\cdot y$ y la identidad es $e$.
 
-**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-monoide).** De monoide a categoría: hay un solo objeto, así que toda pareja de flechas es componible, y $x\circ y=x\cdot y$ cae en $\operatorname{Hom}(\ast,\ast)=M$. La asociatividad y la identidad de la categoría son literalmente las del monoide. De categoría a monoide: si $\operatorname{Ob}=\{\ast\}$, la composición es una operación en $M=\operatorname{Hom}(\ast,\ast)$, asociativa por [(1.1)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-asoc) y con neutro $\operatorname{id}_\ast$ por [(1.2)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-unidad). Las dos construcciones se deshacen una a otra: cada una guarda el mismo conjunto, la misma operación y el mismo neutro. $\blacksquare$
+**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-monoide).** De monoide a categoría: hay un solo objeto, así que toda pareja de flechas es componible, y $x\circ y=x\cdot y$ cae en $\operatorname{Hom}(\ast,\ast)=M$. La asociatividad y la identidad de la categoría son literalmente las del monoide. De categoría a monoide: si $\operatorname{Ob}=\{\ast\}$, la composición es una operación en $M=\operatorname{Hom}(\ast,\ast)$, asociativa por [(1.1)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-asoc) y con neutro $\operatorname{id}_\ast$ por [(1.2)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-unidad). Las dos construcciones se deshacen una a otra: cada una guarda el mismo conjunto, la misma operación y el mismo neutro.
 
 ∎
 
@@ -159,7 +159,7 @@ Un **preorden** (*preorder*) es una relación $\le$ reflexiva y transitiva; si a
 
 **Proposición 1.10** (preórdenes y categorías delgadas). Una categoría es **delgada** (*thin*) si cada $\operatorname{Hom}(x,y)$ tiene a lo sumo un elemento. Dar un preorden sobre un conjunto $P$ es lo mismo que dar una categoría delgada con conjunto de objetos $P$: hay flecha $x\to y$ exactamente cuando $x\le y$.
 
-**Demostración · [Proposición 1.10](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-preorden).** Dado el preorden, hay a lo sumo una flecha por par, así que la composición no tiene nada que elegir: de $x\le y$ y $y\le z$ sale $x\le z$ (transitividad), que es la única flecha posible $x\to z$; la reflexividad da las identidades. Las dos leyes de la categoría se cumplen solas, porque ambos miembros son flechas con los mismos extremos y solo hay una. Al revés, dada la categoría delgada, defina $x\le y$ si $\operatorname{Hom}(x,y)\ne\varnothing$: las identidades dan reflexividad y la composición da transitividad. Las dos construcciones son inversas. $\blacksquare$
+**Demostración · [Proposición 1.10](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-preorden).** Dado el preorden, hay a lo sumo una flecha por par, así que la composición no tiene nada que elegir: de $x\le y$ y $y\le z$ sale $x\le z$ (transitividad), que es la única flecha posible $x\to z$; la reflexividad da las identidades. Las dos leyes de la categoría se cumplen solas, porque ambos miembros son flechas con los mismos extremos y solo hay una. Al revés, dada la categoría delgada, defina $x\le y$ si $\operatorname{Hom}(x,y)\ne\varnothing$: las identidades dan reflexividad y la composición da transitividad. Las dos construcciones son inversas.
 
 ∎
 
@@ -309,7 +309,7 @@ Una **relación** (*relation*) de $A$ a $B$ es un subconjunto $R\subseteq A\time
 
 **Proposición 1.14** (Rel es una categoría). La composición de relaciones es asociativa y la diagonal es su identidad.
 
-**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-rel-cat).** Sean $R:A\to B$, $S:B\to C$ y $T:C\to D$. Tanto $(a,d)\in T\circ(S\circ R)$ como $(a,d)\in(T\circ S)\circ R$ equivalen a «existen $b\in B$ y $c\in C$ con $a\,R\,b$, $b\,S\,c$ y $c\,T\,d$»: en un lado se agrupa primero el $b$ y en el otro el $c$, y el orden de dos «existe» no importa. Para la identidad, $(a,b)\in R\circ\Delta_A$ quiere decir que hay $a'$ con $a=a'$ y $a'\,R\,b$, o sea $a\,R\,b$; igual por el otro lado. $\blacksquare$
+**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-rel-cat).** Sean $R:A\to B$, $S:B\to C$ y $T:C\to D$. Tanto $(a,d)\in T\circ(S\circ R)$ como $(a,d)\in(T\circ S)\circ R$ equivalen a «existen $b\in B$ y $c\in C$ con $a\,R\,b$, $b\,S\,c$ y $c\,T\,d$»: en un lado se agrupa primero el $b$ y en el otro el $c$, y el orden de dos «existe» no importa. Para la identidad, $(a,b)\in R\circ\Delta_A$ quiere decir que hay $a'$ con $a=a'$ y $a'\,R\,b$, o sea $a\,R\,b$; igual por el otro lado.
 
 ∎
 
@@ -331,7 +331,7 @@ Un **grafo dirigido** (*directed graph*) tiene vértices y aristas $u\to v$, con
 
 **Proposición 1.17** (la categoría libre es una categoría). Con la concatenación y los caminos vacíos, los caminos de un grafo forman una categoría.
 
-**Demostración · [Proposición 1.17](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-libre-cat).** Un camino de $u$ a $v$ es una sucesión $(a_1,\dots,a_k)$ de aristas donde el final de cada una es el principio de la siguiente, con $a_1$ desde $u$ y $a_k$ hasta $v$. Concatenar dos caminos que encajan vuelve a dar un camino. La concatenación de sucesiones es asociativa, y concatenar con la sucesión vacía no cambia nada. $\blacksquare$
+**Demostración · [Proposición 1.17](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-libre-cat).** Un camino de $u$ a $v$ es una sucesión $(a_1,\dots,a_k)$ de aristas donde el final de cada una es el principio de la siguiente, con $a_1$ desde $u$ y $a_k$ hasta $v$. Concatenar dos caminos que encajan vuelve a dar un camino. La concatenación de sucesiones es asociativa, y concatenar con la sucesión vacía no cambia nada.
 
 ∎
 
@@ -339,7 +339,7 @@ Un **grafo dirigido** (*directed graph*) tiene vértices y aristas $u\to v$, con
 
 **Proposición 1.19** (contar caminos). Sea $M$ la **matriz de adyacencia** (*adjacency matrix*) del grafo, con $M_{uv}$ el número de aristas $u\to v$. El número de caminos de longitud $n$ de $u$ a $v$ es $(M^n)_{uv}$.
 
-**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-conteo).** Inducción en $n$. Para $n=0$, $M^0=I$: un camino vacío de $u$ a $u$ y ninguno entre vértices distintos. Un camino de longitud $n+1$ de $u$ a $v$ es un camino de longitud $n$ de $u$ a algún $w$ seguido de una arista $w\to v$, de manera única; luego el número es $\sum_w(M^n)_{uw}M_{wv}=(M^{n+1})_{uv}$. $\blacksquare$
+**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-conteo).** Inducción en $n$. Para $n=0$, $M^0=I$: un camino vacío de $u$ a $u$ y ninguno entre vértices distintos. Un camino de longitud $n+1$ de $u$ a $v$ es un camino de longitud $n$ de $u$ a algún $w$ seguido de una arista $w\to v$, de manera única; luego el número es $\sum_w(M^n)_{uw}M_{wv}=(M^{n+1})_{uv}$.
 
 ∎
 
@@ -369,7 +369,7 @@ con $\operatorname{id}_A^{op}$ como identidad.
 
 **Proposición 1.22** (la opuesta es una categoría). $\mathcal C^{op}$ es una categoría y $(\mathcal C^{op})^{op}=\mathcal C$.
 
-**Demostración · [Proposición 1.22](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-op-cat).** Los extremos cuadran: con $f:A\to B$ y $g:B\to C$ en $\mathcal C$, $g^{op}:C\to B$ y $f^{op}:B\to A$, así que $f^{op}\circ g^{op}:C\to A$, igual que $(g\circ f)^{op}$. Asociatividad: por [(1.3)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-op) aplicada dos veces, $f^{op}\circ(g^{op}\circ h^{op})=((h\circ g)\circ f)^{op}$ y $(f^{op}\circ g^{op})\circ h^{op}=(h\circ(g\circ f))^{op}$, iguales por la asociatividad de $\mathcal C$. Identidad: $f^{op}\circ\operatorname{id}_B^{op}=(\operatorname{id}_B\circ f)^{op}=f^{op}$, e igual por el otro lado. Voltear dos veces devuelve objetos, flechas y composición originales. $\blacksquare$
+**Demostración · [Proposición 1.22](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-op-cat).** Los extremos cuadran: con $f:A\to B$ y $g:B\to C$ en $\mathcal C$, $g^{op}:C\to B$ y $f^{op}:B\to A$, así que $f^{op}\circ g^{op}:C\to A$, igual que $(g\circ f)^{op}$. Asociatividad: por [(1.3)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-op) aplicada dos veces, $f^{op}\circ(g^{op}\circ h^{op})=((h\circ g)\circ f)^{op}$ y $(f^{op}\circ g^{op})\circ h^{op}=(h\circ(g\circ f))^{op}$, iguales por la asociatividad de $\mathcal C$. Identidad: $f^{op}\circ\operatorname{id}_B^{op}=(\operatorname{id}_B\circ f)^{op}=f^{op}$, e igual por el otro lado. Voltear dos veces devuelve objetos, flechas y composición originales.
 
 ∎
 
@@ -389,7 +389,7 @@ Fijado un objeto $X$, las flechas que llegan a $X$ forman una categoría.
 
 **Proposición 1.25** (la rebanada es una categoría). $\mathcal C/X$ es una categoría.
 
-**Demostración · [Proposición 1.25](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-rebanada-cat).** Si $k:u\to v$ y $l:v\to w$ (con $w:C\to X$), entonces $w\circ(l\circ k)=(w\circ l)\circ k=v\circ k=u$, así que $l\circ k:u\to w$. La identidad $\operatorname{id}_A$ cumple $u\circ\operatorname{id}_A=u$, luego es flecha de $u$ a $u$. Asociatividad e identidad son las de $\mathcal C$. $\blacksquare$
+**Demostración · [Proposición 1.25](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-rebanada-cat).** Si $k:u\to v$ y $l:v\to w$ (con $w:C\to X$), entonces $w\circ(l\circ k)=(w\circ l)\circ k=v\circ k=u$, así que $l\circ k:u\to w$. La identidad $\operatorname{id}_A$ cumple $u\circ\operatorname{id}_A=u$, luego es flecha de $u$ a $u$. Asociatividad e identidad son las de $\mathcal C$.
 
 ∎
 
@@ -413,7 +413,7 @@ $\mathbf{Set}$ tiene por objetos «todos los conjuntos», y esa colección no es
 
 **Proposición 1.26** (no hay un conjunto de todos los conjuntos). No existe un conjunto $U$ cuyos elementos sean todos los conjuntos.
 
-**Demostración · [Proposición 1.26](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-no-conjunto).** Si existiera, cada subconjunto de $U$ sería un conjunto y por lo tanto un elemento de $U$: $\mathcal P(U)\subseteq U$. La inclusión sería una función inyectiva $\mathcal P(U)\to U$, que contradice el teorema de Cantor ($\lvert\mathcal P(U)\rvert>\lvert U\rvert$). $\blacksquare$
+**Demostración · [Proposición 1.26](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-no-conjunto).** Si existiera, cada subconjunto de $U$ sería un conjunto y por lo tanto un elemento de $U$: $\mathcal P(U)\subseteq U$. La inclusión sería una función inyectiva $\mathcal P(U)\to U$, que contradice el teorema de Cantor ($\lvert\mathcal P(U)\rvert>\lvert U\rvert$).
 
 ∎
 

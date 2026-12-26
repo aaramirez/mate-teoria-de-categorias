@@ -200,7 +200,7 @@ $$
 \begin{aligned}b(e_k,e_j)&=b(e_k,e_j+e_i)\\&=b(e_k,e_j)+b(e_k,e_i),\end{aligned}
 $$
 
-o sea $b(e_k,e_i)=0$. Como $k$ e $i$ eran arbitrarios, $b=0$. Contradicción. $\blacksquare$
+o sea $b(e_k,e_i)=0$. Como $k$ e $i$ eran arbitrarios, $b=0$. Contradicción.
 
 ∎
 
@@ -214,7 +214,7 @@ Con el doble dual ocurre lo contrario. $(-)^{**}$ es covariante y $f^{**}(\xi)=\
 
 **Teorema 4.7** (la evaluación es natural). La familia $\operatorname{ev}_V:V\to V^{**}$, $\operatorname{ev}_V(v)(\varphi)=\varphi(v)$, es una transformación natural $\operatorname{id}\Rightarrow(-)^{**}$ en $\mathbf{Vect}_K$. En dimensión finita es un isomorfismo natural.
 
-**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-doble-dual).** Sea $f:V\to W$ lineal, $v\in V$ y $\psi\in W^*$. Por un camino, $\big(f^{**}(\operatorname{ev}_Vv)\big)(\psi)=(\operatorname{ev}_Vv)(f^*\psi)=(\psi\circ f)(v)=\psi(fv)$. Por el otro, $\operatorname{ev}_W(fv)(\psi)=\psi(fv)$. Coinciden: el cuadrado conmuta para toda $f$, también para las que no son invertibles. Si $\dim V<\infty$: si $v\ne0$ hay $\varphi$ con $\varphi(v)=1$ (se completa $v$ a una base), así que $\operatorname{ev}_V$ es inyectiva, y $\dim V^{**}=\dim V$, luego es biyectiva. $\blacksquare$
+**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-doble-dual).** Sea $f:V\to W$ lineal, $v\in V$ y $\psi\in W^*$. Por un camino, $\big(f^{**}(\operatorname{ev}_Vv)\big)(\psi)=(\operatorname{ev}_Vv)(f^*\psi)=(\psi\circ f)(v)=\psi(fv)$. Por el otro, $\operatorname{ev}_W(fv)(\psi)=\psi(fv)$. Coinciden: el cuadrado conmuta para toda $f$, también para las que no son invertibles. Si $\dim V<\infty$: si $v\ne0$ hay $\varphi$ con $\varphi(v)=1$ (se completa $v$ a una base), así que $\operatorname{ev}_V$ es inyectiva, y $\dim V^{**}=\dim V$, luego es biyectiva.
 
 ∎
 
@@ -236,7 +236,7 @@ Las transformaciones naturales se componen. Primero «una encima de otra».
 
 **Proposición 4.8** (composición vertical y categoría de funtores). Si $\alpha:F\Rightarrow G$ y $\beta:G\Rightarrow H$ son naturales, $(\beta\circ\alpha)_A=\beta_A\circ\alpha_A$ es natural $F\Rightarrow H$ (**composición vertical**, *vertical composition*). Los funtores $\mathcal C\to\mathcal D$, con las transformaciones naturales como flechas, forman una categoría, la **categoría de funtores** (*functor category*) $[\mathcal C,\mathcal D]$.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-vertical).** Para $f:A\to B$: $Hf\circ\beta_A\circ\alpha_A=\beta_B\circ Gf\circ\alpha_A=\beta_B\circ\alpha_B\circ Ff$, usando la naturalidad de $\beta$ y luego la de $\alpha$. La identidad de $F$ es la familia $\operatorname{id}_{FA}$, natural porque $Ff\circ\operatorname{id}_{FA}=\operatorname{id}_{FB}\circ Ff$. La asociatividad y las identidades se cumplen componente a componente porque valen en $\mathcal D$. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-vertical).** Para $f:A\to B$: $Hf\circ\beta_A\circ\alpha_A=\beta_B\circ Gf\circ\alpha_A=\beta_B\circ\alpha_B\circ Ff$, usando la naturalidad de $\beta$ y luego la de $\alpha$. La identidad de $F$ es la familia $\operatorname{id}_{FA}$, natural porque $Ff\circ\operatorname{id}_{FA}=\operatorname{id}_{FB}\circ Ff$. La asociatividad y las identidades se cumplen componente a componente porque valen en $\mathcal D$.
 
 ∎
 
@@ -246,7 +246,7 @@ Sobre el tamaño: si $\mathcal C$ es pequeña y $\mathcal D$ es localmente peque
 
 **Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-componentes).** ($\Rightarrow$) Si $\beta$ es inversa de $\alpha$, entonces $\beta_A\circ\alpha_A=\operatorname{id}$ y $\alpha_A\circ\beta_A=\operatorname{id}$.
 
-($\Leftarrow$) Sea $\beta_A=\alpha_A^{-1}$. Falta ver que la familia es natural. De $Gf\circ\alpha_A=\alpha_B\circ Ff$, componiendo por la izquierda con $\alpha_B^{-1}$ y por la derecha con $\alpha_A^{-1}$, sale $\alpha_B^{-1}\circ Gf=Ff\circ\alpha_A^{-1}$, que es el cuadrado de $\beta$. $\blacksquare$
+($\Leftarrow$) Sea $\beta_A=\alpha_A^{-1}$. Falta ver que la familia es natural. De $Gf\circ\alpha_A=\alpha_B\circ Ff$, componiendo por la izquierda con $\alpha_B^{-1}$ y por la derecha con $\alpha_A^{-1}$, sale $\alpha_B^{-1}\circ Gf=Ff\circ\alpha_A^{-1}$, que es el cuadrado de $\beta$.
 
 ∎
 
@@ -268,7 +268,7 @@ $$
 \begin{aligned}&(\delta\circ\gamma)*(\beta\circ\alpha)\\&\quad=(\delta*\beta)\circ(\gamma*\alpha).\end{aligned}\tag{4.5}
 $$
 
-**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-intercambio).** En el objeto $A$, por [(4.4)](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#eq:cat04-horizontal), el lado izquierdo es $(\delta\circ\gamma)_{HA}\circ J(\beta_A\circ\alpha_A)=\delta_{HA}\circ\gamma_{HA}\circ J\beta_A\circ J\alpha_A$. El derecho es $\delta_{HA}\circ K\beta_A\circ\gamma_{GA}\circ J\alpha_A$. Por la naturalidad de $\gamma$ en $\beta_A:GA\to HA$, $K\beta_A\circ\gamma_{GA}=\gamma_{HA}\circ J\beta_A$, y los dos lados quedan iguales. $\blacksquare$
+**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-intercambio).** En el objeto $A$, por [(4.4)](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#eq:cat04-horizontal), el lado izquierdo es $(\delta\circ\gamma)_{HA}\circ J(\beta_A\circ\alpha_A)=\delta_{HA}\circ\gamma_{HA}\circ J\beta_A\circ J\alpha_A$. El derecho es $\delta_{HA}\circ K\beta_A\circ\gamma_{GA}\circ J\alpha_A$. Por la naturalidad de $\gamma$ en $\beta_A:GA\to HA$, $K\beta_A\circ\gamma_{GA}=\gamma_{HA}\circ J\beta_A$, y los dos lados quedan iguales.
 
 ∎
 
@@ -324,7 +324,7 @@ Existe porque $F$ es pleno y es única porque es fiel.
 
 *$\eta$.* Para cada $A$, sea $\eta_A:A\to GFA$ la única flecha con $F\eta_A=\varepsilon_{FA}^{-1}$. Es iso: sea $k:GFA\to A$ la única con $Fk=\varepsilon_{FA}$; entonces $F(k\circ\eta_A)=\operatorname{id}_{FA}=F\operatorname{id}_A$ y $F(\eta_A\circ k)=\operatorname{id}=F\operatorname{id}_{GFA}$, y la fidelidad da $k=\eta_A^{-1}$.
 
-*$\eta$ es natural.* Para $f:A\to B$ se comparan las imágenes por $F$. Por naturalidad de $\varepsilon$, $\varepsilon_{FB}\circ FGFf=Ff\circ\varepsilon_{FA}$, así que $F(GFf\circ\eta_A)=FGFf\circ\varepsilon_{FA}^{-1}=\varepsilon_{FB}^{-1}\circ Ff=F(\eta_B\circ f)$. Por fidelidad, $GFf\circ\eta_A=\eta_B\circ f$. $\blacksquare$
+*$\eta$ es natural.* Para $f:A\to B$ se comparan las imágenes por $F$. Por naturalidad de $\varepsilon$, $\varepsilon_{FB}\circ FGFf=Ff\circ\varepsilon_{FA}$, así que $F(GFf\circ\eta_A)=FGFf\circ\varepsilon_{FA}^{-1}=\varepsilon_{FB}^{-1}\circ Ff=F(\eta_B\circ f)$. Por fidelidad, $GFf\circ\eta_A=\eta_B\circ f$.
 
 ∎
 
@@ -332,7 +332,7 @@ Existe porque $F$ es pleno y es única porque es fiel.
 
 **Corolario 4.15** (el esqueleto). Sea $\mathcal S$ la subcategoría **plena** de $\mathcal C$ (con todas las flechas entre sus objetos) formada por un representante de cada clase de isomorfismo. Entonces la inclusión $\mathcal S\to\mathcal C$ es una equivalencia. $\mathcal S$ es un **esqueleto** (*skeleton*) de $\mathcal C$.
 
-**Demostración · [Corolario 4.15](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-esqueleto).** La inclusión de una subcategoría plena es fiel y plena, y es esencialmente sobreyectiva por la elección de los representantes. Se aplica [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe). $\blacksquare$
+**Demostración · [Corolario 4.15](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-esqueleto).** La inclusión de una subcategoría plena es fiel y plena, y es esencialmente sobreyectiva por la elección de los representantes. Se aplica [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe).
 
 ∎
 
@@ -340,7 +340,7 @@ Existe porque $F$ es pleno y es única porque es fiel.
 
 **Teorema 4.16** (las matrices son el álgebra lineal de dimensión finita). Sea $\mathbf{Mat}_K$ la categoría cuyos objetos son los naturales y cuyas flechas $n\to m$ son las matrices $m\times n$, con $B\circ A=BA$. El funtor $F:\mathbf{Mat}_K\to\mathbf{FinVect}_K$, $Fn=K^n$, $FA(x)=Ax$, es una equivalencia.
 
-**Demostración · [Teorema 4.16](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-matrices).** *Funtor:* $F(\operatorname{id}_n)$ es la identidad y $F(BA)x=B(Ax)$. *Fiel:* $A$ queda determinada por las imágenes de la base canónica, que son sus columnas. *Pleno:* toda lineal $T:K^n\to K^m$ es $x\mapsto Ax$, con $A$ de columnas $Te_j$. *Esencialmente sobreyectivo:* un espacio de dimensión $n$ tiene una base y por tanto es isomorfo a $K^n$. Se aplica [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe). $\blacksquare$
+**Demostración · [Teorema 4.16](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-matrices).** *Funtor:* $F(\operatorname{id}_n)$ es la identidad y $F(BA)x=B(Ax)$. *Fiel:* $A$ queda determinada por las imágenes de la base canónica, que son sus columnas. *Pleno:* toda lineal $T:K^n\to K^m$ es $x\mapsto Ax$, con $A$ de columnas $Te_j$. *Esencialmente sobreyectivo:* un espacio de dimensión $n$ tiene una base y por tanto es isomorfo a $K^n$. Se aplica [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe).
 
 ∎
 
@@ -360,7 +360,7 @@ La segunda equivalencia es de otra clase: invierte las flechas. Un **álgebra de
 
 **Demostración · [Teorema 4.17](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-stone).** *Fiel:* $f(x)=y$ si y solo si $x\in f^{-1}\{y\}$, así que $f^{-1}$ determina $f$. *Pleno:* sea $h:\mathcal PY\to\mathcal PX$ un homomorfismo. Los conjuntos $h\{y\}$ son disjuntos (porque $h$ conserva $\wedge$ y $0$) y su unión es $X$ (conserva $\vee$ finitos y $1$). Se define $f(x)$ como el único $y$ con $x\in h\{y\}$. Entonces $h(S)=\bigcup_{y\in S}h\{y\}=f^{-1}(S)$.
 
-*Esencialmente sobreyectivo:* sea $B$ finita y llamemos **átomo** (*atom*) a un $a\ne0$ sin nada entre $0$ y él; sea $\operatorname{At}(b)$ el conjunto de átomos $\le b$. Como $B$ es finita, todo $b\ne0$ tiene un átomo debajo. Sea $s=\bigvee\operatorname{At}(b)\le b$: si $b\wedge\neg s\ne0$ habría un átomo $a$ debajo, que está en $\operatorname{At}(b)$ y por tanto bajo $s$ y bajo $\neg s$, imposible. Así $b=s$. Si $a$ es átomo, $a\le b\vee c$ implica $a\le b$ o $a\le c$ (si $a\wedge b=a\wedge c=0$ entonces $a=0$), y $a\le\neg b$ si y solo si $a\not\le b$. Por tanto $b\mapsto\operatorname{At}(b)$ es un homomorfismo $B\to\mathcal P(\text{átomos})$. Es inyectivo porque $b=\bigvee\operatorname{At}(b)$, y sobreyectivo porque para un conjunto $S$ de átomos, $\operatorname{At}(\bigvee S)=S$. Por [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe), $\mathcal P$ es una equivalencia. $\blacksquare$
+*Esencialmente sobreyectivo:* sea $B$ finita y llamemos **átomo** (*atom*) a un $a\ne0$ sin nada entre $0$ y él; sea $\operatorname{At}(b)$ el conjunto de átomos $\le b$. Como $B$ es finita, todo $b\ne0$ tiene un átomo debajo. Sea $s=\bigvee\operatorname{At}(b)\le b$: si $b\wedge\neg s\ne0$ habría un átomo $a$ debajo, que está en $\operatorname{At}(b)$ y por tanto bajo $s$ y bajo $\neg s$, imposible. Así $b=s$. Si $a$ es átomo, $a\le b\vee c$ implica $a\le b$ o $a\le c$ (si $a\wedge b=a\wedge c=0$ entonces $a=0$), y $a\le\neg b$ si y solo si $a\not\le b$. Por tanto $b\mapsto\operatorname{At}(b)$ es un homomorfismo $B\to\mathcal P(\text{átomos})$. Es inyectivo porque $b=\bigvee\operatorname{At}(b)$, y sobreyectivo porque para un conjunto $S$ de átomos, $\operatorname{At}(\bigvee S)=S$. Por [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe), $\mathcal P$ es una equivalencia.
 
 ∎
 

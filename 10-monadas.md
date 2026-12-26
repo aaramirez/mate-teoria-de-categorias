@@ -84,7 +84,7 @@ $$
 \varepsilon_{FA}\circ\varepsilon_{FGFA}=\varepsilon_{FA}\circ FG\varepsilon_{FA}.
 $$
 
-Aplicando $G$: a la izquierda queda $G\varepsilon_{FA}\circ G\varepsilon_{FGFA}=\mu_A\circ\mu_{TA}$; a la derecha, $G\varepsilon_{FA}\circ GFG\varepsilon_{FA}=\mu_A\circ T\mu_A$. Son [(10.1)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-asoc). $\blacksquare$
+Aplicando $G$: a la izquierda queda $G\varepsilon_{FA}\circ G\varepsilon_{FGFA}=\mu_A\circ\mu_{TA}$; a la derecha, $G\varepsilon_{FA}\circ GFG\varepsilon_{FA}=\mu_A\circ T\mu_A$. Son [(10.1)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-asoc).
 
 ∎
 
@@ -129,7 +129,7 @@ $$
 \mu(\operatorname{List}\mu\,[L_1,\dots,L_n])=\mu L_1\mathbin{+\!\!+}\cdots\mathbin{+\!\!+}\mu L_n=\mu(L_1\mathbin{+\!\!+}\cdots\mathbin{+\!\!+}L_n),
 $$
 
-y lo de la derecha es $\mu(\mu_{\operatorname{List}X}[L_1,\dots,L_n])$. $\blacksquare$
+y lo de la derecha es $\mu(\mu_{\operatorname{List}X}[L_1,\dots,L_n])$.
 
 ∎
 
@@ -157,7 +157,7 @@ $$
 \mu(\mu\,\Theta)(x)=\sum_p\Bigl(\sum_Q\Theta(Q)\,Q(p)\Bigr)p(x)=\sum_Q\Theta(Q)\sum_pQ(p)\,p(x),
 $$
 
-y la suma interior es $\mu(Q)(x)$. El resultado es $\sum_Q\Theta(Q)\,\mu(Q)(x)=\mu(\mathcal D\mu\,\Theta)(x)$, agrupando las $Q$ con el mismo $\mu(Q)$. Las sumas son finitas, así que el orden se puede cambiar. $\blacksquare$
+y la suma interior es $\mu(Q)(x)$. El resultado es $\sum_Q\Theta(Q)\,\mu(Q)(x)=\mu(\mathcal D\mu\,\Theta)(x)$, agrupando las $Q$ con el mismo $\mu(Q)$. Las sumas son finitas, así que el orden se puede cambiar.
 
 ∎
 
@@ -302,7 +302,7 @@ k\circ_T(g\circ_Tf)&=\mu\circ Tk\circ\mu\circ Tg\circ f\\
 \end{aligned}
 $$
 
-Los pasos usan, en orden, que $\mu$ es natural, la asociatividad y que $T$ es funtor (los subíndices de $\mu$ se omiten). $\blacksquare$
+Los pasos usan, en orden, que $\mu$ es natural, la asociatividad y que $T$ es funtor (los subíndices de $\mu$ se omiten).
 
 ∎
 
@@ -348,7 +348,7 @@ La primera ecuación dice que evaluar una envoltura trivial devuelve el contenid
 
 **De un álgebra a un monoide.** Sea $(A,h)$. Define $e=h[\,]$ y $x\cdot y=h[x,y]$. Por [(10.6)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-alg), $h[x]=x$. **Neutro:** $e\cdot x=h[h[\,],h[x]]=h(\operatorname{List}h\,[[\,],[x]])=h(\mu[[\,],[x]])=h[x]=x$; del otro lado es igual. **Asociatividad:** $(x\cdot y)\cdot z=h[h[x,y],h[z]]=h(\mu[[x,y],[z]])=h[x,y,z]$, y $x\cdot(y\cdot z)=h[h[x],h[y,z]]=h(\mu[[x],[y,z]])=h[x,y,z]$. **La estructura es el producto:** por inducción, $h(x:l)=h(\mu[[x],l])=h[h[x],h(l)]=x\cdot h(l)$, con $h[\,]=e$. Al revés, si se parte de un monoide, $h[\,]=e$ y $h[x,y]=xy$, así que se recupera el mismo monoide: las dos construcciones son inversas.
 
-**Morfismos.** Si $f$ es homomorfismo, $f(x_1\cdots x_n)=f(x_1)\cdots f(x_n)$, que es $f\circ h=k\circ\operatorname{List}f$. Si $f$ es morfismo de álgebras, aplicando esa igualdad a $[\,]$ da $f(e)=e'$, y a $[x,y]$ da $f(x\cdot y)=f(x)\cdot f(y)$. $\blacksquare$
+**Morfismos.** Si $f$ es homomorfismo, $f(x_1\cdots x_n)=f(x_1)\cdots f(x_n)$, que es $f\circ h=k\circ\operatorname{List}f$. Si $f$ es morfismo de álgebras, aplicando esa igualdad a $[\,]$ da $f(e)=e'$, y a $[x,y]$ da $f(x\cdot y)=f(x)\cdot f(y)$.
 
 ∎
 
@@ -356,7 +356,7 @@ Los grupos salen igual, con la mónada $T=UF$ de las palabras del grupo libre.
 
 **Proposición 10.13** (las álgebras de la mónada de palabras son los grupos). Si $(X,h)$ es un álgebra de $T=UF$, entonces $X$ es un grupo con $x\cdot y=h([x][y])$ y $h$ evalúa cada palabra en él. Recíprocamente, todo grupo da un álgebra, $h=U\varepsilon_G$. Los morfismos de álgebras son los homomorfismos.
 
-**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-prop-grupos).** $[x]$ es la palabra de una letra, así que $h[x]=x$. Sean $u,v$ palabras y considera la palabra de dos letras $[u][v]$, cuyas «letras» son las palabras $u$ y $v$. Entonces $\mu([u][v])=u*v$ (concatenar y reducir) y $Th([u][v])=[h(u)][h(v)]$. La segunda ley de [(10.6)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-alg) da $h(u*v)=h(u)\cdot h(v)$. Como $*$ es asociativa, $(x\cdot y)\cdot z=h([x][y][z])=x\cdot(y\cdot z)$. Con $e=h(\varnothing)$: $e\cdot x=h(\varnothing*[x])=x$ y $x\cdot e=x$. Y $x\cdot h([x]^{-1})=h([x]*[x]^{-1})=h(\varnothing)=e$, igual al otro lado. Así $X$ es un grupo y $h(u*v)=h(u)h(v)$ con $h[x]=x$: $h$ es la evaluación. Para un grupo $G$, $\varepsilon_G$ es un homomorfismo $F(UG)\to G$, así que cumple las dos leyes por las identidades triangulares y la naturalidad de $\varepsilon$. Los morfismos: $f\circ h=k\circ Tf$ sobre $[x][y]$ da $f(xy)=f(x)f(y)$; y todo homomorfismo conmuta con la evaluación. Por último, de $h=U\varepsilon_G$ se recupera $G$, porque $h([x][y])=xy$. $\blacksquare$
+**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-prop-grupos).** $[x]$ es la palabra de una letra, así que $h[x]=x$. Sean $u,v$ palabras y considera la palabra de dos letras $[u][v]$, cuyas «letras» son las palabras $u$ y $v$. Entonces $\mu([u][v])=u*v$ (concatenar y reducir) y $Th([u][v])=[h(u)][h(v)]$. La segunda ley de [(10.6)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-alg) da $h(u*v)=h(u)\cdot h(v)$. Como $*$ es asociativa, $(x\cdot y)\cdot z=h([x][y][z])=x\cdot(y\cdot z)$. Con $e=h(\varnothing)$: $e\cdot x=h(\varnothing*[x])=x$ y $x\cdot e=x$. Y $x\cdot h([x]^{-1})=h([x]*[x]^{-1})=h(\varnothing)=e$, igual al otro lado. Así $X$ es un grupo y $h(u*v)=h(u)h(v)$ con $h[x]=x$: $h$ es la evaluación. Para un grupo $G$, $\varepsilon_G$ es un homomorfismo $F(UG)\to G$, así que cumple las dos leyes por las identidades triangulares y la naturalidad de $\varepsilon$. Los morfismos: $f\circ h=k\circ Tf$ sobre $[x][y]$ da $f(xy)=f(x)f(y)$; y todo homomorfismo conmuta con la evaluación. Por último, de $h=U\varepsilon_G$ se recupera $G$, porque $h([x][y])=xy$.
 
 ∎
 
@@ -368,13 +368,13 @@ El [Teorema 10.4](https://aaramirez.github.io/mate-teoria-de-categorias/10-monad
 
 **Teorema 10.14** (adjunción de Eilenberg-Moore). Sean $F^TA=(TA,\mu_A)$, $F^Tf=Tf$, y $U^T(A,h)=A$. Entonces $F^T\dashv U^T$ y la mónada que genera es $(T,\eta,\mu)$.
 
-**Demostración · [Teorema 10.14](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-teo-em).** $(TA,\mu_A)$ es un álgebra: $\mu_A\circ\eta_{TA}=\operatorname{id}$ y $\mu_A\circ\mu_{TA}=\mu_A\circ T\mu_A$ son las leyes de la mónada. $Tf$ es morfismo por la naturalidad de $\mu$. Para la adjunción hay que dar una biyección natural $\mathcal C^T(F^TA,(B,k))\cong\mathcal C(A,B)$. A un morfismo $\varphi:TA\to B$ asígnale $\varphi\circ\eta_A$; a $g:A\to B$, la flecha $k\circ Tg$. Esta es morfismo: $k\circ Tg\circ\mu_A=k\circ\mu_B\circ TTg=k\circ Tk\circ TTg=k\circ T(k\circ Tg)$. Son inversas: $k\circ Tg\circ\eta_A=k\circ\eta_B\circ g=g$, y para un morfismo $\varphi$, $k\circ T(\varphi\circ\eta_A)=\varphi\circ\mu_A\circ T\eta_A=\varphi$. La naturalidad en $A$ y en el álgebra se ve porque ambas asignaciones son composiciones. La unidad es $\eta_A$ (la imagen de $\operatorname{id}_{F^TA}$), $U^TF^T=T$ y la counidad en $F^TA$ es $\mu_A$, así que $U^T\varepsilon_{F^TA}=\mu_A$. $\blacksquare$
+**Demostración · [Teorema 10.14](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-teo-em).** $(TA,\mu_A)$ es un álgebra: $\mu_A\circ\eta_{TA}=\operatorname{id}$ y $\mu_A\circ\mu_{TA}=\mu_A\circ T\mu_A$ son las leyes de la mónada. $Tf$ es morfismo por la naturalidad de $\mu$. Para la adjunción hay que dar una biyección natural $\mathcal C^T(F^TA,(B,k))\cong\mathcal C(A,B)$. A un morfismo $\varphi:TA\to B$ asígnale $\varphi\circ\eta_A$; a $g:A\to B$, la flecha $k\circ Tg$. Esta es morfismo: $k\circ Tg\circ\mu_A=k\circ\mu_B\circ TTg=k\circ Tk\circ TTg=k\circ T(k\circ Tg)$. Son inversas: $k\circ Tg\circ\eta_A=k\circ\eta_B\circ g=g$, y para un morfismo $\varphi$, $k\circ T(\varphi\circ\eta_A)=\varphi\circ\mu_A\circ T\eta_A=\varphi$. La naturalidad en $A$ y en el álgebra se ve porque ambas asignaciones son composiciones. La unidad es $\eta_A$ (la imagen de $\operatorname{id}_{F^TA}$), $U^TF^T=T$ y la counidad en $F^TA$ es $\mu_A$, así que $U^T\varepsilon_{F^TA}=\mu_A$.
 
 ∎
 
 **Teorema 10.15** (adjunción de Kleisli). Sean $F_TA=A$, $F_Tf=\eta_B\circ f$, $G_TB=TB$ y $G_Tg=\mu_C\circ Tg$ (para $g:B\to TC$). Entonces $F_T\dashv G_T$ y su mónada es $(T,\eta,\mu)$.
 
-**Demostración · [Teorema 10.15](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-teo-kl-adj).** $F_T$ es funtor: $F_T\operatorname{id}=\eta$, y $F_Tg\circ_TF_Tf=\mu\circ T(\eta\circ g)\circ\eta\circ f=\mu\circ T\eta\circ Tg\circ\eta\circ f=Tg\circ\eta\circ f=\eta\circ g\circ f=F_T(g\circ f)$. $G_T$ es funtor: $G_T\eta_B=\mu_B\circ T\eta_B=\operatorname{id}$, y $G_T(k\circ_Tg)=\mu\circ T(\mu\circ Tk\circ g)=\mu\circ T\mu\circ TTk\circ Tg=\mu\circ\mu\circ TTk\circ Tg=\mu\circ Tk\circ\mu\circ Tg=G_Tk\circ G_Tg$. La adjunción es casi gratis: $\mathcal C_T(F_TA,B)=\mathcal C(A,TB)=\mathcal C(A,G_TB)$, y la biyección, que es la identidad, es natural por la naturalidad de $\eta$. Luego $G_TF_TA=TA$, $G_TF_Tf=\mu\circ T(\eta\circ f)=Tf$ y la multiplicación es $\mu$. $\blacksquare$
+**Demostración · [Teorema 10.15](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-teo-kl-adj).** $F_T$ es funtor: $F_T\operatorname{id}=\eta$, y $F_Tg\circ_TF_Tf=\mu\circ T(\eta\circ g)\circ\eta\circ f=\mu\circ T\eta\circ Tg\circ\eta\circ f=Tg\circ\eta\circ f=\eta\circ g\circ f=F_T(g\circ f)$. $G_T$ es funtor: $G_T\eta_B=\mu_B\circ T\eta_B=\operatorname{id}$, y $G_T(k\circ_Tg)=\mu\circ T(\mu\circ Tk\circ g)=\mu\circ T\mu\circ TTk\circ Tg=\mu\circ\mu\circ TTk\circ Tg=\mu\circ Tk\circ\mu\circ Tg=G_Tk\circ G_Tg$. La adjunción es casi gratis: $\mathcal C_T(F_TA,B)=\mathcal C(A,TB)=\mathcal C(A,G_TB)$, y la biyección, que es la identidad, es natural por la naturalidad de $\eta$. Luego $G_TF_TA=TA$, $G_TF_Tf=\mu\circ T(\eta\circ f)=Tf$ y la multiplicación es $\mu$.
 
 ∎
 

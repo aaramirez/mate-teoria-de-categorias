@@ -55,7 +55,7 @@ $$
 
 y $\operatorname{id}_A\otimes\operatorname{id}_B=\operatorname{id}_{A\otimes B}$.
 
-**Demostración · [Teorema 13.2](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-intercambio).** En $\mathcal C\times\mathcal C$ es $(f,g)\circ(h,k)=(f\circ h,g\circ k)$. Aplicar el funtor $\otimes$ a los dos lados y usar que respeta la composición da [(13.4)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-intercambio). La identidad de $(A,B)$ es $(\operatorname{id}_A,\operatorname{id}_B)$, y un funtor manda identidades a identidades. $\blacksquare$
+**Demostración · [Teorema 13.2](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-intercambio).** En $\mathcal C\times\mathcal C$ es $(f,g)\circ(h,k)=(f\circ h,g\circ k)$. Aplicar el funtor $\otimes$ a los dos lados y usar que respeta la composición da [(13.4)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-intercambio). La identidad de $(A,B)$ es $(\operatorname{id}_A,\operatorname{id}_B)$, y un funtor manda identidades a identidades.
 
 ∎
 
@@ -65,7 +65,7 @@ $$
 \begin{aligned}f\otimes g&\\ =(f&\otimes\operatorname{id}_D)\circ(\operatorname{id}_A\otimes g)\\ =(\operatorname{id}_B&\otimes g)\circ(f\otimes\operatorname{id}_C).\end{aligned}\tag{13.5}
 $$
 
-**Demostración · [Corolario 13.3](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-deslizar).** En cada igualdad se aplica [(13.4)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-intercambio) y se simplifican las identidades: $(f\circ\operatorname{id}_A)\otimes(\operatorname{id}_D\circ g)=f\otimes g$, y del mismo modo la segunda. $\blacksquare$
+**Demostración · [Corolario 13.3](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-deslizar).** En cada igualdad se aplica [(13.4)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-intercambio) y se simplifican las identidades: $(f\circ\operatorname{id}_A)\otimes(\operatorname{id}_D\circ g)=f\otimes g$, y del mismo modo la segunda.
 
 ∎
 
@@ -114,7 +114,7 @@ Consecuencia práctica: toda categoría monoidal es equivalente, por un funtor q
 
 La idea: en el dibujo, un escalar es una caja sin cuerdas, que puede moverse libremente y pasar por el costado de otra.
 
-**Demostración · [Proposición 13.7](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-escalares).** Sean $s,t:I\to I$. En el caso estricto $s\otimes\operatorname{id}_I=s$ e $\operatorname{id}_I\otimes t=t$. Por [(13.5)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-deslizar), $s\otimes t=(s\otimes\operatorname{id}_I)\circ(\operatorname{id}_I\otimes t)=s\circ t$, y también $s\otimes t=(\operatorname{id}_I\otimes t)\circ(s\otimes\operatorname{id}_I)=t\circ s$. $\blacksquare$
+**Demostración · [Proposición 13.7](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-escalares).** Sean $s,t:I\to I$. En el caso estricto $s\otimes\operatorname{id}_I=s$ e $\operatorname{id}_I\otimes t=t$. Por [(13.5)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-deslizar), $s\otimes t=(s\otimes\operatorname{id}_I)\circ(\operatorname{id}_I\otimes t)=s\circ t$, y también $s\otimes t=(\operatorname{id}_I\otimes t)\circ(s\otimes\operatorname{id}_I)=t\circ s$.
 
 ∎
 
@@ -162,7 +162,7 @@ $$
 \begin{gathered}(\sigma_{B,C}\otimes\operatorname{id}_A)\circ\sigma_{A,B\otimes C}\\ =\sigma_{A,C\otimes B}\circ(\operatorname{id}_A\otimes\sigma_{B,C}).\end{gathered}
 $$
 
-El primer hexágono, con $B$ y $C$ cambiados, da $\sigma_{A,C\otimes B}=(\operatorname{id}_C\otimes\sigma_{A,B})\circ(\sigma_{A,C}\otimes\operatorname{id}_B)$. Sustituyendo queda el lado derecho. $\blacksquare$
+El primer hexágono, con $B$ y $C$ cambiados, da $\sigma_{A,C\otimes B}=(\operatorname{id}_C\otimes\sigma_{A,B})\circ(\sigma_{A,C}\otimes\operatorname{id}_B)$. Sustituyendo queda el lado derecho.
 
 ∎
 
@@ -342,7 +342,7 @@ Dibujada de abajo hacia arriba, $\eta$ tiene forma de $\cup$ (nacen dos cuerdas)
 
 **Teorema 13.13** (los espacios de dimensión finita son compactos). En $\mathbf{Vect}_K$, si $V$ tiene base $e_1,\dots,e_n$ con base dual $e^1,\dots,e^n$, entonces $V^*$ es dual de $V$ con $\eta(1)=\sum_ie^i\otimes e_i$ y $\varepsilon(v\otimes\varphi)=\varphi(v)$.
 
-**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-vect-zigzag).** Para $v=\sum_jv_je_j$: $(\operatorname{id}\otimes\eta)(v)=\sum_iv\otimes e^i\otimes e_i$, y aplicar $\varepsilon$ a los dos primeros da $\sum_ie^i(v)\,e_i=\sum_iv_ie_i=v$. Para $\varphi\in V^*$: $(\eta\otimes\operatorname{id})(\varphi)=\sum_ie^i\otimes e_i\otimes\varphi$, y $\varepsilon$ en los dos últimos da $\sum_i\varphi(e_i)e^i=\varphi$. $\blacksquare$
+**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-vect-zigzag).** Para $v=\sum_jv_je_j$: $(\operatorname{id}\otimes\eta)(v)=\sum_iv\otimes e^i\otimes e_i$, y aplicar $\varepsilon$ a los dos primeros da $\sum_ie^i(v)\,e_i=\sum_iv_ie_i=v$. Para $\varphi\in V^*$: $(\eta\otimes\operatorname{id})(\varphi)=\sum_ie^i\otimes e_i\otimes\varphi$, y $\varepsilon$ en los dos últimos da $\sum_i\varphi(e_i)e^i=\varphi$.
 
 ∎
 
@@ -350,7 +350,7 @@ La dimensión finita es necesaria.
 
 **Teorema 13.14** (un espacio con dual tiene dimensión finita). Si $V\in\mathbf{Vect}_K$ tiene un dual, $\dim V<\infty$.
 
-**Demostración · [Teorema 13.14](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-infinito).** El elemento $\eta(1)\in W\otimes V$ es una suma **finita** $\sum_{i=1}^nw_i\otimes v_i$. La primera zigzag dice que para todo $x\in V$, $x=(\varepsilon\otimes\operatorname{id})(x\otimes\eta(1))=\sum_{i=1}^n\varepsilon(x\otimes w_i)\,v_i$. Luego $v_1,\dots,v_n$ generan $V$. $\blacksquare$
+**Demostración · [Teorema 13.14](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-infinito).** El elemento $\eta(1)\in W\otimes V$ es una suma **finita** $\sum_{i=1}^nw_i\otimes v_i$. La primera zigzag dice que para todo $x\in V$, $x=(\varepsilon\otimes\operatorname{id})(x\otimes\eta(1))=\sum_{i=1}^n\varepsilon(x\otimes w_i)\,v_i$. Luego $v_1,\dots,v_n$ generan $V$.
 
 ∎
 
@@ -358,7 +358,7 @@ En cambio, en $\mathbf{Set}$ con $\times$ casi nada tiene dual, y lo mismo pasa 
 
 **Teorema 13.15** (lo cartesiano no es compacto). Si $\otimes$ es el producto categórico, $I=1$ el terminal y $A$ tiene un dual, entonces $\operatorname{id}_A$ factoriza por $1$: entre dos flechas $X\to A$ no hay diferencia.
 
-**Demostración · [Teorema 13.15](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-cartesiana).** La primera zigzag es $(\varepsilon\times\operatorname{id}_A)\circ(\operatorname{id}_A\times\eta)=\operatorname{id}_A$, sin escribir los isomorfismos de unidad. Como $\varepsilon:A\times A^*\to1$ es la única flecha, la composición solo conserva la última componente de $\eta$: es $a_0\circ!_A$, con $a_0=\pi_2\circ\eta:1\to A$ y $!_A:A\to1$. Por tanto $\operatorname{id}_A=a_0\circ!_A$, y para $f,g:X\to A$: $f=a_0\circ!_A\circ f=a_0\circ!_X=g$. $\blacksquare$
+**Demostración · [Teorema 13.15](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-cartesiana).** La primera zigzag es $(\varepsilon\times\operatorname{id}_A)\circ(\operatorname{id}_A\times\eta)=\operatorname{id}_A$, sin escribir los isomorfismos de unidad. Como $\varepsilon:A\times A^*\to1$ es la única flecha, la composición solo conserva la última componente de $\eta$: es $a_0\circ!_A$, con $a_0=\pi_2\circ\eta:1\to A$ y $!_A:A\to1$. Por tanto $\operatorname{id}_A=a_0\circ!_A$, y para $f,g:X\to A$: $f=a_0\circ!_A\circ f=a_0\circ!_X=g$.
 
 ∎
 
@@ -392,7 +392,7 @@ $$
 \operatorname{Tr}(g\circ f)=\varepsilon_B\circ(f\otimes g^*)\circ\sigma_{A^*,A}\circ\eta_A.
 $$
 
-Por intercambio $f\otimes g^*=(f\otimes\operatorname{id}_{B^*})\circ(\operatorname{id}_A\otimes g^*)$, y la naturalidad de $\sigma$ da $(\operatorname{id}_A\otimes g^*)\circ\sigma_{A^*,A}=\sigma_{B^*,A}\circ(g^*\otimes\operatorname{id}_A)$. La primera regla convierte $(g^*\otimes\operatorname{id}_A)\circ\eta_A$ en $(\operatorname{id}_{B^*}\otimes g)\circ\eta_B$. Por naturalidad otra vez, $\sigma_{B^*,A}\circ(\operatorname{id}_{B^*}\otimes g)=(g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}$. Queda $\varepsilon_B\circ(f\circ g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}\circ\eta_B=\operatorname{Tr}(f\circ g)$. $\blacksquare$
+Por intercambio $f\otimes g^*=(f\otimes\operatorname{id}_{B^*})\circ(\operatorname{id}_A\otimes g^*)$, y la naturalidad de $\sigma$ da $(\operatorname{id}_A\otimes g^*)\circ\sigma_{A^*,A}=\sigma_{B^*,A}\circ(g^*\otimes\operatorname{id}_A)$. La primera regla convierte $(g^*\otimes\operatorname{id}_A)\circ\eta_A$ en $(\operatorname{id}_{B^*}\otimes g)\circ\eta_B$. Por naturalidad otra vez, $\sigma_{B^*,A}\circ(\operatorname{id}_{B^*}\otimes g)=(g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}$. Queda $\varepsilon_B\circ(f\circ g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}\circ\eta_B=\operatorname{Tr}(f\circ g)$.
 
 ∎
 
@@ -418,7 +418,7 @@ Un circuito booleano es un diagrama en $(\mathbf{Set},\times)$: las cuerdas son 
 
 **Proposición 13.18** (copiar es natural en lo cartesiano). Para toda $f:X\to Y$, $\Delta_Y\circ f=(f\times f)\circ\Delta_X$.
 
-**Demostración · [Proposición 13.18](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-copiar).** Los dos lados mandan $x$ a $(f(x),f(x))$. En general, los dos tienen proyecciones $f$ y $f$, y son iguales por la unicidad del producto ([cap. 5](https://aaramirez.github.io/mate-teoria-de-categorias/05-productos-y-coproductos.html)). $\blacksquare$
+**Demostración · [Proposición 13.18](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-copiar).** Los dos lados mandan $x$ a $(f(x),f(x))$. En general, los dos tienen proyecciones $f$ y $f$, y son iguales por la unicidad del producto ([cap. 5](https://aaramirez.github.io/mate-teoria-de-categorias/05-productos-y-coproductos.html)).
 
 ∎
 
@@ -426,7 +426,7 @@ Es decir, «calcular y luego copiar» es lo mismo que «copiar y calcular dos ve
 
 **Proposición 13.19** (no hay copiado lineal natural). Sobre $K=\mathbb R$, si $\Delta_V:V\to V\otimes V$ es lineal y natural en $V$, entonces $\Delta=0$.
 
-**Demostración · [Proposición 13.19](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-nocopia).** La naturalidad con la flecha $2\operatorname{id}_V$ dice $\Delta_V\circ(2\operatorname{id})=(2\operatorname{id}\otimes2\operatorname{id})\circ\Delta_V$, o sea $2\Delta_V=4\Delta_V$, así que $\Delta_V=0$. $\blacksquare$
+**Demostración · [Proposición 13.19](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-nocopia).** La naturalidad con la flecha $2\operatorname{id}_V$ dice $\Delta_V\circ(2\operatorname{id})=(2\operatorname{id}\otimes2\operatorname{id})\circ\Delta_V$, o sea $2\Delta_V=4\Delta_V$, así que $\Delta_V=0$.
 
 ∎
 
@@ -446,7 +446,7 @@ Las matrices estocásticas (columnas no negativas de suma 1) con $\otimes$ de Kr
 
 **Proposición 13.20** (copiar detecta el azar). Un proceso $p:X\to Y$ cumple $\Delta_Y\circ p=(p\otimes p)\circ\Delta_X$ si y solo si es determinista: cada $p(y\mid x)$ es $0$ o $1$.
 
-**Demostración · [Proposición 13.20](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-determinista).** El lado izquierdo da a $(y,y')$, con entrada $x$, el valor $p(y\mid x)$ si $y=y'$ y $0$ si no; el derecho da $p(y\mid x)\,p(y'\mid x)$. Con $y=y'$ exige $p=p^2$, así que $p\in\{0,1\}$. Recíprocamente, si cada columna tiene un único 1, las dos fórmulas coinciden. $\blacksquare$
+**Demostración · [Proposición 13.20](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-determinista).** El lado izquierdo da a $(y,y')$, con entrada $x$, el valor $p(y\mid x)$ si $y=y'$ y $0$ si no; el derecho da $p(y\mid x)\,p(y'\mid x)$. Con $y=y'$ exige $p=p^2$, así que $p\in\{0,1\}$. Recíprocamente, si cada columna tiene un único 1, las dos fórmulas coinciden.
 
 ∎
 
@@ -468,7 +468,7 @@ y la X es la misma con la base $|+\rangle,|-\rangle$.
 
 **Proposición 13.21** (fusión de arañas). Dos arañas del mismo color unidas por una cuerda se funden sumando fases.
 
-**Demostración · [Proposición 13.21](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-fusion).** Con $Z_\alpha:m\to1$ y $Z_\beta:1\to n$, $Z_\beta\circ Z_\alpha$ es $\big(|0^n\rangle\langle0|+e^{i\beta}|1^n\rangle\langle1|\big)\big(|0\rangle\langle0^m|+e^{i\alpha}|1\rangle\langle1^m|\big)$. Los productos cruzados se anulan porque $\langle0|1\rangle=0$, y queda $|0^n\rangle\langle0^m|+e^{i(\alpha+\beta)}|1^n\rangle\langle1^m|$. Para la araña X es la misma cuenta en otra base. Con más patas en cualquiera de las dos, se llega a este caso doblando cuerdas. $\blacksquare$
+**Demostración · [Proposición 13.21](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-fusion).** Con $Z_\alpha:m\to1$ y $Z_\beta:1\to n$, $Z_\beta\circ Z_\alpha$ es $\big(|0^n\rangle\langle0|+e^{i\beta}|1^n\rangle\langle1|\big)\big(|0\rangle\langle0^m|+e^{i\alpha}|1\rangle\langle1^m|\big)$. Los productos cruzados se anulan porque $\langle0|1\rangle=0$, y queda $|0^n\rangle\langle0^m|+e^{i(\alpha+\beta)}|1^n\rangle\langle1^m|$. Para la araña X es la misma cuenta en otra base. Con más patas en cualquiera de las dos, se llega a este caso doblando cuerdas.
 
 ∎
 

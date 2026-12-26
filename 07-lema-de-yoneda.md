@@ -31,13 +31,13 @@ La definición pide un isomorfismo natural, que son muchas biyecciones a la vez.
 
 **Demostración · [Proposición 7.3](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-rep-universal).** (⇒) Sea $\tau:\operatorname{Hom}(A,-)\Rightarrow F$ un isomorfismo natural y $u=\tau_A(\operatorname{id}_A)$. Para $f:A\to B$, el cuadrado de naturalidad de $\tau$ en $f$, aplicado a $\operatorname{id}_A$, dice $\tau_B(f\circ\operatorname{id}_A)=F(f)(\tau_A(\operatorname{id}_A))$, es decir, $\tau_B(f)=F(f)(u)$. Como $\tau_B$ es biyección, cada $y\in F(B)$ es $F(f)(u)$ para una sola $f$: $(A,u)$ es universal.
 
-(⇐) Dado $(A,u)$ universal, se define $\alpha_B:\operatorname{Hom}(A,B)\to F(B)$ por $\alpha_B(f)=F(f)(u)$. Cada $\alpha_B$ es biyección, por la universalidad. Es natural: para $m:B\to C$, $\alpha_C(m\circ f)=F(m\circ f)(u)=F(m)(F(f)(u))=F(m)(\alpha_B(f))$. $\blacksquare$
+(⇐) Dado $(A,u)$ universal, se define $\alpha_B:\operatorname{Hom}(A,B)\to F(B)$ por $\alpha_B(f)=F(f)(u)$. Cada $\alpha_B$ es biyección, por la universalidad. Es natural: para $m:B\to C$, $\alpha_C(m\circ f)=F(m\circ f)(u)=F(m)(F(f)(u))=F(m)(\alpha_B(f))$.
 
 ∎
 
 **Proposición 7.4** (el representante es único salvo único isomorfismo). Si $(A,u)$ y $(A',u')$ son elementos universales de $F$, hay un único isomorfismo $\varphi:A\to A'$ con $F(\varphi)(u)=u'$.
 
-**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-unico).** Por universalidad de $u$ hay una única $\varphi:A\to A'$ con $F(\varphi)(u)=u'$, y por la de $u'$ una única $\psi:A'\to A$ con $F(\psi)(u')=u$. Entonces $F(\psi\circ\varphi)(u)=F(\psi)(u')=u=F(\operatorname{id}_A)(u)$, y la unicidad de la universalidad da $\psi\circ\varphi=\operatorname{id}_A$. Igual, $\varphi\circ\psi=\operatorname{id}_{A'}$. La unicidad de $\varphi$ ya estaba. $\blacksquare$
+**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-unico).** Por universalidad de $u$ hay una única $\varphi:A\to A'$ con $F(\varphi)(u)=u'$, y por la de $u'$ una única $\psi:A'\to A$ con $F(\psi)(u')=u$. Entonces $F(\psi\circ\varphi)(u)=F(\psi)(u')=u=F(\operatorname{id}_A)(u)$, y la unicidad de la universalidad da $\psi\circ\varphi=\operatorname{id}_A$. Igual, $\varphi\circ\psi=\operatorname{id}_{A'}$. La unicidad de $\varphi$ ya estaba.
 
 ∎
 
@@ -85,7 +85,7 @@ $$
 
 Vale para todo $B$ y toda $f$, así que $\alpha=\alpha^x$.
 
-**4. Tamaño.** $\operatorname{Nat}(\operatorname{Hom}(A,-),F)$ se define como familias indexadas por todos los objetos, que en principio podrían no formar un conjunto. Los pasos 1 a 3 lo ponen en biyección con $F(A)$, que sí lo es. $\blacksquare$
+**4. Tamaño.** $\operatorname{Nat}(\operatorname{Hom}(A,-),F)$ se define como familias indexadas por todos los objetos, que en principio podrían no formar un conjunto. Los pasos 1 a 3 lo ponen en biyección con $F(A)$, que sí lo es.
 
 ∎
 
@@ -99,7 +99,7 @@ $$
 \begin{aligned}&\Phi_{A'}(\alpha\circ a^*)\\&\quad=F(a)\big(\Phi_A(\alpha)\big),\\&\Phi_G(\theta\circ\alpha)\\&\quad=\theta_A\big(\Phi_F(\alpha)\big).\end{aligned}\tag{7.4}
 $$
 
-**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-natural).** $a^*$ es natural porque componer por delante y por detrás conmuta: $(m\circ k)\circ a=m\circ(k\circ a)$. **En $A$:** $\Phi_{A'}(\alpha\circ a^*)=\alpha_{A'}(\operatorname{id}_{A'}\circ a)=\alpha_{A'}(a)$, y por [(7.3)](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#eq:cat07-clave) esto es $F(a)(\Phi_A(\alpha))$. **En $F$:** $\Phi_G(\theta\circ\alpha)=(\theta\circ\alpha)_A(\operatorname{id}_A)=\theta_A(\alpha_A(\operatorname{id}_A))=\theta_A(\Phi_F(\alpha))$. Como $\Phi$ es biyección, los dos cuadrados conmutan también para $\Psi$. $\blacksquare$
+**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-natural).** $a^*$ es natural porque componer por delante y por detrás conmuta: $(m\circ k)\circ a=m\circ(k\circ a)$. **En $A$:** $\Phi_{A'}(\alpha\circ a^*)=\alpha_{A'}(\operatorname{id}_{A'}\circ a)=\alpha_{A'}(a)$, y por [(7.3)](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#eq:cat07-clave) esto es $F(a)(\Phi_A(\alpha))$. **En $F$:** $\Phi_G(\theta\circ\alpha)=(\theta\circ\alpha)_A(\operatorname{id}_A)=\theta_A(\alpha_A(\operatorname{id}_A))=\theta_A(\Phi_F(\alpha))$. Como $\Phi$ es biyección, los dos cuadrados conmutan también para $\Psi$.
 
 ∎
 
@@ -119,7 +119,7 @@ $$
 
 **Corolario 7.11** (la forma contravariante). Para $G:\mathcal C^{op}\to\mathbf{Set}$ y un objeto $A$ hay una biyección natural $\operatorname{Nat}(\operatorname{Hom}(-,A),G)\cong G(A)$, $\alpha\mapsto\alpha_A(\operatorname{id}_A)$, con inversa $x\mapsto\alpha^x$, donde $\alpha^x_B(f)=G(f)(x)$ para $f:B\to A$.
 
-**Demostración · [Corolario 7.11](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-contra).** En $\mathcal C^{op}$ las flechas $A\to B$ son las flechas $B\to A$ de $\mathcal C$, así que $\operatorname{Hom}_{\mathcal C^{op}}(A,-)=\operatorname{Hom}_{\mathcal C}(-,A)$. Aplica el [Teorema 7.7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-yoneda) a $\mathcal C^{op}$ y al funtor $G$. $\blacksquare$
+**Demostración · [Corolario 7.11](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-contra).** En $\mathcal C^{op}$ las flechas $A\to B$ son las flechas $B\to A$ de $\mathcal C$, así que $\operatorname{Hom}_{\mathcal C^{op}}(A,-)=\operatorname{Hom}_{\mathcal C}(-,A)$. Aplica el [Teorema 7.7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-yoneda) a $\mathcal C^{op}$ y al funtor $G$.
 
 ∎
 
@@ -135,13 +135,13 @@ Es covariante: $y(n\circ m)=y(n)\circ y(m)$. Con $\mathcal C$ pequeña, $[\mathc
 
 **Teorema 7.12** (plena y fiel). Para todos los objetos $A,B$, la función $m\mapsto y(m)$ de $\operatorname{Hom}(A,B)$ a $\operatorname{Nat}(y(A),y(B))$ es biyectiva: $y$ es **plena** (*full*: toda flecha entre imágenes viene de una de $\mathcal C$) y **fiel** (*faithful*: flechas distintas tienen imágenes distintas), en el sentido del [cap. 3](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html).
 
-**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-plena).** Aplica el [Corolario 7.11](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-contra) con $G=\operatorname{Hom}(-,B)$: $\operatorname{Nat}(y(A),y(B))\cong\operatorname{Hom}(A,B)$. La inversa manda $m\in\operatorname{Hom}(A,B)$ a la transformación con componentes $\alpha_X(k)=G(k)(m)=m\circ k$, que es exactamente $y(m)_X$. Luego $m\mapsto y(m)$ es esa biyección. $\blacksquare$
+**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-plena).** Aplica el [Corolario 7.11](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-contra) con $G=\operatorname{Hom}(-,B)$: $\operatorname{Nat}(y(A),y(B))\cong\operatorname{Hom}(A,B)$. La inversa manda $m\in\operatorname{Hom}(A,B)$ a la transformación con componentes $\alpha_X(k)=G(k)(m)=m\circ k$, que es exactamente $y(m)_X$. Luego $m\mapsto y(m)$ es esa biyección.
 
 ∎
 
 **Corolario 7.13** (objetos con las mismas vistas son isomorfos). Si $\operatorname{Hom}(-,A)\cong\operatorname{Hom}(-,B)$ como funtores, entonces $A\cong B$. Si además $\tau$ es el isomorfismo, $\tau_A(\operatorname{id}_A):A\to B$ es el isomorfismo.
 
-**Demostración · [Corolario 7.13](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-iso).** Sea $\tau$ con inversa $\sigma$. Por plenitud, $\tau=y(m)$ y $\sigma=y(n)$ con $m:A\to B$ y $n:B\to A$. Entonces $y(n\circ m)=\sigma\circ\tau=y(\operatorname{id}_A)$, y la fidelidad da $n\circ m=\operatorname{id}_A$; igual $m\circ n=\operatorname{id}_B$. Además $m=m\circ\operatorname{id}_A=y(m)_A(\operatorname{id}_A)=\tau_A(\operatorname{id}_A)$. $\blacksquare$
+**Demostración · [Corolario 7.13](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-iso).** Sea $\tau$ con inversa $\sigma$. Por plenitud, $\tau=y(m)$ y $\sigma=y(n)$ con $m:A\to B$ y $n:B\to A$. Entonces $y(n\circ m)=\sigma\circ\tau=y(\operatorname{id}_A)$, y la fidelidad da $n\circ m=\operatorname{id}_A$; igual $m\circ n=\operatorname{id}_B$. Además $m=m\circ\operatorname{id}_A=y(m)_A(\operatorname{id}_A)=\tau_A(\operatorname{id}_A)$.
 
 ∎
 
@@ -155,7 +155,7 @@ El [teorema de Cayley](https://aaramirez.github.io/mate-algebra/04-grupo-simetri
 
 **Teorema 7.15** (Cayley, desde Yoneda). Sea $G$ un grupo y $\lambda_g:G\to G$, $\lambda_g(k)=gk$. Entonces $g\mapsto\lambda_g$ es un homomorfismo **inyectivo** de $G$ en el grupo de permutaciones de $G$, y su imagen son exactamente las permutaciones $\sigma$ tales que $\sigma(kh)=\sigma(k)h$ para todos $k,h$.
 
-**Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-cayley).** La inmersión $y:\mathbf BG\to[(\mathbf BG)^{op},\mathbf{Set}]$ tiene un solo objeto en el origen. $y(\ast)=\operatorname{Hom}(-,\ast)$ es el conjunto $G$, donde una flecha $h$ actúa por $k\mapsto k\circ h$ (producto **a la derecha**). $y(g)=g\circ-=\lambda_g$. Ser natural es $\lambda_g(kh)=\lambda_g(k)h$: la asociatividad. Como $y$ es funtor, $\lambda_{gg'}=\lambda_g\circ\lambda_{g'}$ y $\lambda_1=\operatorname{id}$; en particular $\lambda_g\circ\lambda_{g^{-1}}=\operatorname{id}$, así que cada $\lambda_g$ es permutación. Por el [Teorema 7.12](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-plena), $g\mapsto\lambda_g$ es biyección de $G$ sobre las transformaciones naturales $y(\ast)\Rightarrow y(\ast)$, es decir, las funciones $\sigma$ con $\sigma(kh)=\sigma(k)h$. $\blacksquare$
+**Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-cayley).** La inmersión $y:\mathbf BG\to[(\mathbf BG)^{op},\mathbf{Set}]$ tiene un solo objeto en el origen. $y(\ast)=\operatorname{Hom}(-,\ast)$ es el conjunto $G$, donde una flecha $h$ actúa por $k\mapsto k\circ h$ (producto **a la derecha**). $y(g)=g\circ-=\lambda_g$. Ser natural es $\lambda_g(kh)=\lambda_g(k)h$: la asociatividad. Como $y$ es funtor, $\lambda_{gg'}=\lambda_g\circ\lambda_{g'}$ y $\lambda_1=\operatorname{id}$; en particular $\lambda_g\circ\lambda_{g^{-1}}=\operatorname{id}$, así que cada $\lambda_g$ es permutación. Por el [Teorema 7.12](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-plena), $g\mapsto\lambda_g$ es biyección de $G$ sobre las transformaciones naturales $y(\ast)\Rightarrow y(\ast)$, es decir, las funciones $\sigma$ con $\sigma(kh)=\sigma(k)h$.
 
 ∎
 
@@ -177,7 +177,7 @@ Una flecha $X\to A$ se llama **elemento generalizado** (*generalized element*) d
 
 **Teorema 7.16** (los elementos generalizados determinan el objeto). Si hay biyecciones $\tau_X:\operatorname{Hom}(X,A)\to\operatorname{Hom}(X,B)$ para todo $X$, **naturales en $X$** (es decir, $\tau_{X'}(k\circ m)=\tau_X(k)\circ m$ para $m:X'\to X$), entonces $A\cong B$.
 
-**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-elementos).** Las $\tau_X$ forman un isomorfismo natural $\operatorname{Hom}(-,A)\cong\operatorname{Hom}(-,B)$. Aplica el [Corolario 7.13](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-iso). $\blacksquare$
+**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-elementos).** Las $\tau_X$ forman un isomorfismo natural $\operatorname{Hom}(-,A)\cong\operatorname{Hom}(-,B)$. Aplica el [Corolario 7.13](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-iso).
 
 ∎
 
@@ -201,7 +201,7 @@ Una **propiedad universal** ([cap. 5](https://aaramirez.github.io/mate-teoria-de
 
 **Proposición 7.18** (el producto es un representante). $P$ con $\pi_1:P\to A$, $\pi_2:P\to B$ es un producto de $A$ y $B$ si y solo si $(P,(\pi_1,\pi_2))$ es un elemento universal de $G$; en ese caso $\operatorname{Hom}(X,P)\cong\operatorname{Hom}(X,A)\times\operatorname{Hom}(X,B)$, natural en $X$.
 
-**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-producto).** Universalidad de $(\pi_1,\pi_2)$ dice: para todo $X$ y todo $(f,g)\in G(X)$ hay una única $h:X\to P$ con $G(h)(\pi_1,\pi_2)=(\pi_1\circ h,\pi_2\circ h)=(f,g)$. Eso es, palabra por palabra, la propiedad del producto. El isomorfismo es la [Proposición 7.3](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-rep-universal) en su versión contravariante. $\blacksquare$
+**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-producto).** Universalidad de $(\pi_1,\pi_2)$ dice: para todo $X$ y todo $(f,g)\in G(X)$ hay una única $h:X\to P$ con $G(h)(\pi_1,\pi_2)=(\pi_1\circ h,\pi_2\circ h)=(f,g)$. Eso es, palabra por palabra, la propiedad del producto. El isomorfismo es la [Proposición 7.3](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-rep-universal) en su versión contravariante.
 
 ∎
 
@@ -236,7 +236,7 @@ En $\mathbf{Tip}$ (tipos y funciones totales y puras) el funtor identidad es `id
 
 **Teorema 7.20** (∀R. (A → R) → R es A). Las familias $h_R:\operatorname{Hom}(A,R)\to R$ (en $\mathbf{Set}$, una por cada conjunto $R$) naturales en $R$ son exactamente las $h_R(k)=k(a)$, con $a\in A$; así $\operatorname{Nat}(\operatorname{Hom}(A,-),\operatorname{Id})\cong A$.
 
-**Demostración · [Teorema 7.20](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-church).** Es el [Teorema 7.7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-yoneda) con $F=\operatorname{Id}$: $x\in F(A)=A$ y $\alpha^x_R(k)=F(k)(x)=k(x)$. La naturalidad en $R$ se lee $g(h_R(k))=h_{R'}(g\circ k)$, y la inversa es $h\mapsto h_A(\operatorname{id}_A)$. $\blacksquare$
+**Demostración · [Teorema 7.20](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-church).** Es el [Teorema 7.7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-yoneda) con $F=\operatorname{Id}$: $x\in F(A)=A$ y $\alpha^x_R(k)=F(k)(x)=k(x)$. La naturalidad en $R$ se lee $g(h_R(k))=h_{R'}(g\circ k)$, y la inversa es $h\mapsto h_A(\operatorname{id}_A)$.
 
 ∎
 

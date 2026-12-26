@@ -427,7 +427,7 @@ Por la asociatividad [(1.1)](https://aaramirez.github.io/mate-teoria-de-categori
 
 **Proposición 1.2** (la identidad es única). En una categoría cada objeto $A$ tiene una sola identidad: si $e:A\to A$ cumple $f\circ e=f$ para toda flecha $f$ que sale de $A$ y $e\circ g=g$ para toda flecha $g$ que llega a $A$, entonces $e=\operatorname{id}_A$.
 
-**Demostración · [Proposición 1.2](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-id-unica).** Por la propiedad de $e$ aplicada a la flecha $g=\operatorname{id}_A$, que llega a $A$: $e\circ\operatorname{id}_A=\operatorname{id}_A$. Por la ley [(1.2)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-unidad) aplicada a $f=e$: $e\circ\operatorname{id}_A=e$. Luego $e=\operatorname{id}_A$. $\blacksquare$
+**Demostración · [Proposición 1.2](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-id-unica).** Por la propiedad de $e$ aplicada a la flecha $g=\operatorname{id}_A$, que llega a $A$: $e\circ\operatorname{id}_A=\operatorname{id}_A$. Por la ley [(1.2)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-unidad) aplicada a $f=e$: $e\circ\operatorname{id}_A=e$. Luego $e=\operatorname{id}_A$.
 
 ∎
 
@@ -457,7 +457,7 @@ Las categorías de estructuras matemáticas se obtienen casi todas con la misma 
 
 **Proposición 1.5** (conjuntos con estructura). Sea una clase de «conjuntos con estructura» y, para cada par de ellos, un conjunto de funciones **admisibles** tales que (i) la función identidad de cada uno es admisible y (ii) la composición de dos admisibles es admisible. Entonces esos objetos y esas funciones, con la composición de funciones, forman una categoría.
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-estructuradas).** La composición está definida y da flechas de la clase por (ii); las identidades están por (i). La asociatividad y la identidad son las de la composición de funciones: para todo $x$, $(h\circ(g\circ f))(x)=h(g(f(x)))=((h\circ g)\circ f)(x)$, y $f(\operatorname{id}(x))=f(x)=\operatorname{id}(f(x))$. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-estructuradas).** La composición está definida y da flechas de la clase por (ii); las identidades están por (i). La asociatividad y la identidad son las de la composición de funciones: para todo $x$, $(h\circ(g\circ f))(x)=h(g(f(x)))=((h\circ g)\circ f)(x)$, y $f(\operatorname{id}(x))=f(x)=\operatorname{id}(f(x))$.
 
 ∎
 
@@ -472,7 +472,7 @@ Así que solo hay que comprobar, en cada caso, los puntos (i) y (ii).
 | $\mathbf{Top}$ | espacios topológicos | funciones continuas |
 | $\mathbf{Vect}_K$ | espacios sobre $K$ | funciones lineales |
 
-**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-estructuradas).** **Los casos de la tabla.** $\mathbf{Set}$: no hay condición. $\mathbf{Grp}$ (y $\mathbf{Ab}$, con los mismos homomorfismos): la identidad respeta la operación, y $(g\circ f)(xy)=g(f(x)f(y))=(g\circ f)(x)\,(g\circ f)(y)$. $\mathbf{Ring}$: además de eso para la suma y el producto, $(g\circ f)(1)=g(1)=1$. $\mathbf{Vect}_K$: $(g\circ f)(\lambda x+y)=g(\lambda f(x)+f(y))=\lambda(g\circ f)(x)+(g\circ f)(y)$. $\mathbf{Top}$: la identidad es continua, y si $U$ es abierto, $(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))$ es abierto porque $g^{-1}(U)$ lo es. $\blacksquare$
+**Demostración · [Proposición 1.5](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-estructuradas).** **Los casos de la tabla.** $\mathbf{Set}$: no hay condición. $\mathbf{Grp}$ (y $\mathbf{Ab}$, con los mismos homomorfismos): la identidad respeta la operación, y $(g\circ f)(xy)=g(f(x)f(y))=(g\circ f)(x)\,(g\circ f)(y)$. $\mathbf{Ring}$: además de eso para la suma y el producto, $(g\circ f)(1)=g(1)=1$. $\mathbf{Vect}_K$: $(g\circ f)(\lambda x+y)=g(\lambda f(x)+f(y))=\lambda(g\circ f)(x)+(g\circ f)(y)$. $\mathbf{Top}$: la identidad es continua, y si $U$ es abierto, $(g\circ f)^{-1}(U)=f^{-1}(g^{-1}(U))$ es abierto porque $g^{-1}(U)$ lo es.
 
 ∎
 
@@ -500,7 +500,7 @@ Un **monoide** (*monoid*) es un conjunto $M$ con una operación asociativa y un 
 
 **Proposición 1.7** (monoides y categorías de un objeto). Dar un monoide $(M,\cdot,e)$ es lo mismo que dar una categoría con un solo objeto $\ast$ (con $\operatorname{Hom}(\ast,\ast)$ un conjunto): las flechas son los elementos de $M$, la composición es $x\circ y=x\cdot y$ y la identidad es $e$.
 
-**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-monoide).** De monoide a categoría: hay un solo objeto, así que toda pareja de flechas es componible, y $x\circ y=x\cdot y$ cae en $\operatorname{Hom}(\ast,\ast)=M$. La asociatividad y la identidad de la categoría son literalmente las del monoide. De categoría a monoide: si $\operatorname{Ob}=\{\ast\}$, la composición es una operación en $M=\operatorname{Hom}(\ast,\ast)$, asociativa por [(1.1)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-asoc) y con neutro $\operatorname{id}_\ast$ por [(1.2)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-unidad). Las dos construcciones se deshacen una a otra: cada una guarda el mismo conjunto, la misma operación y el mismo neutro. $\blacksquare$
+**Demostración · [Proposición 1.7](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-monoide).** De monoide a categoría: hay un solo objeto, así que toda pareja de flechas es componible, y $x\circ y=x\cdot y$ cae en $\operatorname{Hom}(\ast,\ast)=M$. La asociatividad y la identidad de la categoría son literalmente las del monoide. De categoría a monoide: si $\operatorname{Ob}=\{\ast\}$, la composición es una operación en $M=\operatorname{Hom}(\ast,\ast)$, asociativa por [(1.1)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-asoc) y con neutro $\operatorname{id}_\ast$ por [(1.2)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-unidad). Las dos construcciones se deshacen una a otra: cada una guarda el mismo conjunto, la misma operación y el mismo neutro.
 
 ∎
 
@@ -526,7 +526,7 @@ Un **preorden** (*preorder*) es una relación $\le$ reflexiva y transitiva; si a
 
 **Proposición 1.10** (preórdenes y categorías delgadas). Una categoría es **delgada** (*thin*) si cada $\operatorname{Hom}(x,y)$ tiene a lo sumo un elemento. Dar un preorden sobre un conjunto $P$ es lo mismo que dar una categoría delgada con conjunto de objetos $P$: hay flecha $x\to y$ exactamente cuando $x\le y$.
 
-**Demostración · [Proposición 1.10](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-preorden).** Dado el preorden, hay a lo sumo una flecha por par, así que la composición no tiene nada que elegir: de $x\le y$ y $y\le z$ sale $x\le z$ (transitividad), que es la única flecha posible $x\to z$; la reflexividad da las identidades. Las dos leyes de la categoría se cumplen solas, porque ambos miembros son flechas con los mismos extremos y solo hay una. Al revés, dada la categoría delgada, defina $x\le y$ si $\operatorname{Hom}(x,y)\ne\varnothing$: las identidades dan reflexividad y la composición da transitividad. Las dos construcciones son inversas. $\blacksquare$
+**Demostración · [Proposición 1.10](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-preorden).** Dado el preorden, hay a lo sumo una flecha por par, así que la composición no tiene nada que elegir: de $x\le y$ y $y\le z$ sale $x\le z$ (transitividad), que es la única flecha posible $x\to z$; la reflexividad da las identidades. Las dos leyes de la categoría se cumplen solas, porque ambos miembros son flechas con los mismos extremos y solo hay una. Al revés, dada la categoría delgada, defina $x\le y$ si $\operatorname{Hom}(x,y)\ne\varnothing$: las identidades dan reflexividad y la composición da transitividad. Las dos construcciones son inversas.
 
 ∎
 
@@ -676,7 +676,7 @@ Una **relación** (*relation*) de $A$ a $B$ es un subconjunto $R\subseteq A\time
 
 **Proposición 1.14** (Rel es una categoría). La composición de relaciones es asociativa y la diagonal es su identidad.
 
-**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-rel-cat).** Sean $R:A\to B$, $S:B\to C$ y $T:C\to D$. Tanto $(a,d)\in T\circ(S\circ R)$ como $(a,d)\in(T\circ S)\circ R$ equivalen a «existen $b\in B$ y $c\in C$ con $a\,R\,b$, $b\,S\,c$ y $c\,T\,d$»: en un lado se agrupa primero el $b$ y en el otro el $c$, y el orden de dos «existe» no importa. Para la identidad, $(a,b)\in R\circ\Delta_A$ quiere decir que hay $a'$ con $a=a'$ y $a'\,R\,b$, o sea $a\,R\,b$; igual por el otro lado. $\blacksquare$
+**Demostración · [Proposición 1.14](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-rel-cat).** Sean $R:A\to B$, $S:B\to C$ y $T:C\to D$. Tanto $(a,d)\in T\circ(S\circ R)$ como $(a,d)\in(T\circ S)\circ R$ equivalen a «existen $b\in B$ y $c\in C$ con $a\,R\,b$, $b\,S\,c$ y $c\,T\,d$»: en un lado se agrupa primero el $b$ y en el otro el $c$, y el orden de dos «existe» no importa. Para la identidad, $(a,b)\in R\circ\Delta_A$ quiere decir que hay $a'$ con $a=a'$ y $a'\,R\,b$, o sea $a\,R\,b$; igual por el otro lado.
 
 ∎
 
@@ -698,7 +698,7 @@ Un **grafo dirigido** (*directed graph*) tiene vértices y aristas $u\to v$, con
 
 **Proposición 1.17** (la categoría libre es una categoría). Con la concatenación y los caminos vacíos, los caminos de un grafo forman una categoría.
 
-**Demostración · [Proposición 1.17](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-libre-cat).** Un camino de $u$ a $v$ es una sucesión $(a_1,\dots,a_k)$ de aristas donde el final de cada una es el principio de la siguiente, con $a_1$ desde $u$ y $a_k$ hasta $v$. Concatenar dos caminos que encajan vuelve a dar un camino. La concatenación de sucesiones es asociativa, y concatenar con la sucesión vacía no cambia nada. $\blacksquare$
+**Demostración · [Proposición 1.17](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-libre-cat).** Un camino de $u$ a $v$ es una sucesión $(a_1,\dots,a_k)$ de aristas donde el final de cada una es el principio de la siguiente, con $a_1$ desde $u$ y $a_k$ hasta $v$. Concatenar dos caminos que encajan vuelve a dar un camino. La concatenación de sucesiones es asociativa, y concatenar con la sucesión vacía no cambia nada.
 
 ∎
 
@@ -706,7 +706,7 @@ Un **grafo dirigido** (*directed graph*) tiene vértices y aristas $u\to v$, con
 
 **Proposición 1.19** (contar caminos). Sea $M$ la **matriz de adyacencia** (*adjacency matrix*) del grafo, con $M_{uv}$ el número de aristas $u\to v$. El número de caminos de longitud $n$ de $u$ a $v$ es $(M^n)_{uv}$.
 
-**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-conteo).** Inducción en $n$. Para $n=0$, $M^0=I$: un camino vacío de $u$ a $u$ y ninguno entre vértices distintos. Un camino de longitud $n+1$ de $u$ a $v$ es un camino de longitud $n$ de $u$ a algún $w$ seguido de una arista $w\to v$, de manera única; luego el número es $\sum_w(M^n)_{uw}M_{wv}=(M^{n+1})_{uv}$. $\blacksquare$
+**Demostración · [Proposición 1.19](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-conteo).** Inducción en $n$. Para $n=0$, $M^0=I$: un camino vacío de $u$ a $u$ y ninguno entre vértices distintos. Un camino de longitud $n+1$ de $u$ a $v$ es un camino de longitud $n$ de $u$ a algún $w$ seguido de una arista $w\to v$, de manera única; luego el número es $\sum_w(M^n)_{uw}M_{wv}=(M^{n+1})_{uv}$.
 
 ∎
 
@@ -736,7 +736,7 @@ con $\operatorname{id}_A^{op}$ como identidad.
 
 **Proposición 1.22** (la opuesta es una categoría). $\mathcal C^{op}$ es una categoría y $(\mathcal C^{op})^{op}=\mathcal C$.
 
-**Demostración · [Proposición 1.22](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-op-cat).** Los extremos cuadran: con $f:A\to B$ y $g:B\to C$ en $\mathcal C$, $g^{op}:C\to B$ y $f^{op}:B\to A$, así que $f^{op}\circ g^{op}:C\to A$, igual que $(g\circ f)^{op}$. Asociatividad: por [(1.3)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-op) aplicada dos veces, $f^{op}\circ(g^{op}\circ h^{op})=((h\circ g)\circ f)^{op}$ y $(f^{op}\circ g^{op})\circ h^{op}=(h\circ(g\circ f))^{op}$, iguales por la asociatividad de $\mathcal C$. Identidad: $f^{op}\circ\operatorname{id}_B^{op}=(\operatorname{id}_B\circ f)^{op}=f^{op}$, e igual por el otro lado. Voltear dos veces devuelve objetos, flechas y composición originales. $\blacksquare$
+**Demostración · [Proposición 1.22](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-op-cat).** Los extremos cuadran: con $f:A\to B$ y $g:B\to C$ en $\mathcal C$, $g^{op}:C\to B$ y $f^{op}:B\to A$, así que $f^{op}\circ g^{op}:C\to A$, igual que $(g\circ f)^{op}$. Asociatividad: por [(1.3)](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#eq:cat01-op) aplicada dos veces, $f^{op}\circ(g^{op}\circ h^{op})=((h\circ g)\circ f)^{op}$ y $(f^{op}\circ g^{op})\circ h^{op}=(h\circ(g\circ f))^{op}$, iguales por la asociatividad de $\mathcal C$. Identidad: $f^{op}\circ\operatorname{id}_B^{op}=(\operatorname{id}_B\circ f)^{op}=f^{op}$, e igual por el otro lado. Voltear dos veces devuelve objetos, flechas y composición originales.
 
 ∎
 
@@ -756,7 +756,7 @@ Fijado un objeto $X$, las flechas que llegan a $X$ forman una categoría.
 
 **Proposición 1.25** (la rebanada es una categoría). $\mathcal C/X$ es una categoría.
 
-**Demostración · [Proposición 1.25](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-rebanada-cat).** Si $k:u\to v$ y $l:v\to w$ (con $w:C\to X$), entonces $w\circ(l\circ k)=(w\circ l)\circ k=v\circ k=u$, así que $l\circ k:u\to w$. La identidad $\operatorname{id}_A$ cumple $u\circ\operatorname{id}_A=u$, luego es flecha de $u$ a $u$. Asociatividad e identidad son las de $\mathcal C$. $\blacksquare$
+**Demostración · [Proposición 1.25](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-rebanada-cat).** Si $k:u\to v$ y $l:v\to w$ (con $w:C\to X$), entonces $w\circ(l\circ k)=(w\circ l)\circ k=v\circ k=u$, así que $l\circ k:u\to w$. La identidad $\operatorname{id}_A$ cumple $u\circ\operatorname{id}_A=u$, luego es flecha de $u$ a $u$. Asociatividad e identidad son las de $\mathcal C$.
 
 ∎
 
@@ -780,7 +780,7 @@ $\mathbf{Set}$ tiene por objetos «todos los conjuntos», y esa colección no es
 
 **Proposición 1.26** (no hay un conjunto de todos los conjuntos). No existe un conjunto $U$ cuyos elementos sean todos los conjuntos.
 
-**Demostración · [Proposición 1.26](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-no-conjunto).** Si existiera, cada subconjunto de $U$ sería un conjunto y por lo tanto un elemento de $U$: $\mathcal P(U)\subseteq U$. La inclusión sería una función inyectiva $\mathcal P(U)\to U$, que contradice el teorema de Cantor ($\lvert\mathcal P(U)\rvert>\lvert U\rvert$). $\blacksquare$
+**Demostración · [Proposición 1.26](https://aaramirez.github.io/mate-teoria-de-categorias/01-categorias.html#cat01-no-conjunto).** Si existiera, cada subconjunto de $U$ sería un conjunto y por lo tanto un elemento de $U$: $\mathcal P(U)\subseteq U$. La inclusión sería una función inyectiva $\mathcal P(U)\to U$, que contradice el teorema de Cantor ($\lvert\mathcal P(U)\rvert>\lvert U\rvert$).
 
 ∎
 
@@ -954,7 +954,7 @@ $$
 g=g\circ\operatorname{id}_B=g\circ(f\circ g')=(g\circ f)\circ g'=\operatorname{id}_A\circ g'=g'.
 $$
 
-(c) $\operatorname{id}_A$ es su propia inversa; las ecuaciones [(2.1)](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#eq:cat02-iso) son simétricas en $f$ y $g$, así que $g=f^{-1}$ tiene inversa $f$. Para la composición, $(f^{-1}\circ k^{-1})\circ(k\circ f)=f^{-1}\circ(k^{-1}\circ k)\circ f=f^{-1}\circ f=\operatorname{id}_A$, y del otro lado igual, $(k\circ f)\circ(f^{-1}\circ k^{-1})=\operatorname{id}_C$. $\blacksquare$
+(c) $\operatorname{id}_A$ es su propia inversa; las ecuaciones [(2.1)](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#eq:cat02-iso) son simétricas en $f$ y $g$, así que $g=f^{-1}$ tiene inversa $f$. Para la composición, $(f^{-1}\circ k^{-1})\circ(k\circ f)=f^{-1}\circ(k^{-1}\circ k)\circ f=f^{-1}\circ f=\operatorname{id}_A$, y del otro lado igual, $(k\circ f)\circ(f^{-1}\circ k^{-1})=\operatorname{id}_C$.
 
 ∎
 
@@ -1006,7 +1006,7 @@ Ahora las propiedades generales, que valen en cualquier categoría.
 
 **Proposición 2.6** (iso, mono, epi y composición). (a) Todo isomorfismo es mono y epi. (b) Si $f$ y $k$ son monos, $k\circ f$ es mono; si $k\circ f$ es mono, $f$ es mono. (c) Si $f$ y $k$ son epis, $k\circ f$ es epi; si $k\circ f$ es epi, $k$ es epi.
 
-**Demostración · [Proposición 2.6](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-composicion).** (a) Si $f\circ g=f\circ h$, componiendo a la izquierda con $f^{-1}$ queda $g=h$; si $g\circ f=h\circ f$, componiendo a la derecha con $f^{-1}$, también. (b) Si $(k\circ f)\circ g=(k\circ f)\circ h$, por asociatividad $k\circ(f\circ g)=k\circ(f\circ h)$; como $k$ es mono, $f\circ g=f\circ h$, y como $f$ es mono, $g=h$. Para la segunda parte: si $f\circ g=f\circ h$, entonces $(k\circ f)\circ g=(k\circ f)\circ h$ y $g=h$. (c) Si $g\circ(k\circ f)=h\circ(k\circ f)$, entonces $(g\circ k)\circ f=(h\circ k)\circ f$, de donde $g\circ k=h\circ k$ ($f$ epi) y $g=h$ ($k$ epi). Si $g\circ k=h\circ k$, se compone con $f$ a la derecha y se usa que $k\circ f$ es epi. $\blacksquare$
+**Demostración · [Proposición 2.6](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-composicion).** (a) Si $f\circ g=f\circ h$, componiendo a la izquierda con $f^{-1}$ queda $g=h$; si $g\circ f=h\circ f$, componiendo a la derecha con $f^{-1}$, también. (b) Si $(k\circ f)\circ g=(k\circ f)\circ h$, por asociatividad $k\circ(f\circ g)=k\circ(f\circ h)$; como $k$ es mono, $f\circ g=f\circ h$, y como $f$ es mono, $g=h$. Para la segunda parte: si $f\circ g=f\circ h$, entonces $(k\circ f)\circ g=(k\circ f)\circ h$ y $g=h$. (c) Si $g\circ(k\circ f)=h\circ(k\circ f)$, entonces $(g\circ k)\circ f=(h\circ k)\circ f$, de donde $g\circ k=h\circ k$ ($f$ epi) y $g=h$ ($k$ epi). Si $g\circ k=h\circ k$, se compone con $f$ a la derecha y se usa que $k\circ f$ es epi.
 
 ∎
 
@@ -1016,7 +1016,7 @@ La recíproca de (a) es falsa en general: **mono y epi no implica iso**. $\opera
 
 **Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-set).** **Mono.** Si $f$ es inyectiva y $f\circ g=f\circ h$, para cada $t\in T$ se tiene $f(g(t))=f(h(t))$, luego $g(t)=h(t)$. Si $f$ es mono y $f(a)=f(a')$, sean $g,h:\{\ast\}\to A$ las funciones con valor $a$ y $a'$: $f\circ g=f\circ h$, así que $g=h$ y $a=a'$.
 
-**Epi.** Si $f$ es sobreyectiva y $g\circ f=h\circ f$, cada $b\in B$ es $f(a)$ y $g(b)=g(f(a))=h(f(a))=h(b)$. Si $f$ no es sobreyectiva, hay $b_0$ fuera de la imagen. Sean $g,h:B\to\{0,1\}$ con $g$ constante $0$ y $h$ igual a $1$ en $b_0$ y $0$ en el resto. Son distintas y $g\circ f=h\circ f=0$: $f$ no es epi. $\blacksquare$
+**Epi.** Si $f$ es sobreyectiva y $g\circ f=h\circ f$, cada $b\in B$ es $f(a)$ y $g(b)=g(f(a))=h(f(a))=h(b)$. Si $f$ no es sobreyectiva, hay $b_0$ fuera de la imagen. Sean $g,h:B\to\{0,1\}$ con $g$ constante $0$ y $h$ igual a $1$ en $b_0$ y $0$ en el resto. Son distintas y $g\circ f=h\circ f=0$: $f$ no es epi.
 
 ∎
 
@@ -1036,7 +1036,7 @@ $$
 \varphi_2(k)(H)=\sigma\big(\varphi_1(k)(\ast)\big)=\sigma(\ast)=H .
 $$
 
-Luego $\varphi_1\neq\varphi_2$, y $f$ no es epi. $\blacksquare$
+Luego $\varphi_1\neq\varphi_2$, y $f$ no es epi.
 
 ∎
 
@@ -1046,7 +1046,7 @@ En los otros mundos el criterio cambia según qué objetos de prueba haya.
 
 **Proposición 2.9** (en Top, mono es inyectiva y epi es sobreyectiva). Una continua $f:A\to B$ es mono si y solo si es inyectiva, y epi si y solo si es sobreyectiva.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-top).** Los sentidos «inyectiva $\Rightarrow$ mono» y «sobreyectiva $\Rightarrow$ epi» son los de $\mathbf{Set}$. Si $f$ es mono y $f(a)=f(a')$, las dos funciones del espacio de un punto a $A$ (continuas) dan la misma composición: $a=a'$. Si $f$ no es sobreyectiva, se usan las $g,h:B\to\{0,1\}$ del [Teorema 2.7](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-set), con $\{0,1\}$ con la **topología indiscreta** (*indiscrete topology*: solo el vacío y el total son abiertos), donde toda función es continua. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-top).** Los sentidos «inyectiva $\Rightarrow$ mono» y «sobreyectiva $\Rightarrow$ epi» son los de $\mathbf{Set}$. Si $f$ es mono y $f(a)=f(a')$, las dos funciones del espacio de un punto a $A$ (continuas) dan la misma composición: $a=a'$. Si $f$ no es sobreyectiva, se usan las $g,h:B\to\{0,1\}$ del [Teorema 2.7](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-set), con $\{0,1\}$ con la **topología indiscreta** (*indiscrete topology*: solo el vacío y el total son abiertos), donde toda función es continua.
 
 ∎
 
@@ -1080,7 +1080,7 @@ $$
 g(1/q)=g(1/q)\,h(q)\,h(1/q)=g(1/q)\,g(q)\,h(1/q)=g(1)\,h(1/q)=h(1/q).\tag{2.4}
 $$
 
-La primera igualdad usa $h(q)h(1/q)=h(1)=1$; la segunda, que $g$ y $h$ coinciden en el entero $q$; la tercera, que $g$ conserva el producto. Entonces, para toda fracción, $g(p/q)=g(p)\,g(1/q)=h(p)\,h(1/q)=h(p/q)$, o sea $g=h$. Finalmente, no es iso: una inversa $\mathbb Q\to\mathbb Z$ tendría que mandar $\tfrac12$ a un entero $y$ con $2y=1$, que no existe. $\blacksquare$
+La primera igualdad usa $h(q)h(1/q)=h(1)=1$; la segunda, que $g$ y $h$ coinciden en el entero $q$; la tercera, que $g$ conserva el producto. Entonces, para toda fracción, $g(p/q)=g(p)\,g(1/q)=h(p)\,h(1/q)=h(p/q)$, o sea $g=h$. Finalmente, no es iso: una inversa $\mathbb Q\to\mathbb Z$ tendría que mandar $\tfrac12$ a un entero $y$ con $2y=1$, que no existe.
 
 ∎
 
@@ -1096,7 +1096,7 @@ Una sola de las ecuaciones [(2.1)](https://aaramirez.github.io/mate-teoria-de-ca
 
 **Teorema 2.12** (las secciones son monos y las retracciones epis). (a) Toda sección es mono y toda retracción es epi. (b) Una sección que además es epi es un isomorfismo. (c) Una retracción que además es mono es un isomorfismo.
 
-**Demostración · [Teorema 2.12](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-partidos).** (a) Sea $r\circ s=\operatorname{id}$. Si $s\circ g=s\circ h$, componiendo con $r$ queda $g=h$: $s$ es mono. Si $g\circ r=h\circ r$, componiendo a la derecha con $s$ queda $g=h$: $r$ es epi. (b) $s$ sección y epi. Se tiene $(s\circ r)\circ s=s\circ(r\circ s)=s=\operatorname{id}_B\circ s$; como $s$ es epi, $s\circ r=\operatorname{id}_B$, y con $r\circ s=\operatorname{id}_A$ es iso. (c) $r$ retracción y mono: $r\circ(s\circ r)=(r\circ s)\circ r=r=r\circ\operatorname{id}_B$; como $r$ es mono, $s\circ r=\operatorname{id}_B$. $\blacksquare$
+**Demostración · [Teorema 2.12](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-partidos).** (a) Sea $r\circ s=\operatorname{id}$. Si $s\circ g=s\circ h$, componiendo con $r$ queda $g=h$: $s$ es mono. Si $g\circ r=h\circ r$, componiendo a la derecha con $s$ queda $g=h$: $r$ es epi. (b) $s$ sección y epi. Se tiene $(s\circ r)\circ s=s\circ(r\circ s)=s=\operatorname{id}_B\circ s$; como $s$ es epi, $s\circ r=\operatorname{id}_B$, y con $r\circ s=\operatorname{id}_A$ es iso. (c) $r$ retracción y mono: $r\circ(s\circ r)=(r\circ s)\circ r=r=r\circ\operatorname{id}_B$; como $r$ es mono, $s\circ r=\operatorname{id}_B$.
 
 ∎
 
@@ -1107,7 +1107,7 @@ La pregunta inversa es cuándo un mono o un epi **se parte**. En $\mathbf{Set}$ 
 
 **Teorema 2.13** (partir epis en Set es el axioma de elección). Son equivalentes: (a) toda función sobreyectiva tiene una sección; (b) el [axioma de elección](https://aaramirez.github.io/mate-logica-y-conjuntos/12-axioma-de-eleccion.html) (*axiom of choice*): de toda familia de conjuntos no vacíos $(X_i)_{i\in I}$ se puede elegir un elemento de cada uno.
 
-**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-eleccion).** (b) $\Rightarrow$ (a): si $p:E\to B$ es sobreyectiva, la familia de fibras (*fibers*) $X_b=p^{-1}(b)$ es de conjuntos no vacíos; una elección $s(b)\in X_b$ es una función con $p\circ s=\operatorname{id}_B$. (a) $\Rightarrow$ (b): sea $E=\{(i,x):i\in I,\ x\in X_i\}$ y $p:E\to I$, $p(i,x)=i$, sobreyectiva porque cada $X_i$ es no vacío. Una sección $s$ de $p$ tiene $s(i)=(i,x_i)$ con $x_i\in X_i$: es la elección. $\blacksquare$
+**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-eleccion).** (b) $\Rightarrow$ (a): si $p:E\to B$ es sobreyectiva, la familia de fibras (*fibers*) $X_b=p^{-1}(b)$ es de conjuntos no vacíos; una elección $s(b)\in X_b$ es una función con $p\circ s=\operatorname{id}_B$. (a) $\Rightarrow$ (b): sea $E=\{(i,x):i\in I,\ x\in X_i\}$ y $p:E\to I$, $p(i,x)=i$, sobreyectiva porque cada $X_i$ es no vacío. Una sección $s$ de $p$ tiene $s(i)=(i,x_i)$ con $x_i\in X_i$: es la elección.
 
 ∎
 
@@ -1138,7 +1138,7 @@ Ahora las propiedades son de **objetos**, y dicen cómo se relaciona uno con tod
 
 **Teorema 2.16** (unicidad salvo único isomorfismo). Si $T$ y $T'$ son terminales de la misma categoría, hay un isomorfismo $T\cong T'$, y es el único. Lo mismo para dos objetos iniciales.
 
-**Demostración · [Teorema 2.16](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-unicidad).** Como $T'$ es terminal, hay una única $u:T\to T'$; como $T$ es terminal, hay una única $v:T'\to T$. La composición $v\circ u:T\to T$ es una flecha que llega a $T$, y también lo es $\operatorname{id}_T$; como hay **exactamente una** flecha $T\to T$, $v\circ u=\operatorname{id}_T$. Del mismo modo $u\circ v=\operatorname{id}_{T'}$. Así $u$ es un isomorfismo, y es el único porque hay una sola flecha $T\to T'$. Para los iniciales el argumento es el mismo con las flechas al revés (es la sección de dualidad). $\blacksquare$
+**Demostración · [Teorema 2.16](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-unicidad).** Como $T'$ es terminal, hay una única $u:T\to T'$; como $T$ es terminal, hay una única $v:T'\to T$. La composición $v\circ u:T\to T$ es una flecha que llega a $T$, y también lo es $\operatorname{id}_T$; como hay **exactamente una** flecha $T\to T$, $v\circ u=\operatorname{id}_T$. Del mismo modo $u\circ v=\operatorname{id}_{T'}$. Así $u$ es un isomorfismo, y es el único porque hay una sola flecha $T\to T'$. Para los iniciales el argumento es el mismo con las flechas al revés (es la sección de dualidad).
 
 ∎
 
@@ -1157,7 +1157,7 @@ En los cuatro mundos:
 
 **Proposición 2.17** (las flechas que salen de un terminal son secciones). Si $1$ es terminal, toda flecha $x:1\to A$ es una sección, y por lo tanto es mono.
 
-**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-salen-terminal).** La flecha $!_A\circ x:1\to1$ es una flecha que llega al terminal, y solo hay una, $\operatorname{id}_1$. Entonces $!_A\circ x=\operatorname{id}_1$, y el [Teorema 2.12](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-partidos) da que $x$ es mono. $\blacksquare$
+**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-salen-terminal).** La flecha $!_A\circ x:1\to1$ es una flecha que llega al terminal, y solo hay una, $\operatorname{id}_1$. Entonces $!_A\circ x=\operatorname{id}_1$, y el [Teorema 2.12](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-partidos) da que $x$ es mono.
 
 ∎
 
@@ -1270,7 +1270,7 @@ Con esta mirada, las definiciones del capítulo son frases sobre la función $f\
 
 **Teorema 2.18** (iso se ve en los elementos generalizados). $f:A\to B$ es un isomorfismo si y solo si, para todo objeto $T$, la función $x\mapsto f\circ x$ de $\operatorname{Hom}(T,A)$ en $\operatorname{Hom}(T,B)$ es biyectiva.
 
-**Demostración · [Teorema 2.18](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-iso-elementos).** Si $f$ es iso, $y\mapsto f^{-1}\circ y$ es la inversa de esa función. Recíprocamente, con $T=B$ la sobreyectividad da una $g:B\to A$ con $f\circ g=\operatorname{id}_B$. Con $T=A$, las flechas $g\circ f$ e $\operatorname{id}_A$ tienen la misma imagen: $f\circ(g\circ f)=(f\circ g)\circ f=f=f\circ\operatorname{id}_A$. Por inyectividad, $g\circ f=\operatorname{id}_A$. $\blacksquare$
+**Demostración · [Teorema 2.18](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-iso-elementos).** Si $f$ es iso, $y\mapsto f^{-1}\circ y$ es la inversa de esa función. Recíprocamente, con $T=B$ la sobreyectividad da una $g:B\to A$ con $f\circ g=\operatorname{id}_B$. Con $T=A$, las flechas $g\circ f$ e $\operatorname{id}_A$ tienen la misma imagen: $f\circ(g\circ f)=(f\circ g)\circ f=f=f\circ\operatorname{id}_A$. Por inyectividad, $g\circ f=\operatorname{id}_A$.
 
 ∎
 
@@ -1284,7 +1284,7 @@ Las definiciones del capítulo vienen de a pares: mono y epi, sección y retracc
 
 **Teorema 2.20** (principio de dualidad). Si un enunciado es verdadero en **todas** las categorías, su dual también.
 
-**Demostración · [Teorema 2.20](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-dualidad).** Sea $\varphi$ verdadero en toda categoría y $\varphi^{op}$ su dual. Por construcción, $\varphi^{op}$ es verdadero en $\mathcal C$ exactamente cuando $\varphi$ lo es en $\mathcal C^{op}$, porque en $\mathcal C^{op}$ se invierten precisamente las cosas que el dual cambia. Como $\mathcal C^{op}$ es una categoría, $\varphi$ vale en ella y por lo tanto $\varphi^{op}$ vale en $\mathcal C$. Además $(\mathcal C^{op})^{op}=\mathcal C$, de modo que dualizar dos veces devuelve el enunciado original. $\blacksquare$
+**Demostración · [Teorema 2.20](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-dualidad).** Sea $\varphi$ verdadero en toda categoría y $\varphi^{op}$ su dual. Por construcción, $\varphi^{op}$ es verdadero en $\mathcal C$ exactamente cuando $\varphi$ lo es en $\mathcal C^{op}$, porque en $\mathcal C^{op}$ se invierten precisamente las cosas que el dual cambia. Como $\mathcal C^{op}$ es una categoría, $\varphi$ vale en ella y por lo tanto $\varphi^{op}$ vale en $\mathcal C$. Además $(\mathcal C^{op})^{op}=\mathcal C$, de modo que dualizar dos veces devuelve el enunciado original.
 
 ∎
 
@@ -1469,7 +1469,7 @@ Algunos ejemplos que ya conoces, sin que se llamaran así:
 
 **Proposición 3.5** (funtores de un grupo a Set). Sea $G$ un grupo y $\mathbf BG$ su categoría de un objeto. Un funtor $F:\mathbf BG\to\mathbf{Set}$ es lo mismo que un conjunto $X=F(\ast)$ con una **acción** (*action*) izquierda de $G$, con $g\cdot x=F(g)(x)$.
 
-**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-accion).** La composición en $\mathbf BG$ es el producto de $G$, así que [(3.1)](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#eq:cat03-leyes) dice $F(e)=\operatorname{id}_X$ y $F(gh)=F(g)\circ F(h)$; es decir, $e\cdot x=x$ y $(gh)\cdot x=g\cdot(h\cdot x)$, los dos axiomas de una acción ([acciones de grupos](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html)). Al revés, una acción define $F(g)(x)=g\cdot x$, que cumple las dos leyes. $\blacksquare$
+**Demostración · [Proposición 3.5](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-accion).** La composición en $\mathbf BG$ es el producto de $G$, así que [(3.1)](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#eq:cat03-leyes) dice $F(e)=\operatorname{id}_X$ y $F(gh)=F(g)\circ F(h)$; es decir, $e\cdot x=x$ y $(gh)\cdot x=g\cdot(h\cdot x)$, los dos axiomas de una acción ([acciones de grupos](https://aaramirez.github.io/mate-algebra/05-acciones-de-grupos.html)). Al revés, una acción define $F(g)(x)=g\cdot x$, que cumple las dos leyes.
 
 ∎
 
@@ -1483,7 +1483,7 @@ $$
 \mathcal Dg(\mathcal Df\,p)(z)=\sum_{g(y)=z}\ \sum_{f(x)=y}p(x)=\sum_{g(f(x))=z}p(x)=\mathcal D(g\circ f)(p)(z),
 $$
 
-porque los conjuntos $f^{-1}(y)$ con $g(y)=z$ son disjuntos y su unión es $(g\circ f)^{-1}(z)$. $\blacksquare$
+porque los conjuntos $f^{-1}(y)$ con $g(y)=z$ son disjuntos y su unión es $(g\circ f)^{-1}(z)$.
 
 ∎
 
@@ -1602,7 +1602,7 @@ Sea $X$ un conjunto y $X^{-1}$ otra copia con símbolos $x^{-1}$. Una **palabra 
 
 *Inyectiva:* aplicada a $\varnothing$, $\sigma_{y_n}$ antepone $y_n$, luego $\sigma_{y_{n-1}}$ antepone $y_{n-1}$ (no cancela, porque la palabra es reducida), y así: $\Phi(w)(\varnothing)=w$. *Sobreyectiva:* un elemento de $\Gamma$ es un producto de $\sigma_y$ (la inversa de $\sigma_y$ es $\sigma_{y^{-1}}$); si en el producto aparece $\sigma_y\sigma_{y^{-1}}$, se borra, y tras finitos pasos queda el producto de una palabra reducida.
 
-Entonces $\Phi$ es una biyección, y $\Gamma$ es un grupo. Transportamos su producto a $W$: $u\ast v=\Phi^{-1}(\Phi u\circ\Phi v)$. Cualquier serie de cancelaciones sobre la concatenación $uv$ no cambia la permutación y termina en una palabra reducida; como $\Phi$ es inyectiva, todas terminan en la misma. Así $u\ast v$ está bien definido y $W$ es un grupo, con neutro $\varnothing$. $\blacksquare$
+Entonces $\Phi$ es una biyección, y $\Gamma$ es un grupo. Transportamos su producto a $W$: $u\ast v=\Phi^{-1}(\Phi u\circ\Phi v)$. Cualquier serie de cancelaciones sobre la concatenación $uv$ no cambia la permutación y termina en una palabra reducida; como $\Phi$ es inyectiva, todas terminan en la misma. Así $u\ast v$ está bien definido y $W$ es un grupo, con neutro $\varnothing$.
 
 ∎
 
@@ -1610,7 +1610,7 @@ Sea $\eta_X:X\to UF(X)$ la inclusión de las letras. La propiedad que justifica 
 
 **Teorema 3.9** (propiedad universal del grupo libre). Para todo grupo $G$ y toda función $f:X\to UG$ existe un único homomorfismo $\hat f:F(X)\to G$ con $U\hat f\circ\eta_X=f$.
 
-**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-teo-extension).** Pon $\hat f(y_1\cdots y_n)=f(y_1)\cdots f(y_n)$, con $f(x^{-1})=f(x)^{-1}$. Cancelar un par $xx^{-1}$ no cambia el valor en $G$, así que $\hat f(u\ast v)=\hat f(u)\hat f(v)$: es un homomorfismo, y $\hat f(x)=f(x)$. Es único porque todo elemento de $F(X)$ es producto de letras y de sus inversos, y un homomorfismo queda determinado por las letras. $\blacksquare$
+**Demostración · [Teorema 3.9](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-teo-extension).** Pon $\hat f(y_1\cdots y_n)=f(y_1)\cdots f(y_n)$, con $f(x^{-1})=f(x)^{-1}$. Cancelar un par $xx^{-1}$ no cambia el valor en $G$, así que $\hat f(u\ast v)=\hat f(u)\hat f(v)$: es un homomorfismo, y $\hat f(x)=f(x)$. Es único porque todo elemento de $F(X)$ es producto de letras y de sus inversos, y un homomorfismo queda determinado por las letras.
 
 ∎
 
@@ -1620,7 +1620,7 @@ Para que $F$ sea un funtor hay que decir qué hace con las funciones $h:X\to Y$:
 
 **Proposición 3.10** (F es un funtor). $F:\mathbf{Set}\to\mathbf{Grp}$ respeta identidades y composición.
 
-**Demostración · [Proposición 3.10](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-f-funtor).** $F(\operatorname{id}_X)$ y $\operatorname{id}_{F(X)}$ son homomorfismos que coinciden en las letras: por unicidad ([Teorema 3.9](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-teo-extension)), son iguales. Para $h:X\to Y$ y $k:Y\to Z$, $Fk\circ Fh$ y $F(k\circ h)$ son homomorfismos $F(X)\to F(Z)$ que mandan $x$ a $k(h(x))$: también son iguales. $\blacksquare$
+**Demostración · [Proposición 3.10](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-f-funtor).** $F(\operatorname{id}_X)$ y $\operatorname{id}_{F(X)}$ son homomorfismos que coinciden en las letras: por unicidad ([Teorema 3.9](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-teo-extension)), son iguales. Para $h:X\to Y$ y $k:Y\to Z$, $Fk\circ Fh$ y $F(k\circ h)$ son homomorfismos $F(X)\to F(Z)$ que mandan $x$ a $k(h(x))$: también son iguales.
 
 ∎
 
@@ -1640,7 +1640,7 @@ No toda asignación de objetos se puede completar a un funtor. El **centro** $Z(
 
 **Proposición 3.13** (el centro no es un funtor). No existe un funtor $F:\mathbf{Grp}\to\mathbf{Grp}$ con $F(G)=Z(G)$.
 
-**Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-centro).** Sea $i:\mathbb Z/2\to S_3$ la inclusión generada por una transposición y $s:S_3\to\mathbb Z/2$ el signo ([permutaciones](https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.html)). Entonces $s\circ i=\operatorname{id}_{\mathbb Z/2}$. Si $F$ existiera, $F(s)\circ F(i)=F(\operatorname{id})=\operatorname{id}_{Z(\mathbb Z/2)}$, con $Z(\mathbb Z/2)=\mathbb Z/2$. Pero $Z(S_3)$ es trivial, así que la composición pasa por un grupo de un elemento y es constante: contradicción. $\blacksquare$
+**Demostración · [Proposición 3.13](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-centro).** Sea $i:\mathbb Z/2\to S_3$ la inclusión generada por una transposición y $s:S_3\to\mathbb Z/2$ el signo ([permutaciones](https://aaramirez.github.io/mate-algebra/04-grupo-simetrico.html)). Entonces $s\circ i=\operatorname{id}_{\mathbb Z/2}$. Si $F$ existiera, $F(s)\circ F(i)=F(\operatorname{id})=\operatorname{id}_{Z(\mathbb Z/2)}$, con $Z(\mathbb Z/2)=\mathbb Z/2$. Pero $Z(S_3)$ es trivial, así que la composición pasa por un grupo de un elemento y es constante: contradicción.
 
 ∎
 
@@ -1678,7 +1678,7 @@ Cada objeto $A$ de una categoría tiene una pregunta asociada: ¿qué flechas sa
 
 **Proposición 3.16** (son funtores). $\operatorname{Hom}(A,-)$ es un funtor covariante y $\operatorname{Hom}(-,B)$ uno contravariante. Además, para $f:X'\to X$ y $g:B\to B'$, se cumple $g_*\circ f^*=f^*\circ g_*$ como funciones $\operatorname{Hom}(X,B)\to\operatorname{Hom}(X',B')$.
 
-**Demostración · [Proposición 3.16](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-hom).** $(\operatorname{id}_X)_*u=\operatorname{id}\circ u=u$, y $(g\circ f)_*u=(g\circ f)\circ u=g\circ(f\circ u)=g_*(f_*u)$: son la identidad y la asociatividad de $\mathcal C$. Igual $(\operatorname{id})^*v=v$ y $(g\circ f)^*v=v\circ g\circ f=f^*(g^*v)$, con el orden invertido. La última igualdad es $g\circ(u\circ f)=(g\circ u)\circ f$: otra vez la asociatividad. $\blacksquare$
+**Demostración · [Proposición 3.16](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-hom).** $(\operatorname{id}_X)_*u=\operatorname{id}\circ u=u$, y $(g\circ f)_*u=(g\circ f)\circ u=g\circ(f\circ u)=g_*(f_*u)$: son la identidad y la asociatividad de $\mathcal C$. Igual $(\operatorname{id})^*v=v$ y $(g\circ f)^*v=v\circ g\circ f=f^*(g^*v)$, con el orden invertido. La última igualdad es $g\circ(u\circ f)=(g\circ u)\circ f$: otra vez la asociatividad.
 
 ∎
 
@@ -1733,7 +1733,7 @@ Lo que se dice con una ecuación sobre composiciones sobrevive a un funtor. Lo q
 
 **Proposición 3.19** (se conservan isos, secciones y retracciones). Sea $F:\mathcal C\to\mathcal D$. Si $r\circ s=\operatorname{id}$ (con $s$ sección y $r$ retracción, [cap. 2](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html)), entonces $Fr\circ Fs=\operatorname{id}$. En particular, $F$ lleva secciones a secciones, retracciones a retracciones e isomorfismos a isomorfismos, con $F(f^{-1})=(Ff)^{-1}$.
 
-**Demostración · [Proposición 3.19](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-conserva).** $Fr\circ Fs=F(r\circ s)=F(\operatorname{id})=\operatorname{id}$. Un isomorfismo $f$ cumple $f^{-1}\circ f=\operatorname{id}_A$ y $f\circ f^{-1}=\operatorname{id}_B$; aplicando $F$ a las dos resulta que $F(f^{-1})$ es inversa de $Ff$. $\blacksquare$
+**Demostración · [Proposición 3.19](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-conserva).** $Fr\circ Fs=F(r\circ s)=F(\operatorname{id})=\operatorname{id}$. Un isomorfismo $f$ cumple $f^{-1}\circ f=\operatorname{id}_A$ y $f\circ f^{-1}=\operatorname{id}_B$; aplicando $F$ a las dos resulta que $F(f^{-1})$ es inversa de $Ff$.
 
 ∎
 
@@ -1755,7 +1755,7 @@ En cambio, al revés, un funtor con buenas propiedades **refleja** (*reflects*) 
 
 **Demostración · [Proposición 3.21](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-refleja).** (a) Sea $Fm$ mono y $m\circ a=m\circ b$. Entonces $Fm\circ Fa=Fm\circ Fb$, así que $Fa=Fb$, y por fidelidad $a=b$. Para epis, igual, con $e$ a la derecha (es el enunciado dual).
 
-(b) Sea $m:A\to B$ con $Fm$ iso e inversa $h:FB\to FA$. Por plenitud hay $k:B\to A$ con $Fk=h$. Entonces $F(k\circ m)=h\circ Fm=\operatorname{id}_{FA}=F(\operatorname{id}_A)$, y la fidelidad da $k\circ m=\operatorname{id}_A$; igual $m\circ k=\operatorname{id}_B$. Para el final: un iso $\theta:FA\to FB$ es $Fm$ para algún $m$ (plenitud), y $m$ es iso por lo anterior. $\blacksquare$
+(b) Sea $m:A\to B$ con $Fm$ iso e inversa $h:FB\to FA$. Por plenitud hay $k:B\to A$ con $Fk=h$. Entonces $F(k\circ m)=h\circ Fm=\operatorname{id}_{FA}=F(\operatorname{id}_A)$, y la fidelidad da $k\circ m=\operatorname{id}_A$; igual $m\circ k=\operatorname{id}_B$. Para el final: un iso $\theta:FA\to FB$ es $Fm$ para algún $m$ (plenitud), y $m$ es iso por lo anterior.
 
 ∎
 
@@ -1771,7 +1771,7 @@ La restricción a pequeñas tiene motivo: un funtor entre categorías pequeñas 
 
 **Proposición 3.23** (isomorfismos de categorías). Un funtor $F$ entre categorías pequeñas es un isomorfismo en $\mathbf{Cat}$ si y solo si es biyectivo en objetos y plenamente fiel.
 
-**Demostración · [Proposición 3.23](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-iso-cat).** (⇒) Si $G$ es inverso, $F$ es biyectivo en objetos; es fiel porque $G(Ff)=f$, y pleno porque $h:FA\to FB$ es $F(Gh)$, con $Gh:GFA=A\to GFB=B$. (⇐) Define $G$ con $G(D)=F^{-1}(D)$ en objetos y, para $h:D\to E$, $G(h)$ como la única $k$ con $Fk=h$. $G$ es funtor: $F(Gh'\circ Gh)=h'\circ h=F(G(h'\circ h))$ y $F$ es fiel, así que $Gh'\circ Gh=G(h'\circ h)$; igual con las identidades. Por construcción $FG=\operatorname{Id}$ y $GF=\operatorname{Id}$. $\blacksquare$
+**Demostración · [Proposición 3.23](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html#cat03-prop-iso-cat).** (⇒) Si $G$ es inverso, $F$ es biyectivo en objetos; es fiel porque $G(Ff)=f$, y pleno porque $h:FA\to FB$ es $F(Gh)$, con $Gh:GFA=A\to GFB=B$. (⇐) Define $G$ con $G(D)=F^{-1}(D)$ en objetos y, para $h:D\to E$, $G(h)$ como la única $k$ con $Fk=h$. $G$ es funtor: $F(Gh'\circ Gh)=h'\circ h=F(G(h'\circ h))$ y $F$ es fiel, así que $Gh'\circ Gh=G(h'\circ h)$; igual con las identidades. Por construcción $FG=\operatorname{Id}$ y $GF=\operatorname{Id}$.
 
 ∎
 
@@ -2095,7 +2095,7 @@ $$
 \begin{aligned}b(e_k,e_j)&=b(e_k,e_j+e_i)\\&=b(e_k,e_j)+b(e_k,e_i),\end{aligned}
 $$
 
-o sea $b(e_k,e_i)=0$. Como $k$ e $i$ eran arbitrarios, $b=0$. Contradicción. $\blacksquare$
+o sea $b(e_k,e_i)=0$. Como $k$ e $i$ eran arbitrarios, $b=0$. Contradicción.
 
 ∎
 
@@ -2109,7 +2109,7 @@ Con el doble dual ocurre lo contrario. $(-)^{**}$ es covariante y $f^{**}(\xi)=\
 
 **Teorema 4.7** (la evaluación es natural). La familia $\operatorname{ev}_V:V\to V^{**}$, $\operatorname{ev}_V(v)(\varphi)=\varphi(v)$, es una transformación natural $\operatorname{id}\Rightarrow(-)^{**}$ en $\mathbf{Vect}_K$. En dimensión finita es un isomorfismo natural.
 
-**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-doble-dual).** Sea $f:V\to W$ lineal, $v\in V$ y $\psi\in W^*$. Por un camino, $\big(f^{**}(\operatorname{ev}_Vv)\big)(\psi)=(\operatorname{ev}_Vv)(f^*\psi)=(\psi\circ f)(v)=\psi(fv)$. Por el otro, $\operatorname{ev}_W(fv)(\psi)=\psi(fv)$. Coinciden: el cuadrado conmuta para toda $f$, también para las que no son invertibles. Si $\dim V<\infty$: si $v\ne0$ hay $\varphi$ con $\varphi(v)=1$ (se completa $v$ a una base), así que $\operatorname{ev}_V$ es inyectiva, y $\dim V^{**}=\dim V$, luego es biyectiva. $\blacksquare$
+**Demostración · [Teorema 4.7](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-doble-dual).** Sea $f:V\to W$ lineal, $v\in V$ y $\psi\in W^*$. Por un camino, $\big(f^{**}(\operatorname{ev}_Vv)\big)(\psi)=(\operatorname{ev}_Vv)(f^*\psi)=(\psi\circ f)(v)=\psi(fv)$. Por el otro, $\operatorname{ev}_W(fv)(\psi)=\psi(fv)$. Coinciden: el cuadrado conmuta para toda $f$, también para las que no son invertibles. Si $\dim V<\infty$: si $v\ne0$ hay $\varphi$ con $\varphi(v)=1$ (se completa $v$ a una base), así que $\operatorname{ev}_V$ es inyectiva, y $\dim V^{**}=\dim V$, luego es biyectiva.
 
 ∎
 
@@ -2131,7 +2131,7 @@ Las transformaciones naturales se componen. Primero «una encima de otra».
 
 **Proposición 4.8** (composición vertical y categoría de funtores). Si $\alpha:F\Rightarrow G$ y $\beta:G\Rightarrow H$ son naturales, $(\beta\circ\alpha)_A=\beta_A\circ\alpha_A$ es natural $F\Rightarrow H$ (**composición vertical**, *vertical composition*). Los funtores $\mathcal C\to\mathcal D$, con las transformaciones naturales como flechas, forman una categoría, la **categoría de funtores** (*functor category*) $[\mathcal C,\mathcal D]$.
 
-**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-vertical).** Para $f:A\to B$: $Hf\circ\beta_A\circ\alpha_A=\beta_B\circ Gf\circ\alpha_A=\beta_B\circ\alpha_B\circ Ff$, usando la naturalidad de $\beta$ y luego la de $\alpha$. La identidad de $F$ es la familia $\operatorname{id}_{FA}$, natural porque $Ff\circ\operatorname{id}_{FA}=\operatorname{id}_{FB}\circ Ff$. La asociatividad y las identidades se cumplen componente a componente porque valen en $\mathcal D$. $\blacksquare$
+**Demostración · [Proposición 4.8](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-vertical).** Para $f:A\to B$: $Hf\circ\beta_A\circ\alpha_A=\beta_B\circ Gf\circ\alpha_A=\beta_B\circ\alpha_B\circ Ff$, usando la naturalidad de $\beta$ y luego la de $\alpha$. La identidad de $F$ es la familia $\operatorname{id}_{FA}$, natural porque $Ff\circ\operatorname{id}_{FA}=\operatorname{id}_{FB}\circ Ff$. La asociatividad y las identidades se cumplen componente a componente porque valen en $\mathcal D$.
 
 ∎
 
@@ -2141,7 +2141,7 @@ Sobre el tamaño: si $\mathcal C$ es pequeña y $\mathcal D$ es localmente peque
 
 **Demostración · [Proposición 4.9](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-componentes).** ($\Rightarrow$) Si $\beta$ es inversa de $\alpha$, entonces $\beta_A\circ\alpha_A=\operatorname{id}$ y $\alpha_A\circ\beta_A=\operatorname{id}$.
 
-($\Leftarrow$) Sea $\beta_A=\alpha_A^{-1}$. Falta ver que la familia es natural. De $Gf\circ\alpha_A=\alpha_B\circ Ff$, componiendo por la izquierda con $\alpha_B^{-1}$ y por la derecha con $\alpha_A^{-1}$, sale $\alpha_B^{-1}\circ Gf=Ff\circ\alpha_A^{-1}$, que es el cuadrado de $\beta$. $\blacksquare$
+($\Leftarrow$) Sea $\beta_A=\alpha_A^{-1}$. Falta ver que la familia es natural. De $Gf\circ\alpha_A=\alpha_B\circ Ff$, componiendo por la izquierda con $\alpha_B^{-1}$ y por la derecha con $\alpha_A^{-1}$, sale $\alpha_B^{-1}\circ Gf=Ff\circ\alpha_A^{-1}$, que es el cuadrado de $\beta$.
 
 ∎
 
@@ -2163,7 +2163,7 @@ $$
 \begin{aligned}&(\delta\circ\gamma)*(\beta\circ\alpha)\\&\quad=(\delta*\beta)\circ(\gamma*\alpha).\end{aligned}\tag{4.5}
 $$
 
-**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-intercambio).** En el objeto $A$, por [(4.4)](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#eq:cat04-horizontal), el lado izquierdo es $(\delta\circ\gamma)_{HA}\circ J(\beta_A\circ\alpha_A)=\delta_{HA}\circ\gamma_{HA}\circ J\beta_A\circ J\alpha_A$. El derecho es $\delta_{HA}\circ K\beta_A\circ\gamma_{GA}\circ J\alpha_A$. Por la naturalidad de $\gamma$ en $\beta_A:GA\to HA$, $K\beta_A\circ\gamma_{GA}=\gamma_{HA}\circ J\beta_A$, y los dos lados quedan iguales. $\blacksquare$
+**Demostración · [Teorema 4.11](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-intercambio).** En el objeto $A$, por [(4.4)](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#eq:cat04-horizontal), el lado izquierdo es $(\delta\circ\gamma)_{HA}\circ J(\beta_A\circ\alpha_A)=\delta_{HA}\circ\gamma_{HA}\circ J\beta_A\circ J\alpha_A$. El derecho es $\delta_{HA}\circ K\beta_A\circ\gamma_{GA}\circ J\alpha_A$. Por la naturalidad de $\gamma$ en $\beta_A:GA\to HA$, $K\beta_A\circ\gamma_{GA}=\gamma_{HA}\circ J\beta_A$, y los dos lados quedan iguales.
 
 ∎
 
@@ -2219,7 +2219,7 @@ Existe porque $F$ es pleno y es única porque es fiel.
 
 *$\eta$.* Para cada $A$, sea $\eta_A:A\to GFA$ la única flecha con $F\eta_A=\varepsilon_{FA}^{-1}$. Es iso: sea $k:GFA\to A$ la única con $Fk=\varepsilon_{FA}$; entonces $F(k\circ\eta_A)=\operatorname{id}_{FA}=F\operatorname{id}_A$ y $F(\eta_A\circ k)=\operatorname{id}=F\operatorname{id}_{GFA}$, y la fidelidad da $k=\eta_A^{-1}$.
 
-*$\eta$ es natural.* Para $f:A\to B$ se comparan las imágenes por $F$. Por naturalidad de $\varepsilon$, $\varepsilon_{FB}\circ FGFf=Ff\circ\varepsilon_{FA}$, así que $F(GFf\circ\eta_A)=FGFf\circ\varepsilon_{FA}^{-1}=\varepsilon_{FB}^{-1}\circ Ff=F(\eta_B\circ f)$. Por fidelidad, $GFf\circ\eta_A=\eta_B\circ f$. $\blacksquare$
+*$\eta$ es natural.* Para $f:A\to B$ se comparan las imágenes por $F$. Por naturalidad de $\varepsilon$, $\varepsilon_{FB}\circ FGFf=Ff\circ\varepsilon_{FA}$, así que $F(GFf\circ\eta_A)=FGFf\circ\varepsilon_{FA}^{-1}=\varepsilon_{FB}^{-1}\circ Ff=F(\eta_B\circ f)$. Por fidelidad, $GFf\circ\eta_A=\eta_B\circ f$.
 
 ∎
 
@@ -2227,7 +2227,7 @@ Existe porque $F$ es pleno y es única porque es fiel.
 
 **Corolario 4.15** (el esqueleto). Sea $\mathcal S$ la subcategoría **plena** de $\mathcal C$ (con todas las flechas entre sus objetos) formada por un representante de cada clase de isomorfismo. Entonces la inclusión $\mathcal S\to\mathcal C$ es una equivalencia. $\mathcal S$ es un **esqueleto** (*skeleton*) de $\mathcal C$.
 
-**Demostración · [Corolario 4.15](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-esqueleto).** La inclusión de una subcategoría plena es fiel y plena, y es esencialmente sobreyectiva por la elección de los representantes. Se aplica [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe). $\blacksquare$
+**Demostración · [Corolario 4.15](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-esqueleto).** La inclusión de una subcategoría plena es fiel y plena, y es esencialmente sobreyectiva por la elección de los representantes. Se aplica [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe).
 
 ∎
 
@@ -2235,7 +2235,7 @@ Existe porque $F$ es pleno y es única porque es fiel.
 
 **Teorema 4.16** (las matrices son el álgebra lineal de dimensión finita). Sea $\mathbf{Mat}_K$ la categoría cuyos objetos son los naturales y cuyas flechas $n\to m$ son las matrices $m\times n$, con $B\circ A=BA$. El funtor $F:\mathbf{Mat}_K\to\mathbf{FinVect}_K$, $Fn=K^n$, $FA(x)=Ax$, es una equivalencia.
 
-**Demostración · [Teorema 4.16](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-matrices).** *Funtor:* $F(\operatorname{id}_n)$ es la identidad y $F(BA)x=B(Ax)$. *Fiel:* $A$ queda determinada por las imágenes de la base canónica, que son sus columnas. *Pleno:* toda lineal $T:K^n\to K^m$ es $x\mapsto Ax$, con $A$ de columnas $Te_j$. *Esencialmente sobreyectivo:* un espacio de dimensión $n$ tiene una base y por tanto es isomorfo a $K^n$. Se aplica [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe). $\blacksquare$
+**Demostración · [Teorema 4.16](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-matrices).** *Funtor:* $F(\operatorname{id}_n)$ es la identidad y $F(BA)x=B(Ax)$. *Fiel:* $A$ queda determinada por las imágenes de la base canónica, que son sus columnas. *Pleno:* toda lineal $T:K^n\to K^m$ es $x\mapsto Ax$, con $A$ de columnas $Te_j$. *Esencialmente sobreyectivo:* un espacio de dimensión $n$ tiene una base y por tanto es isomorfo a $K^n$. Se aplica [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe).
 
 ∎
 
@@ -2255,7 +2255,7 @@ La segunda equivalencia es de otra clase: invierte las flechas. Un **álgebra de
 
 **Demostración · [Teorema 4.17](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-stone).** *Fiel:* $f(x)=y$ si y solo si $x\in f^{-1}\{y\}$, así que $f^{-1}$ determina $f$. *Pleno:* sea $h:\mathcal PY\to\mathcal PX$ un homomorfismo. Los conjuntos $h\{y\}$ son disjuntos (porque $h$ conserva $\wedge$ y $0$) y su unión es $X$ (conserva $\vee$ finitos y $1$). Se define $f(x)$ como el único $y$ con $x\in h\{y\}$. Entonces $h(S)=\bigcup_{y\in S}h\{y\}=f^{-1}(S)$.
 
-*Esencialmente sobreyectivo:* sea $B$ finita y llamemos **átomo** (*atom*) a un $a\ne0$ sin nada entre $0$ y él; sea $\operatorname{At}(b)$ el conjunto de átomos $\le b$. Como $B$ es finita, todo $b\ne0$ tiene un átomo debajo. Sea $s=\bigvee\operatorname{At}(b)\le b$: si $b\wedge\neg s\ne0$ habría un átomo $a$ debajo, que está en $\operatorname{At}(b)$ y por tanto bajo $s$ y bajo $\neg s$, imposible. Así $b=s$. Si $a$ es átomo, $a\le b\vee c$ implica $a\le b$ o $a\le c$ (si $a\wedge b=a\wedge c=0$ entonces $a=0$), y $a\le\neg b$ si y solo si $a\not\le b$. Por tanto $b\mapsto\operatorname{At}(b)$ es un homomorfismo $B\to\mathcal P(\text{átomos})$. Es inyectivo porque $b=\bigvee\operatorname{At}(b)$, y sobreyectivo porque para un conjunto $S$ de átomos, $\operatorname{At}(\bigvee S)=S$. Por [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe), $\mathcal P$ es una equivalencia. $\blacksquare$
+*Esencialmente sobreyectivo:* sea $B$ finita y llamemos **átomo** (*atom*) a un $a\ne0$ sin nada entre $0$ y él; sea $\operatorname{At}(b)$ el conjunto de átomos $\le b$. Como $B$ es finita, todo $b\ne0$ tiene un átomo debajo. Sea $s=\bigvee\operatorname{At}(b)\le b$: si $b\wedge\neg s\ne0$ habría un átomo $a$ debajo, que está en $\operatorname{At}(b)$ y por tanto bajo $s$ y bajo $\neg s$, imposible. Así $b=s$. Si $a$ es átomo, $a\le b\vee c$ implica $a\le b$ o $a\le c$ (si $a\wedge b=a\wedge c=0$ entonces $a=0$), y $a\le\neg b$ si y solo si $a\not\le b$. Por tanto $b\mapsto\operatorname{At}(b)$ es un homomorfismo $B\to\mathcal P(\text{átomos})$. Es inyectivo porque $b=\bigvee\operatorname{At}(b)$, y sobreyectivo porque para un conjunto $S$ de átomos, $\operatorname{At}(\bigvee S)=S$. Por [Teorema 4.14](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html#cat04-ffe), $\mathcal P$ es una equivalencia.
 
 ∎
 
@@ -2957,7 +2957,7 @@ Las flechas $\nu_j$ son las **patas** (*legs*) del cono. No hace falta comprobar
 
 **Proposición 6.3** (el límite es único salvo un único isomorfismo). Si $(L,\pi_j)$ y $(L',\pi'_j)$ son límites de $D$, hay un único isomorfismo $\varphi:L'\to L$ con $\pi_j\circ\varphi=\pi'_j$ para todo $j$. Lo mismo vale para colímites.
 
-**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-unicidad).** Como $(L,\pi_j)$ es límite, hay una única $\varphi:L'\to L$ con $\pi_j\circ\varphi=\pi'_j$. Como $L'$ también lo es, hay una única $\psi:L\to L'$ con $\pi'_j\circ\psi=\pi_j$. Entonces $\varphi\circ\psi:L\to L$ cumple $\pi_j\circ(\varphi\circ\psi)=\pi'_j\circ\psi=\pi_j$, igual que $\operatorname{id}_L$. La unicidad de la flecha del cono $(L,\pi_j)$ a sí mismo da $\varphi\circ\psi=\operatorname{id}_L$, y del mismo modo $\psi\circ\varphi=\operatorname{id}_{L'}$. Para colímites es el enunciado dual, en $\mathcal C^{op}$. $\blacksquare$
+**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-unicidad).** Como $(L,\pi_j)$ es límite, hay una única $\varphi:L'\to L$ con $\pi_j\circ\varphi=\pi'_j$. Como $L'$ también lo es, hay una única $\psi:L\to L'$ con $\pi'_j\circ\psi=\pi_j$. Entonces $\varphi\circ\psi:L\to L$ cumple $\pi_j\circ(\varphi\circ\psi)=\pi'_j\circ\psi=\pi_j$, igual que $\operatorname{id}_L$. La unicidad de la flecha del cono $(L,\pi_j)$ a sí mismo da $\varphi\circ\psi=\operatorname{id}_L$, y del mismo modo $\psi\circ\varphi=\operatorname{id}_{L'}$. Para colímites es el enunciado dual, en $\mathcal C^{op}$.
 
 ∎
 
@@ -2971,7 +2971,7 @@ El diagrama más chico que no es un producto tiene dos flechas **paralelas** (*p
 
 **Proposición 6.5** (ecualizadores son monos, coecualizadores son epis). Todo ecualizador es un [monomorfismo](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html) y todo coecualizador es un epimorfismo.
 
-**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-epi).** Sea $e:E\to X$ el ecualizador de $f,g$ y $a,b:N\to E$ con $e\circ a=e\circ b$. La flecha $h=e\circ a$ cumple $f\circ h=f\circ e\circ a=g\circ e\circ a=g\circ h$, así que se escribe de forma única como $e\circ\bar h$. Tanto $a$ como $b$ sirven de $\bar h$, luego $a=b$. El caso de los coecualizadores es el dual. $\blacksquare$
+**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-epi).** Sea $e:E\to X$ el ecualizador de $f,g$ y $a,b:N\to E$ con $e\circ a=e\circ b$. La flecha $h=e\circ a$ cumple $f\circ h=f\circ e\circ a=g\circ e\circ a=g\circ h$, así que se escribe de forma única como $e\circ\bar h$. Tanto $a$ como $b$ sirven de $\bar h$, luego $a=b$. El caso de los coecualizadores es el dual.
 
 ∎
 
@@ -2987,7 +2987,7 @@ El diagrama más chico que no es un producto tiene dos flechas **paralelas** (*p
 
 **Grupos.** $q\circ f=q\circ g$ porque $f(x)g(x)^{-1}\in N=\ker q$. Si $h\circ f=h\circ g$, cada $f(x)g(x)^{-1}$ está en $\ker h$, que es [normal](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html), luego $N\subseteq\ker h$ y $h$ factoriza de forma única por $H/N$.
 
-**Espacios.** Como en conjuntos se obtiene una única $\bar h$; es continua porque, para $U$ abierto de $Z$, $q^{-1}(\bar h^{-1}U)=h^{-1}U$ es abierto, que es la definición de la topología cociente. $\blacksquare$
+**Espacios.** Como en conjuntos se obtiene una única $\bar h$; es continua porque, para $U$ abierto de $Z$, $q^{-1}(\bar h^{-1}U)=h^{-1}U$ es abierto, que es la definición de la topología cociente.
 
 ∎
 
@@ -3014,7 +3014,7 @@ X\times_Z Y=\\
 \end{gathered}\tag{6.2}
 $$
 
-**Demostración.** Las proyecciones cumplen $f\circ p=g\circ q$. Un cono $(a:N\to X,\ b:N\to Y)$ con $f\circ a=g\circ b$ da $n\mapsto(a(n),b(n))$, que cae en el conjunto de [(6.2)](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#eq:cat06-fibrado) y es la única flecha que compone con $p$ y $q$ a $a$ y $b$. $\blacksquare$
+**Demostración.** Las proyecciones cumplen $f\circ p=g\circ q$. Un cono $(a:N\to X,\ b:N\to Y)$ con $f\circ a=g\circ b$ da $n\mapsto(a(n),b(n))$, que cae en el conjunto de [(6.2)](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#eq:cat06-fibrado) y es la única flecha que compone con $p$ y $q$ a $a$ y $b$.
 
 ∎
 
@@ -3028,7 +3028,7 @@ Eso es un `JOIN` por igualdad de **SQL** (*Structured Query Language*, lenguaje 
 
 **Proposición 6.9** (el producto fibrado de un mono es un mono). Si $g:Y\to Z$ es mono y $P$ es el producto fibrado de $f$ y $g$, entonces $p:P\to X$ es mono.
 
-**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-fibrado).** Sean $a,b:N\to P$ con $p\circ a=p\circ b$. Entonces $g\circ q\circ a=f\circ p\circ a=f\circ p\circ b=g\circ q\circ b$, y como $g$ es mono, $q\circ a=q\circ b$. Las dos flechas tienen las mismas componentes $p$ y $q$, así que $a=b$. $\blacksquare$
+**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-fibrado).** Sean $a,b:N\to P$ con $p\circ a=p\circ b$. Entonces $g\circ q\circ a=f\circ p\circ a=f\circ p\circ b=g\circ q\circ b$, y como $g$ es mono, $q\circ a=q\circ b$. Las dos flechas tienen las mismas componentes $p$ y $q$, así que $a=b$.
 
 ∎
 
@@ -3040,7 +3040,7 @@ El lema siguiente permite pegar cuadrados.
 
 **Demostración · [Teorema 6.10](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-pegado).** (⇒) Sean $x:T\to C$ y $y:T\to D$ con $c\circ x=k\circ h\circ y$. Como el derecho es fibrado, el cono $(x,h\circ y)$ da un único $z:T\to B$ con $g\circ z=x$ y $b\circ z=h\circ y$. Como el izquierdo es fibrado, el cono $(z,y)$ (pues $b\circ z=h\circ y$) da un único $w:T\to A$ con $f\circ w=z$ y $a\circ w=y$. Entonces $g\circ f\circ w=x$. Si $w'$ también cumple $g\circ f\circ w'=x$ y $a\circ w'=y$, entonces $g\circ(f\circ w')=x$ y $b\circ(f\circ w')=h\circ a\circ w'=h\circ y$, así que $f\circ w'=z$ por la unicidad en el derecho; luego $w'=w$ por la del izquierdo.
 
-(⇐) Sean $z:T\to B$ y $y:T\to D$ con $b\circ z=h\circ y$. Entonces $c\circ g\circ z=k\circ b\circ z=k\circ h\circ y$, y el rectángulo da un único $w$ con $g\circ f\circ w=g\circ z$ y $a\circ w=y$. Falta $f\circ w=z$: las dos tienen $g\circ(f\circ w)=g\circ z$ y $b\circ(f\circ w)=h\circ a\circ w=h\circ y=b\circ z$, y el derecho, fibrado, dice que hay una sola flecha con esas componentes. Si $w'$ cumple $f\circ w'=z$ y $a\circ w'=y$, entonces $g\circ f\circ w'=g\circ z$, y la unicidad del rectángulo da $w'=w$. $\blacksquare$
+(⇐) Sean $z:T\to B$ y $y:T\to D$ con $b\circ z=h\circ y$. Entonces $c\circ g\circ z=k\circ b\circ z=k\circ h\circ y$, y el rectángulo da un único $w$ con $g\circ f\circ w=g\circ z$ y $a\circ w=y$. Falta $f\circ w=z$: las dos tienen $g\circ(f\circ w)=g\circ z$ y $b\circ(f\circ w)=h\circ a\circ w=h\circ y=b\circ z$, y el derecho, fibrado, dice que hay una sola flecha con esas componentes. Si $w'$ cumple $f\circ w'=z$ y $a\circ w'=y$, entonces $g\circ f\circ w'=g\circ z$, y la unicidad del rectángulo da $w'=w$.
 
 ∎
 
@@ -3050,7 +3050,7 @@ El lema siguiente permite pegar cuadrados.
 
 **Teorema 6.12** (la circunferencia es un pegado de dos intervalos). Sean $I_1,I_2$ dos copias de $[0,1]$ y $C=\{0,1\}$ con las dos inclusiones de los extremos. Entonces $I_1\sqcup_CI_2\cong S^1$.
 
-**Demostración · [Teorema 6.12](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-circulo).** Sean $u(t)=(\cos\pi t,\sin\pi t)$ en $I_1$ y $v(t)=(\cos\pi t,-\sin\pi t)$ en $I_2$. Coinciden en $t=0$ y $t=1$, así que por la propiedad universal dan una continua $\varphi:I_1\sqcup_CI_2\to S^1$. Es sobreyectiva (arco superior e inferior) e inyectiva, porque los dos arcos solo comparten sus extremos, que ya están identificados. La suma es [compacta](https://aaramirez.github.io/mate-topologia/08-compacidad.html) (imagen continua de $I_1\sqcup I_2$) y $S^1$ es [de Hausdorff](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html); una biyección continua de un compacto a un Hausdorff es un homeomorfismo. $\blacksquare$
+**Demostración · [Teorema 6.12](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-circulo).** Sean $u(t)=(\cos\pi t,\sin\pi t)$ en $I_1$ y $v(t)=(\cos\pi t,-\sin\pi t)$ en $I_2$. Coinciden en $t=0$ y $t=1$, así que por la propiedad universal dan una continua $\varphi:I_1\sqcup_CI_2\to S^1$. Es sobreyectiva (arco superior e inferior) e inyectiva, porque los dos arcos solo comparten sus extremos, que ya están identificados. La suma es [compacta](https://aaramirez.github.io/mate-topologia/08-compacidad.html) (imagen continua de $I_1\sqcup I_2$) y $S^1$ es [de Hausdorff](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html); una biyección continua de un compacto a un Hausdorff es un homeomorfismo.
 
 ∎
 
@@ -3078,7 +3078,7 @@ Cambiando la forma de $\mathcal J$ se obtienen todas las construcciones anterior
 
 **Proposición 6.13** (cuando la forma tiene un extremo). Si $\mathcal J$ tiene un objeto inicial $i_0$, entonces $\lim D\cong Di_0$. Si tiene un objeto terminal $t$, entonces $\operatorname{colim}D\cong Dt$.
 
-**Demostración · [Proposición 6.13](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-inicial).** Sea $u_j:i_0\to j$ la única flecha. Las $Du_j$ forman un cono con vértice $Di_0$. Todo cono $(N,\nu_j)$ cumple $\nu_j=Du_j\circ\nu_{i_0}$, así que $h=\nu_{i_0}$ es la flecha buscada; y es única porque $\pi_{i_0}=Du_{i_0}=\operatorname{id}$. El segundo enunciado es el dual. $\blacksquare$
+**Demostración · [Proposición 6.13](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-inicial).** Sea $u_j:i_0\to j$ la única flecha. Las $Du_j$ forman un cono con vértice $Di_0$. Todo cono $(N,\nu_j)$ cumple $\nu_j=Du_j\circ\nu_{i_0}$, así que $h=\nu_{i_0}$ es la flecha buscada; y es única porque $\pi_{i_0}=Du_{i_0}=\operatorname{id}$. El segundo enunciado es el dual.
 
 ∎
 
@@ -3230,7 +3230,7 @@ Sea $e:E\to P$ el ecualizador de $s$ y $t$, y $\lambda_j=\pi_j\circ e$.
 
 **Las $\lambda_j$ forman un cono.** Para $u:i\to j$: $Du\circ\lambda_i=Du\circ\pi_i\circ e=\rho_u\circ t\circ e=\rho_u\circ s\circ e=\pi_j\circ e=\lambda_j$.
 
-**Es universal.** Sea $(N,\nu_j)$ un cono y $n=\langle\nu_j\rangle:N\to P$ la flecha del producto. Para cada $u$, $\rho_u\circ s\circ n=\pi_j\circ n=\nu_j$ y $\rho_u\circ t\circ n=Du\circ\pi_i\circ n=Du\circ\nu_i$; por [(6.1)](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#eq:cat06-cono) son iguales. Como las $\rho_u$ determinan las flechas a $Q$, $s\circ n=t\circ n$, y la propiedad del ecualizador da $h:N\to E$ única con $e\circ h=n$, es decir $\lambda_j\circ h=\nu_j$. Si $h'$ también cumple $\lambda_j\circ h'=\nu_j$, entonces $\pi_j\circ(e\circ h')=\pi_j\circ n$ para todo $j$, luego $e\circ h'=n$ y $h'=h$ porque $e$ es mono ([Proposición 6.5](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-epi)). $\blacksquare$
+**Es universal.** Sea $(N,\nu_j)$ un cono y $n=\langle\nu_j\rangle:N\to P$ la flecha del producto. Para cada $u$, $\rho_u\circ s\circ n=\pi_j\circ n=\nu_j$ y $\rho_u\circ t\circ n=Du\circ\pi_i\circ n=Du\circ\nu_i$; por [(6.1)](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#eq:cat06-cono) son iguales. Como las $\rho_u$ determinan las flechas a $Q$, $s\circ n=t\circ n$, y la propiedad del ecualizador da $h:N\to E$ única con $e\circ h=n$, es decir $\lambda_j\circ h=\nu_j$. Si $h'$ también cumple $\lambda_j\circ h'=\nu_j$, entonces $\pi_j\circ(e\circ h')=\pi_j\circ n$ para todo $j$, luego $e\circ h'=n$ y $h'=h$ porque $e$ es mono ([Proposición 6.5](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-epi)).
 
 ∎
 
@@ -3238,7 +3238,7 @@ Sea $e:E\to P$ el ecualizador de $s$ y $t$, y $\lambda_j=\pi_j\circ e$.
 
 **Corolario 6.17** (límites finitos). Una categoría tiene todos los límites finitos si tiene objeto terminal, productos binarios y ecualizadores; también si tiene objeto terminal y productos fibrados.
 
-**Demostración · [Corolario 6.17](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-finitos).** Con terminal y productos binarios se forman por inducción todos los productos finitos ($n=0$ es el terminal), y para $\mathcal J$ finita basta el teorema. Con terminal $1$ y productos fibrados, $X\times Y$ es el producto fibrado de $X\to1\leftarrow Y$. El ecualizador de $f,g:X\to Y$ es el producto fibrado de $\langle f,g\rangle:X\to Y\times Y$ y la diagonal $\Delta:Y\to Y\times Y$: un cono es un par $n:N\to X$, $m:N\to Y$ con $\langle f,g\rangle\circ n=\Delta\circ m$, es decir $f\circ n=m=g\circ n$, que es una flecha $n$ que iguala $f$ y $g$. $\blacksquare$
+**Demostración · [Corolario 6.17](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-finitos).** Con terminal y productos binarios se forman por inducción todos los productos finitos ($n=0$ es el terminal), y para $\mathcal J$ finita basta el teorema. Con terminal $1$ y productos fibrados, $X\times Y$ es el producto fibrado de $X\to1\leftarrow Y$. El ecualizador de $f,g:X\to Y$ es el producto fibrado de $\langle f,g\rangle:X\to Y\times Y$ y la diagonal $\Delta:Y\to Y\times Y$: un cono es un par $n:N\to X$, $m:N\to Y$ con $\langle f,g\rangle\circ n=\Delta\circ m$, es decir $f\circ n=m=g\circ n$, que es una flecha $n$ que iguala $f$ y $g$.
 
 ∎
 
@@ -3273,7 +3273,7 @@ Por el teorema de existencia, en conjuntos es el conjunto de hilos; las operacio
 
 **Proposición 6.19** (quién tiene inverso). Un $a\in\mathbb Z_p$ es invertible si y solo si $a_1\ne0$ en $\mathbb Z/p$.
 
-**Demostración · [Proposición 6.19](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-inverso).** Si $ab=1$, entonces $a_1b_1=1$ y $a_1\ne0$. Al revés, si $a_1\ne0$, cada $a_k$ es primo con $p$ y tiene un inverso $b_k$ en $\mathbb Z/p^k$. Reducir $a_{k+1}b_{k+1}=1$ módulo $p^k$ da un inverso de $a_k$, que es único: $b_{k+1}$ se reduce a $b_k$. El hilo $b$ es el inverso. $\blacksquare$
+**Demostración · [Proposición 6.19](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-inverso).** Si $ab=1$, entonces $a_1b_1=1$ y $a_1\ne0$. Al revés, si $a_1\ne0$, cada $a_k$ es primo con $p$ y tiene un inverso $b_k$ en $\mathbb Z/p^k$. Reducir $a_{k+1}b_{k+1}=1$ módulo $p^k$ da un inverso de $a_k$, que es único: $b_{k+1}$ se reduce a $b_k$. El hilo $b$ es el inverso.
 
 ∎
 
@@ -3290,7 +3290,7 @@ x_k^2+2x_ktp^k\pmod{p^{k+1}},
 \end{gathered}
 $$
 
-porque $p^{2k}$ es divisible por $p^{k+1}$. Escribiendo $x_k^2=c+mp^k$, la condición es $m+2x_kt\equiv0\pmod p$. Como $p$ es impar y $x_k\equiv x_1\not\equiv0$, el número $2x_k$ es invertible y hay un $t$ y solo uno. El hilo resultante está en $\mathbb Z_p$ y su cuadrado es $c$. $\blacksquare$
+porque $p^{2k}$ es divisible por $p^{k+1}$. Escribiendo $x_k^2=c+mp^k$, la condición es $m+2x_kt\equiv0\pmod p$. Como $p$ es impar y $x_k\equiv x_1\not\equiv0$, el número $2x_k$ es invertible y hay un $t$ y solo uno. El hilo resultante está en $\mathbb Z_p$ y su cuadrado es $c$.
 
 ∎
 
@@ -3308,7 +3308,7 @@ Para cada $n\ge1$ sea $\frac1n\mathbb Z=\{a/n:a\in\mathbb Z\}\subset\mathbb Q$. 
 
 **Proposición 6.21** (los racionales son un colímite). $\mathbb Q=\operatorname{colim}_n\frac1n\mathbb Z$ en la categoría $\mathbf{Ab}$ de grupos abelianos.
 
-**Demostración · [Proposición 6.21](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-q).** Sean $\varphi_n:\frac1n\mathbb Z\to H$ homomorfismos compatibles con las inclusiones. Se define $\varphi(a/n)=\varphi_n(a/n)$. Está bien definida: si $a/n=b/m$, las dos fracciones están en $\frac1{nm}\mathbb Z$ y por compatibilidad $\varphi_n(a/n)=\varphi_{nm}(a/n)=\varphi_{nm}(b/m)=\varphi_m(b/m)$. Es un homomorfismo porque dos racionales están juntos en algún $\frac1N\mathbb Z$ y allí $\varphi=\varphi_N$. Y es la única, porque todo racional está en algún $\frac1n\mathbb Z$. $\blacksquare$
+**Demostración · [Proposición 6.21](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-q).** Sean $\varphi_n:\frac1n\mathbb Z\to H$ homomorfismos compatibles con las inclusiones. Se define $\varphi(a/n)=\varphi_n(a/n)$. Está bien definida: si $a/n=b/m$, las dos fracciones están en $\frac1{nm}\mathbb Z$ y por compatibilidad $\varphi_n(a/n)=\varphi_{nm}(a/n)=\varphi_{nm}(b/m)=\varphi_m(b/m)$. Es un homomorfismo porque dos racionales están juntos en algún $\frac1N\mathbb Z$ y allí $\varphi=\varphi_N$. Y es la única, porque todo racional está en algún $\frac1n\mathbb Z$.
 
 ∎
 
@@ -3318,7 +3318,7 @@ Las mismas piezas con otras flechas dan otra cosa: con las inclusiones $\mathbb 
 
 **Teorema 6.22** (Hom(A, −) conserva límites). Si $(L,\pi_j)$ es un límite de $D:\mathcal J\to\mathcal C$ (localmente pequeña), entonces $\operatorname{Hom}(A,L)$ con las funciones $h\mapsto\pi_j\circ h$ es el límite de $\operatorname{Hom}(A,D-):\mathcal J\to\mathbf{Set}$.
 
-**Demostración · [Teorema 6.22](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-hom).** El límite en conjuntos son las familias compatibles: $(\nu_j\in\operatorname{Hom}(A,Dj))$ con $Du\circ\nu_i=\nu_j$, que son exactamente los conos con vértice $A$. Por la propiedad universal de $L$, cada uno es $(\pi_j\circ h)_j$ para un único $h:A\to L$. $\blacksquare$
+**Demostración · [Teorema 6.22](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-hom).** El límite en conjuntos son las familias compatibles: $(\nu_j\in\operatorname{Hom}(A,Dj))$ con $Du\circ\nu_i=\nu_j$, que son exactamente los conos con vértice $A$. Por la propiedad universal de $L$, cada uno es $(\pi_j\circ h)_j$ para un único $h:A\to L$.
 
 ∎
 
@@ -3330,7 +3330,7 @@ Por dualidad, $\operatorname{Hom}(-,B)$ convierte colímites en límites: $\oper
 
 **Proposición 6.24** (los límites conmutan entre sí). Sea $D:\mathcal I\times\mathcal J\to\mathcal C$ y suponga que existen los límites en cada variable: $\lim_jD(i,j)$ para cada $i$ y $\lim_iD(i,j)$ para cada $j$. Si existe uno de $\lim_i\lim_jD(i,j)$, $\lim_j\lim_iD(i,j)$ o $\lim_{\mathcal I\times\mathcal J}D$, existen los tres y son isomorfos.
 
-**Demostración · [Proposición 6.24](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-fubini).** Sea $L_i=\lim_jD(i,j)$, un funtor de $i$ por la propiedad universal. Un cono sobre $D$ en $\mathcal I\times\mathcal J$ con vértice $N$ es, para cada $i$, un cono sobre $D(i,-)$, o sea una flecha $\nu_i:N\to L_i$, y la compatibilidad en la variable $i$ dice que las $\nu_i$ forman un cono sobre $i\mapsto L_i$. Las dos clases de conos se corresponden una a una, luego sus límites son el mismo objeto. El mismo argumento, con las variables cambiadas y los límites $\lim_iD(i,j)$, da el otro orden. $\blacksquare$
+**Demostración · [Proposición 6.24](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-fubini).** Sea $L_i=\lim_jD(i,j)$, un funtor de $i$ por la propiedad universal. Un cono sobre $D$ en $\mathcal I\times\mathcal J$ con vértice $N$ es, para cada $i$, un cono sobre $D(i,-)$, o sea una flecha $\nu_i:N\to L_i$, y la compatibilidad en la variable $i$ dice que las $\nu_i$ forman un cono sobre $i\mapsto L_i$. Las dos clases de conos se corresponden una a una, luego sus límites son el mismo objeto. El mismo argumento, con las variables cambiadas y los límites $\lim_iD(i,j)$, da el otro orden.
 
 ∎
 
@@ -3344,7 +3344,7 @@ Por dualidad, $\operatorname{Hom}(-,B)$ convierte colímites en límites: $\oper
 
 **Productos:** $[i,(x,y)]\mapsto([i,x],[i,y])$ es sobreyectiva, porque $[i,x]$ y $[j,y]$ se llevan a un $k$ común. Es inyectiva, porque si $[i,x]=[j,x']$ y $[i,y]=[j,y']$, hay $k_1$ y $k_2$ donde coinciden y una cota de ambos donde coinciden las parejas.
 
-**Ecualizadores:** sea $E_i=\operatorname{eq}(f_i,g_i)\subseteq X_i$. La flecha $\operatorname{colim}E_i\to\operatorname{colim}X_i$ es inyectiva (la igualdad en $X_k$ es igualdad en $E_k$) y su imagen iguala $f$ y $g$. Y si $f[i,x]=g[i,x]$ en el colímite, en algún $k$ las imágenes coinciden, así que la imagen de $x$ en $X_k$ está en $E_k$. $\blacksquare$
+**Ecualizadores:** sea $E_i=\operatorname{eq}(f_i,g_i)\subseteq X_i$. La flecha $\operatorname{colim}E_i\to\operatorname{colim}X_i$ es inyectiva (la igualdad en $X_k$ es igualdad en $E_k$) y su imagen iguala $f$ y $g$. Y si $f[i,x]=g[i,x]$ en el colímite, en algún $k$ las imágenes coinciden, así que la imagen de $x$ en $X_k$ está en $E_k$.
 
 ∎
 
@@ -3497,13 +3497,13 @@ La definición pide un isomorfismo natural, que son muchas biyecciones a la vez.
 
 **Demostración · [Proposición 7.3](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-rep-universal).** (⇒) Sea $\tau:\operatorname{Hom}(A,-)\Rightarrow F$ un isomorfismo natural y $u=\tau_A(\operatorname{id}_A)$. Para $f:A\to B$, el cuadrado de naturalidad de $\tau$ en $f$, aplicado a $\operatorname{id}_A$, dice $\tau_B(f\circ\operatorname{id}_A)=F(f)(\tau_A(\operatorname{id}_A))$, es decir, $\tau_B(f)=F(f)(u)$. Como $\tau_B$ es biyección, cada $y\in F(B)$ es $F(f)(u)$ para una sola $f$: $(A,u)$ es universal.
 
-(⇐) Dado $(A,u)$ universal, se define $\alpha_B:\operatorname{Hom}(A,B)\to F(B)$ por $\alpha_B(f)=F(f)(u)$. Cada $\alpha_B$ es biyección, por la universalidad. Es natural: para $m:B\to C$, $\alpha_C(m\circ f)=F(m\circ f)(u)=F(m)(F(f)(u))=F(m)(\alpha_B(f))$. $\blacksquare$
+(⇐) Dado $(A,u)$ universal, se define $\alpha_B:\operatorname{Hom}(A,B)\to F(B)$ por $\alpha_B(f)=F(f)(u)$. Cada $\alpha_B$ es biyección, por la universalidad. Es natural: para $m:B\to C$, $\alpha_C(m\circ f)=F(m\circ f)(u)=F(m)(F(f)(u))=F(m)(\alpha_B(f))$.
 
 ∎
 
 **Proposición 7.4** (el representante es único salvo único isomorfismo). Si $(A,u)$ y $(A',u')$ son elementos universales de $F$, hay un único isomorfismo $\varphi:A\to A'$ con $F(\varphi)(u)=u'$.
 
-**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-unico).** Por universalidad de $u$ hay una única $\varphi:A\to A'$ con $F(\varphi)(u)=u'$, y por la de $u'$ una única $\psi:A'\to A$ con $F(\psi)(u')=u$. Entonces $F(\psi\circ\varphi)(u)=F(\psi)(u')=u=F(\operatorname{id}_A)(u)$, y la unicidad de la universalidad da $\psi\circ\varphi=\operatorname{id}_A$. Igual, $\varphi\circ\psi=\operatorname{id}_{A'}$. La unicidad de $\varphi$ ya estaba. $\blacksquare$
+**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-unico).** Por universalidad de $u$ hay una única $\varphi:A\to A'$ con $F(\varphi)(u)=u'$, y por la de $u'$ una única $\psi:A'\to A$ con $F(\psi)(u')=u$. Entonces $F(\psi\circ\varphi)(u)=F(\psi)(u')=u=F(\operatorname{id}_A)(u)$, y la unicidad de la universalidad da $\psi\circ\varphi=\operatorname{id}_A$. Igual, $\varphi\circ\psi=\operatorname{id}_{A'}$. La unicidad de $\varphi$ ya estaba.
 
 ∎
 
@@ -3551,7 +3551,7 @@ $$
 
 Vale para todo $B$ y toda $f$, así que $\alpha=\alpha^x$.
 
-**4. Tamaño.** $\operatorname{Nat}(\operatorname{Hom}(A,-),F)$ se define como familias indexadas por todos los objetos, que en principio podrían no formar un conjunto. Los pasos 1 a 3 lo ponen en biyección con $F(A)$, que sí lo es. $\blacksquare$
+**4. Tamaño.** $\operatorname{Nat}(\operatorname{Hom}(A,-),F)$ se define como familias indexadas por todos los objetos, que en principio podrían no formar un conjunto. Los pasos 1 a 3 lo ponen en biyección con $F(A)$, que sí lo es.
 
 ∎
 
@@ -3565,7 +3565,7 @@ $$
 \begin{aligned}&\Phi_{A'}(\alpha\circ a^*)\\&\quad=F(a)\big(\Phi_A(\alpha)\big),\\&\Phi_G(\theta\circ\alpha)\\&\quad=\theta_A\big(\Phi_F(\alpha)\big).\end{aligned}\tag{7.4}
 $$
 
-**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-natural).** $a^*$ es natural porque componer por delante y por detrás conmuta: $(m\circ k)\circ a=m\circ(k\circ a)$. **En $A$:** $\Phi_{A'}(\alpha\circ a^*)=\alpha_{A'}(\operatorname{id}_{A'}\circ a)=\alpha_{A'}(a)$, y por [(7.3)](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#eq:cat07-clave) esto es $F(a)(\Phi_A(\alpha))$. **En $F$:** $\Phi_G(\theta\circ\alpha)=(\theta\circ\alpha)_A(\operatorname{id}_A)=\theta_A(\alpha_A(\operatorname{id}_A))=\theta_A(\Phi_F(\alpha))$. Como $\Phi$ es biyección, los dos cuadrados conmutan también para $\Psi$. $\blacksquare$
+**Demostración · [Teorema 7.8](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-natural).** $a^*$ es natural porque componer por delante y por detrás conmuta: $(m\circ k)\circ a=m\circ(k\circ a)$. **En $A$:** $\Phi_{A'}(\alpha\circ a^*)=\alpha_{A'}(\operatorname{id}_{A'}\circ a)=\alpha_{A'}(a)$, y por [(7.3)](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#eq:cat07-clave) esto es $F(a)(\Phi_A(\alpha))$. **En $F$:** $\Phi_G(\theta\circ\alpha)=(\theta\circ\alpha)_A(\operatorname{id}_A)=\theta_A(\alpha_A(\operatorname{id}_A))=\theta_A(\Phi_F(\alpha))$. Como $\Phi$ es biyección, los dos cuadrados conmutan también para $\Psi$.
 
 ∎
 
@@ -3585,7 +3585,7 @@ $$
 
 **Corolario 7.11** (la forma contravariante). Para $G:\mathcal C^{op}\to\mathbf{Set}$ y un objeto $A$ hay una biyección natural $\operatorname{Nat}(\operatorname{Hom}(-,A),G)\cong G(A)$, $\alpha\mapsto\alpha_A(\operatorname{id}_A)$, con inversa $x\mapsto\alpha^x$, donde $\alpha^x_B(f)=G(f)(x)$ para $f:B\to A$.
 
-**Demostración · [Corolario 7.11](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-contra).** En $\mathcal C^{op}$ las flechas $A\to B$ son las flechas $B\to A$ de $\mathcal C$, así que $\operatorname{Hom}_{\mathcal C^{op}}(A,-)=\operatorname{Hom}_{\mathcal C}(-,A)$. Aplica el [Teorema 7.7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-yoneda) a $\mathcal C^{op}$ y al funtor $G$. $\blacksquare$
+**Demostración · [Corolario 7.11](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-contra).** En $\mathcal C^{op}$ las flechas $A\to B$ son las flechas $B\to A$ de $\mathcal C$, así que $\operatorname{Hom}_{\mathcal C^{op}}(A,-)=\operatorname{Hom}_{\mathcal C}(-,A)$. Aplica el [Teorema 7.7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-yoneda) a $\mathcal C^{op}$ y al funtor $G$.
 
 ∎
 
@@ -3601,13 +3601,13 @@ Es covariante: $y(n\circ m)=y(n)\circ y(m)$. Con $\mathcal C$ pequeña, $[\mathc
 
 **Teorema 7.12** (plena y fiel). Para todos los objetos $A,B$, la función $m\mapsto y(m)$ de $\operatorname{Hom}(A,B)$ a $\operatorname{Nat}(y(A),y(B))$ es biyectiva: $y$ es **plena** (*full*: toda flecha entre imágenes viene de una de $\mathcal C$) y **fiel** (*faithful*: flechas distintas tienen imágenes distintas), en el sentido del [cap. 3](https://aaramirez.github.io/mate-teoria-de-categorias/03-funtores.html).
 
-**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-plena).** Aplica el [Corolario 7.11](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-contra) con $G=\operatorname{Hom}(-,B)$: $\operatorname{Nat}(y(A),y(B))\cong\operatorname{Hom}(A,B)$. La inversa manda $m\in\operatorname{Hom}(A,B)$ a la transformación con componentes $\alpha_X(k)=G(k)(m)=m\circ k$, que es exactamente $y(m)_X$. Luego $m\mapsto y(m)$ es esa biyección. $\blacksquare$
+**Demostración · [Teorema 7.12](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-plena).** Aplica el [Corolario 7.11](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-contra) con $G=\operatorname{Hom}(-,B)$: $\operatorname{Nat}(y(A),y(B))\cong\operatorname{Hom}(A,B)$. La inversa manda $m\in\operatorname{Hom}(A,B)$ a la transformación con componentes $\alpha_X(k)=G(k)(m)=m\circ k$, que es exactamente $y(m)_X$. Luego $m\mapsto y(m)$ es esa biyección.
 
 ∎
 
 **Corolario 7.13** (objetos con las mismas vistas son isomorfos). Si $\operatorname{Hom}(-,A)\cong\operatorname{Hom}(-,B)$ como funtores, entonces $A\cong B$. Si además $\tau$ es el isomorfismo, $\tau_A(\operatorname{id}_A):A\to B$ es el isomorfismo.
 
-**Demostración · [Corolario 7.13](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-iso).** Sea $\tau$ con inversa $\sigma$. Por plenitud, $\tau=y(m)$ y $\sigma=y(n)$ con $m:A\to B$ y $n:B\to A$. Entonces $y(n\circ m)=\sigma\circ\tau=y(\operatorname{id}_A)$, y la fidelidad da $n\circ m=\operatorname{id}_A$; igual $m\circ n=\operatorname{id}_B$. Además $m=m\circ\operatorname{id}_A=y(m)_A(\operatorname{id}_A)=\tau_A(\operatorname{id}_A)$. $\blacksquare$
+**Demostración · [Corolario 7.13](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-iso).** Sea $\tau$ con inversa $\sigma$. Por plenitud, $\tau=y(m)$ y $\sigma=y(n)$ con $m:A\to B$ y $n:B\to A$. Entonces $y(n\circ m)=\sigma\circ\tau=y(\operatorname{id}_A)$, y la fidelidad da $n\circ m=\operatorname{id}_A$; igual $m\circ n=\operatorname{id}_B$. Además $m=m\circ\operatorname{id}_A=y(m)_A(\operatorname{id}_A)=\tau_A(\operatorname{id}_A)$.
 
 ∎
 
@@ -3621,7 +3621,7 @@ El [teorema de Cayley](https://aaramirez.github.io/mate-algebra/04-grupo-simetri
 
 **Teorema 7.15** (Cayley, desde Yoneda). Sea $G$ un grupo y $\lambda_g:G\to G$, $\lambda_g(k)=gk$. Entonces $g\mapsto\lambda_g$ es un homomorfismo **inyectivo** de $G$ en el grupo de permutaciones de $G$, y su imagen son exactamente las permutaciones $\sigma$ tales que $\sigma(kh)=\sigma(k)h$ para todos $k,h$.
 
-**Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-cayley).** La inmersión $y:\mathbf BG\to[(\mathbf BG)^{op},\mathbf{Set}]$ tiene un solo objeto en el origen. $y(\ast)=\operatorname{Hom}(-,\ast)$ es el conjunto $G$, donde una flecha $h$ actúa por $k\mapsto k\circ h$ (producto **a la derecha**). $y(g)=g\circ-=\lambda_g$. Ser natural es $\lambda_g(kh)=\lambda_g(k)h$: la asociatividad. Como $y$ es funtor, $\lambda_{gg'}=\lambda_g\circ\lambda_{g'}$ y $\lambda_1=\operatorname{id}$; en particular $\lambda_g\circ\lambda_{g^{-1}}=\operatorname{id}$, así que cada $\lambda_g$ es permutación. Por el [Teorema 7.12](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-plena), $g\mapsto\lambda_g$ es biyección de $G$ sobre las transformaciones naturales $y(\ast)\Rightarrow y(\ast)$, es decir, las funciones $\sigma$ con $\sigma(kh)=\sigma(k)h$. $\blacksquare$
+**Demostración · [Teorema 7.15](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-cayley).** La inmersión $y:\mathbf BG\to[(\mathbf BG)^{op},\mathbf{Set}]$ tiene un solo objeto en el origen. $y(\ast)=\operatorname{Hom}(-,\ast)$ es el conjunto $G$, donde una flecha $h$ actúa por $k\mapsto k\circ h$ (producto **a la derecha**). $y(g)=g\circ-=\lambda_g$. Ser natural es $\lambda_g(kh)=\lambda_g(k)h$: la asociatividad. Como $y$ es funtor, $\lambda_{gg'}=\lambda_g\circ\lambda_{g'}$ y $\lambda_1=\operatorname{id}$; en particular $\lambda_g\circ\lambda_{g^{-1}}=\operatorname{id}$, así que cada $\lambda_g$ es permutación. Por el [Teorema 7.12](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-plena), $g\mapsto\lambda_g$ es biyección de $G$ sobre las transformaciones naturales $y(\ast)\Rightarrow y(\ast)$, es decir, las funciones $\sigma$ con $\sigma(kh)=\sigma(k)h$.
 
 ∎
 
@@ -3643,7 +3643,7 @@ Una flecha $X\to A$ se llama **elemento generalizado** (*generalized element*) d
 
 **Teorema 7.16** (los elementos generalizados determinan el objeto). Si hay biyecciones $\tau_X:\operatorname{Hom}(X,A)\to\operatorname{Hom}(X,B)$ para todo $X$, **naturales en $X$** (es decir, $\tau_{X'}(k\circ m)=\tau_X(k)\circ m$ para $m:X'\to X$), entonces $A\cong B$.
 
-**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-elementos).** Las $\tau_X$ forman un isomorfismo natural $\operatorname{Hom}(-,A)\cong\operatorname{Hom}(-,B)$. Aplica el [Corolario 7.13](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-iso). $\blacksquare$
+**Demostración · [Teorema 7.16](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-elementos).** Las $\tau_X$ forman un isomorfismo natural $\operatorname{Hom}(-,A)\cong\operatorname{Hom}(-,B)$. Aplica el [Corolario 7.13](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-iso).
 
 ∎
 
@@ -3667,7 +3667,7 @@ Una **propiedad universal** ([cap. 5](https://aaramirez.github.io/mate-teoria-de
 
 **Proposición 7.18** (el producto es un representante). $P$ con $\pi_1:P\to A$, $\pi_2:P\to B$ es un producto de $A$ y $B$ si y solo si $(P,(\pi_1,\pi_2))$ es un elemento universal de $G$; en ese caso $\operatorname{Hom}(X,P)\cong\operatorname{Hom}(X,A)\times\operatorname{Hom}(X,B)$, natural en $X$.
 
-**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-producto).** Universalidad de $(\pi_1,\pi_2)$ dice: para todo $X$ y todo $(f,g)\in G(X)$ hay una única $h:X\to P$ con $G(h)(\pi_1,\pi_2)=(\pi_1\circ h,\pi_2\circ h)=(f,g)$. Eso es, palabra por palabra, la propiedad del producto. El isomorfismo es la [Proposición 7.3](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-rep-universal) en su versión contravariante. $\blacksquare$
+**Demostración · [Proposición 7.18](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-producto).** Universalidad de $(\pi_1,\pi_2)$ dice: para todo $X$ y todo $(f,g)\in G(X)$ hay una única $h:X\to P$ con $G(h)(\pi_1,\pi_2)=(\pi_1\circ h,\pi_2\circ h)=(f,g)$. Eso es, palabra por palabra, la propiedad del producto. El isomorfismo es la [Proposición 7.3](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-rep-universal) en su versión contravariante.
 
 ∎
 
@@ -3702,7 +3702,7 @@ En $\mathbf{Tip}$ (tipos y funciones totales y puras) el funtor identidad es `id
 
 **Teorema 7.20** (∀R. (A → R) → R es A). Las familias $h_R:\operatorname{Hom}(A,R)\to R$ (en $\mathbf{Set}$, una por cada conjunto $R$) naturales en $R$ son exactamente las $h_R(k)=k(a)$, con $a\in A$; así $\operatorname{Nat}(\operatorname{Hom}(A,-),\operatorname{Id})\cong A$.
 
-**Demostración · [Teorema 7.20](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-church).** Es el [Teorema 7.7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-yoneda) con $F=\operatorname{Id}$: $x\in F(A)=A$ y $\alpha^x_R(k)=F(k)(x)=k(x)$. La naturalidad en $R$ se lee $g(h_R(k))=h_{R'}(g\circ k)$, y la inversa es $h\mapsto h_A(\operatorname{id}_A)$. $\blacksquare$
+**Demostración · [Teorema 7.20](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-church).** Es el [Teorema 7.7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html#cat07-yoneda) con $F=\operatorname{Id}$: $x\in F(A)=A$ y $\alpha^x_R(k)=F(k)(x)=k(x)$. La naturalidad en $R$ se lee $g(h_R(k))=h_{R'}(g\circ k)$, y la inversa es $h\mapsto h_A(\operatorname{id}_A)$.
 
 ∎
 
@@ -4113,7 +4113,7 @@ $$
 
 En [(8.6)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-ida) se usó la naturalidad de $\varepsilon$ y el primer triángulo; en [(8.7)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-vuelta), la naturalidad de $\eta$ y el segundo. La naturalidad de $\varphi$: $\varphi(b\circ g\circ Fa)=Gb\circ Gg\circ GFa\circ\eta_{A'}=Gb\circ Gg\circ\eta_A\circ a=Gb\circ\varphi(g)\circ a$.
 
-**Las vueltas devuelven los mismos datos.** De (1), el $F$ original cumple [(8.5)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-fflecha) (ya visto), así que es el que construye (2); la $\varepsilon_B$ de (2) es $\psi(\operatorname{id}_{GB})$ por [(8.4)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-clave); y la $\varphi$ que sale de (3) es la original, otra vez por [(8.4)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-clave). De (3) a (1) y de vuelta: $\varphi(\operatorname{id}_{FA})=\eta_A$ y $\psi(\operatorname{id}_{GB})=\varepsilon_B\circ F\operatorname{id}=\varepsilon_B$. $\blacksquare$
+**Las vueltas devuelven los mismos datos.** De (1), el $F$ original cumple [(8.5)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-fflecha) (ya visto), así que es el que construye (2); la $\varepsilon_B$ de (2) es $\psi(\operatorname{id}_{GB})$ por [(8.4)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-clave); y la $\varphi$ que sale de (3) es la original, otra vez por [(8.4)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-clave). De (3) a (1) y de vuelta: $\varphi(\operatorname{id}_{FA})=\eta_A$ y $\psi(\operatorname{id}_{GB})=\varepsilon_B\circ F\operatorname{id}=\varepsilon_B$.
 
 ∎
 
@@ -4123,7 +4123,7 @@ Todo tiene un dual ([cap. 2](https://aaramirez.github.io/mate-teoria-de-categori
 
 **Teorema 8.8** (el adjunto es único salvo un único isomorfismo). Si $(F,\eta)$ y $(F',\eta')$ son adjuntos izquierdos de $G$, hay un único isomorfismo natural $\theta:F\Rightarrow F'$ con $G\theta_A\circ\eta_A=\eta'_A$. Lo mismo vale para adjuntos derechos.
 
-**Demostración · [Teorema 8.8](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-unico).** $(FA,\eta_A)$ y $(F'A,\eta'_A)$ son universales de $A$ a $G$, así que hay un único isomorfismo $\theta_A:FA\to F'A$ con $G\theta_A\circ\eta_A=\eta'_A$ ([cap. 7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html), unicidad del representante). Para la naturalidad en $a:A'\to A$, se aplica $G(-)\circ\eta_{A'}$ a las dos flechas $FA'\to F'A$: $G(\theta_A\circ Fa)\circ\eta_{A'}=G\theta_A\circ\eta_A\circ a=\eta'_A\circ a$ y $G(F'a\circ\theta_{A'})\circ\eta_{A'}=GF'a\circ\eta'_{A'}=\eta'_A\circ a$. Son iguales, luego $\theta_A\circ Fa=F'a\circ\theta_{A'}$. El caso derecho es el dual. $\blacksquare$
+**Demostración · [Teorema 8.8](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-unico).** $(FA,\eta_A)$ y $(F'A,\eta'_A)$ son universales de $A$ a $G$, así que hay un único isomorfismo $\theta_A:FA\to F'A$ con $G\theta_A\circ\eta_A=\eta'_A$ ([cap. 7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html), unicidad del representante). Para la naturalidad en $a:A'\to A$, se aplica $G(-)\circ\eta_{A'}$ a las dos flechas $FA'\to F'A$: $G(\theta_A\circ Fa)\circ\eta_{A'}=G\theta_A\circ\eta_A\circ a=\eta'_A\circ a$ y $G(F'a\circ\theta_{A'})\circ\eta_{A'}=GF'a\circ\eta'_{A'}=\eta'_A\circ a$. Son iguales, luego $\theta_A\circ Fa=F'a\circ\theta_{A'}$. El caso derecho es el dual.
 
 ∎
 
@@ -4151,7 +4151,7 @@ $$
 
 La unidad es $\eta_A(a)=(b\mapsto(a,b))$ y la counidad es la **evaluación** (*evaluation*) $\operatorname{ev}(h,b)=h(b)$.
 
-**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-curry).** $\psi(f)(a,b)=f(a)(b)$ deshace $\varphi$ y $\varphi$ deshace $\psi$, porque dos funciones son iguales si coinciden en todo argumento. Naturalidad: para $a:A'\to A$ y $c:C\to C'$, los dos lados de [(8.2)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-natural) mandan $x\in A'$ a la función $b\mapsto c(g(a(x),b))$. Las fórmulas de $\eta$ y $\varepsilon$ son $\varphi(\operatorname{id}_{A\times B})$ y $\psi(\operatorname{id}_{C^B})$. $\blacksquare$
+**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-curry).** $\psi(f)(a,b)=f(a)(b)$ deshace $\varphi$ y $\varphi$ deshace $\psi$, porque dos funciones son iguales si coinciden en todo argumento. Naturalidad: para $a:A'\to A$ y $c:C\to C'$, los dos lados de [(8.2)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-natural) mandan $x\in A'$ a la función $b\mapsto c(g(a(x),b))$. Las fórmulas de $\eta$ y $\varepsilon$ son $\varphi(\operatorname{id}_{A\times B})$ y $\psi(\operatorname{id}_{C^B})$.
 
 ∎
 
@@ -4277,7 +4277,7 @@ Sea $i:\mathbf{Ab}\to\mathbf{Grp}$ la inclusión y $G^{ab}=G/[G,G]$ la **abelian
 
 **Proposición 8.12** (abelianizar es adjunto izquierdo de incluir). $(-)^{ab}\dashv i$, con unidad $\eta_G:G\to G^{ab}$.
 
-**Demostración · [Proposición 8.12](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-ab).** Por el [Teorema 8.6](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-equivalencia) basta ver que $\eta_G$ es universal. Sea $A$ abeliano y $f:G\to A$. Como $f(xyx^{-1}y^{-1})=e$, $f$ se anula en $[G,G]$ y factoriza como $f=\bar f\circ\eta_G$; $\bar f$ es única porque $\eta_G$ es sobreyectiva. $\blacksquare$
+**Demostración · [Proposición 8.12](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-ab).** Por el [Teorema 8.6](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-equivalencia) basta ver que $\eta_G$ es universal. Sea $A$ abeliano y $f:G\to A$. Como $f(xyx^{-1}y^{-1})=e$, $f$ se anula en $[G,G]$ y factoriza como $f=\bar f\circ\eta_G$; $\bar f$ es única porque $\eta_G$ es sobreyectiva.
 
 ∎
 
@@ -4309,7 +4309,7 @@ En cada mundo del curso vive una pareja de adjuntos, y también un producto que 
 
 **Proposición 8.14** (en Grp no se puede currificar). Si $H$ es un grupo no trivial, $-\times H:\mathbf{Grp}\to\mathbf{Grp}$ no tiene adjunto derecho.
 
-**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-grp).** Un adjunto izquierdo conserva los **colímites** (*colimits*), como demuestra más abajo el [Teorema 8.19](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-limites); en particular conserva el objeto inicial. El inicial de $\mathbf{Grp}$ es el grupo trivial $1$, pero $1\times H\cong H\ne1$. $\blacksquare$
+**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-grp).** Un adjunto izquierdo conserva los **colímites** (*colimits*), como demuestra más abajo el [Teorema 8.19](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-limites); en particular conserva el objeto inicial. El inicial de $\mathbf{Grp}$ es el grupo trivial $1$, pero $1\times H\cong H\ne1$.
 
 ∎
 
@@ -4334,7 +4334,7 @@ $$
 
 **Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-clausura)**
 
-1. Aplica [(8.10)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-galois) a $fp\le fp$ y a $gq\le gq$. 2. De $p\le gfp$ y $f$ monótona, $fp\le fgfp$; de la counidad en $q=fp$, $fgfp\le fp$. Por antisimetría son iguales, y lo mismo con $g$. 3. Es monótona por ser composición, $p\le cp$ es la unidad, y $ccp=g(fgfp)=gfp=cp$ por 2. Los de $f\circ g$ son duales. 4. Si $cp=p$ entonces $fg(fp)=fp$, así que $fp$ es abierto y $g(fp)=p$. Si $fgq=q$ entonces $gq$ es cerrado y $f(gq)=q$. $\blacksquare$
+1. Aplica [(8.10)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-galois) a $fp\le fp$ y a $gq\le gq$. 2. De $p\le gfp$ y $f$ monótona, $fp\le fgfp$; de la counidad en $q=fp$, $fgfp\le fp$. Por antisimetría son iguales, y lo mismo con $g$. 3. Es monótona por ser composición, $p\le cp$ es la unidad, y $ccp=g(fgfp)=gfp=cp$ por 2. Los de $f\circ g$ son duales. 4. Si $cp=p$ entonces $fg(fp)=fp$, así que $fp$ es abierto y $g(fp)=p$. Si $fgq=q$ entonces $gq$ es cerrado y $f(gq)=q$.
 
 ∎
 
@@ -4352,7 +4352,7 @@ $$
 \begin{gathered}S\subseteq I(Z)\\\iff Z\subseteq V(S).\end{gathered}\tag{8.11}
 $$
 
-**Demostración · [Teorema 8.18](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-relacion).** Los dos lados dicen lo mismo: «para todo $z\in Z$ y todo $s\in S$, $z\mathrel Rs$». $\blacksquare$
+**Demostración · [Teorema 8.18](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-relacion).** Los dos lados dicen lo mismo: «para todo $z\in Z$ y todo $s\in S$, $z\mathrel Rs$».
 
 ∎
 
@@ -4372,7 +4372,7 @@ Los límites y colímites son los del [cap. 6](https://aaramirez.github.io/mate-
 
 *Diagrama: **Trasponer un cono.** Un cono sobre $G\circ D$ en $\mathcal C$ se convierte, traspuesto, en un cono sobre $D$ en $\mathcal D$; el límite da una sola flecha, que se traspone de vuelta.* ([ver el diagrama](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#08-diagrama-9))
 
-**Demostración · [Teorema 8.19](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-limites).** Como $G$ es funtor, $(GL,G\pi_j)$ es un cono sobre $G\circ D$. Sea $(N,\nu_j)$ otro cono, con $\nu_j:N\to GDj$. Las traspuestas $\psi(\nu_j):FN\to Dj$ forman un cono sobre $D$: para $u:j\to k$, la naturalidad en $B$ da $Du\circ\psi(\nu_j)=\psi(GDu\circ\nu_j)=\psi(\nu_k)$. Entonces hay una única $h:FN\to L$ con $\pi_j\circ h=\psi(\nu_j)$. Sea $k=\varphi(h):N\to GL$. Por [(8.2)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-natural), $G\pi_j\circ k=\varphi(\pi_j\circ h)=\varphi(\psi\nu_j)=\nu_j$. Unicidad: si $G\pi_j\circ k'=\nu_j$, entonces $\pi_j\circ\psi(k')=\psi(G\pi_j\circ k')=\psi(\nu_j)$, así que $\psi(k')=h$ y $k'=\varphi(h)=k$. La afirmación sobre colímites es este teorema en las opuestas. $\blacksquare$
+**Demostración · [Teorema 8.19](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-limites).** Como $G$ es funtor, $(GL,G\pi_j)$ es un cono sobre $G\circ D$. Sea $(N,\nu_j)$ otro cono, con $\nu_j:N\to GDj$. Las traspuestas $\psi(\nu_j):FN\to Dj$ forman un cono sobre $D$: para $u:j\to k$, la naturalidad en $B$ da $Du\circ\psi(\nu_j)=\psi(GDu\circ\nu_j)=\psi(\nu_k)$. Entonces hay una única $h:FN\to L$ con $\pi_j\circ h=\psi(\nu_j)$. Sea $k=\varphi(h):N\to GL$. Por [(8.2)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-natural), $G\pi_j\circ k=\varphi(\pi_j\circ h)=\varphi(\psi\nu_j)=\nu_j$. Unicidad: si $G\pi_j\circ k'=\nu_j$, entonces $\pi_j\circ\psi(k')=\psi(G\pi_j\circ k')=\psi(\nu_j)$, así que $\psi(k')=h$ y $k'=\varphi(h)=k$. La afirmación sobre colímites es este teorema en las opuestas.
 
 ∎
 
@@ -4405,7 +4405,7 @@ En órdenes completos no hace falta la condición, y la demostración cabe en do
 
 **Proposición 8.21** (el caso de los órdenes). Si $P$ es un **retículo completo** (*complete lattice*) y $g:P\to Q$ conserva todos los ínfimos, entonces $g$ tiene adjunto izquierdo $f(q)=\bigwedge\{p\mid q\le gp\}$.
 
-**Demostración · [Proposición 8.21](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-freyd-orden).** Como $g$ conserva ínfimos, $g(fq)=\bigwedge\{gp\mid q\le gp\}\ge q$. Si $fq\le p$, entonces $q\le gfq\le gp$. Si $q\le gp$, entonces $p$ está en el conjunto y $fq\le p$. $\blacksquare$
+**Demostración · [Proposición 8.21](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-freyd-orden).** Como $g$ conserva ínfimos, $g(fq)=\bigwedge\{gp\mid q\le gp\}\ge q$. Si $fq\le p$, entonces $q\le gfq\le gp$. Si $q\le gp$, entonces $p$ está en el conjunto y $fq\le p$.
 
 ∎
 
@@ -4565,7 +4565,7 @@ $$
 
 **Proposición 9.3** (el exponencial es único salvo único isomorfismo). Si $(E,\operatorname{ev})$ y $(E',\operatorname{ev}')$ son exponenciales de $B$ con $A$, hay un único isomorfismo $\varphi:E\to E'$ con $\operatorname{ev}'\circ(\varphi\times\operatorname{id}_A)=\operatorname{ev}$.
 
-**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-unico).** La universalidad de $E'$ da la única $\varphi$ con esa ecuación, y la de $E$, la única $\psi:E'\to E$ con $\operatorname{ev}\circ(\psi\times\operatorname{id})=\operatorname{ev}'$. Entonces $\operatorname{ev}\circ((\psi\circ\varphi)\times\operatorname{id})=\operatorname{ev}\circ(\psi\times\operatorname{id})\circ(\varphi\times\operatorname{id})=\operatorname{ev}'\circ(\varphi\times\operatorname{id})=\operatorname{ev}$. Como $\operatorname{id}_E$ también lo cumple, la unicidad da $\psi\circ\varphi=\operatorname{id}_E$. Igual, $\varphi\circ\psi=\operatorname{id}_{E'}$. $\blacksquare$
+**Demostración · [Proposición 9.3](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-unico).** La universalidad de $E'$ da la única $\varphi$ con esa ecuación, y la de $E$, la única $\psi:E'\to E$ con $\operatorname{ev}\circ(\psi\times\operatorname{id})=\operatorname{ev}'$. Entonces $\operatorname{ev}\circ((\psi\circ\varphi)\times\operatorname{id})=\operatorname{ev}\circ(\psi\times\operatorname{id})\circ(\varphi\times\operatorname{id})=\operatorname{ev}'\circ(\varphi\times\operatorname{id})=\operatorname{ev}$. Como $\operatorname{id}_E$ también lo cumple, la unicidad da $\psi\circ\varphi=\operatorname{id}_E$. Igual, $\varphi\circ\psi=\operatorname{id}_{E'}$.
 
 ∎
 
@@ -4581,7 +4581,7 @@ natural en $C$ y, entre los $B$ que tienen exponencial con $A$, en $B$. Si $B^A$
 
 **Natural en $C$.** Sea $u:C'\to C$. Como $(\lambda g\circ u)\times\operatorname{id}=(\lambda g\times\operatorname{id})\circ(u\times\operatorname{id})$, al aplicar $\operatorname{ev}$ sale $g\circ(u\times\operatorname{id})$. Por unicidad, $\lambda(g\circ(u\times\operatorname{id}))=\lambda g\circ u$.
 
-**Natural en $B$.** Para $b:B\to B'$, si también existe $B'^A$, define $b^A=\lambda(b\circ\operatorname{ev}):B^A\to B'^A$. Entonces $\operatorname{ev}'\circ((b^A\circ\lambda g)\times\operatorname{id})=\operatorname{ev}'\circ(b^A\times\operatorname{id})\circ(\lambda g\times\operatorname{id})=b\circ\operatorname{ev}\circ(\lambda g\times\operatorname{id})=b\circ g$, así que $\lambda(b\circ g)=b^A\circ\lambda g$. Con $g=b'\circ\operatorname{ev}$ esto da $(b\circ b')^A=b^A\circ b'^A$, y con $b=\operatorname{id}$, $\lambda(\operatorname{ev})=\operatorname{id}$: $(-)^A$ es funtor. La biyección natural es la definición de adjunción ([cap. 8](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html)), y la flecha que corresponde a $\operatorname{id}_{B^A}$ es $\operatorname{ev}$. $\blacksquare$
+**Natural en $B$.** Para $b:B\to B'$, si también existe $B'^A$, define $b^A=\lambda(b\circ\operatorname{ev}):B^A\to B'^A$. Entonces $\operatorname{ev}'\circ((b^A\circ\lambda g)\times\operatorname{id})=\operatorname{ev}'\circ(b^A\times\operatorname{id})\circ(\lambda g\times\operatorname{id})=b\circ\operatorname{ev}\circ(\lambda g\times\operatorname{id})=b\circ g$, así que $\lambda(b\circ g)=b^A\circ\lambda g$. Con $g=b'\circ\operatorname{ev}$ esto da $(b\circ b')^A=b^A\circ b'^A$, y con $b=\operatorname{id}$, $\lambda(\operatorname{ev})=\operatorname{id}$: $(-)^A$ es funtor. La biyección natural es la definición de adjunción ([cap. 8](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html)), y la flecha que corresponde a $\operatorname{id}_{B^A}$ es $\operatorname{ev}$.
 
 ∎
 
@@ -4602,7 +4602,7 @@ Poniendo $C=1$ y usando $1\times A\cong A$ salen $\operatorname{Hom}(1,B^A)\cong
 
 **Proposición 9.6** (Set es cartesiana cerrada). $\mathbf{Set}$ es cartesiana cerrada.
 
-**Demostración · [Proposición 9.6](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-set).** El terminal es un punto y el producto es el cartesiano. Sea $B^A$ el conjunto de funciones y $\operatorname{ev}(f,a)=f(a)$. Dada $g:C\times A\to B$, la ecuación [(9.1)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-ev) dice $\lambda g(c)(a)=g(c,a)$ para todo $c$ y $a$: esa fórmula define una $\lambda g$ y obliga a que sea la única. $\blacksquare$
+**Demostración · [Proposición 9.6](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-set).** El terminal es un punto y el producto es el cartesiano. Sea $B^A$ el conjunto de funciones y $\operatorname{ev}(f,a)=f(a)$. Dada $g:C\times A\to B$, la ecuación [(9.1)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-ev) dice $\lambda g(c)(a)=g(c,a)$ para todo $c$ y $a$: esa fórmula define una $\lambda g$ y obliga a que sea la única.
 
 ∎
 
@@ -4618,7 +4618,7 @@ $$
 \begin{gathered}x\wedge a\le b\\ \iff x\le a\to b.\end{gathered}\tag{9.3}
 $$
 
-**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-poset).** El exponencial $b^a$ es un objeto con flecha $\operatorname{ev}$, es decir con $b^a\wedge a\le b$, tal que de cada $x$ con $x\wedge a\le b$ sale una flecha $x\to b^a$, es decir $x\le b^a$. Si $b^a$ existe, la vuelta de [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp) sale de que $x\le b^a$ implica $x\wedge a\le b^a\wedge a\le b$. Si existe $a\to b$ con [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp), al poner $x=a\to b$ sale la evaluación, y la flecha única es automática porque el orden es delgado. $\blacksquare$
+**Demostración · [Proposición 9.7](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-poset).** El exponencial $b^a$ es un objeto con flecha $\operatorname{ev}$, es decir con $b^a\wedge a\le b$, tal que de cada $x$ con $x\wedge a\le b$ sale una flecha $x\to b^a$, es decir $x\le b^a$. Si $b^a$ existe, la vuelta de [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp) sale de que $x\le b^a$ implica $x\wedge a\le b^a\wedge a\le b$. Si existe $a\to b$ con [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp), al poner $x=a\to b$ sale la evaluación, y la flecha única es automática porque el orden es delgado.
 
 ∎
 
@@ -4632,7 +4632,7 @@ La flecha $\operatorname{ev}$ es el **modus ponens**: $(a\to b)\wedge a\le b$. T
 
 **Teorema 9.9** (Cat es cartesiana cerrada). En $\mathbf{Cat}$, las categorías pequeñas y los funtores, el exponencial $\mathcal D^{\mathcal C}$ es la categoría de funtores $[\mathcal C,\mathcal D]$ ([cap. 4](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html)).
 
-**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-cat).** El terminal es la categoría con un objeto y su identidad, y el producto es $\mathcal E\times\mathcal C$. Define $\operatorname{ev}:[\mathcal C,\mathcal D]\times\mathcal C\to\mathcal D$ por $\operatorname{ev}(F,c)=Fc$ y, para $(\alpha,f):(F,c)\to(F',c')$, $\operatorname{ev}(\alpha,f)=F'f\circ\alpha_c$; es un funtor por la naturalidad de $\alpha$. Sea $H:\mathcal E\times\mathcal C\to\mathcal D$. Para cada $e$, $\lambda H(e)=H(e,-)$ es un funtor $\mathcal C\to\mathcal D$. Para $u:e\to e'$, las flechas $H(u,\operatorname{id}_c)$ forman una transformación natural $\lambda H(u)$, porque $H(\operatorname{id},f)\circ H(u,\operatorname{id})=H(u,f)=H(u,\operatorname{id})\circ H(\operatorname{id},f)$. La funtorialidad de $H$ hace que $\lambda H$ sea funtor, y $\operatorname{ev}\circ(\lambda H\times\operatorname{id})$ da $H(\operatorname{id}_{e'},f)\circ H(u,\operatorname{id}_c)=H(u,f)$. Si $K:\mathcal E\to[\mathcal C,\mathcal D]$ cumple $\operatorname{ev}\circ(K\times\operatorname{id})=H$, entonces $K(e)(c)=H(e,c)$, $K(e)(f)=H(\operatorname{id}_e,f)$ (evaluando en $(\operatorname{id},f)$) y $K(u)_c=H(u,\operatorname{id}_c)$ (evaluando en $(u,\operatorname{id})$): $K=\lambda H$. $\blacksquare$
+**Demostración · [Teorema 9.9](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-cat).** El terminal es la categoría con un objeto y su identidad, y el producto es $\mathcal E\times\mathcal C$. Define $\operatorname{ev}:[\mathcal C,\mathcal D]\times\mathcal C\to\mathcal D$ por $\operatorname{ev}(F,c)=Fc$ y, para $(\alpha,f):(F,c)\to(F',c')$, $\operatorname{ev}(\alpha,f)=F'f\circ\alpha_c$; es un funtor por la naturalidad de $\alpha$. Sea $H:\mathcal E\times\mathcal C\to\mathcal D$. Para cada $e$, $\lambda H(e)=H(e,-)$ es un funtor $\mathcal C\to\mathcal D$. Para $u:e\to e'$, las flechas $H(u,\operatorname{id}_c)$ forman una transformación natural $\lambda H(u)$, porque $H(\operatorname{id},f)\circ H(u,\operatorname{id})=H(u,f)=H(u,\operatorname{id})\circ H(\operatorname{id},f)$. La funtorialidad de $H$ hace que $\lambda H$ sea funtor, y $\operatorname{ev}\circ(\lambda H\times\operatorname{id})$ da $H(\operatorname{id}_{e'},f)\circ H(u,\operatorname{id}_c)=H(u,f)$. Si $K:\mathcal E\to[\mathcal C,\mathcal D]$ cumple $\operatorname{ev}\circ(K\times\operatorname{id})=H$, entonces $K(e)(c)=H(e,c)$, $K(e)(f)=H(\operatorname{id}_e,f)$ (evaluando en $(\operatorname{id},f)$) y $K(u)_c=H(u,\operatorname{id}_c)$ (evaluando en $(u,\operatorname{id})$): $K=\lambda H$.
 
 ∎
 
@@ -4653,7 +4653,7 @@ y el último término es $\operatorname{Hom}(X,B^A\times C^A)$; todas las biyecc
 
 **Proposición 9.10** (Grp no es cartesiana cerrada). $\mathbf{Grp}$ no es cartesiana cerrada.
 
-**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-grp).** El grupo trivial $1$ es a la vez terminal e inicial. Si $\mathbf{Grp}$ fuera CCC, por lo anterior $1\times A\cong1$ para todo $A$. Pero $1\times A\cong A$. Luego todo grupo sería trivial, y $\mathbb Z/2$ no lo es. $\blacksquare$
+**Demostración · [Proposición 9.10](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-grp).** El grupo trivial $1$ es a la vez terminal e inicial. Si $\mathbf{Grp}$ fuera CCC, por lo anterior $1\times A\cong1$ para todo $A$. Pero $1\times A\cong A$. Luego todo grupo sería trivial, y $\mathbb Z/2$ no lo es.
 
 ∎
 
@@ -4690,13 +4690,13 @@ Que la traducción sea buena es un teorema: los términos que el cálculo consid
 
 **Lema 9.11** (sustitución). Si $\Gamma=x_1{:}A_1,\dots$ y $t$ está en el contexto $\Gamma$, y $\sigma_i$ son términos de tipo $A_i$ en el contexto $\Delta$, entonces $\llbracket t[\sigma]\rrbracket=\llbracket t\rrbracket\circ\langle\llbracket\sigma_1\rrbracket,\dots,\llbracket\sigma_n\rrbracket\rangle$.
 
-**Demostración · [Lema 9.11](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sustitucion).** Escribe $s=\langle\llbracket\sigma_1\rrbracket,\dots\rangle$. Primero para sustituciones de variables por variables (renombres), por inducción en $t$. Variable: $\pi_i\circ s=\llbracket\sigma_i\rrbracket$. Par, proyección, constante y aplicación salen de la hipótesis de inducción y de $\langle a,b\rangle\circ s=\langle a\circ s,b\circ s\rangle$. Abstracción: dentro de $\lambda x$ el renombre se extiende con $x\mapsto x$, cuya flecha es $s\times\operatorname{id}$; la inducción da $\llbracket t\rrbracket\circ(s\times\operatorname{id})$, y $\lambda(\llbracket t\rrbracket\circ(s\times\operatorname{id}))=\lambda\llbracket t\rrbracket\circ s$ por la naturalidad en $C$ de [Teorema 9.4](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-adjunta). Esto incluye el **debilitamiento** (*weakening*): ver $t$ en $\Delta,y$ es componer con la proyección $\pi_1$. Ya con él, la misma inducción vale para sustituciones generales: en el caso $\lambda x$ la sustitución extendida es $(\sigma_i \text{ debilitada}, x)$, cuya flecha es $\langle s\circ\pi_1,\pi_2\rangle=s\times\operatorname{id}$. $\blacksquare$
+**Demostración · [Lema 9.11](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sustitucion).** Escribe $s=\langle\llbracket\sigma_1\rrbracket,\dots\rangle$. Primero para sustituciones de variables por variables (renombres), por inducción en $t$. Variable: $\pi_i\circ s=\llbracket\sigma_i\rrbracket$. Par, proyección, constante y aplicación salen de la hipótesis de inducción y de $\langle a,b\rangle\circ s=\langle a\circ s,b\circ s\rangle$. Abstracción: dentro de $\lambda x$ el renombre se extiende con $x\mapsto x$, cuya flecha es $s\times\operatorname{id}$; la inducción da $\llbracket t\rrbracket\circ(s\times\operatorname{id})$, y $\lambda(\llbracket t\rrbracket\circ(s\times\operatorname{id}))=\lambda\llbracket t\rrbracket\circ s$ por la naturalidad en $C$ de [Teorema 9.4](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-adjunta). Esto incluye el **debilitamiento** (*weakening*): ver $t$ en $\Delta,y$ es componer con la proyección $\pi_1$. Ya con él, la misma inducción vale para sustituciones generales: en el caso $\lambda x$ la sustitución extendida es $(\sigma_i \text{ debilitada}, x)$, cuya flecha es $\langle s\circ\pi_1,\pi_2\rangle=s\times\operatorname{id}$.
 
 ∎
 
 **Teorema 9.12** (corrección). En toda CCC, los términos iguales por β, η y las leyes de pares tienen la misma interpretación.
 
-**Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-correccion).** **β.** Sea $h=\llbracket t\rrbracket:\llbracket\Gamma\rrbracket\times A\to B$ y $a=\llbracket s\rrbracket$. Entonces $\llbracket(\lambda x.t)s\rrbracket=\operatorname{ev}\circ\langle\lambda h,a\rangle=\operatorname{ev}\circ(\lambda h\times\operatorname{id})\circ\langle\operatorname{id},a\rangle=h\circ\langle\operatorname{id},a\rangle$, que es $\llbracket t[s/x]\rrbracket$ por [Lema 9.11](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sustitucion). **η.** Si $\llbracket f\rrbracket=m$, el cuerpo $f\,x$ es $\operatorname{ev}\circ(m\times\operatorname{id})$ (debilitamiento), cuya transpuesta es $m$ por unicidad. **Pares.** $\pi_1\circ\langle a,b\rangle=a$, $\pi_2\circ\langle a,b\rangle=b$ y $\langle\pi_1\circ m,\pi_2\circ m\rangle=m$; para el tipo $1$, todas las flechas a $1$ son iguales. Las igualdades se conservan dentro de un término más grande porque la interpretación se define por partes. $\blacksquare$
+**Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-correccion).** **β.** Sea $h=\llbracket t\rrbracket:\llbracket\Gamma\rrbracket\times A\to B$ y $a=\llbracket s\rrbracket$. Entonces $\llbracket(\lambda x.t)s\rrbracket=\operatorname{ev}\circ\langle\lambda h,a\rangle=\operatorname{ev}\circ(\lambda h\times\operatorname{id})\circ\langle\operatorname{id},a\rangle=h\circ\langle\operatorname{id},a\rangle$, que es $\llbracket t[s/x]\rrbracket$ por [Lema 9.11](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sustitucion). **η.** Si $\llbracket f\rrbracket=m$, el cuerpo $f\,x$ es $\operatorname{ev}\circ(m\times\operatorname{id})$ (debilitamiento), cuya transpuesta es $m$ por unicidad. **Pares.** $\pi_1\circ\langle a,b\rangle=a$, $\pi_2\circ\langle a,b\rangle=b$ y $\langle\pi_1\circ m,\pi_2\circ m\rangle=m$; para el tipo $1$, todas las flechas a $1$ son iguales. Las igualdades se conservan dentro de un término más grande porque la interpretación se define por partes.
 
 ∎
 
@@ -4724,7 +4724,7 @@ Imagina cada abierto como una afirmación que se puede comprobar con observacion
 
 **Proposición 9.15** (los abiertos son Heyting). Los abiertos de un espacio $X$ forman un álgebra de Heyting con $U\to V$ igual a la unión de todos los abiertos $W$ con $W\cap U\subseteq V$.
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-abiertos).** Las uniones e intersecciones finitas de abiertos son abiertas, así que hay $\varnothing$, $X$, $\wedge$ y $\vee$. Sea $W^*$ la unión de los $W$ con $W\cap U\subseteq V$. Es abierto, y $W^*\cap U=\bigcup(W\cap U)\subseteq V$. Luego si $Y\subseteq W^*$, $Y\cap U\subseteq V$; y si $Y\cap U\subseteq V$, $Y$ es uno de los $W$ y $Y\subseteq W^*$. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-abiertos).** Las uniones e intersecciones finitas de abiertos son abiertas, así que hay $\varnothing$, $X$, $\wedge$ y $\vee$. Sea $W^*$ la unión de los $W$ con $W\cap U\subseteq V$. Es abierto, y $W^*\cap U=\bigcup(W\cap U)\subseteq V$. Luego si $Y\subseteq W^*$, $Y\cap U\subseteq V$; y si $Y\cap U\subseteq V$, $Y$ es uno de los $W$ y $Y\subseteq W^*$.
 
 ∎
 
@@ -4732,19 +4732,19 @@ Por tanto $\neg U$ es el **interior** del complemento. En el espacio de tres pun
 
 **Teorema 9.16** (la doble negación). En un álgebra de Heyting, para todo $u$: $u\le\neg\neg u$ y $\neg\neg\neg u=\neg u$.
 
-**Demostración · [Teorema 9.16](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-doble).** Por [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp), $u\wedge\neg u\le0$, o sea $\neg u\wedge u\le0$, o sea $u\le\neg u\to0=\neg\neg u$. La negación invierte el orden: si $u\le v$, entonces $\neg v\wedge u\le\neg v\wedge v\le0$, así que $\neg v\le\neg u$. Aplicada a $u\le\neg\neg u$ da $\neg\neg\neg u\le\neg u$; y la primera parte aplicada a $\neg u$ da $\neg u\le\neg\neg\neg u$. $\blacksquare$
+**Demostración · [Teorema 9.16](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-doble).** Por [(9.3)](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#eq:cat09-imp), $u\wedge\neg u\le0$, o sea $\neg u\wedge u\le0$, o sea $u\le\neg u\to0=\neg\neg u$. La negación invierte el orden: si $u\le v$, entonces $\neg v\wedge u\le\neg v\wedge v\le0$, así que $\neg v\le\neg u$. Aplicada a $u\le\neg\neg u$ da $\neg\neg\neg u\le\neg u$; y la primera parte aplicada a $\neg u$ da $\neg u\le\neg\neg\neg u$.
 
 ∎
 
 **Proposición 9.17** (distributividad y De Morgan). En un álgebra de Heyting, $a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)$ y $\neg(a\vee b)=\neg a\wedge\neg b$.
 
-**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-distributiva).** «$\ge$» es claro. Sea $d=(a\wedge b)\vee(a\wedge c)$. Como $b\wedge a\le d$, sale $b\le a\to d$, y lo mismo $c$; luego $b\vee c\le a\to d$, es decir $(b\vee c)\wedge a\le d$. (Es «$-\wedge a$ es adjunto izquierdo y conserva supremos».) Para De Morgan: $x\le\neg(a\vee b)$ equivale a $x\wedge(a\vee b)=0$, que por distributividad equivale a $x\wedge a=0$ y $x\wedge b=0$, es decir, a $x\le\neg a\wedge\neg b$. $\blacksquare$
+**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-distributiva).** «$\ge$» es claro. Sea $d=(a\wedge b)\vee(a\wedge c)$. Como $b\wedge a\le d$, sale $b\le a\to d$, y lo mismo $c$; luego $b\vee c\le a\to d$, es decir $(b\vee c)\wedge a\le d$. (Es «$-\wedge a$ es adjunto izquierdo y conserva supremos».) Para De Morgan: $x\le\neg(a\vee b)$ equivale a $x\wedge(a\vee b)=0$, que por distributividad equivale a $x\wedge a=0$ y $x\wedge b=0$, es decir, a $x\le\neg a\wedge\neg b$.
 
 ∎
 
 **Proposición 9.18** (cuándo es de Boole). Un álgebra de Heyting es de Boole si y solo si $\neg\neg u=u$ para todo $u$.
 
-**Demostración · [Proposición 9.18](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-boole).** (⇒) $\neg\neg u=\neg\neg u\wedge(u\vee\neg u)=(\neg\neg u\wedge u)\vee(\neg\neg u\wedge\neg u)=u\vee0=u$, usando $u\le\neg\neg u$. (⇐) Por De Morgan $\neg(u\vee\neg u)=\neg u\wedge\neg\neg u=0$, así que $\neg\neg(u\vee\neg u)=1$, y por hipótesis $u\vee\neg u=1$. $\blacksquare$
+**Demostración · [Proposición 9.18](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-boole).** (⇒) $\neg\neg u=\neg\neg u\wedge(u\vee\neg u)=(\neg\neg u\wedge u)\vee(\neg\neg u\wedge\neg u)=u\vee0=u$, usando $u\le\neg\neg u$. (⇐) Por De Morgan $\neg(u\vee\neg u)=\neg u\wedge\neg\neg u=0$, así que $\neg\neg(u\vee\neg u)=1$, y por hipótesis $u\vee\neg u=1$.
 
 ∎
 
@@ -4888,7 +4888,7 @@ Con $\chi$ se escribe $\operatorname{Sub}(X)\cong\operatorname{Hom}(X,\Omega)$: 
 
 **Proposición 9.20** (en Set, Ω = {0, 1}). $\Omega=\{0,1\}$ y $\mathrm{true}=1$ clasifican en $\mathbf{Set}$.
 
-**Demostración · [Proposición 9.20](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-omega-set).** Para $S\subseteq X$, pon $\chi(x)=1$ si $x\in S$ y $0$ si no. El producto fibrado de $\mathrm{true}$ es $\{x:\chi(x)=1\}=S$. Unicidad: cualquier $\chi'$ con ese producto fibrado cumple $\chi'^{-1}(1)=S$, y una función a $\{0,1\}$ queda determinada por la preimagen de $1$. $\blacksquare$
+**Demostración · [Proposición 9.20](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-omega-set).** Para $S\subseteq X$, pon $\chi(x)=1$ si $x\in S$ y $0$ si no. El producto fibrado de $\mathrm{true}$ es $\{x:\chi(x)=1\}=S$. Unicidad: cualquier $\chi'$ con ese producto fibrado cumple $\chi'^{-1}(1)=S$, y una función a $\{0,1\}$ queda determinada por la preimagen de $1$.
 
 ∎
 
@@ -4916,7 +4916,7 @@ Un **grafo dirigido** (*directed graph*) con lazos y flechas múltiples es un co
 
 **Proposición 9.23** (el clasificador de grafos). El grafo $\Omega$ con vértices $\{\text{fuera},\text{dentro}\}$ y cinco aristas, descritas por las tres preguntas «¿está el inicio en $S$?, ¿el final?, ¿la arista?» (nada; solo el final; solo el inicio; los dos extremos sin la arista; la arista), y con $\mathrm{true}$ eligiendo «dentro» y la arista «arista dentro», clasifica los subgrafos.
 
-**Demostración · [Proposición 9.23](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-omega-grafos).** Las cinco combinaciones son las posibles, porque una arista en $S$ tiene sus extremos en $S$. Dado $S\subseteq G$, define $\chi$ en los vértices con «dentro» si está en $S$ y en cada arista con la combinación de sus tres respuestas; respeta $s$ y $t$ por construcción, y la preimagen de $\mathrm{true}$ es $S$. Unicidad: sea $\chi'$ con preimagen de $\mathrm{true}$ igual a $S$. En vértices queda fijada. En una arista $e$, $\chi'(e)$ es una arista de $\Omega$ entre $\chi'(se)$ y $\chi'(te)$. Si no son ambos «dentro», hay una sola. Si lo son, hay dos, y la de $\mathrm{true}$ corresponde a $e\in S$. $\blacksquare$
+**Demostración · [Proposición 9.23](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-omega-grafos).** Las cinco combinaciones son las posibles, porque una arista en $S$ tiene sus extremos en $S$. Dado $S\subseteq G$, define $\chi$ en los vértices con «dentro» si está en $S$ y en cada arista con la combinación de sus tres respuestas; respeta $s$ y $t$ por construcción, y la preimagen de $\mathrm{true}$ es $S$. Unicidad: sea $\chi'$ con preimagen de $\mathrm{true}$ igual a $S$. En vértices queda fijada. En una arista $e$, $\chi'(e)$ es una arista de $\Omega$ entre $\chi'(se)$ y $\chi'(te)$. Si no son ambos «dentro», hay una sola. Si lo son, hay dos, y la de $\mathrm{true}$ corresponde a $e\in S$.
 
 ∎
 
@@ -4934,7 +4934,7 @@ El prehaz de las funciones **acotadas** no es un haz en $\mathbb R$: $f(x)=x$ es
 
 **Proposición 9.25** (haces sobre tres puntos). Un haz sobre el espacio de tres puntos es lo mismo que un diagrama $Q\xleftarrow{\rho_1}P\xrightarrow{\rho_2}R$ de conjuntos: $P=F(X)$, $Q=F(\{1\})$, $R=F(\{2\})$.
 
-**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sh-tres).** El vacío se cubre con la familia vacía, así que $F(\varnothing)$ es un punto. $\{1,2\}$ se cubre con $\{1\}$ y $\{2\}$, que no se cortan: el pegado dice $F(\{1,2\})\cong Q\times R$. Todo cubrimiento de $X$ contiene a $X$ (es el único abierto con el punto 3), así que no impone nada sobre $F(X)$; y los cubrimientos que contienen a $U$ mismo se cumplen solos. Luego un haz queda dado por $P$, $Q$, $R$ y la restricción $P\to Q\times R$, que es un par de funciones; y cada tal diagrama define un haz con esas reglas. Un morfismo es una terna de funciones que conmuta con $\rho_1$ y $\rho_2$. $\blacksquare$
+**Demostración · [Proposición 9.25](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-sh-tres).** El vacío se cubre con la familia vacía, así que $F(\varnothing)$ es un punto. $\{1,2\}$ se cubre con $\{1\}$ y $\{2\}$, que no se cortan: el pegado dice $F(\{1,2\})\cong Q\times R$. Todo cubrimiento de $X$ contiene a $X$ (es el único abierto con el punto 3), así que no impone nada sobre $F(X)$; y los cubrimientos que contienen a $U$ mismo se cumplen solos. Luego un haz queda dado por $P$, $Q$, $R$ y la restricción $P\to Q\times R$, que es un par de funciones; y cada tal diagrama define un haz con esas reglas. Un morfismo es una terna de funciones que conmuta con $\rho_1$ y $\rho_2$.
 
 ∎
 
@@ -4956,7 +4956,7 @@ Un **conjunto en etapas** (o que varía en el tiempo) es $X_0\to X_1\to X_2$: co
 
 **Teorema 9.26** (el clasificador en etapas). En conjuntos en tres etapas, $\Omega_n=\{\text{desde }k: n\le k\le2\}\cup\{\text{nunca}\}$, con las transiciones que mandan «desde $k$» a «desde $\max(k,n+1)$» y «nunca» a «nunca», clasifica los subobjetos con $\mathrm{true}_n$ = «desde $n$».
 
-**Demostración · [Teorema 9.26](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-etapas).** Sea $S\subseteq X$ cerrada. Para $x\in X_n$, sea $\chi_n(x)$ «desde la primera etapa $m\ge n$ en que la imagen de $x$ está en $S$», o «nunca». Conmuta con las transiciones: la primera etapa para la imagen $x'$ de $x$ es la de $x$ si era mayor que $n$, y $n+1$ si $x$ ya estaba en $S$ (por cierre), que es la fórmula. La preimagen de $\mathrm{true}$ es $\{x:\chi_n(x)=\text{desde }n\}=S_n$. Unicidad: si $\chi'$ natural tiene esa preimagen, $\chi'_n(x)=\text{desde }k$ si y solo si la imagen de $x$ en la etapa $k$ está en $S$ y en ninguna anterior, porque $\chi'$ conmuta con las transiciones y «desde $k$» llega a $\mathrm{true}$ exactamente en la etapa $k$. $\blacksquare$
+**Demostración · [Teorema 9.26](https://aaramirez.github.io/mate-teoria-de-categorias/09-cartesianas-cerradas-y-topos.html#cat09-etapas).** Sea $S\subseteq X$ cerrada. Para $x\in X_n$, sea $\chi_n(x)$ «desde la primera etapa $m\ge n$ en que la imagen de $x$ está en $S$», o «nunca». Conmuta con las transiciones: la primera etapa para la imagen $x'$ de $x$ es la de $x$ si era mayor que $n$, y $n+1$ si $x$ ya estaba en $S$ (por cierre), que es la fórmula. La preimagen de $\mathrm{true}$ es $\{x:\chi_n(x)=\text{desde }n\}=S_n$. Unicidad: si $\chi'$ natural tiene esa preimagen, $\chi'_n(x)=\text{desde }k$ si y solo si la imagen de $x$ en la etapa $k$ está en $S$ y en ninguna anterior, porque $\chi'$ conmuta con las transiciones y «desde $k$» llega a $\mathrm{true}$ exactamente en la etapa $k$.
 
 ∎
 
@@ -4978,7 +4978,7 @@ Un topos es **booleano** (*boolean*) si cada $\operatorname{Sub}(X)$ es un álge
 
 **Grafos.** En el grafo de una arista $e:u\to v$, sea $S=\{u\}$. Un subgrafo disjunto de $S$ no puede tener $u$, ni $e$; el mayor es $\{v\}$. Entonces $S\vee\neg S=\{u,v\}$, sin la arista.
 
-**Etapas.** Con $X_n$ un punto en cada etapa y $S$ el que entra en la etapa 2: $\neg S=\varnothing$, porque un subobjeto cerrado disjunto de $S$ que tuviera un elemento en la etapa 0 lo tendría también en la 2. Luego $S\vee\neg S=S$, que no tiene nada en las etapas 0 y 1. $\blacksquare$
+**Etapas.** Con $X_n$ un punto en cada etapa y $S$ el que entra en la etapa 2: $\neg S=\varnothing$, porque un subobjeto cerrado disjunto de $S$ que tuviera un elemento en la etapa 0 lo tendría también en la 2. Luego $S\vee\neg S=S$, que no tiene nada en las etapas 0 y 1.
 
 ∎
 
@@ -5181,7 +5181,7 @@ $$
 \varepsilon_{FA}\circ\varepsilon_{FGFA}=\varepsilon_{FA}\circ FG\varepsilon_{FA}.
 $$
 
-Aplicando $G$: a la izquierda queda $G\varepsilon_{FA}\circ G\varepsilon_{FGFA}=\mu_A\circ\mu_{TA}$; a la derecha, $G\varepsilon_{FA}\circ GFG\varepsilon_{FA}=\mu_A\circ T\mu_A$. Son [(10.1)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-asoc). $\blacksquare$
+Aplicando $G$: a la izquierda queda $G\varepsilon_{FA}\circ G\varepsilon_{FGFA}=\mu_A\circ\mu_{TA}$; a la derecha, $G\varepsilon_{FA}\circ GFG\varepsilon_{FA}=\mu_A\circ T\mu_A$. Son [(10.1)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-asoc).
 
 ∎
 
@@ -5226,7 +5226,7 @@ $$
 \mu(\operatorname{List}\mu\,[L_1,\dots,L_n])=\mu L_1\mathbin{+\!\!+}\cdots\mathbin{+\!\!+}\mu L_n=\mu(L_1\mathbin{+\!\!+}\cdots\mathbin{+\!\!+}L_n),
 $$
 
-y lo de la derecha es $\mu(\mu_{\operatorname{List}X}[L_1,\dots,L_n])$. $\blacksquare$
+y lo de la derecha es $\mu(\mu_{\operatorname{List}X}[L_1,\dots,L_n])$.
 
 ∎
 
@@ -5254,7 +5254,7 @@ $$
 \mu(\mu\,\Theta)(x)=\sum_p\Bigl(\sum_Q\Theta(Q)\,Q(p)\Bigr)p(x)=\sum_Q\Theta(Q)\sum_pQ(p)\,p(x),
 $$
 
-y la suma interior es $\mu(Q)(x)$. El resultado es $\sum_Q\Theta(Q)\,\mu(Q)(x)=\mu(\mathcal D\mu\,\Theta)(x)$, agrupando las $Q$ con el mismo $\mu(Q)$. Las sumas son finitas, así que el orden se puede cambiar. $\blacksquare$
+y la suma interior es $\mu(Q)(x)$. El resultado es $\sum_Q\Theta(Q)\,\mu(Q)(x)=\mu(\mathcal D\mu\,\Theta)(x)$, agrupando las $Q$ con el mismo $\mu(Q)$. Las sumas son finitas, así que el orden se puede cambiar.
 
 ∎
 
@@ -5399,7 +5399,7 @@ k\circ_T(g\circ_Tf)&=\mu\circ Tk\circ\mu\circ Tg\circ f\\
 \end{aligned}
 $$
 
-Los pasos usan, en orden, que $\mu$ es natural, la asociatividad y que $T$ es funtor (los subíndices de $\mu$ se omiten). $\blacksquare$
+Los pasos usan, en orden, que $\mu$ es natural, la asociatividad y que $T$ es funtor (los subíndices de $\mu$ se omiten).
 
 ∎
 
@@ -5445,7 +5445,7 @@ La primera ecuación dice que evaluar una envoltura trivial devuelve el contenid
 
 **De un álgebra a un monoide.** Sea $(A,h)$. Define $e=h[\,]$ y $x\cdot y=h[x,y]$. Por [(10.6)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-alg), $h[x]=x$. **Neutro:** $e\cdot x=h[h[\,],h[x]]=h(\operatorname{List}h\,[[\,],[x]])=h(\mu[[\,],[x]])=h[x]=x$; del otro lado es igual. **Asociatividad:** $(x\cdot y)\cdot z=h[h[x,y],h[z]]=h(\mu[[x,y],[z]])=h[x,y,z]$, y $x\cdot(y\cdot z)=h[h[x],h[y,z]]=h(\mu[[x],[y,z]])=h[x,y,z]$. **La estructura es el producto:** por inducción, $h(x:l)=h(\mu[[x],l])=h[h[x],h(l)]=x\cdot h(l)$, con $h[\,]=e$. Al revés, si se parte de un monoide, $h[\,]=e$ y $h[x,y]=xy$, así que se recupera el mismo monoide: las dos construcciones son inversas.
 
-**Morfismos.** Si $f$ es homomorfismo, $f(x_1\cdots x_n)=f(x_1)\cdots f(x_n)$, que es $f\circ h=k\circ\operatorname{List}f$. Si $f$ es morfismo de álgebras, aplicando esa igualdad a $[\,]$ da $f(e)=e'$, y a $[x,y]$ da $f(x\cdot y)=f(x)\cdot f(y)$. $\blacksquare$
+**Morfismos.** Si $f$ es homomorfismo, $f(x_1\cdots x_n)=f(x_1)\cdots f(x_n)$, que es $f\circ h=k\circ\operatorname{List}f$. Si $f$ es morfismo de álgebras, aplicando esa igualdad a $[\,]$ da $f(e)=e'$, y a $[x,y]$ da $f(x\cdot y)=f(x)\cdot f(y)$.
 
 ∎
 
@@ -5453,7 +5453,7 @@ Los grupos salen igual, con la mónada $T=UF$ de las palabras del grupo libre.
 
 **Proposición 10.13** (las álgebras de la mónada de palabras son los grupos). Si $(X,h)$ es un álgebra de $T=UF$, entonces $X$ es un grupo con $x\cdot y=h([x][y])$ y $h$ evalúa cada palabra en él. Recíprocamente, todo grupo da un álgebra, $h=U\varepsilon_G$. Los morfismos de álgebras son los homomorfismos.
 
-**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-prop-grupos).** $[x]$ es la palabra de una letra, así que $h[x]=x$. Sean $u,v$ palabras y considera la palabra de dos letras $[u][v]$, cuyas «letras» son las palabras $u$ y $v$. Entonces $\mu([u][v])=u*v$ (concatenar y reducir) y $Th([u][v])=[h(u)][h(v)]$. La segunda ley de [(10.6)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-alg) da $h(u*v)=h(u)\cdot h(v)$. Como $*$ es asociativa, $(x\cdot y)\cdot z=h([x][y][z])=x\cdot(y\cdot z)$. Con $e=h(\varnothing)$: $e\cdot x=h(\varnothing*[x])=x$ y $x\cdot e=x$. Y $x\cdot h([x]^{-1})=h([x]*[x]^{-1})=h(\varnothing)=e$, igual al otro lado. Así $X$ es un grupo y $h(u*v)=h(u)h(v)$ con $h[x]=x$: $h$ es la evaluación. Para un grupo $G$, $\varepsilon_G$ es un homomorfismo $F(UG)\to G$, así que cumple las dos leyes por las identidades triangulares y la naturalidad de $\varepsilon$. Los morfismos: $f\circ h=k\circ Tf$ sobre $[x][y]$ da $f(xy)=f(x)f(y)$; y todo homomorfismo conmuta con la evaluación. Por último, de $h=U\varepsilon_G$ se recupera $G$, porque $h([x][y])=xy$. $\blacksquare$
+**Demostración · [Proposición 10.13](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-prop-grupos).** $[x]$ es la palabra de una letra, así que $h[x]=x$. Sean $u,v$ palabras y considera la palabra de dos letras $[u][v]$, cuyas «letras» son las palabras $u$ y $v$. Entonces $\mu([u][v])=u*v$ (concatenar y reducir) y $Th([u][v])=[h(u)][h(v)]$. La segunda ley de [(10.6)](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#eq:cat10-alg) da $h(u*v)=h(u)\cdot h(v)$. Como $*$ es asociativa, $(x\cdot y)\cdot z=h([x][y][z])=x\cdot(y\cdot z)$. Con $e=h(\varnothing)$: $e\cdot x=h(\varnothing*[x])=x$ y $x\cdot e=x$. Y $x\cdot h([x]^{-1})=h([x]*[x]^{-1})=h(\varnothing)=e$, igual al otro lado. Así $X$ es un grupo y $h(u*v)=h(u)h(v)$ con $h[x]=x$: $h$ es la evaluación. Para un grupo $G$, $\varepsilon_G$ es un homomorfismo $F(UG)\to G$, así que cumple las dos leyes por las identidades triangulares y la naturalidad de $\varepsilon$. Los morfismos: $f\circ h=k\circ Tf$ sobre $[x][y]$ da $f(xy)=f(x)f(y)$; y todo homomorfismo conmuta con la evaluación. Por último, de $h=U\varepsilon_G$ se recupera $G$, porque $h([x][y])=xy$.
 
 ∎
 
@@ -5465,13 +5465,13 @@ El [Teorema 10.4](https://aaramirez.github.io/mate-teoria-de-categorias/10-monad
 
 **Teorema 10.14** (adjunción de Eilenberg-Moore). Sean $F^TA=(TA,\mu_A)$, $F^Tf=Tf$, y $U^T(A,h)=A$. Entonces $F^T\dashv U^T$ y la mónada que genera es $(T,\eta,\mu)$.
 
-**Demostración · [Teorema 10.14](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-teo-em).** $(TA,\mu_A)$ es un álgebra: $\mu_A\circ\eta_{TA}=\operatorname{id}$ y $\mu_A\circ\mu_{TA}=\mu_A\circ T\mu_A$ son las leyes de la mónada. $Tf$ es morfismo por la naturalidad de $\mu$. Para la adjunción hay que dar una biyección natural $\mathcal C^T(F^TA,(B,k))\cong\mathcal C(A,B)$. A un morfismo $\varphi:TA\to B$ asígnale $\varphi\circ\eta_A$; a $g:A\to B$, la flecha $k\circ Tg$. Esta es morfismo: $k\circ Tg\circ\mu_A=k\circ\mu_B\circ TTg=k\circ Tk\circ TTg=k\circ T(k\circ Tg)$. Son inversas: $k\circ Tg\circ\eta_A=k\circ\eta_B\circ g=g$, y para un morfismo $\varphi$, $k\circ T(\varphi\circ\eta_A)=\varphi\circ\mu_A\circ T\eta_A=\varphi$. La naturalidad en $A$ y en el álgebra se ve porque ambas asignaciones son composiciones. La unidad es $\eta_A$ (la imagen de $\operatorname{id}_{F^TA}$), $U^TF^T=T$ y la counidad en $F^TA$ es $\mu_A$, así que $U^T\varepsilon_{F^TA}=\mu_A$. $\blacksquare$
+**Demostración · [Teorema 10.14](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-teo-em).** $(TA,\mu_A)$ es un álgebra: $\mu_A\circ\eta_{TA}=\operatorname{id}$ y $\mu_A\circ\mu_{TA}=\mu_A\circ T\mu_A$ son las leyes de la mónada. $Tf$ es morfismo por la naturalidad de $\mu$. Para la adjunción hay que dar una biyección natural $\mathcal C^T(F^TA,(B,k))\cong\mathcal C(A,B)$. A un morfismo $\varphi:TA\to B$ asígnale $\varphi\circ\eta_A$; a $g:A\to B$, la flecha $k\circ Tg$. Esta es morfismo: $k\circ Tg\circ\mu_A=k\circ\mu_B\circ TTg=k\circ Tk\circ TTg=k\circ T(k\circ Tg)$. Son inversas: $k\circ Tg\circ\eta_A=k\circ\eta_B\circ g=g$, y para un morfismo $\varphi$, $k\circ T(\varphi\circ\eta_A)=\varphi\circ\mu_A\circ T\eta_A=\varphi$. La naturalidad en $A$ y en el álgebra se ve porque ambas asignaciones son composiciones. La unidad es $\eta_A$ (la imagen de $\operatorname{id}_{F^TA}$), $U^TF^T=T$ y la counidad en $F^TA$ es $\mu_A$, así que $U^T\varepsilon_{F^TA}=\mu_A$.
 
 ∎
 
 **Teorema 10.15** (adjunción de Kleisli). Sean $F_TA=A$, $F_Tf=\eta_B\circ f$, $G_TB=TB$ y $G_Tg=\mu_C\circ Tg$ (para $g:B\to TC$). Entonces $F_T\dashv G_T$ y su mónada es $(T,\eta,\mu)$.
 
-**Demostración · [Teorema 10.15](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-teo-kl-adj).** $F_T$ es funtor: $F_T\operatorname{id}=\eta$, y $F_Tg\circ_TF_Tf=\mu\circ T(\eta\circ g)\circ\eta\circ f=\mu\circ T\eta\circ Tg\circ\eta\circ f=Tg\circ\eta\circ f=\eta\circ g\circ f=F_T(g\circ f)$. $G_T$ es funtor: $G_T\eta_B=\mu_B\circ T\eta_B=\operatorname{id}$, y $G_T(k\circ_Tg)=\mu\circ T(\mu\circ Tk\circ g)=\mu\circ T\mu\circ TTk\circ Tg=\mu\circ\mu\circ TTk\circ Tg=\mu\circ Tk\circ\mu\circ Tg=G_Tk\circ G_Tg$. La adjunción es casi gratis: $\mathcal C_T(F_TA,B)=\mathcal C(A,TB)=\mathcal C(A,G_TB)$, y la biyección, que es la identidad, es natural por la naturalidad de $\eta$. Luego $G_TF_TA=TA$, $G_TF_Tf=\mu\circ T(\eta\circ f)=Tf$ y la multiplicación es $\mu$. $\blacksquare$
+**Demostración · [Teorema 10.15](https://aaramirez.github.io/mate-teoria-de-categorias/10-monadas.html#cat10-teo-kl-adj).** $F_T$ es funtor: $F_T\operatorname{id}=\eta$, y $F_Tg\circ_TF_Tf=\mu\circ T(\eta\circ g)\circ\eta\circ f=\mu\circ T\eta\circ Tg\circ\eta\circ f=Tg\circ\eta\circ f=\eta\circ g\circ f=F_T(g\circ f)$. $G_T$ es funtor: $G_T\eta_B=\mu_B\circ T\eta_B=\operatorname{id}$, y $G_T(k\circ_Tg)=\mu\circ T(\mu\circ Tk\circ g)=\mu\circ T\mu\circ TTk\circ Tg=\mu\circ\mu\circ TTk\circ Tg=\mu\circ Tk\circ\mu\circ Tg=G_Tk\circ G_Tg$. La adjunción es casi gratis: $\mathcal C_T(F_TA,B)=\mathcal C(A,TB)=\mathcal C(A,G_TB)$, y la biyección, que es la identidad, es natural por la naturalidad de $\eta$. Luego $G_TF_TA=TA$, $G_TF_Tf=\mu\circ T(\eta\circ f)=Tf$ y la multiplicación es $\mu$.
 
 ∎
 
@@ -5687,7 +5687,7 @@ El árbol binario con datos en los nodos es $\operatorname{Arb}(A)$: o una hoja 
 
 **Proposición 11.3** (el árbol es un funtor). El `fmap` de árboles cumple $\operatorname{Arb}(\operatorname{id})=\operatorname{id}$ y $\operatorname{Arb}(g\circ f)=\operatorname{Arb}(g)\circ\operatorname{Arb}(f)$.
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-arbol-funtor).** Inducción sobre el árbol $t$, que es finito. Si $t$ es la hoja, ambos lados de las dos igualdades dan la hoja. Si $t=\text{nodo}(i,v,d)$, por definición $\operatorname{Arb}(f)(t)=\text{nodo}(\operatorname{Arb}f(i),f(v),\operatorname{Arb}f(d))$. Con $f=\operatorname{id}$, por hipótesis de inducción $\operatorname{Arb}f(i)=i$, $\operatorname{Arb}f(d)=d$ y $f(v)=v$, así que sale $t$. Para la composición, $\operatorname{Arb}g(\operatorname{Arb}f(t))=\text{nodo}(\operatorname{Arb}g(\operatorname{Arb}f(i)),g(f(v)),\operatorname{Arb}g(\operatorname{Arb}f(d)))$ y por hipótesis esto es $\operatorname{Arb}(g\circ f)(t)$. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-arbol-funtor).** Inducción sobre el árbol $t$, que es finito. Si $t$ es la hoja, ambos lados de las dos igualdades dan la hoja. Si $t=\text{nodo}(i,v,d)$, por definición $\operatorname{Arb}(f)(t)=\text{nodo}(\operatorname{Arb}f(i),f(v),\operatorname{Arb}f(d))$. Con $f=\operatorname{id}$, por hipótesis de inducción $\operatorname{Arb}f(i)=i$, $\operatorname{Arb}f(d)=d$ y $f(v)=v$, así que sale $t$. Para la composición, $\operatorname{Arb}g(\operatorname{Arb}f(t))=\text{nodo}(\operatorname{Arb}g(\operatorname{Arb}f(i)),g(f(v)),\operatorname{Arb}g(\operatorname{Arb}f(d)))$ y por hipótesis esto es $\operatorname{Arb}(g\circ f)(t)$.
 
 ∎
 
@@ -5727,7 +5727,7 @@ $$
 r_X(xs)=r_X(\operatorname{map}g\,[0..n-1])=\operatorname{map}g\,(r_N[0..n-1])=\operatorname{map}g\;\varphi(n).
 $$
 
-($\Leftarrow$) Sea $f:X\to Y$. Como $\operatorname{map}f$ conserva el largo y $(\operatorname{map}f\,xs)\,!!\,i=f(xs\,!!\,i)$, resulta $r_Y(\operatorname{map}f\,xs)=\operatorname{map}(f\circ(xs\,!!))\,\varphi(n)=\operatorname{map}f\,(r_X\,xs)$. $\blacksquare$
+($\Leftarrow$) Sea $f:X\to Y$. Como $\operatorname{map}f$ conserva el largo y $(\operatorname{map}f\,xs)\,!!\,i=f(xs\,!!\,i)$, resulta $r_Y(\operatorname{map}f\,xs)=\operatorname{map}(f\circ(xs\,!!))\,\varphi(n)=\operatorname{map}f\,(r_X\,xs)$.
 
 ∎
 
@@ -5735,7 +5735,7 @@ Así, `reverse` es $\varphi(n)=[n-1,\dots,0]$; duplicar es $[0..n-1]$ dos veces;
 
 **Corolario 11.6** (solo hay una función de a en a). La única transformación natural $\eta:\operatorname{id}\Rightarrow\operatorname{id}$ en $\mathbf{Set}$ es la identidad.
 
-**Demostración · [Corolario 11.6](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-solo-id).** Sea $a\in X$ y $g:1\to X$ con $g(\ast)=a$. La naturalidad da $\eta_X(g(\ast))=g(\eta_1(\ast))$, y $\eta_1(\ast)=\ast$ porque $1$ tiene un elemento. Luego $\eta_X(a)=a$. $\blacksquare$
+**Demostración · [Corolario 11.6](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-solo-id).** Sea $a\in X$ y $g:1\to X$ con $g(\ast)=a$. La naturalidad da $\eta_X(g(\ast))=g(\eta_1(\ast))$, y $\eta_1(\ast)=\ast$ porque $1$ tiene un elemento. Luego $\eta_X(a)=a$.
 
 ∎
 
@@ -5785,7 +5785,7 @@ $$
 h\circ\text{in}=F\,\text{in}\circ Fh=F(\text{in}\circ h)=F(\operatorname{id}_{\mu F})=\operatorname{id}_{F\mu F}.
 $$
 
-Así $h$ es la inversa de $\text{in}$. $\blacksquare$
+Así $h$ es la inversa de $\text{in}$.
 
 ∎
 
@@ -5795,7 +5795,7 @@ Lambek dice que $\mu F$ es un **punto fijo** de $F$: $F(\mu F)\cong\mu F$. Para 
 
 **Corolario 11.10** (el conjunto de partes no tiene álgebra inicial). En $\mathbf{Set}$, el funtor $\mathcal P$ (imagen directa) no tiene álgebra inicial.
 
-**Demostración · [Corolario 11.10](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-sin-partes).** Si la tuviera, por [Teorema 11.9](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-lambek) sería $\mathcal P(\mu)\cong\mu$, contra el teorema de Cantor: ningún conjunto es biyectivo con su conjunto de partes. $\blacksquare$
+**Demostración · [Corolario 11.10](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-sin-partes).** Si la tuviera, por [Teorema 11.9](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-lambek) sería $\mathcal P(\mu)\cong\mu$, contra el teorema de Cantor: ningún conjunto es biyectivo con su conjunto de partes.
 
 ∎
 
@@ -5805,7 +5805,7 @@ Un **funtor polinomial** (*polynomial functor*) en $\mathbf{Set}$ es $F(X)=\sum_
 
 **Teorema 11.11** (los polinomiales tienen álgebra inicial). Sea $F$ polinomial y $\mu=\bigcup_{n\ge0}F^n\varnothing$. Entonces $F\mu=\mu$ y $(\mu,\operatorname{id})$ es un álgebra inicial.
 
-**Demostración · [Teorema 11.11](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-polinomial).** Un elemento de $FX$ es una etiqueta $s$ con una tupla $(x_1,\dots,x_{n_s})$ de elementos de $X$; si $X\subseteq Y$, entonces $FX\subseteq FY$. **Cadena.** $\varnothing\subseteq F\varnothing$, y si $F^n\varnothing\subseteq F^{n+1}\varnothing$, aplicando $F$ sale $F^{n+1}\varnothing\subseteq F^{n+2}\varnothing$. **Punto fijo.** Un elemento de $F\mu$ tiene finitas entradas, cada una en algún $F^m\varnothing$; por ser una cadena, todas están en un mismo $F^M\varnothing$, así que el elemento está en $F^{M+1}\varnothing\subseteq\mu$. Al revés, cada $F^{n+1}\varnothing$ está en $F\mu$. Luego $F\mu=\mu$. **Inicialidad.** Dada $a:FA\to A$, define $h_0:\varnothing\to A$ (la función vacía) y $h_{n+1}=a\circ Fh_n:F^{n+1}\varnothing\to A$. Por inducción, $h_{n+1}$ extiende a $h_n$: para $n=0$ no hay nada que comprobar, y si $h_{n+1}$ extiende a $h_n$, entonces $Fh_{n+1}$ extiende a $Fh_n$ y por tanto $h_{n+2}$ extiende a $h_{n+1}$. La unión $h:\mu\to A$ cumple $h=a\circ Fh$, que es [(11.3)](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#eq:cat11-morfismo). **Unicidad.** Si $k$ cumple lo mismo, $k$ coincide con $h_0$ en $\varnothing$; si coincide con $h_n$ en $F^n\varnothing$, en $x\in F^{n+1}\varnothing$ es $k(x)=a(Fk(x))=a(Fh_n(x))=h_{n+1}(x)$. $\blacksquare$
+**Demostración · [Teorema 11.11](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-polinomial).** Un elemento de $FX$ es una etiqueta $s$ con una tupla $(x_1,\dots,x_{n_s})$ de elementos de $X$; si $X\subseteq Y$, entonces $FX\subseteq FY$. **Cadena.** $\varnothing\subseteq F\varnothing$, y si $F^n\varnothing\subseteq F^{n+1}\varnothing$, aplicando $F$ sale $F^{n+1}\varnothing\subseteq F^{n+2}\varnothing$. **Punto fijo.** Un elemento de $F\mu$ tiene finitas entradas, cada una en algún $F^m\varnothing$; por ser una cadena, todas están en un mismo $F^M\varnothing$, así que el elemento está en $F^{M+1}\varnothing\subseteq\mu$. Al revés, cada $F^{n+1}\varnothing$ está en $F\mu$. Luego $F\mu=\mu$. **Inicialidad.** Dada $a:FA\to A$, define $h_0:\varnothing\to A$ (la función vacía) y $h_{n+1}=a\circ Fh_n:F^{n+1}\varnothing\to A$. Por inducción, $h_{n+1}$ extiende a $h_n$: para $n=0$ no hay nada que comprobar, y si $h_{n+1}$ extiende a $h_n$, entonces $Fh_{n+1}$ extiende a $Fh_n$ y por tanto $h_{n+2}$ extiende a $h_{n+1}$. La unión $h:\mu\to A$ cumple $h=a\circ Fh$, que es [(11.3)](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#eq:cat11-morfismo). **Unicidad.** Si $k$ cumple lo mismo, $k$ coincide con $h_0$ en $\varnothing$; si coincide con $h_n$ en $F^n\varnothing$, en $x\in F^{n+1}\varnothing$ es $k(x)=a(Fk(x))=a(Fh_n(x))=h_{n+1}(x)$.
 
 ∎
 
@@ -5829,7 +5829,7 @@ Cada tipo recursivo de todos los días es un caso del teorema.
 
 **Proposición 11.12** (los naturales son iniciales). Para todo $A$, $z\in A$ y $s:A\to A$ existe una única $h:\mathbb N\to A$ con $h(0)=z$ y $h(n+1)=s(h(n))$.
 
-**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-nat).** Existencia y unicidad son el teorema de recursión: se define $h(n)=s^n(z)$, que cumple las dos ecuaciones; y si $k$ las cumple, por inducción $k(n)=h(n)$ porque coinciden en $0$ y $k(n+1)=s(k(n))=s(h(n))=h(n+1)$. Las dos ecuaciones son justamente [(11.3)](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#eq:cat11-morfismo) para $F=1+X$. $\blacksquare$
+**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-nat).** Existencia y unicidad son el teorema de recursión: se define $h(n)=s^n(z)$, que cumple las dos ecuaciones; y si $k$ las cumple, por inducción $k(n)=h(n)$ porque coinciden en $0$ y $k(n+1)=s(k(n))=s(h(n))=h(n+1)$. Las dos ecuaciones son justamente [(11.3)](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#eq:cat11-morfismo) para $F=1+X$.
 
 ∎
 
@@ -5850,7 +5850,7 @@ En código genérico, un punto fijo de cualquier funtor es `newtype Fix f = In (
 
 **Proposición 11.14** (unicidad del catamorfismo). Para $h:\mu F\to A$: $h=\operatorname{cata}(a)$ si y solo si $h\circ\text{in}=a\circ Fh$. En particular $\operatorname{cata}(\text{in})=\operatorname{id}_{\mu F}$.
 
-**Demostración · [Proposición 11.14](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-cata-unico).** Si $h=\operatorname{cata}(a)$, es un morfismo, y eso es la igualdad. Al revés, la igualdad dice que $h$ es un morfismo $(\mu F,\text{in})\to(A,a)$, y por inicialidad hay uno solo, que es $\operatorname{cata}(a)$. Para el final: $\operatorname{id}\circ\text{in}=\text{in}\circ F\operatorname{id}$. $\blacksquare$
+**Demostración · [Proposición 11.14](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-cata-unico).** Si $h=\operatorname{cata}(a)$, es un morfismo, y eso es la igualdad. Al revés, la igualdad dice que $h$ es un morfismo $(\mu F,\text{in})\to(A,a)$, y por inicialidad hay uno solo, que es $\operatorname{cata}(a)$. Para el final: $\operatorname{id}\circ\text{in}=\text{in}\circ F\operatorname{id}$.
 
 ∎
 
@@ -5993,7 +5993,7 @@ $$
 h\circ\operatorname{cata}(a)=\operatorname{cata}(b).\tag{11.5}
 $$
 
-**Demostración · [Teorema 11.15](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-fusion).** La composición $h\circ\operatorname{cata}(a)$ es un morfismo $(\mu F,\text{in})\to(B,b)$, porque los morfismos de álgebras se componen: $h\circ\operatorname{cata}(a)\circ\text{in}=h\circ a\circ F\operatorname{cata}(a)=b\circ Fh\circ F\operatorname{cata}(a)=b\circ F(h\circ\operatorname{cata}(a))$. Por [Proposición 11.14](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-cata-unico) es $\operatorname{cata}(b)$. $\blacksquare$
+**Demostración · [Teorema 11.15](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-fusion).** La composición $h\circ\operatorname{cata}(a)$ es un morfismo $(\mu F,\text{in})\to(B,b)$, porque los morfismos de álgebras se componen: $h\circ\operatorname{cata}(a)\circ\text{in}=h\circ a\circ F\operatorname{cata}(a)=b\circ Fh\circ F\operatorname{cata}(a)=b\circ F(h\circ\operatorname{cata}(a))$. Por [Proposición 11.14](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-cata-unico) es $\operatorname{cata}(b)$.
 
 ∎
 
@@ -6014,8 +6014,6 @@ Eso es la condición de [Teorema 11.15](https://aaramirez.github.io/mate-teoria-
 $$
 \operatorname{map}g\circ\operatorname{map}f=\operatorname{cata}(\text{in}_C\circ F(g,\operatorname{id})\circ F(f,\operatorname{id}))=\operatorname{cata}(\text{in}_C\circ F(g\circ f,\operatorname{id}))=\operatorname{map}(g\circ f).
 $$
-
-$\blacksquare$
 
 ∎
 
@@ -6115,7 +6113,7 @@ Una coálgebra es una **máquina de estados** vista desde fuera: cada vez que se
 
 **Teorema 11.17** (los flujos son la coálgebra final). En $\mathbf{Set}$, para $F(X)=A\times X$: el álgebra inicial es $\varnothing$, y la coálgebra final son las sucesiones $A^{\mathbb N}$ con $\text{out}(s)=(s_0,\;n\mapsto s_{n+1})$.
 
-**Demostración · [Teorema 11.17](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-flujos).** **Inicial.** Un álgebra es $a:A\times X\to X$, y $\varnothing$ con la función vacía $A\times\varnothing\to\varnothing$ es una. La única función $\varnothing\to X$ es un morfismo (la condición se comprueba sobre el conjunto vacío), así que es inicial. **Final.** Una coálgebra es $c=\langle o,n\rangle:S\to A\times S$. Un morfismo $h:S\to A^{\mathbb N}$ cumple $\text{out}\circ h=(\operatorname{id}\times h)\circ c$, es decir $h(x)_0=o(x)$ y $h(x)_{k+1}=h(n(x))_k$. Existencia: $h(x)_k=o(n^k(x))$ cumple las dos. Unicidad: por inducción en $k$, $h(x)_0=o(x)$ queda fijado, y $h(x)_{k+1}=h(n(x))_k=o(n^k(n(x)))=o(n^{k+1}(x))$. $\blacksquare$
+**Demostración · [Teorema 11.17](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-flujos).** **Inicial.** Un álgebra es $a:A\times X\to X$, y $\varnothing$ con la función vacía $A\times\varnothing\to\varnothing$ es una. La única función $\varnothing\to X$ es un morfismo (la condición se comprueba sobre el conjunto vacío), así que es inicial. **Final.** Una coálgebra es $c=\langle o,n\rangle:S\to A\times S$. Un morfismo $h:S\to A^{\mathbb N}$ cumple $\text{out}\circ h=(\operatorname{id}\times h)\circ c$, es decir $h(x)_0=o(x)$ y $h(x)_{k+1}=h(n(x))_k$. Existencia: $h(x)_k=o(n^k(x))$ cumple las dos. Unicidad: por inducción en $k$, $h(x)_0=o(x)$ queda fijado, y $h(x)_{k+1}=h(n(x))_k=o(n^k(n(x)))=o(n^{k+1}(x))$.
 
 ∎
 
@@ -6137,7 +6135,7 @@ $$
 
 **Proposición 11.19** (los flujos son una comónada). Con $WA=A^{\mathbb N}$, $Wf(s)=f\circ s$, $\varepsilon(s)=s_0$ y $\delta(s)_n=(k\mapsto s_{n+k})$, $(W,\varepsilon,\delta)$ es una comónada.
 
-**Demostración · [Proposición 11.19](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-str).** $W$ es un funtor porque componer funciones es asociativo. $\varepsilon$ y $\delta$ son naturales porque $f$ se aplica término a término: $f(s_0)$ y $f(s_{n+k})$ son lo mismo antes o después. $\varepsilon\delta(s)=\delta(s)_0=(k\mapsto s_k)=s$, y $W\varepsilon\,\delta(s)$ tiene término $n$ igual a $\delta(s)_{n,0}=s_n$. Coasociatividad: $\delta_{WA}(\delta s)_{m,n,k}=\delta(s)_{m+n,k}=s_{m+n+k}$ y $(W\delta)(\delta s)_{m,n,k}=\delta(\delta(s)_m)_{n,k}=\delta(s)_{m,n+k}=s_{m+n+k}$. $\blacksquare$
+**Demostración · [Proposición 11.19](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-str).** $W$ es un funtor porque componer funciones es asociativo. $\varepsilon$ y $\delta$ son naturales porque $f$ se aplica término a término: $f(s_0)$ y $f(s_{n+k})$ son lo mismo antes o después. $\varepsilon\delta(s)=\delta(s)_0=(k\mapsto s_k)=s$, y $W\varepsilon\,\delta(s)$ tiene término $n$ igual a $\delta(s)_{n,0}=s_n$. Coasociatividad: $\delta_{WA}(\delta s)_{m,n,k}=\delta(s)_{m+n,k}=s_{m+n+k}$ y $(W\delta)(\delta s)_{m,n,k}=\delta(\delta(s)_m)_{n,k}=\delta(s)_{m,n+k}=s_{m+n+k}$.
 
 ∎
 
@@ -6305,7 +6303,7 @@ Se usa sin comentario el **lema del pegado**: si $A$ y $B$ son cerrados con $A\c
 
 **Proposición 12.2** (es una relación de equivalencia). La homotopía de caminos de $x$ a $y$ es reflexiva, simétrica y transitiva. La clase de $\alpha$ se escribe $[\alpha]$.
 
-**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-equivalencia).** Reflexiva: $H(s,t)=\alpha(s)$. Simétrica: si $H$ va de $\alpha_0$ a $\alpha_1$, $H(s,1-t)$ va de $\alpha_1$ a $\alpha_0$. Transitiva: si $H$ va de $\alpha_0$ a $\alpha_1$ y $K$ de $\alpha_1$ a $\alpha_2$, pon $L(s,t)=H(s,2t)$ para $t\le\tfrac12$ y $L(s,t)=K(s,2t-1)$ para $t\ge\tfrac12$. En $t=\tfrac12$ las dos valen $\alpha_1(s)$, así que $L$ es continua por el pegado, y deja fijos los extremos. $\blacksquare$
+**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-equivalencia).** Reflexiva: $H(s,t)=\alpha(s)$. Simétrica: si $H$ va de $\alpha_0$ a $\alpha_1$, $H(s,1-t)$ va de $\alpha_1$ a $\alpha_0$. Transitiva: si $H$ va de $\alpha_0$ a $\alpha_1$ y $K$ de $\alpha_1$ a $\alpha_2$, pon $L(s,t)=H(s,2t)$ para $t\le\tfrac12$ y $L(s,t)=K(s,2t-1)$ para $t\ge\tfrac12$. En $t=\tfrac12$ las dos valen $\alpha_1(s)$, así que $L$ es continua por el pegado, y deja fijos los extremos.
 
 ∎
 
@@ -6323,7 +6321,7 @@ La concatenación no es asociativa como función, porque $(\alpha\cdot\beta)\cdo
 
 **Lema 12.4** (cambiar la velocidad no cambia la clase). Si $\varphi:[0,1]\to[0,1]$ es continua con $\varphi(0)=0$ y $\varphi(1)=1$, entonces $\alpha\circ\varphi\simeq\alpha$.
 
-**Demostración · [Lema 12.4](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-reparam).** $H(s,t)=\alpha\big((1-t)\varphi(s)+ts\big)$. El argumento está en $[0,1]$ porque es un promedio de dos puntos de $[0,1]$. Para $t=0$ es $\alpha\circ\varphi$, para $t=1$ es $\alpha$, y en $s=0$ y $s=1$ el argumento es $0$ y $1$. $\blacksquare$
+**Demostración · [Lema 12.4](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-reparam).** $H(s,t)=\alpha\big((1-t)\varphi(s)+ts\big)$. El argumento está en $[0,1]$ porque es un promedio de dos puntos de $[0,1]$. Para $t=0$ es $\alpha\circ\varphi$, para $t=1$ es $\alpha$, y en $s=0$ y $s=1$ el argumento es $0$ y $1$.
 
 ∎
 
@@ -6335,7 +6333,7 @@ La concatenación no es asociativa como función, porque $(\alpha\cdot\beta)\cdo
 
 **Identidades.** Sea $c_x$ el camino constante. $c_x\cdot\alpha=\alpha\circ\varphi$ con $\varphi(s)=\max(0,2s-1)$, y $\alpha\cdot c_y=\alpha\circ\psi$ con $\psi(s)=\min(2s,1)$.
 
-**Inversas.** Sea $\bar\alpha(s)=\alpha(1-s)$. La función $H(s,t)=\alpha\big(2s(1-t)\big)$ para $s\le\tfrac12$ y $\alpha\big((2-2s)(1-t)\big)$ para $s\ge\tfrac12$ deforma $\alpha\cdot\bar\alpha$ en $c_x$: en $t=0$ es $\alpha\cdot\bar\alpha$, en $t=1$ es constante igual a $x$, en $s=\tfrac12$ las dos fórmulas dan $\alpha(1-t)$, y los extremos quedan en $x$. Cambiando $\alpha$ por $\bar\alpha$ se obtiene $\bar\alpha\cdot\alpha\simeq c_y$. Así $[\bar\alpha]$ es inversa de $[\alpha]$. $\blacksquare$
+**Inversas.** Sea $\bar\alpha(s)=\alpha(1-s)$. La función $H(s,t)=\alpha\big(2s(1-t)\big)$ para $s\le\tfrac12$ y $\alpha\big((2-2s)(1-t)\big)$ para $s\ge\tfrac12$ deforma $\alpha\cdot\bar\alpha$ en $c_x$: en $t=0$ es $\alpha\cdot\bar\alpha$, en $t=1$ es constante igual a $x$, en $s=\tfrac12$ las dos fórmulas dan $\alpha(1-t)$, y los extremos quedan en $x$. Cambiando $\alpha$ por $\bar\alpha$ se obtiene $\bar\alpha\cdot\alpha\simeq c_y$. Así $[\bar\alpha]$ es inversa de $[\alpha]$.
 
 ∎
 
@@ -6367,7 +6365,7 @@ El laboratorio calcula con una afirmación que se justifica después, con van Ka
 
 **Proposición 12.7** (funtorialidad). Una función continua $f:X\to Y$ induce un funtor $\Pi_1f:\Pi_1X\to\Pi_1Y$, con $x\mapsto f(x)$ y $[\alpha]\mapsto[f\circ\alpha]$, y por tanto un homomorfismo $f_*:\pi_1(X,x_0)\to\pi_1(Y,f(x_0))$. Además $(\operatorname{id})_*=\operatorname{id}$ y $(g\circ f)_*=g_*\circ f_*$. Así, $\pi_1:\mathbf{Top}_*\to\mathbf{Grp}$ y $\Pi_1:\mathbf{Top}\to\mathbf{Grpd}$ (grupoides y funtores) son funtores.
 
-**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-funtor).** Si $H$ es una homotopía de $\alpha$ a $\alpha'$, $f\circ H$ lo es de $f\circ\alpha$ a $f\circ\alpha'$: está bien definido. Como $f\circ(\alpha\cdot\beta)=(f\circ\alpha)\cdot(f\circ\beta)$ y $f\circ c_x=c_{f(x)}$, respeta composición e identidades. Las igualdades $(g\circ f)\circ\alpha=g\circ(f\circ\alpha)$ e $\operatorname{id}\circ\alpha=\alpha$ dan la funtorialidad en $f$. $\blacksquare$
+**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-funtor).** Si $H$ es una homotopía de $\alpha$ a $\alpha'$, $f\circ H$ lo es de $f\circ\alpha$ a $f\circ\alpha'$: está bien definido. Como $f\circ(\alpha\cdot\beta)=(f\circ\alpha)\cdot(f\circ\beta)$ y $f\circ c_x=c_{f(x)}$, respeta composición e identidades. Las igualdades $(g\circ f)\circ\alpha=g\circ(f\circ\alpha)$ e $\operatorname{id}\circ\alpha=\alpha$ dan la funtorialidad en $f$.
 
 ∎
 
@@ -6385,7 +6383,7 @@ Se tiene $p(t)=p(t')$ exactamente cuando $t-t'\in\mathbb Z$, y $p(t+n)=p(t)$. La
 
 **Lema 12.8** (sobre cada arco hay hojas). Sea $z_0=p(t_0)$ y $U=S^1\setminus\{-z_0\}$. Entonces $p^{-1}(U)$ es la unión disjunta de los intervalos abiertos $V_n=(t_0+n-\tfrac12,\ t_0+n+\tfrac12)$, $n\in\mathbb Z$, y cada $p:V_n\to U$ es un homeomorfismo.
 
-**Demostración · [Lema 12.8](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-hojas).** $p(t)=-z_0$ justo cuando $t-t_0-\tfrac12\in\mathbb Z$, de donde sale la primera afirmación. En $S^1\setminus\{-1\}$ la función $\operatorname{Arg}(x+iy)=2\arctan\dfrac{y}{1+x}$ es continua, toma valores en $(-\pi,\pi)$ y cumple $e^{i\operatorname{Arg}w}=w$, porque si $w=\cos\theta+i\,\operatorname{sen}\theta$ con $|\theta|<\pi$ entonces $y/(1+x)=\tan(\theta/2)$. Así, la inversa de $p|_{V_n}$ es $z\mapsto t_0+n+\operatorname{Arg}(z/z_0)/2\pi$, continua. $\blacksquare$
+**Demostración · [Lema 12.8](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-hojas).** $p(t)=-z_0$ justo cuando $t-t_0-\tfrac12\in\mathbb Z$, de donde sale la primera afirmación. En $S^1\setminus\{-1\}$ la función $\operatorname{Arg}(x+iy)=2\arctan\dfrac{y}{1+x}$ es continua, toma valores en $(-\pi,\pi)$ y cumple $e^{i\operatorname{Arg}w}=w$, porque si $w=\cos\theta+i\,\operatorname{sen}\theta$ con $|\theta|<\pi$ entonces $y/(1+x)=\tan(\theta/2)$. Así, la inversa de $p|_{V_n}$ es $z\mapsto t_0+n+\operatorname{Arg}(z/z_0)/2\pi$, continua.
 
 ∎
 
@@ -6393,7 +6391,7 @@ Un **levantamiento** (*lift*) de $F:Y\to S^1$ es $\tilde F:Y\to\mathbb R$ contin
 
 **Lema 12.9** (unicidad de los levantamientos). Si $Y$ es [conexo](https://aaramirez.github.io/mate-topologia/07-conexidad.html) y $\tilde F,\hat F$ son levantamientos de $F$ que coinciden en un punto, son iguales.
 
-**Demostración · [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico).** Como $p\tilde F=p\hat F$, la función $h=\tilde F-\hat F$ toma valores enteros. Es continua en un conexo, así que es constante, y vale $0$ en el punto de coincidencia. $\blacksquare$
+**Demostración · [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico).** Como $p\tilde F=p\hat F$, la función $h=\tilde F-\hat F$ toma valores enteros. Es continua en un conexo, así que es constante, y vale $0$ en el punto de coincidencia.
 
 ∎
 
@@ -6401,7 +6399,7 @@ Para la existencia hay que partir el dominio en trozos pequeños que caigan en u
 
 **Lema 12.10** (número de Lebesgue). Sea $K$ un espacio métrico compacto y $\{W_1,W_2\}$ un cubrimiento por abiertos. Existe $\delta>0$ (**número de Lebesgue**, *Lebesgue number*) tal que todo subconjunto de diámetro menor que $\delta$ está contenido en $W_1$ o en $W_2$.
 
-**Demostración · [Lema 12.10](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-lebesgue).** Si no, para cada $n\ge1$ hay un conjunto $S_n$ de diámetro menor que $1/n$ que no cabe en ninguno; toma $x_n\in S_n$. Por compacidad secuencial, una subsucesión $x_{n_k}$ converge a $x$. Ese $x$ está en algún $W_j$, que contiene una bola de centro $x$ y radio $r$. Para $k$ grande, $d(x_{n_k},x)<r/2$ y $1/n_k<r/2$, así que todo $S_{n_k}$ está a menos de $r$ de $x$, dentro de $W_j$: contradicción. $\blacksquare$
+**Demostración · [Lema 12.10](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-lebesgue).** Si no, para cada $n\ge1$ hay un conjunto $S_n$ de diámetro menor que $1/n$ que no cabe en ninguno; toma $x_n\in S_n$. Por compacidad secuencial, una subsucesión $x_{n_k}$ converge a $x$. Ese $x$ está en algún $W_j$, que contiene una bola de centro $x$ y radio $r$. Para $k$ grande, $d(x_{n_k},x)<r/2$ y $1/n_k<r/2$, así que todo $S_{n_k}$ está a menos de $r$ de $x$, dentro de $W_j$: contradicción.
 
 ∎
 
@@ -6409,13 +6407,13 @@ El cubrimiento será siempre el mismo: $U_+=S^1\setminus\{-1\}$ y $U_-=S^1\setmi
 
 **Teorema 12.11** (levantamiento de caminos). Sea $\gamma:[0,1]\to S^1$ un camino y $t_0\in\mathbb R$ con $p(t_0)=\gamma(0)$. Hay un único levantamiento $\tilde\gamma$ con $\tilde\gamma(0)=t_0$.
 
-**Demostración · [Teorema 12.11](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-caminos).** La unicidad es [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico), porque $[0,1]$ es conexo. Existencia: sea $\delta$ un número de Lebesgue de $\{\gamma^{-1}U_+,\gamma^{-1}U_-\}$ y $0=s_0<s_1<\dots<s_N=1$ con $s_k-s_{k-1}<\delta$. Se define $\tilde\gamma$ tramo a tramo. Supón $\tilde\gamma$ definido en $[0,s_{k-1}]$. El tramo $I_k=[s_{k-1},s_k]$ cumple $\gamma(I_k)\subseteq U$, con $U$ uno de los dos arcos. El punto $\tilde\gamma(s_{k-1})$ está en $p^{-1}U$, o sea en exactamente una hoja $V$. Pon $\tilde\gamma=(p|_V)^{-1}\circ\gamma$ en $I_k$. Coincide en $s_{k-1}$ con lo ya definido, así que por el pegado $\tilde\gamma$ es continuo en $[0,s_k]$. $\blacksquare$
+**Demostración · [Teorema 12.11](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-caminos).** La unicidad es [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico), porque $[0,1]$ es conexo. Existencia: sea $\delta$ un número de Lebesgue de $\{\gamma^{-1}U_+,\gamma^{-1}U_-\}$ y $0=s_0<s_1<\dots<s_N=1$ con $s_k-s_{k-1}<\delta$. Se define $\tilde\gamma$ tramo a tramo. Supón $\tilde\gamma$ definido en $[0,s_{k-1}]$. El tramo $I_k=[s_{k-1},s_k]$ cumple $\gamma(I_k)\subseteq U$, con $U$ uno de los dos arcos. El punto $\tilde\gamma(s_{k-1})$ está en $p^{-1}U$, o sea en exactamente una hoja $V$. Pon $\tilde\gamma=(p|_V)^{-1}\circ\gamma$ en $I_k$. Coincide en $s_{k-1}$ con lo ya definido, así que por el pegado $\tilde\gamma$ es continuo en $[0,s_k]$.
 
 ∎
 
 **Teorema 12.12** (levantamiento de homotopías). Sea $H:[0,1]^2\to S^1$ continua y $t_0$ con $p(t_0)=H(0,0)$. Hay un único levantamiento $\tilde H$ con $\tilde H(0,0)=t_0$.
 
-**Demostración · [Teorema 12.12](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-homotopias).** La unicidad es otra vez [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico). Existencia: toma $\delta$ para $\{H^{-1}U_+,H^{-1}U_-\}$ y divide el cuadrado en $N\times N$ cuadritos de diámetro menor que $\delta$. Recórrelos fila por fila desde abajo y de izquierda a derecha, $R_1,R_2,\dots$. En $R_1$ se define como en los caminos, con la hoja que contiene a $t_0$. Para $R_{k+1}$, la parte $A$ que ya está definida es su lado izquierdo, su lado inferior o la unión de ambos: es **conexa**. Elige un punto $a\in A$ (una esquina), el arco $U$ que contiene a $H(R_{k+1})$ y la hoja $V$ que contiene a $\tilde H(a)$, y sea $G=(p|_V)^{-1}\circ H$ en $R_{k+1}$. En $A$, tanto $G$ como $\tilde H$ son levantamientos de $H$ que coinciden en $a$; por [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico) coinciden en todo $A$. El pegado extiende $\tilde H$ a $R_1\cup\dots\cup R_{k+1}$. $\blacksquare$
+**Demostración · [Teorema 12.12](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-homotopias).** La unicidad es otra vez [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico). Existencia: toma $\delta$ para $\{H^{-1}U_+,H^{-1}U_-\}$ y divide el cuadrado en $N\times N$ cuadritos de diámetro menor que $\delta$. Recórrelos fila por fila desde abajo y de izquierda a derecha, $R_1,R_2,\dots$. En $R_1$ se define como en los caminos, con la hoja que contiene a $t_0$. Para $R_{k+1}$, la parte $A$ que ya está definida es su lado izquierdo, su lado inferior o la unión de ambos: es **conexa**. Elige un punto $a\in A$ (una esquina), el arco $U$ que contiene a $H(R_{k+1})$ y la hoja $V$ que contiene a $\tilde H(a)$, y sea $G=(p|_V)^{-1}\circ H$ en $R_{k+1}$. En $A$, tanto $G$ como $\tilde H$ son levantamientos de $H$ que coinciden en $a$; por [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico) coinciden en todo $A$. El pegado extiende $\tilde H$ a $R_1\cup\dots\cup R_{k+1}$.
 
 ∎
 
@@ -6437,7 +6435,7 @@ Cada lazo $\gamma$ en $1$ tiene un entero: se levanta empezando en $0$ y, como $
 
 **Sobreyectivo.** $\omega_n(s)=p(ns)$ tiene levantamiento $ns$ y grado $n$.
 
-**Inyectivo.** Si $\deg\gamma=0$, $\tilde\gamma$ es un lazo en $0$ en la recta. $\tilde H(s,t)=(1-t)\tilde\gamma(s)$ lo deforma al constante dejando fijos los extremos, y $p\circ\tilde H$ deforma $\gamma$ en $c_1$. Entonces $[\gamma]=1$. $\blacksquare$
+**Inyectivo.** Si $\deg\gamma=0$, $\tilde\gamma$ es un lazo en $0$ en la recta. $\tilde H(s,t)=(1-t)\tilde\gamma(s)$ lo deforma al constante dejando fijos los extremos, y $p\circ\tilde H$ deforma $\gamma$ en $c_1$. Entonces $[\gamma]=1$.
 
 ∎
 
@@ -6566,7 +6564,7 @@ Sea $D^2=\{x\in\mathbb R^2:|x|\le1\}$ y $S^1$ su borde. Una **retracción** (*re
 
 **Teorema 12.14** (el disco no se retrae sobre su borde). No existe una retracción continua $r:D^2\to S^1$.
 
-**Demostración · [Teorema 12.14](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-noretrae).** Si existiera, $r\circ i=\operatorname{id}_{S^1}$, y por la funtorialidad de $\pi_1$ (con punto base $1$, que $r$ fija) $r_*\circ i_*=\operatorname{id}_{\pi_1S^1}$. Pero $\pi_1(S^1)\cong\mathbb Z$ y $\pi_1(D^2)$ es trivial porque el disco es convexo. La identidad de $\mathbb Z$ se factorizaría por el grupo trivial, es decir, sería constante. Imposible. $\blacksquare$
+**Demostración · [Teorema 12.14](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-noretrae).** Si existiera, $r\circ i=\operatorname{id}_{S^1}$, y por la funtorialidad de $\pi_1$ (con punto base $1$, que $r$ fija) $r_*\circ i_*=\operatorname{id}_{\pi_1S^1}$. Pero $\pi_1(S^1)\cong\mathbb Z$ y $\pi_1(D^2)$ es trivial porque el disco es convexo. La identidad de $\mathbb Z$ se factorizaría por el grupo trivial, es decir, sería constante. Imposible.
 
 ∎
 
@@ -6580,7 +6578,7 @@ $$
 \lambda(x)=\frac{-x\cdot v+\sqrt{(x\cdot v)^2+|v|^2(1-|x|^2)}}{|v|^2},
 $$
 
-continua en $x$. Define $r(x)=x+\lambda(x)v$, continua y con $|r(x)|=1$. Si $|x|=1$, por Cauchy-Schwarz $x\cdot v=1-x\cdot f(x)\ge0$, con igualdad solo si $f(x)=x$, excluido; entonces la raíz vale $|x\cdot v|=x\cdot v$ y $\lambda=0$, o sea $r(x)=x$. Así $r$ es una retracción, contra [Teorema 12.14](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-noretrae). $\blacksquare$
+continua en $x$. Define $r(x)=x+\lambda(x)v$, continua y con $|r(x)|=1$. Si $|x|=1$, por Cauchy-Schwarz $x\cdot v=1-x\cdot f(x)\ge0$, con igualdad solo si $f(x)=x$, excluido; entonces la raíz vale $|x\cdot v|=x\cdot v$ y $\lambda=0$, o sea $r(x)=x$. Así $r$ es una retracción, contra [Teorema 12.14](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-noretrae).
 
 ∎
 
@@ -6632,7 +6630,7 @@ La deformación de caminos se extiende a funciones. $f,g:X\to Y$ son **homótopa
 
 **Proposición 12.18** (la categoría de homotopía). Si $f\simeq f'$ (de $X$ a $Y$) y $g\simeq g'$ (de $Y$ a $Z$), entonces $g\circ f\simeq g'\circ f'$. Por tanto hay una categoría $\mathbf{hTop}$ con los espacios como objetos y las clases de homotopía de funciones como flechas.
 
-**Demostración · [Proposición 12.18](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-htop).** Si $H$ va de $f$ a $f'$ y $K$ de $g$ a $g'$, entonces $(x,t)\mapsto K(H(x,t),t)$ es continua y va de $g\circ f$ a $g'\circ f'$. Las leyes de categoría se heredan de $\mathbf{Top}$. $\blacksquare$
+**Demostración · [Proposición 12.18](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-htop).** Si $H$ va de $f$ a $f'$ y $K$ de $g$ a $g'$, entonces $(x,t)\mapsto K(H(x,t),t)$ es continua y va de $g\circ f$ a $g'\circ f'$. Las leyes de categoría se heredan de $\mathbf{Top}$.
 
 ∎
 
@@ -6640,13 +6638,13 @@ Un isomorfismo en $\mathbf{hTop}$ es una **equivalencia homotópica** (*homotopy
 
 **Teorema 12.19** (una homotopía es un isomorfismo natural). Si $H$ es una homotopía de $f$ a $g$, los caminos $\eta_x(t)=H(x,t)$ dan un isomorfismo natural $[\eta]:\Pi_1f\Rightarrow\Pi_1g$.
 
-**Demostración · [Teorema 12.19](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-natural).** Cada $\eta_x$ va de $f(x)$ a $g(x)$ y su clase es un isomorfismo del grupoide. Naturalidad en $[\gamma]:x\to y$ significa $[\eta_y]\circ[f\circ\gamma]=[g\circ\gamma]\circ[\eta_x]$, es decir $(f\circ\gamma)\cdot\eta_y\simeq\eta_x\cdot(g\circ\gamma)$. Sea $K(s,t)=H(\gamma(s),t)$ en el cuadrado. El primer camino es la imagen por $K$ del camino «lado de abajo y luego lado derecho» del cuadrado, y el segundo, de «lado izquierdo y luego lado de arriba». Los dos van de $(0,0)$ a $(1,1)$ en un convexo, así que son homótopos, y $K$ transporta esa homotopía. $\blacksquare$
+**Demostración · [Teorema 12.19](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-natural).** Cada $\eta_x$ va de $f(x)$ a $g(x)$ y su clase es un isomorfismo del grupoide. Naturalidad en $[\gamma]:x\to y$ significa $[\eta_y]\circ[f\circ\gamma]=[g\circ\gamma]\circ[\eta_x]$, es decir $(f\circ\gamma)\cdot\eta_y\simeq\eta_x\cdot(g\circ\gamma)$. Sea $K(s,t)=H(\gamma(s),t)$ en el cuadrado. El primer camino es la imagen por $K$ del camino «lado de abajo y luego lado derecho» del cuadrado, y el segundo, de «lado izquierdo y luego lado de arriba». Los dos van de $(0,0)$ a $(1,1)$ en un convexo, así que son homótopos, y $K$ transporta esa homotopía.
 
 ∎
 
 **Corolario 12.20** (invariancia homotópica). Si $f:X\to Y$ es una equivalencia homotópica, $\Pi_1f$ es una equivalencia de categorías y $f_*:\pi_1(X,x)\to\pi_1(Y,f(x))$ es un isomorfismo para todo $x$. Si $f\simeq g$ son de $(X,x_0)$ a $(Y,y_0)$ con $H(x_0,t)=y_0$, entonces $f_*=g_*$.
 
-**Demostración · [Corolario 12.20](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-invariante).** Con $g$ inversa homotópica, [Teorema 12.19](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-natural) da $\Pi_1g\circ\Pi_1f\cong\operatorname{id}$ y $\Pi_1f\circ\Pi_1g\cong\operatorname{id}$: $\Pi_1f$ es una equivalencia, luego fiel y pleno ([cap. 4](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html)), y por eso $f_*$, que es la función entre $\operatorname{Aut}(x)$ y $\operatorname{Aut}(fx)$, es biyectiva. En el caso con punto base fijo, $\eta_{x_0}$ es constante y la naturalidad en un lazo dice $f_*=g_*$. $\blacksquare$
+**Demostración · [Corolario 12.20](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-invariante).** Con $g$ inversa homotópica, [Teorema 12.19](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-natural) da $\Pi_1g\circ\Pi_1f\cong\operatorname{id}$ y $\Pi_1f\circ\Pi_1g\cong\operatorname{id}$: $\Pi_1f$ es una equivalencia, luego fiel y pleno ([cap. 4](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html)), y por eso $f_*$, que es la función entre $\operatorname{Aut}(x)$ y $\operatorname{Aut}(fx)$, es biyectiva. En el caso con punto base fijo, $\eta_{x_0}$ es constante y la naturalidad en un lazo dice $f_*=g_*$.
 
 ∎
 
@@ -6664,7 +6662,7 @@ donde el sombrero quita ese vértice. Para una arista, $\partial[v_0v_1]=v_1-v_0
 
 **Teorema 12.21** (el borde de un borde es cero). $\partial_{n}\circ\partial_{n+1}=0$.
 
-**Demostración · [Teorema 12.21](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-dd).** En $\partial\partial[v_0\dots v_{n+1}]$ cada cara que quita $v_i$ y $v_j$, con $i<j$, aparece dos veces. Quitando primero $v_j$ (signo $(-1)^j$) y después $v_i$, cuya posición sigue siendo $i$ (signo $(-1)^i$), da $(-1)^{i+j}$. Quitando primero $v_i$ (signo $(-1)^i$) y después $v_j$, que ahora está en la posición $j-1$, da $(-1)^{i+j-1}$. Se cancelan. $\blacksquare$
+**Demostración · [Teorema 12.21](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-dd).** En $\partial\partial[v_0\dots v_{n+1}]$ cada cara que quita $v_i$ y $v_j$, con $i<j$, aparece dos veces. Quitando primero $v_j$ (signo $(-1)^j$) y después $v_i$, cuya posición sigue siendo $i$ (signo $(-1)^i$), da $(-1)^{i+j}$. Quitando primero $v_i$ (signo $(-1)^i$) y después $v_j$, que ahora está en la posición $j-1$, da $(-1)^{i+j-1}$. Se cancelan.
 
 ∎
 
@@ -6672,7 +6670,7 @@ Un **complejo de cadenas** (*chain complex*) es una sucesión de grupos abeliano
 
 **Proposición 12.22** (la homología es un funtor). Para cada $n$, $H_n:\mathbf{Ch}\to\mathbf{Ab}$ es un funtor.
 
-**Demostración · [Proposición 12.22](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-hn).** Sea $\varphi$ una aplicación de cadenas. Si $\partial z=0$, $\partial'\varphi z=\varphi\partial z=0$: ciclos a ciclos. Si $z=\partial c$, $\varphi z=\partial'\varphi c$: bordes a bordes. Entonces $H_n\varphi[z]=[\varphi z]$ está bien definido y es un homomorfismo. Claramente $H_n\operatorname{id}=\operatorname{id}$ y $H_n(\psi\varphi)[z]=[\psi\varphi z]=H_n\psi(H_n\varphi[z])$. $\blacksquare$
+**Demostración · [Proposición 12.22](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-hn).** Sea $\varphi$ una aplicación de cadenas. Si $\partial z=0$, $\partial'\varphi z=\varphi\partial z=0$: ciclos a ciclos. Si $z=\partial c$, $\varphi z=\partial'\varphi c$: bordes a bordes. Entonces $H_n\varphi[z]=[\varphi z]$ está bien definido y es un homomorfismo. Claramente $H_n\operatorname{id}=\operatorname{id}$ y $H_n(\psi\varphi)[z]=[\psi\varphi z]=H_n\psi(H_n\varphi[z])$.
 
 ∎
 
@@ -6680,7 +6678,7 @@ Las funciones entre complejos que importan son las **simpliciales** (*simplicial
 
 **Proposición 12.23** (inducen aplicaciones de cadenas). $\partial\varphi_\#=\varphi_\#\partial$.
 
-**Demostración · [Proposición 12.23](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-simplicial).** Si $f$ es inyectiva en el símplice, los dos lados son la misma suma término a término. Si no, como $f$ respeta el orden, los repetidos son vecinos, y $\varphi_\#\sigma=0$. Si $f(v_i)=f(v_{i+1})$ es la única coincidencia, en $\varphi_\#\partial\sigma$ sobreviven solo la cara que omite $v_i$ y la que omite $v_{i+1}$, que van al mismo símplice con signos $(-1)^i$ y $(-1)^{i+1}$: suman $0$. Con dos o más coincidencias, toda cara conserva alguna y todo término es $0$. $\blacksquare$
+**Demostración · [Proposición 12.23](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-simplicial).** Si $f$ es inyectiva en el símplice, los dos lados son la misma suma término a término. Si no, como $f$ respeta el orden, los repetidos son vecinos, y $\varphi_\#\sigma=0$. Si $f(v_i)=f(v_{i+1})$ es la única coincidencia, en $\varphi_\#\partial\sigma$ sobreviven solo la cara que omite $v_i$ y la que omite $v_{i+1}$, que van al mismo símplice con signos $(-1)^i$ y $(-1)^{i+1}$: suman $0$. Con dos o más coincidencias, toda cara conserva alguna y todo término es $0$.
 
 ∎
 
@@ -6864,7 +6862,7 @@ $$
 
 y $\operatorname{id}_A\otimes\operatorname{id}_B=\operatorname{id}_{A\otimes B}$.
 
-**Demostración · [Teorema 13.2](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-intercambio).** En $\mathcal C\times\mathcal C$ es $(f,g)\circ(h,k)=(f\circ h,g\circ k)$. Aplicar el funtor $\otimes$ a los dos lados y usar que respeta la composición da [(13.4)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-intercambio). La identidad de $(A,B)$ es $(\operatorname{id}_A,\operatorname{id}_B)$, y un funtor manda identidades a identidades. $\blacksquare$
+**Demostración · [Teorema 13.2](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-intercambio).** En $\mathcal C\times\mathcal C$ es $(f,g)\circ(h,k)=(f\circ h,g\circ k)$. Aplicar el funtor $\otimes$ a los dos lados y usar que respeta la composición da [(13.4)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-intercambio). La identidad de $(A,B)$ es $(\operatorname{id}_A,\operatorname{id}_B)$, y un funtor manda identidades a identidades.
 
 ∎
 
@@ -6874,7 +6872,7 @@ $$
 \begin{aligned}f\otimes g&\\ =(f&\otimes\operatorname{id}_D)\circ(\operatorname{id}_A\otimes g)\\ =(\operatorname{id}_B&\otimes g)\circ(f\otimes\operatorname{id}_C).\end{aligned}\tag{13.5}
 $$
 
-**Demostración · [Corolario 13.3](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-deslizar).** En cada igualdad se aplica [(13.4)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-intercambio) y se simplifican las identidades: $(f\circ\operatorname{id}_A)\otimes(\operatorname{id}_D\circ g)=f\otimes g$, y del mismo modo la segunda. $\blacksquare$
+**Demostración · [Corolario 13.3](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-deslizar).** En cada igualdad se aplica [(13.4)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-intercambio) y se simplifican las identidades: $(f\circ\operatorname{id}_A)\otimes(\operatorname{id}_D\circ g)=f\otimes g$, y del mismo modo la segunda.
 
 ∎
 
@@ -6923,7 +6921,7 @@ Consecuencia práctica: toda categoría monoidal es equivalente, por un funtor q
 
 La idea: en el dibujo, un escalar es una caja sin cuerdas, que puede moverse libremente y pasar por el costado de otra.
 
-**Demostración · [Proposición 13.7](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-escalares).** Sean $s,t:I\to I$. En el caso estricto $s\otimes\operatorname{id}_I=s$ e $\operatorname{id}_I\otimes t=t$. Por [(13.5)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-deslizar), $s\otimes t=(s\otimes\operatorname{id}_I)\circ(\operatorname{id}_I\otimes t)=s\circ t$, y también $s\otimes t=(\operatorname{id}_I\otimes t)\circ(s\otimes\operatorname{id}_I)=t\circ s$. $\blacksquare$
+**Demostración · [Proposición 13.7](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-escalares).** Sean $s,t:I\to I$. En el caso estricto $s\otimes\operatorname{id}_I=s$ e $\operatorname{id}_I\otimes t=t$. Por [(13.5)](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#eq:cat13-deslizar), $s\otimes t=(s\otimes\operatorname{id}_I)\circ(\operatorname{id}_I\otimes t)=s\circ t$, y también $s\otimes t=(\operatorname{id}_I\otimes t)\circ(s\otimes\operatorname{id}_I)=t\circ s$.
 
 ∎
 
@@ -6971,7 +6969,7 @@ $$
 \begin{gathered}(\sigma_{B,C}\otimes\operatorname{id}_A)\circ\sigma_{A,B\otimes C}\\ =\sigma_{A,C\otimes B}\circ(\operatorname{id}_A\otimes\sigma_{B,C}).\end{gathered}
 $$
 
-El primer hexágono, con $B$ y $C$ cambiados, da $\sigma_{A,C\otimes B}=(\operatorname{id}_C\otimes\sigma_{A,B})\circ(\sigma_{A,C}\otimes\operatorname{id}_B)$. Sustituyendo queda el lado derecho. $\blacksquare$
+El primer hexágono, con $B$ y $C$ cambiados, da $\sigma_{A,C\otimes B}=(\operatorname{id}_C\otimes\sigma_{A,B})\circ(\sigma_{A,C}\otimes\operatorname{id}_B)$. Sustituyendo queda el lado derecho.
 
 ∎
 
@@ -7151,7 +7149,7 @@ Dibujada de abajo hacia arriba, $\eta$ tiene forma de $\cup$ (nacen dos cuerdas)
 
 **Teorema 13.13** (los espacios de dimensión finita son compactos). En $\mathbf{Vect}_K$, si $V$ tiene base $e_1,\dots,e_n$ con base dual $e^1,\dots,e^n$, entonces $V^*$ es dual de $V$ con $\eta(1)=\sum_ie^i\otimes e_i$ y $\varepsilon(v\otimes\varphi)=\varphi(v)$.
 
-**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-vect-zigzag).** Para $v=\sum_jv_je_j$: $(\operatorname{id}\otimes\eta)(v)=\sum_iv\otimes e^i\otimes e_i$, y aplicar $\varepsilon$ a los dos primeros da $\sum_ie^i(v)\,e_i=\sum_iv_ie_i=v$. Para $\varphi\in V^*$: $(\eta\otimes\operatorname{id})(\varphi)=\sum_ie^i\otimes e_i\otimes\varphi$, y $\varepsilon$ en los dos últimos da $\sum_i\varphi(e_i)e^i=\varphi$. $\blacksquare$
+**Demostración · [Teorema 13.13](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-vect-zigzag).** Para $v=\sum_jv_je_j$: $(\operatorname{id}\otimes\eta)(v)=\sum_iv\otimes e^i\otimes e_i$, y aplicar $\varepsilon$ a los dos primeros da $\sum_ie^i(v)\,e_i=\sum_iv_ie_i=v$. Para $\varphi\in V^*$: $(\eta\otimes\operatorname{id})(\varphi)=\sum_ie^i\otimes e_i\otimes\varphi$, y $\varepsilon$ en los dos últimos da $\sum_i\varphi(e_i)e^i=\varphi$.
 
 ∎
 
@@ -7159,7 +7157,7 @@ La dimensión finita es necesaria.
 
 **Teorema 13.14** (un espacio con dual tiene dimensión finita). Si $V\in\mathbf{Vect}_K$ tiene un dual, $\dim V<\infty$.
 
-**Demostración · [Teorema 13.14](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-infinito).** El elemento $\eta(1)\in W\otimes V$ es una suma **finita** $\sum_{i=1}^nw_i\otimes v_i$. La primera zigzag dice que para todo $x\in V$, $x=(\varepsilon\otimes\operatorname{id})(x\otimes\eta(1))=\sum_{i=1}^n\varepsilon(x\otimes w_i)\,v_i$. Luego $v_1,\dots,v_n$ generan $V$. $\blacksquare$
+**Demostración · [Teorema 13.14](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-infinito).** El elemento $\eta(1)\in W\otimes V$ es una suma **finita** $\sum_{i=1}^nw_i\otimes v_i$. La primera zigzag dice que para todo $x\in V$, $x=(\varepsilon\otimes\operatorname{id})(x\otimes\eta(1))=\sum_{i=1}^n\varepsilon(x\otimes w_i)\,v_i$. Luego $v_1,\dots,v_n$ generan $V$.
 
 ∎
 
@@ -7167,7 +7165,7 @@ En cambio, en $\mathbf{Set}$ con $\times$ casi nada tiene dual, y lo mismo pasa 
 
 **Teorema 13.15** (lo cartesiano no es compacto). Si $\otimes$ es el producto categórico, $I=1$ el terminal y $A$ tiene un dual, entonces $\operatorname{id}_A$ factoriza por $1$: entre dos flechas $X\to A$ no hay diferencia.
 
-**Demostración · [Teorema 13.15](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-cartesiana).** La primera zigzag es $(\varepsilon\times\operatorname{id}_A)\circ(\operatorname{id}_A\times\eta)=\operatorname{id}_A$, sin escribir los isomorfismos de unidad. Como $\varepsilon:A\times A^*\to1$ es la única flecha, la composición solo conserva la última componente de $\eta$: es $a_0\circ!_A$, con $a_0=\pi_2\circ\eta:1\to A$ y $!_A:A\to1$. Por tanto $\operatorname{id}_A=a_0\circ!_A$, y para $f,g:X\to A$: $f=a_0\circ!_A\circ f=a_0\circ!_X=g$. $\blacksquare$
+**Demostración · [Teorema 13.15](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-cartesiana).** La primera zigzag es $(\varepsilon\times\operatorname{id}_A)\circ(\operatorname{id}_A\times\eta)=\operatorname{id}_A$, sin escribir los isomorfismos de unidad. Como $\varepsilon:A\times A^*\to1$ es la única flecha, la composición solo conserva la última componente de $\eta$: es $a_0\circ!_A$, con $a_0=\pi_2\circ\eta:1\to A$ y $!_A:A\to1$. Por tanto $\operatorname{id}_A=a_0\circ!_A$, y para $f,g:X\to A$: $f=a_0\circ!_A\circ f=a_0\circ!_X=g$.
 
 ∎
 
@@ -7201,7 +7199,7 @@ $$
 \operatorname{Tr}(g\circ f)=\varepsilon_B\circ(f\otimes g^*)\circ\sigma_{A^*,A}\circ\eta_A.
 $$
 
-Por intercambio $f\otimes g^*=(f\otimes\operatorname{id}_{B^*})\circ(\operatorname{id}_A\otimes g^*)$, y la naturalidad de $\sigma$ da $(\operatorname{id}_A\otimes g^*)\circ\sigma_{A^*,A}=\sigma_{B^*,A}\circ(g^*\otimes\operatorname{id}_A)$. La primera regla convierte $(g^*\otimes\operatorname{id}_A)\circ\eta_A$ en $(\operatorname{id}_{B^*}\otimes g)\circ\eta_B$. Por naturalidad otra vez, $\sigma_{B^*,A}\circ(\operatorname{id}_{B^*}\otimes g)=(g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}$. Queda $\varepsilon_B\circ(f\circ g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}\circ\eta_B=\operatorname{Tr}(f\circ g)$. $\blacksquare$
+Por intercambio $f\otimes g^*=(f\otimes\operatorname{id}_{B^*})\circ(\operatorname{id}_A\otimes g^*)$, y la naturalidad de $\sigma$ da $(\operatorname{id}_A\otimes g^*)\circ\sigma_{A^*,A}=\sigma_{B^*,A}\circ(g^*\otimes\operatorname{id}_A)$. La primera regla convierte $(g^*\otimes\operatorname{id}_A)\circ\eta_A$ en $(\operatorname{id}_{B^*}\otimes g)\circ\eta_B$. Por naturalidad otra vez, $\sigma_{B^*,A}\circ(\operatorname{id}_{B^*}\otimes g)=(g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}$. Queda $\varepsilon_B\circ(f\circ g\otimes\operatorname{id}_{B^*})\circ\sigma_{B^*,B}\circ\eta_B=\operatorname{Tr}(f\circ g)$.
 
 ∎
 
@@ -7227,7 +7225,7 @@ Un circuito booleano es un diagrama en $(\mathbf{Set},\times)$: las cuerdas son 
 
 **Proposición 13.18** (copiar es natural en lo cartesiano). Para toda $f:X\to Y$, $\Delta_Y\circ f=(f\times f)\circ\Delta_X$.
 
-**Demostración · [Proposición 13.18](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-copiar).** Los dos lados mandan $x$ a $(f(x),f(x))$. En general, los dos tienen proyecciones $f$ y $f$, y son iguales por la unicidad del producto ([cap. 5](https://aaramirez.github.io/mate-teoria-de-categorias/05-productos-y-coproductos.html)). $\blacksquare$
+**Demostración · [Proposición 13.18](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-copiar).** Los dos lados mandan $x$ a $(f(x),f(x))$. En general, los dos tienen proyecciones $f$ y $f$, y son iguales por la unicidad del producto ([cap. 5](https://aaramirez.github.io/mate-teoria-de-categorias/05-productos-y-coproductos.html)).
 
 ∎
 
@@ -7235,7 +7233,7 @@ Es decir, «calcular y luego copiar» es lo mismo que «copiar y calcular dos ve
 
 **Proposición 13.19** (no hay copiado lineal natural). Sobre $K=\mathbb R$, si $\Delta_V:V\to V\otimes V$ es lineal y natural en $V$, entonces $\Delta=0$.
 
-**Demostración · [Proposición 13.19](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-nocopia).** La naturalidad con la flecha $2\operatorname{id}_V$ dice $\Delta_V\circ(2\operatorname{id})=(2\operatorname{id}\otimes2\operatorname{id})\circ\Delta_V$, o sea $2\Delta_V=4\Delta_V$, así que $\Delta_V=0$. $\blacksquare$
+**Demostración · [Proposición 13.19](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-nocopia).** La naturalidad con la flecha $2\operatorname{id}_V$ dice $\Delta_V\circ(2\operatorname{id})=(2\operatorname{id}\otimes2\operatorname{id})\circ\Delta_V$, o sea $2\Delta_V=4\Delta_V$, así que $\Delta_V=0$.
 
 ∎
 
@@ -7255,7 +7253,7 @@ Las matrices estocásticas (columnas no negativas de suma 1) con $\otimes$ de Kr
 
 **Proposición 13.20** (copiar detecta el azar). Un proceso $p:X\to Y$ cumple $\Delta_Y\circ p=(p\otimes p)\circ\Delta_X$ si y solo si es determinista: cada $p(y\mid x)$ es $0$ o $1$.
 
-**Demostración · [Proposición 13.20](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-determinista).** El lado izquierdo da a $(y,y')$, con entrada $x$, el valor $p(y\mid x)$ si $y=y'$ y $0$ si no; el derecho da $p(y\mid x)\,p(y'\mid x)$. Con $y=y'$ exige $p=p^2$, así que $p\in\{0,1\}$. Recíprocamente, si cada columna tiene un único 1, las dos fórmulas coinciden. $\blacksquare$
+**Demostración · [Proposición 13.20](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-determinista).** El lado izquierdo da a $(y,y')$, con entrada $x$, el valor $p(y\mid x)$ si $y=y'$ y $0$ si no; el derecho da $p(y\mid x)\,p(y'\mid x)$. Con $y=y'$ exige $p=p^2$, así que $p\in\{0,1\}$. Recíprocamente, si cada columna tiene un único 1, las dos fórmulas coinciden.
 
 ∎
 
@@ -7277,7 +7275,7 @@ y la X es la misma con la base $|+\rangle,|-\rangle$.
 
 **Proposición 13.21** (fusión de arañas). Dos arañas del mismo color unidas por una cuerda se funden sumando fases.
 
-**Demostración · [Proposición 13.21](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-fusion).** Con $Z_\alpha:m\to1$ y $Z_\beta:1\to n$, $Z_\beta\circ Z_\alpha$ es $\big(|0^n\rangle\langle0|+e^{i\beta}|1^n\rangle\langle1|\big)\big(|0\rangle\langle0^m|+e^{i\alpha}|1\rangle\langle1^m|\big)$. Los productos cruzados se anulan porque $\langle0|1\rangle=0$, y queda $|0^n\rangle\langle0^m|+e^{i(\alpha+\beta)}|1^n\rangle\langle1^m|$. Para la araña X es la misma cuenta en otra base. Con más patas en cualquiera de las dos, se llega a este caso doblando cuerdas. $\blacksquare$
+**Demostración · [Proposición 13.21](https://aaramirez.github.io/mate-teoria-de-categorias/13-categorias-monoidales.html#cat13-fusion).** Con $Z_\alpha:m\to1$ y $Z_\beta:1\to n$, $Z_\beta\circ Z_\alpha$ es $\big(|0^n\rangle\langle0|+e^{i\beta}|1^n\rangle\langle1|\big)\big(|0\rangle\langle0^m|+e^{i\alpha}|1\rangle\langle1^m|\big)$. Los productos cruzados se anulan porque $\langle0|1\rangle=0$, y queda $|0^n\rangle\langle0^m|+e^{i(\alpha+\beta)}|1^n\rangle\langle1^m|$. Para la araña X es la misma cuenta en otra base. Con más patas en cualquiera de las dos, se llega a este caso doblando cuerdas.
 
 ∎
 

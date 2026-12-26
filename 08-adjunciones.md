@@ -146,7 +146,7 @@ $$
 
 En [(8.6)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-ida) se usó la naturalidad de $\varepsilon$ y el primer triángulo; en [(8.7)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-vuelta), la naturalidad de $\eta$ y el segundo. La naturalidad de $\varphi$: $\varphi(b\circ g\circ Fa)=Gb\circ Gg\circ GFa\circ\eta_{A'}=Gb\circ Gg\circ\eta_A\circ a=Gb\circ\varphi(g)\circ a$.
 
-**Las vueltas devuelven los mismos datos.** De (1), el $F$ original cumple [(8.5)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-fflecha) (ya visto), así que es el que construye (2); la $\varepsilon_B$ de (2) es $\psi(\operatorname{id}_{GB})$ por [(8.4)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-clave); y la $\varphi$ que sale de (3) es la original, otra vez por [(8.4)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-clave). De (3) a (1) y de vuelta: $\varphi(\operatorname{id}_{FA})=\eta_A$ y $\psi(\operatorname{id}_{GB})=\varepsilon_B\circ F\operatorname{id}=\varepsilon_B$. $\blacksquare$
+**Las vueltas devuelven los mismos datos.** De (1), el $F$ original cumple [(8.5)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-fflecha) (ya visto), así que es el que construye (2); la $\varepsilon_B$ de (2) es $\psi(\operatorname{id}_{GB})$ por [(8.4)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-clave); y la $\varphi$ que sale de (3) es la original, otra vez por [(8.4)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-clave). De (3) a (1) y de vuelta: $\varphi(\operatorname{id}_{FA})=\eta_A$ y $\psi(\operatorname{id}_{GB})=\varepsilon_B\circ F\operatorname{id}=\varepsilon_B$.
 
 ∎
 
@@ -156,7 +156,7 @@ Todo tiene un dual ([cap. 2](https://aaramirez.github.io/mate-teoria-de-categori
 
 **Teorema 8.8** (el adjunto es único salvo un único isomorfismo). Si $(F,\eta)$ y $(F',\eta')$ son adjuntos izquierdos de $G$, hay un único isomorfismo natural $\theta:F\Rightarrow F'$ con $G\theta_A\circ\eta_A=\eta'_A$. Lo mismo vale para adjuntos derechos.
 
-**Demostración · [Teorema 8.8](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-unico).** $(FA,\eta_A)$ y $(F'A,\eta'_A)$ son universales de $A$ a $G$, así que hay un único isomorfismo $\theta_A:FA\to F'A$ con $G\theta_A\circ\eta_A=\eta'_A$ ([cap. 7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html), unicidad del representante). Para la naturalidad en $a:A'\to A$, se aplica $G(-)\circ\eta_{A'}$ a las dos flechas $FA'\to F'A$: $G(\theta_A\circ Fa)\circ\eta_{A'}=G\theta_A\circ\eta_A\circ a=\eta'_A\circ a$ y $G(F'a\circ\theta_{A'})\circ\eta_{A'}=GF'a\circ\eta'_{A'}=\eta'_A\circ a$. Son iguales, luego $\theta_A\circ Fa=F'a\circ\theta_{A'}$. El caso derecho es el dual. $\blacksquare$
+**Demostración · [Teorema 8.8](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-unico).** $(FA,\eta_A)$ y $(F'A,\eta'_A)$ son universales de $A$ a $G$, así que hay un único isomorfismo $\theta_A:FA\to F'A$ con $G\theta_A\circ\eta_A=\eta'_A$ ([cap. 7](https://aaramirez.github.io/mate-teoria-de-categorias/07-lema-de-yoneda.html), unicidad del representante). Para la naturalidad en $a:A'\to A$, se aplica $G(-)\circ\eta_{A'}$ a las dos flechas $FA'\to F'A$: $G(\theta_A\circ Fa)\circ\eta_{A'}=G\theta_A\circ\eta_A\circ a=\eta'_A\circ a$ y $G(F'a\circ\theta_{A'})\circ\eta_{A'}=GF'a\circ\eta'_{A'}=\eta'_A\circ a$. Son iguales, luego $\theta_A\circ Fa=F'a\circ\theta_{A'}$. El caso derecho es el dual.
 
 ∎
 
@@ -184,7 +184,7 @@ $$
 
 La unidad es $\eta_A(a)=(b\mapsto(a,b))$ y la counidad es la **evaluación** (*evaluation*) $\operatorname{ev}(h,b)=h(b)$.
 
-**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-curry).** $\psi(f)(a,b)=f(a)(b)$ deshace $\varphi$ y $\varphi$ deshace $\psi$, porque dos funciones son iguales si coinciden en todo argumento. Naturalidad: para $a:A'\to A$ y $c:C\to C'$, los dos lados de [(8.2)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-natural) mandan $x\in A'$ a la función $b\mapsto c(g(a(x),b))$. Las fórmulas de $\eta$ y $\varepsilon$ son $\varphi(\operatorname{id}_{A\times B})$ y $\psi(\operatorname{id}_{C^B})$. $\blacksquare$
+**Demostración · [Teorema 8.11](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-curry).** $\psi(f)(a,b)=f(a)(b)$ deshace $\varphi$ y $\varphi$ deshace $\psi$, porque dos funciones son iguales si coinciden en todo argumento. Naturalidad: para $a:A'\to A$ y $c:C\to C'$, los dos lados de [(8.2)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-natural) mandan $x\in A'$ a la función $b\mapsto c(g(a(x),b))$. Las fórmulas de $\eta$ y $\varepsilon$ son $\varphi(\operatorname{id}_{A\times B})$ y $\psi(\operatorname{id}_{C^B})$.
 
 ∎
 
@@ -310,7 +310,7 @@ Sea $i:\mathbf{Ab}\to\mathbf{Grp}$ la inclusión y $G^{ab}=G/[G,G]$ la **abelian
 
 **Proposición 8.12** (abelianizar es adjunto izquierdo de incluir). $(-)^{ab}\dashv i$, con unidad $\eta_G:G\to G^{ab}$.
 
-**Demostración · [Proposición 8.12](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-ab).** Por el [Teorema 8.6](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-equivalencia) basta ver que $\eta_G$ es universal. Sea $A$ abeliano y $f:G\to A$. Como $f(xyx^{-1}y^{-1})=e$, $f$ se anula en $[G,G]$ y factoriza como $f=\bar f\circ\eta_G$; $\bar f$ es única porque $\eta_G$ es sobreyectiva. $\blacksquare$
+**Demostración · [Proposición 8.12](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-ab).** Por el [Teorema 8.6](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-equivalencia) basta ver que $\eta_G$ es universal. Sea $A$ abeliano y $f:G\to A$. Como $f(xyx^{-1}y^{-1})=e$, $f$ se anula en $[G,G]$ y factoriza como $f=\bar f\circ\eta_G$; $\bar f$ es única porque $\eta_G$ es sobreyectiva.
 
 ∎
 
@@ -342,7 +342,7 @@ En cada mundo del curso vive una pareja de adjuntos, y también un producto que 
 
 **Proposición 8.14** (en Grp no se puede currificar). Si $H$ es un grupo no trivial, $-\times H:\mathbf{Grp}\to\mathbf{Grp}$ no tiene adjunto derecho.
 
-**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-grp).** Un adjunto izquierdo conserva los **colímites** (*colimits*), como demuestra más abajo el [Teorema 8.19](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-limites); en particular conserva el objeto inicial. El inicial de $\mathbf{Grp}$ es el grupo trivial $1$, pero $1\times H\cong H\ne1$. $\blacksquare$
+**Demostración · [Proposición 8.14](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-grp).** Un adjunto izquierdo conserva los **colímites** (*colimits*), como demuestra más abajo el [Teorema 8.19](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-limites); en particular conserva el objeto inicial. El inicial de $\mathbf{Grp}$ es el grupo trivial $1$, pero $1\times H\cong H\ne1$.
 
 ∎
 
@@ -367,7 +367,7 @@ $$
 
 **Demostración · [Teorema 8.16](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-clausura)**
 
-1. Aplica [(8.10)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-galois) a $fp\le fp$ y a $gq\le gq$. 2. De $p\le gfp$ y $f$ monótona, $fp\le fgfp$; de la counidad en $q=fp$, $fgfp\le fp$. Por antisimetría son iguales, y lo mismo con $g$. 3. Es monótona por ser composición, $p\le cp$ es la unidad, y $ccp=g(fgfp)=gfp=cp$ por 2. Los de $f\circ g$ son duales. 4. Si $cp=p$ entonces $fg(fp)=fp$, así que $fp$ es abierto y $g(fp)=p$. Si $fgq=q$ entonces $gq$ es cerrado y $f(gq)=q$. $\blacksquare$
+1. Aplica [(8.10)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-galois) a $fp\le fp$ y a $gq\le gq$. 2. De $p\le gfp$ y $f$ monótona, $fp\le fgfp$; de la counidad en $q=fp$, $fgfp\le fp$. Por antisimetría son iguales, y lo mismo con $g$. 3. Es monótona por ser composición, $p\le cp$ es la unidad, y $ccp=g(fgfp)=gfp=cp$ por 2. Los de $f\circ g$ son duales. 4. Si $cp=p$ entonces $fg(fp)=fp$, así que $fp$ es abierto y $g(fp)=p$. Si $fgq=q$ entonces $gq$ es cerrado y $f(gq)=q$.
 
 ∎
 
@@ -385,7 +385,7 @@ $$
 \begin{gathered}S\subseteq I(Z)\\\iff Z\subseteq V(S).\end{gathered}\tag{8.11}
 $$
 
-**Demostración · [Teorema 8.18](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-relacion).** Los dos lados dicen lo mismo: «para todo $z\in Z$ y todo $s\in S$, $z\mathrel Rs$». $\blacksquare$
+**Demostración · [Teorema 8.18](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-relacion).** Los dos lados dicen lo mismo: «para todo $z\in Z$ y todo $s\in S$, $z\mathrel Rs$».
 
 ∎
 
@@ -405,7 +405,7 @@ Los límites y colímites son los del [cap. 6](https://aaramirez.github.io/mate-
 
 *Diagrama: **Trasponer un cono.** Un cono sobre $G\circ D$ en $\mathcal C$ se convierte, traspuesto, en un cono sobre $D$ en $\mathcal D$; el límite da una sola flecha, que se traspone de vuelta.* ([ver el diagrama](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#08-diagrama-9))
 
-**Demostración · [Teorema 8.19](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-limites).** Como $G$ es funtor, $(GL,G\pi_j)$ es un cono sobre $G\circ D$. Sea $(N,\nu_j)$ otro cono, con $\nu_j:N\to GDj$. Las traspuestas $\psi(\nu_j):FN\to Dj$ forman un cono sobre $D$: para $u:j\to k$, la naturalidad en $B$ da $Du\circ\psi(\nu_j)=\psi(GDu\circ\nu_j)=\psi(\nu_k)$. Entonces hay una única $h:FN\to L$ con $\pi_j\circ h=\psi(\nu_j)$. Sea $k=\varphi(h):N\to GL$. Por [(8.2)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-natural), $G\pi_j\circ k=\varphi(\pi_j\circ h)=\varphi(\psi\nu_j)=\nu_j$. Unicidad: si $G\pi_j\circ k'=\nu_j$, entonces $\pi_j\circ\psi(k')=\psi(G\pi_j\circ k')=\psi(\nu_j)$, así que $\psi(k')=h$ y $k'=\varphi(h)=k$. La afirmación sobre colímites es este teorema en las opuestas. $\blacksquare$
+**Demostración · [Teorema 8.19](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-limites).** Como $G$ es funtor, $(GL,G\pi_j)$ es un cono sobre $G\circ D$. Sea $(N,\nu_j)$ otro cono, con $\nu_j:N\to GDj$. Las traspuestas $\psi(\nu_j):FN\to Dj$ forman un cono sobre $D$: para $u:j\to k$, la naturalidad en $B$ da $Du\circ\psi(\nu_j)=\psi(GDu\circ\nu_j)=\psi(\nu_k)$. Entonces hay una única $h:FN\to L$ con $\pi_j\circ h=\psi(\nu_j)$. Sea $k=\varphi(h):N\to GL$. Por [(8.2)](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#eq:cat08-natural), $G\pi_j\circ k=\varphi(\pi_j\circ h)=\varphi(\psi\nu_j)=\nu_j$. Unicidad: si $G\pi_j\circ k'=\nu_j$, entonces $\pi_j\circ\psi(k')=\psi(G\pi_j\circ k')=\psi(\nu_j)$, así que $\psi(k')=h$ y $k'=\varphi(h)=k$. La afirmación sobre colímites es este teorema en las opuestas.
 
 ∎
 
@@ -438,7 +438,7 @@ En órdenes completos no hace falta la condición, y la demostración cabe en do
 
 **Proposición 8.21** (el caso de los órdenes). Si $P$ es un **retículo completo** (*complete lattice*) y $g:P\to Q$ conserva todos los ínfimos, entonces $g$ tiene adjunto izquierdo $f(q)=\bigwedge\{p\mid q\le gp\}$.
 
-**Demostración · [Proposición 8.21](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-freyd-orden).** Como $g$ conserva ínfimos, $g(fq)=\bigwedge\{gp\mid q\le gp\}\ge q$. Si $fq\le p$, entonces $q\le gfq\le gp$. Si $q\le gp$, entonces $p$ está en el conjunto y $fq\le p$. $\blacksquare$
+**Demostración · [Proposición 8.21](https://aaramirez.github.io/mate-teoria-de-categorias/08-adjunciones.html#cat08-freyd-orden).** Como $g$ conserva ínfimos, $g(fq)=\bigwedge\{gp\mid q\le gp\}\ge q$. Si $fq\le p$, entonces $q\le gfq\le gp$. Si $q\le gp$, entonces $p$ está en el conjunto y $fq\le p$.
 
 ∎
 

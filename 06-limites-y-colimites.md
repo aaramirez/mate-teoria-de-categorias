@@ -39,7 +39,7 @@ Las flechas $\nu_j$ son las **patas** (*legs*) del cono. No hace falta comprobar
 
 **Proposición 6.3** (el límite es único salvo un único isomorfismo). Si $(L,\pi_j)$ y $(L',\pi'_j)$ son límites de $D$, hay un único isomorfismo $\varphi:L'\to L$ con $\pi_j\circ\varphi=\pi'_j$ para todo $j$. Lo mismo vale para colímites.
 
-**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-unicidad).** Como $(L,\pi_j)$ es límite, hay una única $\varphi:L'\to L$ con $\pi_j\circ\varphi=\pi'_j$. Como $L'$ también lo es, hay una única $\psi:L\to L'$ con $\pi'_j\circ\psi=\pi_j$. Entonces $\varphi\circ\psi:L\to L$ cumple $\pi_j\circ(\varphi\circ\psi)=\pi'_j\circ\psi=\pi_j$, igual que $\operatorname{id}_L$. La unicidad de la flecha del cono $(L,\pi_j)$ a sí mismo da $\varphi\circ\psi=\operatorname{id}_L$, y del mismo modo $\psi\circ\varphi=\operatorname{id}_{L'}$. Para colímites es el enunciado dual, en $\mathcal C^{op}$. $\blacksquare$
+**Demostración · [Proposición 6.3](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-unicidad).** Como $(L,\pi_j)$ es límite, hay una única $\varphi:L'\to L$ con $\pi_j\circ\varphi=\pi'_j$. Como $L'$ también lo es, hay una única $\psi:L\to L'$ con $\pi'_j\circ\psi=\pi_j$. Entonces $\varphi\circ\psi:L\to L$ cumple $\pi_j\circ(\varphi\circ\psi)=\pi'_j\circ\psi=\pi_j$, igual que $\operatorname{id}_L$. La unicidad de la flecha del cono $(L,\pi_j)$ a sí mismo da $\varphi\circ\psi=\operatorname{id}_L$, y del mismo modo $\psi\circ\varphi=\operatorname{id}_{L'}$. Para colímites es el enunciado dual, en $\mathcal C^{op}$.
 
 ∎
 
@@ -53,7 +53,7 @@ El diagrama más chico que no es un producto tiene dos flechas **paralelas** (*p
 
 **Proposición 6.5** (ecualizadores son monos, coecualizadores son epis). Todo ecualizador es un [monomorfismo](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html) y todo coecualizador es un epimorfismo.
 
-**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-epi).** Sea $e:E\to X$ el ecualizador de $f,g$ y $a,b:N\to E$ con $e\circ a=e\circ b$. La flecha $h=e\circ a$ cumple $f\circ h=f\circ e\circ a=g\circ e\circ a=g\circ h$, así que se escribe de forma única como $e\circ\bar h$. Tanto $a$ como $b$ sirven de $\bar h$, luego $a=b$. El caso de los coecualizadores es el dual. $\blacksquare$
+**Demostración · [Proposición 6.5](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-epi).** Sea $e:E\to X$ el ecualizador de $f,g$ y $a,b:N\to E$ con $e\circ a=e\circ b$. La flecha $h=e\circ a$ cumple $f\circ h=f\circ e\circ a=g\circ e\circ a=g\circ h$, así que se escribe de forma única como $e\circ\bar h$. Tanto $a$ como $b$ sirven de $\bar h$, luego $a=b$. El caso de los coecualizadores es el dual.
 
 ∎
 
@@ -69,7 +69,7 @@ El diagrama más chico que no es un producto tiene dos flechas **paralelas** (*p
 
 **Grupos.** $q\circ f=q\circ g$ porque $f(x)g(x)^{-1}\in N=\ker q$. Si $h\circ f=h\circ g$, cada $f(x)g(x)^{-1}$ está en $\ker h$, que es [normal](https://aaramirez.github.io/mate-algebra/02-lagrange-y-cocientes.html), luego $N\subseteq\ker h$ y $h$ factoriza de forma única por $H/N$.
 
-**Espacios.** Como en conjuntos se obtiene una única $\bar h$; es continua porque, para $U$ abierto de $Z$, $q^{-1}(\bar h^{-1}U)=h^{-1}U$ es abierto, que es la definición de la topología cociente. $\blacksquare$
+**Espacios.** Como en conjuntos se obtiene una única $\bar h$; es continua porque, para $U$ abierto de $Z$, $q^{-1}(\bar h^{-1}U)=h^{-1}U$ es abierto, que es la definición de la topología cociente.
 
 ∎
 
@@ -96,7 +96,7 @@ X\times_Z Y=\\
 \end{gathered}\tag{6.2}
 $$
 
-**Demostración.** Las proyecciones cumplen $f\circ p=g\circ q$. Un cono $(a:N\to X,\ b:N\to Y)$ con $f\circ a=g\circ b$ da $n\mapsto(a(n),b(n))$, que cae en el conjunto de [(6.2)](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#eq:cat06-fibrado) y es la única flecha que compone con $p$ y $q$ a $a$ y $b$. $\blacksquare$
+**Demostración.** Las proyecciones cumplen $f\circ p=g\circ q$. Un cono $(a:N\to X,\ b:N\to Y)$ con $f\circ a=g\circ b$ da $n\mapsto(a(n),b(n))$, que cae en el conjunto de [(6.2)](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#eq:cat06-fibrado) y es la única flecha que compone con $p$ y $q$ a $a$ y $b$.
 
 ∎
 
@@ -110,7 +110,7 @@ Eso es un `JOIN` por igualdad de **SQL** (*Structured Query Language*, lenguaje 
 
 **Proposición 6.9** (el producto fibrado de un mono es un mono). Si $g:Y\to Z$ es mono y $P$ es el producto fibrado de $f$ y $g$, entonces $p:P\to X$ es mono.
 
-**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-fibrado).** Sean $a,b:N\to P$ con $p\circ a=p\circ b$. Entonces $g\circ q\circ a=f\circ p\circ a=f\circ p\circ b=g\circ q\circ b$, y como $g$ es mono, $q\circ a=q\circ b$. Las dos flechas tienen las mismas componentes $p$ y $q$, así que $a=b$. $\blacksquare$
+**Demostración · [Proposición 6.9](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-fibrado).** Sean $a,b:N\to P$ con $p\circ a=p\circ b$. Entonces $g\circ q\circ a=f\circ p\circ a=f\circ p\circ b=g\circ q\circ b$, y como $g$ es mono, $q\circ a=q\circ b$. Las dos flechas tienen las mismas componentes $p$ y $q$, así que $a=b$.
 
 ∎
 
@@ -122,7 +122,7 @@ El lema siguiente permite pegar cuadrados.
 
 **Demostración · [Teorema 6.10](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-pegado).** (⇒) Sean $x:T\to C$ y $y:T\to D$ con $c\circ x=k\circ h\circ y$. Como el derecho es fibrado, el cono $(x,h\circ y)$ da un único $z:T\to B$ con $g\circ z=x$ y $b\circ z=h\circ y$. Como el izquierdo es fibrado, el cono $(z,y)$ (pues $b\circ z=h\circ y$) da un único $w:T\to A$ con $f\circ w=z$ y $a\circ w=y$. Entonces $g\circ f\circ w=x$. Si $w'$ también cumple $g\circ f\circ w'=x$ y $a\circ w'=y$, entonces $g\circ(f\circ w')=x$ y $b\circ(f\circ w')=h\circ a\circ w'=h\circ y$, así que $f\circ w'=z$ por la unicidad en el derecho; luego $w'=w$ por la del izquierdo.
 
-(⇐) Sean $z:T\to B$ y $y:T\to D$ con $b\circ z=h\circ y$. Entonces $c\circ g\circ z=k\circ b\circ z=k\circ h\circ y$, y el rectángulo da un único $w$ con $g\circ f\circ w=g\circ z$ y $a\circ w=y$. Falta $f\circ w=z$: las dos tienen $g\circ(f\circ w)=g\circ z$ y $b\circ(f\circ w)=h\circ a\circ w=h\circ y=b\circ z$, y el derecho, fibrado, dice que hay una sola flecha con esas componentes. Si $w'$ cumple $f\circ w'=z$ y $a\circ w'=y$, entonces $g\circ f\circ w'=g\circ z$, y la unicidad del rectángulo da $w'=w$. $\blacksquare$
+(⇐) Sean $z:T\to B$ y $y:T\to D$ con $b\circ z=h\circ y$. Entonces $c\circ g\circ z=k\circ b\circ z=k\circ h\circ y$, y el rectángulo da un único $w$ con $g\circ f\circ w=g\circ z$ y $a\circ w=y$. Falta $f\circ w=z$: las dos tienen $g\circ(f\circ w)=g\circ z$ y $b\circ(f\circ w)=h\circ a\circ w=h\circ y=b\circ z$, y el derecho, fibrado, dice que hay una sola flecha con esas componentes. Si $w'$ cumple $f\circ w'=z$ y $a\circ w'=y$, entonces $g\circ f\circ w'=g\circ z$, y la unicidad del rectángulo da $w'=w$.
 
 ∎
 
@@ -132,7 +132,7 @@ El lema siguiente permite pegar cuadrados.
 
 **Teorema 6.12** (la circunferencia es un pegado de dos intervalos). Sean $I_1,I_2$ dos copias de $[0,1]$ y $C=\{0,1\}$ con las dos inclusiones de los extremos. Entonces $I_1\sqcup_CI_2\cong S^1$.
 
-**Demostración · [Teorema 6.12](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-circulo).** Sean $u(t)=(\cos\pi t,\sin\pi t)$ en $I_1$ y $v(t)=(\cos\pi t,-\sin\pi t)$ en $I_2$. Coinciden en $t=0$ y $t=1$, así que por la propiedad universal dan una continua $\varphi:I_1\sqcup_CI_2\to S^1$. Es sobreyectiva (arco superior e inferior) e inyectiva, porque los dos arcos solo comparten sus extremos, que ya están identificados. La suma es [compacta](https://aaramirez.github.io/mate-topologia/08-compacidad.html) (imagen continua de $I_1\sqcup I_2$) y $S^1$ es [de Hausdorff](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html); una biyección continua de un compacto a un Hausdorff es un homeomorfismo. $\blacksquare$
+**Demostración · [Teorema 6.12](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-circulo).** Sean $u(t)=(\cos\pi t,\sin\pi t)$ en $I_1$ y $v(t)=(\cos\pi t,-\sin\pi t)$ en $I_2$. Coinciden en $t=0$ y $t=1$, así que por la propiedad universal dan una continua $\varphi:I_1\sqcup_CI_2\to S^1$. Es sobreyectiva (arco superior e inferior) e inyectiva, porque los dos arcos solo comparten sus extremos, que ya están identificados. La suma es [compacta](https://aaramirez.github.io/mate-topologia/08-compacidad.html) (imagen continua de $I_1\sqcup I_2$) y $S^1$ es [de Hausdorff](https://aaramirez.github.io/mate-topologia/06-axiomas-de-separacion.html); una biyección continua de un compacto a un Hausdorff es un homeomorfismo.
 
 ∎
 
@@ -160,7 +160,7 @@ Cambiando la forma de $\mathcal J$ se obtienen todas las construcciones anterior
 
 **Proposición 6.13** (cuando la forma tiene un extremo). Si $\mathcal J$ tiene un objeto inicial $i_0$, entonces $\lim D\cong Di_0$. Si tiene un objeto terminal $t$, entonces $\operatorname{colim}D\cong Dt$.
 
-**Demostración · [Proposición 6.13](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-inicial).** Sea $u_j:i_0\to j$ la única flecha. Las $Du_j$ forman un cono con vértice $Di_0$. Todo cono $(N,\nu_j)$ cumple $\nu_j=Du_j\circ\nu_{i_0}$, así que $h=\nu_{i_0}$ es la flecha buscada; y es única porque $\pi_{i_0}=Du_{i_0}=\operatorname{id}$. El segundo enunciado es el dual. $\blacksquare$
+**Demostración · [Proposición 6.13](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-inicial).** Sea $u_j:i_0\to j$ la única flecha. Las $Du_j$ forman un cono con vértice $Di_0$. Todo cono $(N,\nu_j)$ cumple $\nu_j=Du_j\circ\nu_{i_0}$, así que $h=\nu_{i_0}$ es la flecha buscada; y es única porque $\pi_{i_0}=Du_{i_0}=\operatorname{id}$. El segundo enunciado es el dual.
 
 ∎
 
@@ -312,7 +312,7 @@ Sea $e:E\to P$ el ecualizador de $s$ y $t$, y $\lambda_j=\pi_j\circ e$.
 
 **Las $\lambda_j$ forman un cono.** Para $u:i\to j$: $Du\circ\lambda_i=Du\circ\pi_i\circ e=\rho_u\circ t\circ e=\rho_u\circ s\circ e=\pi_j\circ e=\lambda_j$.
 
-**Es universal.** Sea $(N,\nu_j)$ un cono y $n=\langle\nu_j\rangle:N\to P$ la flecha del producto. Para cada $u$, $\rho_u\circ s\circ n=\pi_j\circ n=\nu_j$ y $\rho_u\circ t\circ n=Du\circ\pi_i\circ n=Du\circ\nu_i$; por [(6.1)](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#eq:cat06-cono) son iguales. Como las $\rho_u$ determinan las flechas a $Q$, $s\circ n=t\circ n$, y la propiedad del ecualizador da $h:N\to E$ única con $e\circ h=n$, es decir $\lambda_j\circ h=\nu_j$. Si $h'$ también cumple $\lambda_j\circ h'=\nu_j$, entonces $\pi_j\circ(e\circ h')=\pi_j\circ n$ para todo $j$, luego $e\circ h'=n$ y $h'=h$ porque $e$ es mono ([Proposición 6.5](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-epi)). $\blacksquare$
+**Es universal.** Sea $(N,\nu_j)$ un cono y $n=\langle\nu_j\rangle:N\to P$ la flecha del producto. Para cada $u$, $\rho_u\circ s\circ n=\pi_j\circ n=\nu_j$ y $\rho_u\circ t\circ n=Du\circ\pi_i\circ n=Du\circ\nu_i$; por [(6.1)](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#eq:cat06-cono) son iguales. Como las $\rho_u$ determinan las flechas a $Q$, $s\circ n=t\circ n$, y la propiedad del ecualizador da $h:N\to E$ única con $e\circ h=n$, es decir $\lambda_j\circ h=\nu_j$. Si $h'$ también cumple $\lambda_j\circ h'=\nu_j$, entonces $\pi_j\circ(e\circ h')=\pi_j\circ n$ para todo $j$, luego $e\circ h'=n$ y $h'=h$ porque $e$ es mono ([Proposición 6.5](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-mono-epi)).
 
 ∎
 
@@ -320,7 +320,7 @@ Sea $e:E\to P$ el ecualizador de $s$ y $t$, y $\lambda_j=\pi_j\circ e$.
 
 **Corolario 6.17** (límites finitos). Una categoría tiene todos los límites finitos si tiene objeto terminal, productos binarios y ecualizadores; también si tiene objeto terminal y productos fibrados.
 
-**Demostración · [Corolario 6.17](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-finitos).** Con terminal y productos binarios se forman por inducción todos los productos finitos ($n=0$ es el terminal), y para $\mathcal J$ finita basta el teorema. Con terminal $1$ y productos fibrados, $X\times Y$ es el producto fibrado de $X\to1\leftarrow Y$. El ecualizador de $f,g:X\to Y$ es el producto fibrado de $\langle f,g\rangle:X\to Y\times Y$ y la diagonal $\Delta:Y\to Y\times Y$: un cono es un par $n:N\to X$, $m:N\to Y$ con $\langle f,g\rangle\circ n=\Delta\circ m$, es decir $f\circ n=m=g\circ n$, que es una flecha $n$ que iguala $f$ y $g$. $\blacksquare$
+**Demostración · [Corolario 6.17](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-finitos).** Con terminal y productos binarios se forman por inducción todos los productos finitos ($n=0$ es el terminal), y para $\mathcal J$ finita basta el teorema. Con terminal $1$ y productos fibrados, $X\times Y$ es el producto fibrado de $X\to1\leftarrow Y$. El ecualizador de $f,g:X\to Y$ es el producto fibrado de $\langle f,g\rangle:X\to Y\times Y$ y la diagonal $\Delta:Y\to Y\times Y$: un cono es un par $n:N\to X$, $m:N\to Y$ con $\langle f,g\rangle\circ n=\Delta\circ m$, es decir $f\circ n=m=g\circ n$, que es una flecha $n$ que iguala $f$ y $g$.
 
 ∎
 
@@ -355,7 +355,7 @@ Por el teorema de existencia, en conjuntos es el conjunto de hilos; las operacio
 
 **Proposición 6.19** (quién tiene inverso). Un $a\in\mathbb Z_p$ es invertible si y solo si $a_1\ne0$ en $\mathbb Z/p$.
 
-**Demostración · [Proposición 6.19](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-inverso).** Si $ab=1$, entonces $a_1b_1=1$ y $a_1\ne0$. Al revés, si $a_1\ne0$, cada $a_k$ es primo con $p$ y tiene un inverso $b_k$ en $\mathbb Z/p^k$. Reducir $a_{k+1}b_{k+1}=1$ módulo $p^k$ da un inverso de $a_k$, que es único: $b_{k+1}$ se reduce a $b_k$. El hilo $b$ es el inverso. $\blacksquare$
+**Demostración · [Proposición 6.19](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-inverso).** Si $ab=1$, entonces $a_1b_1=1$ y $a_1\ne0$. Al revés, si $a_1\ne0$, cada $a_k$ es primo con $p$ y tiene un inverso $b_k$ en $\mathbb Z/p^k$. Reducir $a_{k+1}b_{k+1}=1$ módulo $p^k$ da un inverso de $a_k$, que es único: $b_{k+1}$ se reduce a $b_k$. El hilo $b$ es el inverso.
 
 ∎
 
@@ -372,7 +372,7 @@ x_k^2+2x_ktp^k\pmod{p^{k+1}},
 \end{gathered}
 $$
 
-porque $p^{2k}$ es divisible por $p^{k+1}$. Escribiendo $x_k^2=c+mp^k$, la condición es $m+2x_kt\equiv0\pmod p$. Como $p$ es impar y $x_k\equiv x_1\not\equiv0$, el número $2x_k$ es invertible y hay un $t$ y solo uno. El hilo resultante está en $\mathbb Z_p$ y su cuadrado es $c$. $\blacksquare$
+porque $p^{2k}$ es divisible por $p^{k+1}$. Escribiendo $x_k^2=c+mp^k$, la condición es $m+2x_kt\equiv0\pmod p$. Como $p$ es impar y $x_k\equiv x_1\not\equiv0$, el número $2x_k$ es invertible y hay un $t$ y solo uno. El hilo resultante está en $\mathbb Z_p$ y su cuadrado es $c$.
 
 ∎
 
@@ -390,7 +390,7 @@ Para cada $n\ge1$ sea $\frac1n\mathbb Z=\{a/n:a\in\mathbb Z\}\subset\mathbb Q$. 
 
 **Proposición 6.21** (los racionales son un colímite). $\mathbb Q=\operatorname{colim}_n\frac1n\mathbb Z$ en la categoría $\mathbf{Ab}$ de grupos abelianos.
 
-**Demostración · [Proposición 6.21](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-q).** Sean $\varphi_n:\frac1n\mathbb Z\to H$ homomorfismos compatibles con las inclusiones. Se define $\varphi(a/n)=\varphi_n(a/n)$. Está bien definida: si $a/n=b/m$, las dos fracciones están en $\frac1{nm}\mathbb Z$ y por compatibilidad $\varphi_n(a/n)=\varphi_{nm}(a/n)=\varphi_{nm}(b/m)=\varphi_m(b/m)$. Es un homomorfismo porque dos racionales están juntos en algún $\frac1N\mathbb Z$ y allí $\varphi=\varphi_N$. Y es la única, porque todo racional está en algún $\frac1n\mathbb Z$. $\blacksquare$
+**Demostración · [Proposición 6.21](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-q).** Sean $\varphi_n:\frac1n\mathbb Z\to H$ homomorfismos compatibles con las inclusiones. Se define $\varphi(a/n)=\varphi_n(a/n)$. Está bien definida: si $a/n=b/m$, las dos fracciones están en $\frac1{nm}\mathbb Z$ y por compatibilidad $\varphi_n(a/n)=\varphi_{nm}(a/n)=\varphi_{nm}(b/m)=\varphi_m(b/m)$. Es un homomorfismo porque dos racionales están juntos en algún $\frac1N\mathbb Z$ y allí $\varphi=\varphi_N$. Y es la única, porque todo racional está en algún $\frac1n\mathbb Z$.
 
 ∎
 
@@ -400,7 +400,7 @@ Las mismas piezas con otras flechas dan otra cosa: con las inclusiones $\mathbb 
 
 **Teorema 6.22** (Hom(A, −) conserva límites). Si $(L,\pi_j)$ es un límite de $D:\mathcal J\to\mathcal C$ (localmente pequeña), entonces $\operatorname{Hom}(A,L)$ con las funciones $h\mapsto\pi_j\circ h$ es el límite de $\operatorname{Hom}(A,D-):\mathcal J\to\mathbf{Set}$.
 
-**Demostración · [Teorema 6.22](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-hom).** El límite en conjuntos son las familias compatibles: $(\nu_j\in\operatorname{Hom}(A,Dj))$ con $Du\circ\nu_i=\nu_j$, que son exactamente los conos con vértice $A$. Por la propiedad universal de $L$, cada uno es $(\pi_j\circ h)_j$ para un único $h:A\to L$. $\blacksquare$
+**Demostración · [Teorema 6.22](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-hom).** El límite en conjuntos son las familias compatibles: $(\nu_j\in\operatorname{Hom}(A,Dj))$ con $Du\circ\nu_i=\nu_j$, que son exactamente los conos con vértice $A$. Por la propiedad universal de $L$, cada uno es $(\pi_j\circ h)_j$ para un único $h:A\to L$.
 
 ∎
 
@@ -412,7 +412,7 @@ Por dualidad, $\operatorname{Hom}(-,B)$ convierte colímites en límites: $\oper
 
 **Proposición 6.24** (los límites conmutan entre sí). Sea $D:\mathcal I\times\mathcal J\to\mathcal C$ y suponga que existen los límites en cada variable: $\lim_jD(i,j)$ para cada $i$ y $\lim_iD(i,j)$ para cada $j$. Si existe uno de $\lim_i\lim_jD(i,j)$, $\lim_j\lim_iD(i,j)$ o $\lim_{\mathcal I\times\mathcal J}D$, existen los tres y son isomorfos.
 
-**Demostración · [Proposición 6.24](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-fubini).** Sea $L_i=\lim_jD(i,j)$, un funtor de $i$ por la propiedad universal. Un cono sobre $D$ en $\mathcal I\times\mathcal J$ con vértice $N$ es, para cada $i$, un cono sobre $D(i,-)$, o sea una flecha $\nu_i:N\to L_i$, y la compatibilidad en la variable $i$ dice que las $\nu_i$ forman un cono sobre $i\mapsto L_i$. Las dos clases de conos se corresponden una a una, luego sus límites son el mismo objeto. El mismo argumento, con las variables cambiadas y los límites $\lim_iD(i,j)$, da el otro orden. $\blacksquare$
+**Demostración · [Proposición 6.24](https://aaramirez.github.io/mate-teoria-de-categorias/06-limites-y-colimites.html#cat06-fubini).** Sea $L_i=\lim_jD(i,j)$, un funtor de $i$ por la propiedad universal. Un cono sobre $D$ en $\mathcal I\times\mathcal J$ con vértice $N$ es, para cada $i$, un cono sobre $D(i,-)$, o sea una flecha $\nu_i:N\to L_i$, y la compatibilidad en la variable $i$ dice que las $\nu_i$ forman un cono sobre $i\mapsto L_i$. Las dos clases de conos se corresponden una a una, luego sus límites son el mismo objeto. El mismo argumento, con las variables cambiadas y los límites $\lim_iD(i,j)$, da el otro orden.
 
 ∎
 
@@ -426,7 +426,7 @@ Por dualidad, $\operatorname{Hom}(-,B)$ convierte colímites en límites: $\oper
 
 **Productos:** $[i,(x,y)]\mapsto([i,x],[i,y])$ es sobreyectiva, porque $[i,x]$ y $[j,y]$ se llevan a un $k$ común. Es inyectiva, porque si $[i,x]=[j,x']$ y $[i,y]=[j,y']$, hay $k_1$ y $k_2$ donde coinciden y una cota de ambos donde coinciden las parejas.
 
-**Ecualizadores:** sea $E_i=\operatorname{eq}(f_i,g_i)\subseteq X_i$. La flecha $\operatorname{colim}E_i\to\operatorname{colim}X_i$ es inyectiva (la igualdad en $X_k$ es igualdad en $E_k$) y su imagen iguala $f$ y $g$. Y si $f[i,x]=g[i,x]$ en el colímite, en algún $k$ las imágenes coinciden, así que la imagen de $x$ en $X_k$ está en $E_k$. $\blacksquare$
+**Ecualizadores:** sea $E_i=\operatorname{eq}(f_i,g_i)\subseteq X_i$. La flecha $\operatorname{colim}E_i\to\operatorname{colim}X_i$ es inyectiva (la igualdad en $X_k$ es igualdad en $E_k$) y su imagen iguala $f$ y $g$. Y si $f[i,x]=g[i,x]$ en el colímite, en algún $k$ las imágenes coinciden, así que la imagen de $x$ en $X_k$ está en $E_k$.
 
 ∎
 

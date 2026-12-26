@@ -45,7 +45,7 @@ Se usa sin comentario el **lema del pegado**: si $A$ y $B$ son cerrados con $A\c
 
 **Proposición 12.2** (es una relación de equivalencia). La homotopía de caminos de $x$ a $y$ es reflexiva, simétrica y transitiva. La clase de $\alpha$ se escribe $[\alpha]$.
 
-**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-equivalencia).** Reflexiva: $H(s,t)=\alpha(s)$. Simétrica: si $H$ va de $\alpha_0$ a $\alpha_1$, $H(s,1-t)$ va de $\alpha_1$ a $\alpha_0$. Transitiva: si $H$ va de $\alpha_0$ a $\alpha_1$ y $K$ de $\alpha_1$ a $\alpha_2$, pon $L(s,t)=H(s,2t)$ para $t\le\tfrac12$ y $L(s,t)=K(s,2t-1)$ para $t\ge\tfrac12$. En $t=\tfrac12$ las dos valen $\alpha_1(s)$, así que $L$ es continua por el pegado, y deja fijos los extremos. $\blacksquare$
+**Demostración · [Proposición 12.2](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-equivalencia).** Reflexiva: $H(s,t)=\alpha(s)$. Simétrica: si $H$ va de $\alpha_0$ a $\alpha_1$, $H(s,1-t)$ va de $\alpha_1$ a $\alpha_0$. Transitiva: si $H$ va de $\alpha_0$ a $\alpha_1$ y $K$ de $\alpha_1$ a $\alpha_2$, pon $L(s,t)=H(s,2t)$ para $t\le\tfrac12$ y $L(s,t)=K(s,2t-1)$ para $t\ge\tfrac12$. En $t=\tfrac12$ las dos valen $\alpha_1(s)$, así que $L$ es continua por el pegado, y deja fijos los extremos.
 
 ∎
 
@@ -63,7 +63,7 @@ La concatenación no es asociativa como función, porque $(\alpha\cdot\beta)\cdo
 
 **Lema 12.4** (cambiar la velocidad no cambia la clase). Si $\varphi:[0,1]\to[0,1]$ es continua con $\varphi(0)=0$ y $\varphi(1)=1$, entonces $\alpha\circ\varphi\simeq\alpha$.
 
-**Demostración · [Lema 12.4](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-reparam).** $H(s,t)=\alpha\big((1-t)\varphi(s)+ts\big)$. El argumento está en $[0,1]$ porque es un promedio de dos puntos de $[0,1]$. Para $t=0$ es $\alpha\circ\varphi$, para $t=1$ es $\alpha$, y en $s=0$ y $s=1$ el argumento es $0$ y $1$. $\blacksquare$
+**Demostración · [Lema 12.4](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-reparam).** $H(s,t)=\alpha\big((1-t)\varphi(s)+ts\big)$. El argumento está en $[0,1]$ porque es un promedio de dos puntos de $[0,1]$. Para $t=0$ es $\alpha\circ\varphi$, para $t=1$ es $\alpha$, y en $s=0$ y $s=1$ el argumento es $0$ y $1$.
 
 ∎
 
@@ -75,7 +75,7 @@ La concatenación no es asociativa como función, porque $(\alpha\cdot\beta)\cdo
 
 **Identidades.** Sea $c_x$ el camino constante. $c_x\cdot\alpha=\alpha\circ\varphi$ con $\varphi(s)=\max(0,2s-1)$, y $\alpha\cdot c_y=\alpha\circ\psi$ con $\psi(s)=\min(2s,1)$.
 
-**Inversas.** Sea $\bar\alpha(s)=\alpha(1-s)$. La función $H(s,t)=\alpha\big(2s(1-t)\big)$ para $s\le\tfrac12$ y $\alpha\big((2-2s)(1-t)\big)$ para $s\ge\tfrac12$ deforma $\alpha\cdot\bar\alpha$ en $c_x$: en $t=0$ es $\alpha\cdot\bar\alpha$, en $t=1$ es constante igual a $x$, en $s=\tfrac12$ las dos fórmulas dan $\alpha(1-t)$, y los extremos quedan en $x$. Cambiando $\alpha$ por $\bar\alpha$ se obtiene $\bar\alpha\cdot\alpha\simeq c_y$. Así $[\bar\alpha]$ es inversa de $[\alpha]$. $\blacksquare$
+**Inversas.** Sea $\bar\alpha(s)=\alpha(1-s)$. La función $H(s,t)=\alpha\big(2s(1-t)\big)$ para $s\le\tfrac12$ y $\alpha\big((2-2s)(1-t)\big)$ para $s\ge\tfrac12$ deforma $\alpha\cdot\bar\alpha$ en $c_x$: en $t=0$ es $\alpha\cdot\bar\alpha$, en $t=1$ es constante igual a $x$, en $s=\tfrac12$ las dos fórmulas dan $\alpha(1-t)$, y los extremos quedan en $x$. Cambiando $\alpha$ por $\bar\alpha$ se obtiene $\bar\alpha\cdot\alpha\simeq c_y$. Así $[\bar\alpha]$ es inversa de $[\alpha]$.
 
 ∎
 
@@ -107,7 +107,7 @@ El laboratorio calcula con una afirmación que se justifica después, con van Ka
 
 **Proposición 12.7** (funtorialidad). Una función continua $f:X\to Y$ induce un funtor $\Pi_1f:\Pi_1X\to\Pi_1Y$, con $x\mapsto f(x)$ y $[\alpha]\mapsto[f\circ\alpha]$, y por tanto un homomorfismo $f_*:\pi_1(X,x_0)\to\pi_1(Y,f(x_0))$. Además $(\operatorname{id})_*=\operatorname{id}$ y $(g\circ f)_*=g_*\circ f_*$. Así, $\pi_1:\mathbf{Top}_*\to\mathbf{Grp}$ y $\Pi_1:\mathbf{Top}\to\mathbf{Grpd}$ (grupoides y funtores) son funtores.
 
-**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-funtor).** Si $H$ es una homotopía de $\alpha$ a $\alpha'$, $f\circ H$ lo es de $f\circ\alpha$ a $f\circ\alpha'$: está bien definido. Como $f\circ(\alpha\cdot\beta)=(f\circ\alpha)\cdot(f\circ\beta)$ y $f\circ c_x=c_{f(x)}$, respeta composición e identidades. Las igualdades $(g\circ f)\circ\alpha=g\circ(f\circ\alpha)$ e $\operatorname{id}\circ\alpha=\alpha$ dan la funtorialidad en $f$. $\blacksquare$
+**Demostración · [Proposición 12.7](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-funtor).** Si $H$ es una homotopía de $\alpha$ a $\alpha'$, $f\circ H$ lo es de $f\circ\alpha$ a $f\circ\alpha'$: está bien definido. Como $f\circ(\alpha\cdot\beta)=(f\circ\alpha)\cdot(f\circ\beta)$ y $f\circ c_x=c_{f(x)}$, respeta composición e identidades. Las igualdades $(g\circ f)\circ\alpha=g\circ(f\circ\alpha)$ e $\operatorname{id}\circ\alpha=\alpha$ dan la funtorialidad en $f$.
 
 ∎
 
@@ -125,7 +125,7 @@ Se tiene $p(t)=p(t')$ exactamente cuando $t-t'\in\mathbb Z$, y $p(t+n)=p(t)$. La
 
 **Lema 12.8** (sobre cada arco hay hojas). Sea $z_0=p(t_0)$ y $U=S^1\setminus\{-z_0\}$. Entonces $p^{-1}(U)$ es la unión disjunta de los intervalos abiertos $V_n=(t_0+n-\tfrac12,\ t_0+n+\tfrac12)$, $n\in\mathbb Z$, y cada $p:V_n\to U$ es un homeomorfismo.
 
-**Demostración · [Lema 12.8](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-hojas).** $p(t)=-z_0$ justo cuando $t-t_0-\tfrac12\in\mathbb Z$, de donde sale la primera afirmación. En $S^1\setminus\{-1\}$ la función $\operatorname{Arg}(x+iy)=2\arctan\dfrac{y}{1+x}$ es continua, toma valores en $(-\pi,\pi)$ y cumple $e^{i\operatorname{Arg}w}=w$, porque si $w=\cos\theta+i\,\operatorname{sen}\theta$ con $|\theta|<\pi$ entonces $y/(1+x)=\tan(\theta/2)$. Así, la inversa de $p|_{V_n}$ es $z\mapsto t_0+n+\operatorname{Arg}(z/z_0)/2\pi$, continua. $\blacksquare$
+**Demostración · [Lema 12.8](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-hojas).** $p(t)=-z_0$ justo cuando $t-t_0-\tfrac12\in\mathbb Z$, de donde sale la primera afirmación. En $S^1\setminus\{-1\}$ la función $\operatorname{Arg}(x+iy)=2\arctan\dfrac{y}{1+x}$ es continua, toma valores en $(-\pi,\pi)$ y cumple $e^{i\operatorname{Arg}w}=w$, porque si $w=\cos\theta+i\,\operatorname{sen}\theta$ con $|\theta|<\pi$ entonces $y/(1+x)=\tan(\theta/2)$. Así, la inversa de $p|_{V_n}$ es $z\mapsto t_0+n+\operatorname{Arg}(z/z_0)/2\pi$, continua.
 
 ∎
 
@@ -133,7 +133,7 @@ Un **levantamiento** (*lift*) de $F:Y\to S^1$ es $\tilde F:Y\to\mathbb R$ contin
 
 **Lema 12.9** (unicidad de los levantamientos). Si $Y$ es [conexo](https://aaramirez.github.io/mate-topologia/07-conexidad.html) y $\tilde F,\hat F$ son levantamientos de $F$ que coinciden en un punto, son iguales.
 
-**Demostración · [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico).** Como $p\tilde F=p\hat F$, la función $h=\tilde F-\hat F$ toma valores enteros. Es continua en un conexo, así que es constante, y vale $0$ en el punto de coincidencia. $\blacksquare$
+**Demostración · [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico).** Como $p\tilde F=p\hat F$, la función $h=\tilde F-\hat F$ toma valores enteros. Es continua en un conexo, así que es constante, y vale $0$ en el punto de coincidencia.
 
 ∎
 
@@ -141,7 +141,7 @@ Para la existencia hay que partir el dominio en trozos pequeños que caigan en u
 
 **Lema 12.10** (número de Lebesgue). Sea $K$ un espacio métrico compacto y $\{W_1,W_2\}$ un cubrimiento por abiertos. Existe $\delta>0$ (**número de Lebesgue**, *Lebesgue number*) tal que todo subconjunto de diámetro menor que $\delta$ está contenido en $W_1$ o en $W_2$.
 
-**Demostración · [Lema 12.10](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-lebesgue).** Si no, para cada $n\ge1$ hay un conjunto $S_n$ de diámetro menor que $1/n$ que no cabe en ninguno; toma $x_n\in S_n$. Por compacidad secuencial, una subsucesión $x_{n_k}$ converge a $x$. Ese $x$ está en algún $W_j$, que contiene una bola de centro $x$ y radio $r$. Para $k$ grande, $d(x_{n_k},x)<r/2$ y $1/n_k<r/2$, así que todo $S_{n_k}$ está a menos de $r$ de $x$, dentro de $W_j$: contradicción. $\blacksquare$
+**Demostración · [Lema 12.10](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-lebesgue).** Si no, para cada $n\ge1$ hay un conjunto $S_n$ de diámetro menor que $1/n$ que no cabe en ninguno; toma $x_n\in S_n$. Por compacidad secuencial, una subsucesión $x_{n_k}$ converge a $x$. Ese $x$ está en algún $W_j$, que contiene una bola de centro $x$ y radio $r$. Para $k$ grande, $d(x_{n_k},x)<r/2$ y $1/n_k<r/2$, así que todo $S_{n_k}$ está a menos de $r$ de $x$, dentro de $W_j$: contradicción.
 
 ∎
 
@@ -149,13 +149,13 @@ El cubrimiento será siempre el mismo: $U_+=S^1\setminus\{-1\}$ y $U_-=S^1\setmi
 
 **Teorema 12.11** (levantamiento de caminos). Sea $\gamma:[0,1]\to S^1$ un camino y $t_0\in\mathbb R$ con $p(t_0)=\gamma(0)$. Hay un único levantamiento $\tilde\gamma$ con $\tilde\gamma(0)=t_0$.
 
-**Demostración · [Teorema 12.11](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-caminos).** La unicidad es [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico), porque $[0,1]$ es conexo. Existencia: sea $\delta$ un número de Lebesgue de $\{\gamma^{-1}U_+,\gamma^{-1}U_-\}$ y $0=s_0<s_1<\dots<s_N=1$ con $s_k-s_{k-1}<\delta$. Se define $\tilde\gamma$ tramo a tramo. Supón $\tilde\gamma$ definido en $[0,s_{k-1}]$. El tramo $I_k=[s_{k-1},s_k]$ cumple $\gamma(I_k)\subseteq U$, con $U$ uno de los dos arcos. El punto $\tilde\gamma(s_{k-1})$ está en $p^{-1}U$, o sea en exactamente una hoja $V$. Pon $\tilde\gamma=(p|_V)^{-1}\circ\gamma$ en $I_k$. Coincide en $s_{k-1}$ con lo ya definido, así que por el pegado $\tilde\gamma$ es continuo en $[0,s_k]$. $\blacksquare$
+**Demostración · [Teorema 12.11](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-caminos).** La unicidad es [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico), porque $[0,1]$ es conexo. Existencia: sea $\delta$ un número de Lebesgue de $\{\gamma^{-1}U_+,\gamma^{-1}U_-\}$ y $0=s_0<s_1<\dots<s_N=1$ con $s_k-s_{k-1}<\delta$. Se define $\tilde\gamma$ tramo a tramo. Supón $\tilde\gamma$ definido en $[0,s_{k-1}]$. El tramo $I_k=[s_{k-1},s_k]$ cumple $\gamma(I_k)\subseteq U$, con $U$ uno de los dos arcos. El punto $\tilde\gamma(s_{k-1})$ está en $p^{-1}U$, o sea en exactamente una hoja $V$. Pon $\tilde\gamma=(p|_V)^{-1}\circ\gamma$ en $I_k$. Coincide en $s_{k-1}$ con lo ya definido, así que por el pegado $\tilde\gamma$ es continuo en $[0,s_k]$.
 
 ∎
 
 **Teorema 12.12** (levantamiento de homotopías). Sea $H:[0,1]^2\to S^1$ continua y $t_0$ con $p(t_0)=H(0,0)$. Hay un único levantamiento $\tilde H$ con $\tilde H(0,0)=t_0$.
 
-**Demostración · [Teorema 12.12](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-homotopias).** La unicidad es otra vez [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico). Existencia: toma $\delta$ para $\{H^{-1}U_+,H^{-1}U_-\}$ y divide el cuadrado en $N\times N$ cuadritos de diámetro menor que $\delta$. Recórrelos fila por fila desde abajo y de izquierda a derecha, $R_1,R_2,\dots$. En $R_1$ se define como en los caminos, con la hoja que contiene a $t_0$. Para $R_{k+1}$, la parte $A$ que ya está definida es su lado izquierdo, su lado inferior o la unión de ambos: es **conexa**. Elige un punto $a\in A$ (una esquina), el arco $U$ que contiene a $H(R_{k+1})$ y la hoja $V$ que contiene a $\tilde H(a)$, y sea $G=(p|_V)^{-1}\circ H$ en $R_{k+1}$. En $A$, tanto $G$ como $\tilde H$ son levantamientos de $H$ que coinciden en $a$; por [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico) coinciden en todo $A$. El pegado extiende $\tilde H$ a $R_1\cup\dots\cup R_{k+1}$. $\blacksquare$
+**Demostración · [Teorema 12.12](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-homotopias).** La unicidad es otra vez [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico). Existencia: toma $\delta$ para $\{H^{-1}U_+,H^{-1}U_-\}$ y divide el cuadrado en $N\times N$ cuadritos de diámetro menor que $\delta$. Recórrelos fila por fila desde abajo y de izquierda a derecha, $R_1,R_2,\dots$. En $R_1$ se define como en los caminos, con la hoja que contiene a $t_0$. Para $R_{k+1}$, la parte $A$ que ya está definida es su lado izquierdo, su lado inferior o la unión de ambos: es **conexa**. Elige un punto $a\in A$ (una esquina), el arco $U$ que contiene a $H(R_{k+1})$ y la hoja $V$ que contiene a $\tilde H(a)$, y sea $G=(p|_V)^{-1}\circ H$ en $R_{k+1}$. En $A$, tanto $G$ como $\tilde H$ son levantamientos de $H$ que coinciden en $a$; por [Lema 12.9](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-unico) coinciden en todo $A$. El pegado extiende $\tilde H$ a $R_1\cup\dots\cup R_{k+1}$.
 
 ∎
 
@@ -177,7 +177,7 @@ Cada lazo $\gamma$ en $1$ tiene un entero: se levanta empezando en $0$ y, como $
 
 **Sobreyectivo.** $\omega_n(s)=p(ns)$ tiene levantamiento $ns$ y grado $n$.
 
-**Inyectivo.** Si $\deg\gamma=0$, $\tilde\gamma$ es un lazo en $0$ en la recta. $\tilde H(s,t)=(1-t)\tilde\gamma(s)$ lo deforma al constante dejando fijos los extremos, y $p\circ\tilde H$ deforma $\gamma$ en $c_1$. Entonces $[\gamma]=1$. $\blacksquare$
+**Inyectivo.** Si $\deg\gamma=0$, $\tilde\gamma$ es un lazo en $0$ en la recta. $\tilde H(s,t)=(1-t)\tilde\gamma(s)$ lo deforma al constante dejando fijos los extremos, y $p\circ\tilde H$ deforma $\gamma$ en $c_1$. Entonces $[\gamma]=1$.
 
 ∎
 
@@ -306,7 +306,7 @@ Sea $D^2=\{x\in\mathbb R^2:|x|\le1\}$ y $S^1$ su borde. Una **retracción** (*re
 
 **Teorema 12.14** (el disco no se retrae sobre su borde). No existe una retracción continua $r:D^2\to S^1$.
 
-**Demostración · [Teorema 12.14](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-noretrae).** Si existiera, $r\circ i=\operatorname{id}_{S^1}$, y por la funtorialidad de $\pi_1$ (con punto base $1$, que $r$ fija) $r_*\circ i_*=\operatorname{id}_{\pi_1S^1}$. Pero $\pi_1(S^1)\cong\mathbb Z$ y $\pi_1(D^2)$ es trivial porque el disco es convexo. La identidad de $\mathbb Z$ se factorizaría por el grupo trivial, es decir, sería constante. Imposible. $\blacksquare$
+**Demostración · [Teorema 12.14](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-noretrae).** Si existiera, $r\circ i=\operatorname{id}_{S^1}$, y por la funtorialidad de $\pi_1$ (con punto base $1$, que $r$ fija) $r_*\circ i_*=\operatorname{id}_{\pi_1S^1}$. Pero $\pi_1(S^1)\cong\mathbb Z$ y $\pi_1(D^2)$ es trivial porque el disco es convexo. La identidad de $\mathbb Z$ se factorizaría por el grupo trivial, es decir, sería constante. Imposible.
 
 ∎
 
@@ -320,7 +320,7 @@ $$
 \lambda(x)=\frac{-x\cdot v+\sqrt{(x\cdot v)^2+|v|^2(1-|x|^2)}}{|v|^2},
 $$
 
-continua en $x$. Define $r(x)=x+\lambda(x)v$, continua y con $|r(x)|=1$. Si $|x|=1$, por Cauchy-Schwarz $x\cdot v=1-x\cdot f(x)\ge0$, con igualdad solo si $f(x)=x$, excluido; entonces la raíz vale $|x\cdot v|=x\cdot v$ y $\lambda=0$, o sea $r(x)=x$. Así $r$ es una retracción, contra [Teorema 12.14](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-noretrae). $\blacksquare$
+continua en $x$. Define $r(x)=x+\lambda(x)v$, continua y con $|r(x)|=1$. Si $|x|=1$, por Cauchy-Schwarz $x\cdot v=1-x\cdot f(x)\ge0$, con igualdad solo si $f(x)=x$, excluido; entonces la raíz vale $|x\cdot v|=x\cdot v$ y $\lambda=0$, o sea $r(x)=x$. Así $r$ es una retracción, contra [Teorema 12.14](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-noretrae).
 
 ∎
 
@@ -372,7 +372,7 @@ La deformación de caminos se extiende a funciones. $f,g:X\to Y$ son **homótopa
 
 **Proposición 12.18** (la categoría de homotopía). Si $f\simeq f'$ (de $X$ a $Y$) y $g\simeq g'$ (de $Y$ a $Z$), entonces $g\circ f\simeq g'\circ f'$. Por tanto hay una categoría $\mathbf{hTop}$ con los espacios como objetos y las clases de homotopía de funciones como flechas.
 
-**Demostración · [Proposición 12.18](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-htop).** Si $H$ va de $f$ a $f'$ y $K$ de $g$ a $g'$, entonces $(x,t)\mapsto K(H(x,t),t)$ es continua y va de $g\circ f$ a $g'\circ f'$. Las leyes de categoría se heredan de $\mathbf{Top}$. $\blacksquare$
+**Demostración · [Proposición 12.18](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-htop).** Si $H$ va de $f$ a $f'$ y $K$ de $g$ a $g'$, entonces $(x,t)\mapsto K(H(x,t),t)$ es continua y va de $g\circ f$ a $g'\circ f'$. Las leyes de categoría se heredan de $\mathbf{Top}$.
 
 ∎
 
@@ -380,13 +380,13 @@ Un isomorfismo en $\mathbf{hTop}$ es una **equivalencia homotópica** (*homotopy
 
 **Teorema 12.19** (una homotopía es un isomorfismo natural). Si $H$ es una homotopía de $f$ a $g$, los caminos $\eta_x(t)=H(x,t)$ dan un isomorfismo natural $[\eta]:\Pi_1f\Rightarrow\Pi_1g$.
 
-**Demostración · [Teorema 12.19](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-natural).** Cada $\eta_x$ va de $f(x)$ a $g(x)$ y su clase es un isomorfismo del grupoide. Naturalidad en $[\gamma]:x\to y$ significa $[\eta_y]\circ[f\circ\gamma]=[g\circ\gamma]\circ[\eta_x]$, es decir $(f\circ\gamma)\cdot\eta_y\simeq\eta_x\cdot(g\circ\gamma)$. Sea $K(s,t)=H(\gamma(s),t)$ en el cuadrado. El primer camino es la imagen por $K$ del camino «lado de abajo y luego lado derecho» del cuadrado, y el segundo, de «lado izquierdo y luego lado de arriba». Los dos van de $(0,0)$ a $(1,1)$ en un convexo, así que son homótopos, y $K$ transporta esa homotopía. $\blacksquare$
+**Demostración · [Teorema 12.19](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-natural).** Cada $\eta_x$ va de $f(x)$ a $g(x)$ y su clase es un isomorfismo del grupoide. Naturalidad en $[\gamma]:x\to y$ significa $[\eta_y]\circ[f\circ\gamma]=[g\circ\gamma]\circ[\eta_x]$, es decir $(f\circ\gamma)\cdot\eta_y\simeq\eta_x\cdot(g\circ\gamma)$. Sea $K(s,t)=H(\gamma(s),t)$ en el cuadrado. El primer camino es la imagen por $K$ del camino «lado de abajo y luego lado derecho» del cuadrado, y el segundo, de «lado izquierdo y luego lado de arriba». Los dos van de $(0,0)$ a $(1,1)$ en un convexo, así que son homótopos, y $K$ transporta esa homotopía.
 
 ∎
 
 **Corolario 12.20** (invariancia homotópica). Si $f:X\to Y$ es una equivalencia homotópica, $\Pi_1f$ es una equivalencia de categorías y $f_*:\pi_1(X,x)\to\pi_1(Y,f(x))$ es un isomorfismo para todo $x$. Si $f\simeq g$ son de $(X,x_0)$ a $(Y,y_0)$ con $H(x_0,t)=y_0$, entonces $f_*=g_*$.
 
-**Demostración · [Corolario 12.20](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-invariante).** Con $g$ inversa homotópica, [Teorema 12.19](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-natural) da $\Pi_1g\circ\Pi_1f\cong\operatorname{id}$ y $\Pi_1f\circ\Pi_1g\cong\operatorname{id}$: $\Pi_1f$ es una equivalencia, luego fiel y pleno ([cap. 4](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html)), y por eso $f_*$, que es la función entre $\operatorname{Aut}(x)$ y $\operatorname{Aut}(fx)$, es biyectiva. En el caso con punto base fijo, $\eta_{x_0}$ es constante y la naturalidad en un lazo dice $f_*=g_*$. $\blacksquare$
+**Demostración · [Corolario 12.20](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-invariante).** Con $g$ inversa homotópica, [Teorema 12.19](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-natural) da $\Pi_1g\circ\Pi_1f\cong\operatorname{id}$ y $\Pi_1f\circ\Pi_1g\cong\operatorname{id}$: $\Pi_1f$ es una equivalencia, luego fiel y pleno ([cap. 4](https://aaramirez.github.io/mate-teoria-de-categorias/04-transformaciones-naturales.html)), y por eso $f_*$, que es la función entre $\operatorname{Aut}(x)$ y $\operatorname{Aut}(fx)$, es biyectiva. En el caso con punto base fijo, $\eta_{x_0}$ es constante y la naturalidad en un lazo dice $f_*=g_*$.
 
 ∎
 
@@ -404,7 +404,7 @@ donde el sombrero quita ese vértice. Para una arista, $\partial[v_0v_1]=v_1-v_0
 
 **Teorema 12.21** (el borde de un borde es cero). $\partial_{n}\circ\partial_{n+1}=0$.
 
-**Demostración · [Teorema 12.21](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-dd).** En $\partial\partial[v_0\dots v_{n+1}]$ cada cara que quita $v_i$ y $v_j$, con $i<j$, aparece dos veces. Quitando primero $v_j$ (signo $(-1)^j$) y después $v_i$, cuya posición sigue siendo $i$ (signo $(-1)^i$), da $(-1)^{i+j}$. Quitando primero $v_i$ (signo $(-1)^i$) y después $v_j$, que ahora está en la posición $j-1$, da $(-1)^{i+j-1}$. Se cancelan. $\blacksquare$
+**Demostración · [Teorema 12.21](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-dd).** En $\partial\partial[v_0\dots v_{n+1}]$ cada cara que quita $v_i$ y $v_j$, con $i<j$, aparece dos veces. Quitando primero $v_j$ (signo $(-1)^j$) y después $v_i$, cuya posición sigue siendo $i$ (signo $(-1)^i$), da $(-1)^{i+j}$. Quitando primero $v_i$ (signo $(-1)^i$) y después $v_j$, que ahora está en la posición $j-1$, da $(-1)^{i+j-1}$. Se cancelan.
 
 ∎
 
@@ -412,7 +412,7 @@ Un **complejo de cadenas** (*chain complex*) es una sucesión de grupos abeliano
 
 **Proposición 12.22** (la homología es un funtor). Para cada $n$, $H_n:\mathbf{Ch}\to\mathbf{Ab}$ es un funtor.
 
-**Demostración · [Proposición 12.22](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-hn).** Sea $\varphi$ una aplicación de cadenas. Si $\partial z=0$, $\partial'\varphi z=\varphi\partial z=0$: ciclos a ciclos. Si $z=\partial c$, $\varphi z=\partial'\varphi c$: bordes a bordes. Entonces $H_n\varphi[z]=[\varphi z]$ está bien definido y es un homomorfismo. Claramente $H_n\operatorname{id}=\operatorname{id}$ y $H_n(\psi\varphi)[z]=[\psi\varphi z]=H_n\psi(H_n\varphi[z])$. $\blacksquare$
+**Demostración · [Proposición 12.22](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-hn).** Sea $\varphi$ una aplicación de cadenas. Si $\partial z=0$, $\partial'\varphi z=\varphi\partial z=0$: ciclos a ciclos. Si $z=\partial c$, $\varphi z=\partial'\varphi c$: bordes a bordes. Entonces $H_n\varphi[z]=[\varphi z]$ está bien definido y es un homomorfismo. Claramente $H_n\operatorname{id}=\operatorname{id}$ y $H_n(\psi\varphi)[z]=[\psi\varphi z]=H_n\psi(H_n\varphi[z])$.
 
 ∎
 
@@ -420,7 +420,7 @@ Las funciones entre complejos que importan son las **simpliciales** (*simplicial
 
 **Proposición 12.23** (inducen aplicaciones de cadenas). $\partial\varphi_\#=\varphi_\#\partial$.
 
-**Demostración · [Proposición 12.23](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-simplicial).** Si $f$ es inyectiva en el símplice, los dos lados son la misma suma término a término. Si no, como $f$ respeta el orden, los repetidos son vecinos, y $\varphi_\#\sigma=0$. Si $f(v_i)=f(v_{i+1})$ es la única coincidencia, en $\varphi_\#\partial\sigma$ sobreviven solo la cara que omite $v_i$ y la que omite $v_{i+1}$, que van al mismo símplice con signos $(-1)^i$ y $(-1)^{i+1}$: suman $0$. Con dos o más coincidencias, toda cara conserva alguna y todo término es $0$. $\blacksquare$
+**Demostración · [Proposición 12.23](https://aaramirez.github.io/mate-teoria-de-categorias/12-topologia-algebraica.html#cat12-simplicial).** Si $f$ es inyectiva en el símplice, los dos lados son la misma suma término a término. Si no, como $f$ respeta el orden, los repetidos son vecinos, y $\varphi_\#\sigma=0$. Si $f(v_i)=f(v_{i+1})$ es la única coincidencia, en $\varphi_\#\partial\sigma$ sobreviven solo la cara que omite $v_i$ y la que omite $v_{i+1}$, que van al mismo símplice con signos $(-1)^i$ y $(-1)^{i+1}$: suman $0$. Con dos o más coincidencias, toda cara conserva alguna y todo término es $0$.
 
 ∎
 

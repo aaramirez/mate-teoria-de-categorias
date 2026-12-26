@@ -41,7 +41,7 @@ $$
 g=g\circ\operatorname{id}_B=g\circ(f\circ g')=(g\circ f)\circ g'=\operatorname{id}_A\circ g'=g'.
 $$
 
-(c) $\operatorname{id}_A$ es su propia inversa; las ecuaciones [(2.1)](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#eq:cat02-iso) son simétricas en $f$ y $g$, así que $g=f^{-1}$ tiene inversa $f$. Para la composición, $(f^{-1}\circ k^{-1})\circ(k\circ f)=f^{-1}\circ(k^{-1}\circ k)\circ f=f^{-1}\circ f=\operatorname{id}_A$, y del otro lado igual, $(k\circ f)\circ(f^{-1}\circ k^{-1})=\operatorname{id}_C$. $\blacksquare$
+(c) $\operatorname{id}_A$ es su propia inversa; las ecuaciones [(2.1)](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#eq:cat02-iso) son simétricas en $f$ y $g$, así que $g=f^{-1}$ tiene inversa $f$. Para la composición, $(f^{-1}\circ k^{-1})\circ(k\circ f)=f^{-1}\circ(k^{-1}\circ k)\circ f=f^{-1}\circ f=\operatorname{id}_A$, y del otro lado igual, $(k\circ f)\circ(f^{-1}\circ k^{-1})=\operatorname{id}_C$.
 
 ∎
 
@@ -93,7 +93,7 @@ Ahora las propiedades generales, que valen en cualquier categoría.
 
 **Proposición 2.6** (iso, mono, epi y composición). (a) Todo isomorfismo es mono y epi. (b) Si $f$ y $k$ son monos, $k\circ f$ es mono; si $k\circ f$ es mono, $f$ es mono. (c) Si $f$ y $k$ son epis, $k\circ f$ es epi; si $k\circ f$ es epi, $k$ es epi.
 
-**Demostración · [Proposición 2.6](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-composicion).** (a) Si $f\circ g=f\circ h$, componiendo a la izquierda con $f^{-1}$ queda $g=h$; si $g\circ f=h\circ f$, componiendo a la derecha con $f^{-1}$, también. (b) Si $(k\circ f)\circ g=(k\circ f)\circ h$, por asociatividad $k\circ(f\circ g)=k\circ(f\circ h)$; como $k$ es mono, $f\circ g=f\circ h$, y como $f$ es mono, $g=h$. Para la segunda parte: si $f\circ g=f\circ h$, entonces $(k\circ f)\circ g=(k\circ f)\circ h$ y $g=h$. (c) Si $g\circ(k\circ f)=h\circ(k\circ f)$, entonces $(g\circ k)\circ f=(h\circ k)\circ f$, de donde $g\circ k=h\circ k$ ($f$ epi) y $g=h$ ($k$ epi). Si $g\circ k=h\circ k$, se compone con $f$ a la derecha y se usa que $k\circ f$ es epi. $\blacksquare$
+**Demostración · [Proposición 2.6](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-composicion).** (a) Si $f\circ g=f\circ h$, componiendo a la izquierda con $f^{-1}$ queda $g=h$; si $g\circ f=h\circ f$, componiendo a la derecha con $f^{-1}$, también. (b) Si $(k\circ f)\circ g=(k\circ f)\circ h$, por asociatividad $k\circ(f\circ g)=k\circ(f\circ h)$; como $k$ es mono, $f\circ g=f\circ h$, y como $f$ es mono, $g=h$. Para la segunda parte: si $f\circ g=f\circ h$, entonces $(k\circ f)\circ g=(k\circ f)\circ h$ y $g=h$. (c) Si $g\circ(k\circ f)=h\circ(k\circ f)$, entonces $(g\circ k)\circ f=(h\circ k)\circ f$, de donde $g\circ k=h\circ k$ ($f$ epi) y $g=h$ ($k$ epi). Si $g\circ k=h\circ k$, se compone con $f$ a la derecha y se usa que $k\circ f$ es epi.
 
 ∎
 
@@ -103,7 +103,7 @@ La recíproca de (a) es falsa en general: **mono y epi no implica iso**. $\opera
 
 **Demostración · [Teorema 2.7](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-set).** **Mono.** Si $f$ es inyectiva y $f\circ g=f\circ h$, para cada $t\in T$ se tiene $f(g(t))=f(h(t))$, luego $g(t)=h(t)$. Si $f$ es mono y $f(a)=f(a')$, sean $g,h:\{\ast\}\to A$ las funciones con valor $a$ y $a'$: $f\circ g=f\circ h$, así que $g=h$ y $a=a'$.
 
-**Epi.** Si $f$ es sobreyectiva y $g\circ f=h\circ f$, cada $b\in B$ es $f(a)$ y $g(b)=g(f(a))=h(f(a))=h(b)$. Si $f$ no es sobreyectiva, hay $b_0$ fuera de la imagen. Sean $g,h:B\to\{0,1\}$ con $g$ constante $0$ y $h$ igual a $1$ en $b_0$ y $0$ en el resto. Son distintas y $g\circ f=h\circ f=0$: $f$ no es epi. $\blacksquare$
+**Epi.** Si $f$ es sobreyectiva y $g\circ f=h\circ f$, cada $b\in B$ es $f(a)$ y $g(b)=g(f(a))=h(f(a))=h(b)$. Si $f$ no es sobreyectiva, hay $b_0$ fuera de la imagen. Sean $g,h:B\to\{0,1\}$ con $g$ constante $0$ y $h$ igual a $1$ en $b_0$ y $0$ en el resto. Son distintas y $g\circ f=h\circ f=0$: $f$ no es epi.
 
 ∎
 
@@ -123,7 +123,7 @@ $$
 \varphi_2(k)(H)=\sigma\big(\varphi_1(k)(\ast)\big)=\sigma(\ast)=H .
 $$
 
-Luego $\varphi_1\neq\varphi_2$, y $f$ no es epi. $\blacksquare$
+Luego $\varphi_1\neq\varphi_2$, y $f$ no es epi.
 
 ∎
 
@@ -133,7 +133,7 @@ En los otros mundos el criterio cambia según qué objetos de prueba haya.
 
 **Proposición 2.9** (en Top, mono es inyectiva y epi es sobreyectiva). Una continua $f:A\to B$ es mono si y solo si es inyectiva, y epi si y solo si es sobreyectiva.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-top).** Los sentidos «inyectiva $\Rightarrow$ mono» y «sobreyectiva $\Rightarrow$ epi» son los de $\mathbf{Set}$. Si $f$ es mono y $f(a)=f(a')$, las dos funciones del espacio de un punto a $A$ (continuas) dan la misma composición: $a=a'$. Si $f$ no es sobreyectiva, se usan las $g,h:B\to\{0,1\}$ del [Teorema 2.7](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-set), con $\{0,1\}$ con la **topología indiscreta** (*indiscrete topology*: solo el vacío y el total son abiertos), donde toda función es continua. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-top).** Los sentidos «inyectiva $\Rightarrow$ mono» y «sobreyectiva $\Rightarrow$ epi» son los de $\mathbf{Set}$. Si $f$ es mono y $f(a)=f(a')$, las dos funciones del espacio de un punto a $A$ (continuas) dan la misma composición: $a=a'$. Si $f$ no es sobreyectiva, se usan las $g,h:B\to\{0,1\}$ del [Teorema 2.7](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-set), con $\{0,1\}$ con la **topología indiscreta** (*indiscrete topology*: solo el vacío y el total son abiertos), donde toda función es continua.
 
 ∎
 
@@ -167,7 +167,7 @@ $$
 g(1/q)=g(1/q)\,h(q)\,h(1/q)=g(1/q)\,g(q)\,h(1/q)=g(1)\,h(1/q)=h(1/q).\tag{2.4}
 $$
 
-La primera igualdad usa $h(q)h(1/q)=h(1)=1$; la segunda, que $g$ y $h$ coinciden en el entero $q$; la tercera, que $g$ conserva el producto. Entonces, para toda fracción, $g(p/q)=g(p)\,g(1/q)=h(p)\,h(1/q)=h(p/q)$, o sea $g=h$. Finalmente, no es iso: una inversa $\mathbb Q\to\mathbb Z$ tendría que mandar $\tfrac12$ a un entero $y$ con $2y=1$, que no existe. $\blacksquare$
+La primera igualdad usa $h(q)h(1/q)=h(1)=1$; la segunda, que $g$ y $h$ coinciden en el entero $q$; la tercera, que $g$ conserva el producto. Entonces, para toda fracción, $g(p/q)=g(p)\,g(1/q)=h(p)\,h(1/q)=h(p/q)$, o sea $g=h$. Finalmente, no es iso: una inversa $\mathbb Q\to\mathbb Z$ tendría que mandar $\tfrac12$ a un entero $y$ con $2y=1$, que no existe.
 
 ∎
 
@@ -183,7 +183,7 @@ Una sola de las ecuaciones [(2.1)](https://aaramirez.github.io/mate-teoria-de-ca
 
 **Teorema 2.12** (las secciones son monos y las retracciones epis). (a) Toda sección es mono y toda retracción es epi. (b) Una sección que además es epi es un isomorfismo. (c) Una retracción que además es mono es un isomorfismo.
 
-**Demostración · [Teorema 2.12](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-partidos).** (a) Sea $r\circ s=\operatorname{id}$. Si $s\circ g=s\circ h$, componiendo con $r$ queda $g=h$: $s$ es mono. Si $g\circ r=h\circ r$, componiendo a la derecha con $s$ queda $g=h$: $r$ es epi. (b) $s$ sección y epi. Se tiene $(s\circ r)\circ s=s\circ(r\circ s)=s=\operatorname{id}_B\circ s$; como $s$ es epi, $s\circ r=\operatorname{id}_B$, y con $r\circ s=\operatorname{id}_A$ es iso. (c) $r$ retracción y mono: $r\circ(s\circ r)=(r\circ s)\circ r=r=r\circ\operatorname{id}_B$; como $r$ es mono, $s\circ r=\operatorname{id}_B$. $\blacksquare$
+**Demostración · [Teorema 2.12](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-partidos).** (a) Sea $r\circ s=\operatorname{id}$. Si $s\circ g=s\circ h$, componiendo con $r$ queda $g=h$: $s$ es mono. Si $g\circ r=h\circ r$, componiendo a la derecha con $s$ queda $g=h$: $r$ es epi. (b) $s$ sección y epi. Se tiene $(s\circ r)\circ s=s\circ(r\circ s)=s=\operatorname{id}_B\circ s$; como $s$ es epi, $s\circ r=\operatorname{id}_B$, y con $r\circ s=\operatorname{id}_A$ es iso. (c) $r$ retracción y mono: $r\circ(s\circ r)=(r\circ s)\circ r=r=r\circ\operatorname{id}_B$; como $r$ es mono, $s\circ r=\operatorname{id}_B$.
 
 ∎
 
@@ -194,7 +194,7 @@ La pregunta inversa es cuándo un mono o un epi **se parte**. En $\mathbf{Set}$ 
 
 **Teorema 2.13** (partir epis en Set es el axioma de elección). Son equivalentes: (a) toda función sobreyectiva tiene una sección; (b) el [axioma de elección](https://aaramirez.github.io/mate-logica-y-conjuntos/12-axioma-de-eleccion.html) (*axiom of choice*): de toda familia de conjuntos no vacíos $(X_i)_{i\in I}$ se puede elegir un elemento de cada uno.
 
-**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-eleccion).** (b) $\Rightarrow$ (a): si $p:E\to B$ es sobreyectiva, la familia de fibras (*fibers*) $X_b=p^{-1}(b)$ es de conjuntos no vacíos; una elección $s(b)\in X_b$ es una función con $p\circ s=\operatorname{id}_B$. (a) $\Rightarrow$ (b): sea $E=\{(i,x):i\in I,\ x\in X_i\}$ y $p:E\to I$, $p(i,x)=i$, sobreyectiva porque cada $X_i$ es no vacío. Una sección $s$ de $p$ tiene $s(i)=(i,x_i)$ con $x_i\in X_i$: es la elección. $\blacksquare$
+**Demostración · [Teorema 2.13](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-eleccion).** (b) $\Rightarrow$ (a): si $p:E\to B$ es sobreyectiva, la familia de fibras (*fibers*) $X_b=p^{-1}(b)$ es de conjuntos no vacíos; una elección $s(b)\in X_b$ es una función con $p\circ s=\operatorname{id}_B$. (a) $\Rightarrow$ (b): sea $E=\{(i,x):i\in I,\ x\in X_i\}$ y $p:E\to I$, $p(i,x)=i$, sobreyectiva porque cada $X_i$ es no vacío. Una sección $s$ de $p$ tiene $s(i)=(i,x_i)$ con $x_i\in X_i$: es la elección.
 
 ∎
 
@@ -225,7 +225,7 @@ Ahora las propiedades son de **objetos**, y dicen cómo se relaciona uno con tod
 
 **Teorema 2.16** (unicidad salvo único isomorfismo). Si $T$ y $T'$ son terminales de la misma categoría, hay un isomorfismo $T\cong T'$, y es el único. Lo mismo para dos objetos iniciales.
 
-**Demostración · [Teorema 2.16](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-unicidad).** Como $T'$ es terminal, hay una única $u:T\to T'$; como $T$ es terminal, hay una única $v:T'\to T$. La composición $v\circ u:T\to T$ es una flecha que llega a $T$, y también lo es $\operatorname{id}_T$; como hay **exactamente una** flecha $T\to T$, $v\circ u=\operatorname{id}_T$. Del mismo modo $u\circ v=\operatorname{id}_{T'}$. Así $u$ es un isomorfismo, y es el único porque hay una sola flecha $T\to T'$. Para los iniciales el argumento es el mismo con las flechas al revés (es la sección de dualidad). $\blacksquare$
+**Demostración · [Teorema 2.16](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-unicidad).** Como $T'$ es terminal, hay una única $u:T\to T'$; como $T$ es terminal, hay una única $v:T'\to T$. La composición $v\circ u:T\to T$ es una flecha que llega a $T$, y también lo es $\operatorname{id}_T$; como hay **exactamente una** flecha $T\to T$, $v\circ u=\operatorname{id}_T$. Del mismo modo $u\circ v=\operatorname{id}_{T'}$. Así $u$ es un isomorfismo, y es el único porque hay una sola flecha $T\to T'$. Para los iniciales el argumento es el mismo con las flechas al revés (es la sección de dualidad).
 
 ∎
 
@@ -244,7 +244,7 @@ En los cuatro mundos:
 
 **Proposición 2.17** (las flechas que salen de un terminal son secciones). Si $1$ es terminal, toda flecha $x:1\to A$ es una sección, y por lo tanto es mono.
 
-**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-salen-terminal).** La flecha $!_A\circ x:1\to1$ es una flecha que llega al terminal, y solo hay una, $\operatorname{id}_1$. Entonces $!_A\circ x=\operatorname{id}_1$, y el [Teorema 2.12](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-partidos) da que $x$ es mono. $\blacksquare$
+**Demostración · [Proposición 2.17](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-salen-terminal).** La flecha $!_A\circ x:1\to1$ es una flecha que llega al terminal, y solo hay una, $\operatorname{id}_1$. Entonces $!_A\circ x=\operatorname{id}_1$, y el [Teorema 2.12](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-partidos) da que $x$ es mono.
 
 ∎
 
@@ -357,7 +357,7 @@ Con esta mirada, las definiciones del capítulo son frases sobre la función $f\
 
 **Teorema 2.18** (iso se ve en los elementos generalizados). $f:A\to B$ es un isomorfismo si y solo si, para todo objeto $T$, la función $x\mapsto f\circ x$ de $\operatorname{Hom}(T,A)$ en $\operatorname{Hom}(T,B)$ es biyectiva.
 
-**Demostración · [Teorema 2.18](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-iso-elementos).** Si $f$ es iso, $y\mapsto f^{-1}\circ y$ es la inversa de esa función. Recíprocamente, con $T=B$ la sobreyectividad da una $g:B\to A$ con $f\circ g=\operatorname{id}_B$. Con $T=A$, las flechas $g\circ f$ e $\operatorname{id}_A$ tienen la misma imagen: $f\circ(g\circ f)=(f\circ g)\circ f=f=f\circ\operatorname{id}_A$. Por inyectividad, $g\circ f=\operatorname{id}_A$. $\blacksquare$
+**Demostración · [Teorema 2.18](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-iso-elementos).** Si $f$ es iso, $y\mapsto f^{-1}\circ y$ es la inversa de esa función. Recíprocamente, con $T=B$ la sobreyectividad da una $g:B\to A$ con $f\circ g=\operatorname{id}_B$. Con $T=A$, las flechas $g\circ f$ e $\operatorname{id}_A$ tienen la misma imagen: $f\circ(g\circ f)=(f\circ g)\circ f=f=f\circ\operatorname{id}_A$. Por inyectividad, $g\circ f=\operatorname{id}_A$.
 
 ∎
 
@@ -371,7 +371,7 @@ Las definiciones del capítulo vienen de a pares: mono y epi, sección y retracc
 
 **Teorema 2.20** (principio de dualidad). Si un enunciado es verdadero en **todas** las categorías, su dual también.
 
-**Demostración · [Teorema 2.20](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-dualidad).** Sea $\varphi$ verdadero en toda categoría y $\varphi^{op}$ su dual. Por construcción, $\varphi^{op}$ es verdadero en $\mathcal C$ exactamente cuando $\varphi$ lo es en $\mathcal C^{op}$, porque en $\mathcal C^{op}$ se invierten precisamente las cosas que el dual cambia. Como $\mathcal C^{op}$ es una categoría, $\varphi$ vale en ella y por lo tanto $\varphi^{op}$ vale en $\mathcal C$. Además $(\mathcal C^{op})^{op}=\mathcal C$, de modo que dualizar dos veces devuelve el enunciado original. $\blacksquare$
+**Demostración · [Teorema 2.20](https://aaramirez.github.io/mate-teoria-de-categorias/02-morfismos-y-dualidad.html#cat02-dualidad).** Sea $\varphi$ verdadero en toda categoría y $\varphi^{op}$ su dual. Por construcción, $\varphi^{op}$ es verdadero en $\mathcal C$ exactamente cuando $\varphi$ lo es en $\mathcal C^{op}$, porque en $\mathcal C^{op}$ se invierten precisamente las cosas que el dual cambia. Como $\mathcal C^{op}$ es una categoría, $\varphi$ vale en ella y por lo tanto $\varphi^{op}$ vale en $\mathcal C$. Además $(\mathcal C^{op})^{op}=\mathcal C$, de modo que dualizar dos veces devuelve el enunciado original.
 
 ∎
 

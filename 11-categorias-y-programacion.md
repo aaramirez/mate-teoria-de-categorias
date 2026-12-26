@@ -63,7 +63,7 @@ El árbol binario con datos en los nodos es $\operatorname{Arb}(A)$: o una hoja 
 
 **Proposición 11.3** (el árbol es un funtor). El `fmap` de árboles cumple $\operatorname{Arb}(\operatorname{id})=\operatorname{id}$ y $\operatorname{Arb}(g\circ f)=\operatorname{Arb}(g)\circ\operatorname{Arb}(f)$.
 
-**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-arbol-funtor).** Inducción sobre el árbol $t$, que es finito. Si $t$ es la hoja, ambos lados de las dos igualdades dan la hoja. Si $t=\text{nodo}(i,v,d)$, por definición $\operatorname{Arb}(f)(t)=\text{nodo}(\operatorname{Arb}f(i),f(v),\operatorname{Arb}f(d))$. Con $f=\operatorname{id}$, por hipótesis de inducción $\operatorname{Arb}f(i)=i$, $\operatorname{Arb}f(d)=d$ y $f(v)=v$, así que sale $t$. Para la composición, $\operatorname{Arb}g(\operatorname{Arb}f(t))=\text{nodo}(\operatorname{Arb}g(\operatorname{Arb}f(i)),g(f(v)),\operatorname{Arb}g(\operatorname{Arb}f(d)))$ y por hipótesis esto es $\operatorname{Arb}(g\circ f)(t)$. $\blacksquare$
+**Demostración · [Proposición 11.3](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-arbol-funtor).** Inducción sobre el árbol $t$, que es finito. Si $t$ es la hoja, ambos lados de las dos igualdades dan la hoja. Si $t=\text{nodo}(i,v,d)$, por definición $\operatorname{Arb}(f)(t)=\text{nodo}(\operatorname{Arb}f(i),f(v),\operatorname{Arb}f(d))$. Con $f=\operatorname{id}$, por hipótesis de inducción $\operatorname{Arb}f(i)=i$, $\operatorname{Arb}f(d)=d$ y $f(v)=v$, así que sale $t$. Para la composición, $\operatorname{Arb}g(\operatorname{Arb}f(t))=\text{nodo}(\operatorname{Arb}g(\operatorname{Arb}f(i)),g(f(v)),\operatorname{Arb}g(\operatorname{Arb}f(d)))$ y por hipótesis esto es $\operatorname{Arb}(g\circ f)(t)$.
 
 ∎
 
@@ -103,7 +103,7 @@ $$
 r_X(xs)=r_X(\operatorname{map}g\,[0..n-1])=\operatorname{map}g\,(r_N[0..n-1])=\operatorname{map}g\;\varphi(n).
 $$
 
-($\Leftarrow$) Sea $f:X\to Y$. Como $\operatorname{map}f$ conserva el largo y $(\operatorname{map}f\,xs)\,!!\,i=f(xs\,!!\,i)$, resulta $r_Y(\operatorname{map}f\,xs)=\operatorname{map}(f\circ(xs\,!!))\,\varphi(n)=\operatorname{map}f\,(r_X\,xs)$. $\blacksquare$
+($\Leftarrow$) Sea $f:X\to Y$. Como $\operatorname{map}f$ conserva el largo y $(\operatorname{map}f\,xs)\,!!\,i=f(xs\,!!\,i)$, resulta $r_Y(\operatorname{map}f\,xs)=\operatorname{map}(f\circ(xs\,!!))\,\varphi(n)=\operatorname{map}f\,(r_X\,xs)$.
 
 ∎
 
@@ -111,7 +111,7 @@ Así, `reverse` es $\varphi(n)=[n-1,\dots,0]$; duplicar es $[0..n-1]$ dos veces;
 
 **Corolario 11.6** (solo hay una función de a en a). La única transformación natural $\eta:\operatorname{id}\Rightarrow\operatorname{id}$ en $\mathbf{Set}$ es la identidad.
 
-**Demostración · [Corolario 11.6](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-solo-id).** Sea $a\in X$ y $g:1\to X$ con $g(\ast)=a$. La naturalidad da $\eta_X(g(\ast))=g(\eta_1(\ast))$, y $\eta_1(\ast)=\ast$ porque $1$ tiene un elemento. Luego $\eta_X(a)=a$. $\blacksquare$
+**Demostración · [Corolario 11.6](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-solo-id).** Sea $a\in X$ y $g:1\to X$ con $g(\ast)=a$. La naturalidad da $\eta_X(g(\ast))=g(\eta_1(\ast))$, y $\eta_1(\ast)=\ast$ porque $1$ tiene un elemento. Luego $\eta_X(a)=a$.
 
 ∎
 
@@ -161,7 +161,7 @@ $$
 h\circ\text{in}=F\,\text{in}\circ Fh=F(\text{in}\circ h)=F(\operatorname{id}_{\mu F})=\operatorname{id}_{F\mu F}.
 $$
 
-Así $h$ es la inversa de $\text{in}$. $\blacksquare$
+Así $h$ es la inversa de $\text{in}$.
 
 ∎
 
@@ -171,7 +171,7 @@ Lambek dice que $\mu F$ es un **punto fijo** de $F$: $F(\mu F)\cong\mu F$. Para 
 
 **Corolario 11.10** (el conjunto de partes no tiene álgebra inicial). En $\mathbf{Set}$, el funtor $\mathcal P$ (imagen directa) no tiene álgebra inicial.
 
-**Demostración · [Corolario 11.10](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-sin-partes).** Si la tuviera, por [Teorema 11.9](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-lambek) sería $\mathcal P(\mu)\cong\mu$, contra el teorema de Cantor: ningún conjunto es biyectivo con su conjunto de partes. $\blacksquare$
+**Demostración · [Corolario 11.10](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-sin-partes).** Si la tuviera, por [Teorema 11.9](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-lambek) sería $\mathcal P(\mu)\cong\mu$, contra el teorema de Cantor: ningún conjunto es biyectivo con su conjunto de partes.
 
 ∎
 
@@ -181,7 +181,7 @@ Un **funtor polinomial** (*polynomial functor*) en $\mathbf{Set}$ es $F(X)=\sum_
 
 **Teorema 11.11** (los polinomiales tienen álgebra inicial). Sea $F$ polinomial y $\mu=\bigcup_{n\ge0}F^n\varnothing$. Entonces $F\mu=\mu$ y $(\mu,\operatorname{id})$ es un álgebra inicial.
 
-**Demostración · [Teorema 11.11](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-polinomial).** Un elemento de $FX$ es una etiqueta $s$ con una tupla $(x_1,\dots,x_{n_s})$ de elementos de $X$; si $X\subseteq Y$, entonces $FX\subseteq FY$. **Cadena.** $\varnothing\subseteq F\varnothing$, y si $F^n\varnothing\subseteq F^{n+1}\varnothing$, aplicando $F$ sale $F^{n+1}\varnothing\subseteq F^{n+2}\varnothing$. **Punto fijo.** Un elemento de $F\mu$ tiene finitas entradas, cada una en algún $F^m\varnothing$; por ser una cadena, todas están en un mismo $F^M\varnothing$, así que el elemento está en $F^{M+1}\varnothing\subseteq\mu$. Al revés, cada $F^{n+1}\varnothing$ está en $F\mu$. Luego $F\mu=\mu$. **Inicialidad.** Dada $a:FA\to A$, define $h_0:\varnothing\to A$ (la función vacía) y $h_{n+1}=a\circ Fh_n:F^{n+1}\varnothing\to A$. Por inducción, $h_{n+1}$ extiende a $h_n$: para $n=0$ no hay nada que comprobar, y si $h_{n+1}$ extiende a $h_n$, entonces $Fh_{n+1}$ extiende a $Fh_n$ y por tanto $h_{n+2}$ extiende a $h_{n+1}$. La unión $h:\mu\to A$ cumple $h=a\circ Fh$, que es [(11.3)](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#eq:cat11-morfismo). **Unicidad.** Si $k$ cumple lo mismo, $k$ coincide con $h_0$ en $\varnothing$; si coincide con $h_n$ en $F^n\varnothing$, en $x\in F^{n+1}\varnothing$ es $k(x)=a(Fk(x))=a(Fh_n(x))=h_{n+1}(x)$. $\blacksquare$
+**Demostración · [Teorema 11.11](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-polinomial).** Un elemento de $FX$ es una etiqueta $s$ con una tupla $(x_1,\dots,x_{n_s})$ de elementos de $X$; si $X\subseteq Y$, entonces $FX\subseteq FY$. **Cadena.** $\varnothing\subseteq F\varnothing$, y si $F^n\varnothing\subseteq F^{n+1}\varnothing$, aplicando $F$ sale $F^{n+1}\varnothing\subseteq F^{n+2}\varnothing$. **Punto fijo.** Un elemento de $F\mu$ tiene finitas entradas, cada una en algún $F^m\varnothing$; por ser una cadena, todas están en un mismo $F^M\varnothing$, así que el elemento está en $F^{M+1}\varnothing\subseteq\mu$. Al revés, cada $F^{n+1}\varnothing$ está en $F\mu$. Luego $F\mu=\mu$. **Inicialidad.** Dada $a:FA\to A$, define $h_0:\varnothing\to A$ (la función vacía) y $h_{n+1}=a\circ Fh_n:F^{n+1}\varnothing\to A$. Por inducción, $h_{n+1}$ extiende a $h_n$: para $n=0$ no hay nada que comprobar, y si $h_{n+1}$ extiende a $h_n$, entonces $Fh_{n+1}$ extiende a $Fh_n$ y por tanto $h_{n+2}$ extiende a $h_{n+1}$. La unión $h:\mu\to A$ cumple $h=a\circ Fh$, que es [(11.3)](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#eq:cat11-morfismo). **Unicidad.** Si $k$ cumple lo mismo, $k$ coincide con $h_0$ en $\varnothing$; si coincide con $h_n$ en $F^n\varnothing$, en $x\in F^{n+1}\varnothing$ es $k(x)=a(Fk(x))=a(Fh_n(x))=h_{n+1}(x)$.
 
 ∎
 
@@ -205,7 +205,7 @@ Cada tipo recursivo de todos los días es un caso del teorema.
 
 **Proposición 11.12** (los naturales son iniciales). Para todo $A$, $z\in A$ y $s:A\to A$ existe una única $h:\mathbb N\to A$ con $h(0)=z$ y $h(n+1)=s(h(n))$.
 
-**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-nat).** Existencia y unicidad son el teorema de recursión: se define $h(n)=s^n(z)$, que cumple las dos ecuaciones; y si $k$ las cumple, por inducción $k(n)=h(n)$ porque coinciden en $0$ y $k(n+1)=s(k(n))=s(h(n))=h(n+1)$. Las dos ecuaciones son justamente [(11.3)](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#eq:cat11-morfismo) para $F=1+X$. $\blacksquare$
+**Demostración · [Proposición 11.12](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-nat).** Existencia y unicidad son el teorema de recursión: se define $h(n)=s^n(z)$, que cumple las dos ecuaciones; y si $k$ las cumple, por inducción $k(n)=h(n)$ porque coinciden en $0$ y $k(n+1)=s(k(n))=s(h(n))=h(n+1)$. Las dos ecuaciones son justamente [(11.3)](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#eq:cat11-morfismo) para $F=1+X$.
 
 ∎
 
@@ -226,7 +226,7 @@ En código genérico, un punto fijo de cualquier funtor es `newtype Fix f = In (
 
 **Proposición 11.14** (unicidad del catamorfismo). Para $h:\mu F\to A$: $h=\operatorname{cata}(a)$ si y solo si $h\circ\text{in}=a\circ Fh$. En particular $\operatorname{cata}(\text{in})=\operatorname{id}_{\mu F}$.
 
-**Demostración · [Proposición 11.14](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-cata-unico).** Si $h=\operatorname{cata}(a)$, es un morfismo, y eso es la igualdad. Al revés, la igualdad dice que $h$ es un morfismo $(\mu F,\text{in})\to(A,a)$, y por inicialidad hay uno solo, que es $\operatorname{cata}(a)$. Para el final: $\operatorname{id}\circ\text{in}=\text{in}\circ F\operatorname{id}$. $\blacksquare$
+**Demostración · [Proposición 11.14](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-cata-unico).** Si $h=\operatorname{cata}(a)$, es un morfismo, y eso es la igualdad. Al revés, la igualdad dice que $h$ es un morfismo $(\mu F,\text{in})\to(A,a)$, y por inicialidad hay uno solo, que es $\operatorname{cata}(a)$. Para el final: $\operatorname{id}\circ\text{in}=\text{in}\circ F\operatorname{id}$.
 
 ∎
 
@@ -369,7 +369,7 @@ $$
 h\circ\operatorname{cata}(a)=\operatorname{cata}(b).\tag{11.5}
 $$
 
-**Demostración · [Teorema 11.15](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-fusion).** La composición $h\circ\operatorname{cata}(a)$ es un morfismo $(\mu F,\text{in})\to(B,b)$, porque los morfismos de álgebras se componen: $h\circ\operatorname{cata}(a)\circ\text{in}=h\circ a\circ F\operatorname{cata}(a)=b\circ Fh\circ F\operatorname{cata}(a)=b\circ F(h\circ\operatorname{cata}(a))$. Por [Proposición 11.14](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-cata-unico) es $\operatorname{cata}(b)$. $\blacksquare$
+**Demostración · [Teorema 11.15](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-fusion).** La composición $h\circ\operatorname{cata}(a)$ es un morfismo $(\mu F,\text{in})\to(B,b)$, porque los morfismos de álgebras se componen: $h\circ\operatorname{cata}(a)\circ\text{in}=h\circ a\circ F\operatorname{cata}(a)=b\circ Fh\circ F\operatorname{cata}(a)=b\circ F(h\circ\operatorname{cata}(a))$. Por [Proposición 11.14](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-cata-unico) es $\operatorname{cata}(b)$.
 
 ∎
 
@@ -390,8 +390,6 @@ Eso es la condición de [Teorema 11.15](https://aaramirez.github.io/mate-teoria-
 $$
 \operatorname{map}g\circ\operatorname{map}f=\operatorname{cata}(\text{in}_C\circ F(g,\operatorname{id})\circ F(f,\operatorname{id}))=\operatorname{cata}(\text{in}_C\circ F(g\circ f,\operatorname{id}))=\operatorname{map}(g\circ f).
 $$
-
-$\blacksquare$
 
 ∎
 
@@ -491,7 +489,7 @@ Una coálgebra es una **máquina de estados** vista desde fuera: cada vez que se
 
 **Teorema 11.17** (los flujos son la coálgebra final). En $\mathbf{Set}$, para $F(X)=A\times X$: el álgebra inicial es $\varnothing$, y la coálgebra final son las sucesiones $A^{\mathbb N}$ con $\text{out}(s)=(s_0,\;n\mapsto s_{n+1})$.
 
-**Demostración · [Teorema 11.17](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-flujos).** **Inicial.** Un álgebra es $a:A\times X\to X$, y $\varnothing$ con la función vacía $A\times\varnothing\to\varnothing$ es una. La única función $\varnothing\to X$ es un morfismo (la condición se comprueba sobre el conjunto vacío), así que es inicial. **Final.** Una coálgebra es $c=\langle o,n\rangle:S\to A\times S$. Un morfismo $h:S\to A^{\mathbb N}$ cumple $\text{out}\circ h=(\operatorname{id}\times h)\circ c$, es decir $h(x)_0=o(x)$ y $h(x)_{k+1}=h(n(x))_k$. Existencia: $h(x)_k=o(n^k(x))$ cumple las dos. Unicidad: por inducción en $k$, $h(x)_0=o(x)$ queda fijado, y $h(x)_{k+1}=h(n(x))_k=o(n^k(n(x)))=o(n^{k+1}(x))$. $\blacksquare$
+**Demostración · [Teorema 11.17](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-flujos).** **Inicial.** Un álgebra es $a:A\times X\to X$, y $\varnothing$ con la función vacía $A\times\varnothing\to\varnothing$ es una. La única función $\varnothing\to X$ es un morfismo (la condición se comprueba sobre el conjunto vacío), así que es inicial. **Final.** Una coálgebra es $c=\langle o,n\rangle:S\to A\times S$. Un morfismo $h:S\to A^{\mathbb N}$ cumple $\text{out}\circ h=(\operatorname{id}\times h)\circ c$, es decir $h(x)_0=o(x)$ y $h(x)_{k+1}=h(n(x))_k$. Existencia: $h(x)_k=o(n^k(x))$ cumple las dos. Unicidad: por inducción en $k$, $h(x)_0=o(x)$ queda fijado, y $h(x)_{k+1}=h(n(x))_k=o(n^k(n(x)))=o(n^{k+1}(x))$.
 
 ∎
 
@@ -513,7 +511,7 @@ $$
 
 **Proposición 11.19** (los flujos son una comónada). Con $WA=A^{\mathbb N}$, $Wf(s)=f\circ s$, $\varepsilon(s)=s_0$ y $\delta(s)_n=(k\mapsto s_{n+k})$, $(W,\varepsilon,\delta)$ es una comónada.
 
-**Demostración · [Proposición 11.19](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-str).** $W$ es un funtor porque componer funciones es asociativo. $\varepsilon$ y $\delta$ son naturales porque $f$ se aplica término a término: $f(s_0)$ y $f(s_{n+k})$ son lo mismo antes o después. $\varepsilon\delta(s)=\delta(s)_0=(k\mapsto s_k)=s$, y $W\varepsilon\,\delta(s)$ tiene término $n$ igual a $\delta(s)_{n,0}=s_n$. Coasociatividad: $\delta_{WA}(\delta s)_{m,n,k}=\delta(s)_{m+n,k}=s_{m+n+k}$ y $(W\delta)(\delta s)_{m,n,k}=\delta(\delta(s)_m)_{n,k}=\delta(s)_{m,n+k}=s_{m+n+k}$. $\blacksquare$
+**Demostración · [Proposición 11.19](https://aaramirez.github.io/mate-teoria-de-categorias/11-categorias-y-programacion.html#cat11-str).** $W$ es un funtor porque componer funciones es asociativo. $\varepsilon$ y $\delta$ son naturales porque $f$ se aplica término a término: $f(s_0)$ y $f(s_{n+k})$ son lo mismo antes o después. $\varepsilon\delta(s)=\delta(s)_0=(k\mapsto s_k)=s$, y $W\varepsilon\,\delta(s)$ tiene término $n$ igual a $\delta(s)_{n,0}=s_n$. Coasociatividad: $\delta_{WA}(\delta s)_{m,n,k}=\delta(s)_{m+n,k}=s_{m+n+k}$ y $(W\delta)(\delta s)_{m,n,k}=\delta(\delta(s)_m)_{n,k}=\delta(s)_{m,n+k}=s_{m+n+k}$.
 
 ∎
 
